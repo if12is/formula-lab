@@ -2,6 +2,7 @@
 
 namespace App\Services\Costing;
 
+use App\Enums\Landed\PriceBasis;
 use App\Enums\SourceKind;
 use App\Models\Formula;
 use App\Models\FormulaVersion;
@@ -28,11 +29,11 @@ final class CostReportService
     /**
      * @return array<string, mixed>
      */
-    public function report(Formula $formula, FormulaVersion $version): array
+    public function report(Formula $formula, FormulaVersion $version, PriceBasis $basis = PriceBasis::Quote, ?string $from = null, ?string $to = null): array
     {
-        $run = $this->engineReport->run($version);
+        $run = $this->engineReport->run($version, $basis, $from, $to);
 
-        return $this->present($formula, $version, $run['report'], $run['materials'], $run['quotes']);
+        return $this->present($formula, $version, $run['report'], $run['materials'], $run['quotes'], $basis);
     }
 
     /**
@@ -41,7 +42,7 @@ final class CostReportService
      * @param  array<string, list<array<string, mixed>>>  $quotes
      * @return array<string, mixed>
      */
-    public function present(Formula $formula, FormulaVersion $version, array $report, array $materials, array $quotes): array
+    public function present(Formula $formula, FormulaVersion $version, array $report, array $materials, array $quotes, PriceBasis $basis = PriceBasis::Quote): array
     {
         $sources = Source::query()->whereIn('id', collect($quotes)->flatten(1)->pluck('source_id')->unique()->all())->get()->keyBy('id');
         $invoices = $this->invoices($materials);
@@ -74,9 +75,10 @@ final class CostReportService
             'formula' => ['id' => $formula->getKey(), 'code' => $formula->code, 'name' => $formula->name],
             'version' => ['number' => $version->version, 'status' => $version->status->value, 'hash' => $version->hash],
             'ok' => $report['ok'],
+            'price_basis' => $basis->value,
             'lines' => $lines,
             'total' => $report['total'],
-            'missing' => $this->gaps($report['missing'], $materials),
+            'missing' => $this->gaps($report['missing'], $materials, $basis),
             'warnings' => array_map(fn (string $warning): string => $this->warning($warning), $report['warnings']),
             'engine' => [
                 'version' => $report['engineVersion'],
@@ -113,7 +115,9 @@ final class CostReportService
             'source_title' => $quote['source_title'],
             'source_kind' => $source?->kind,
             'source_url' => $source?->url,
-            'origin' => $source?->kind === SourceKind::SupplierInvoice->value ? 'invoice' : 'manual',
+            'basis' => $quote['basis'] ?? PriceBasis::Quote->value,
+            'shipment' => isset($quote['shipment']) ? [...$quote['shipment'], 'href' => route('shipments.show', $quote['shipment']['id'], false)] : null,
+            'origin' => ($quote['basis'] ?? null) === PriceBasis::Delivered->value ? 'delivered' : (in_array($source?->kind, [SourceKind::SupplierInvoice->value, SourceKind::SanadPurchases->value], true) ? 'invoice' : 'manual'),
             'fx' => $quote['fx'] === null ? null : [
                 'rate' => DecimalNormalizer::normalize($quote['fx']['rate']),
                 'rate_date' => $quote['fx']['rate_date'],
@@ -174,18 +178,22 @@ final class CostReportService
      * @param  array<string, TradeMaterial>  $materials
      * @return list<array<string, mixed>>
      */
-    private function gaps(array $missing, array $materials): array
+    private function gaps(array $missing, array $materials, PriceBasis $basis = PriceBasis::Quote): array
     {
-        return array_map(function (array $gap) use ($materials): array {
+        return array_map(function (array $gap) use ($materials, $basis): array {
             $id = $gap['materialId'] ?? null;
             $reason = (string) $gap['reason'];
+            // On the delivered basis a material with no completed shipment has no price at all: say so, and send the reader to the shipments.
+            $noDelivered = $basis === PriceBasis::Delivered && $id !== null && $gap['property'] === 'price';
+            // On the purchases basis a missing price means no usable Sanad purchases: the material's purchase tab says exactly why.
+            $noPurchase = $basis === PriceBasis::Purchases && $id !== null && $gap['property'] === 'price';
 
             return [
                 'material_id' => $id,
                 'material' => $id === null ? null : ($materials[$id]->trade_name ?? null),
                 'property' => $gap['property'],
-                'reason' => __('engine.'.$reason) === 'engine.'.$reason ? $reason : __('engine.'.$reason),
-                'href' => $id === null ? null : route('materials.show', ['material' => $id, 'tab' => 'prices'], false),
+                'reason' => $noPurchase ? __('purchase_prices.cost_report.no_purchase_price') : ($noDelivered ? __('landed.cost_report.no_delivered_cost') : (__('engine.'.$reason) === 'engine.'.$reason ? $reason : __('engine.'.$reason))),
+                'href' => $id === null ? null : ($noPurchase ? route('materials.show', ['material' => $id, 'tab' => 'purchase_prices'], false) : ($noDelivered ? route('shipments.index', ['material' => $id], false) : route('materials.show', ['material' => $id, 'tab' => 'prices'], false))),
             ];
         }, $missing);
     }

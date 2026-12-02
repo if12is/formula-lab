@@ -14,6 +14,9 @@ use App\Models\Formula;
 use App\Models\PackagingBom;
 use App\Models\PackagingBomLine;
 use App\Models\PropertyValue;
+use App\Models\Shipment;
+use App\Models\ShipmentCharge;
+use App\Models\ShipmentLine;
 use App\Models\Source;
 use App\Models\Tenant;
 use App\Models\TradeMaterial;
@@ -132,7 +135,7 @@ class AssistantFormulaToolsTest extends TestCase
 
     // landed_cost
 
-    public function test_landed_cost_gives_each_material_its_engine_price_with_the_quote_and_says_the_overlay_is_missing(): void
+    public function test_landed_cost_gives_each_material_its_engine_price_with_the_quote_and_says_it_has_no_shipment_cost(): void
     {
         $this->costedProduct(Tenant::factory()->create()->id);
 
@@ -145,8 +148,64 @@ class AssistantFormulaToolsTest extends TestCase
             $answer['data']['materials'][0]['quote']['source'], $answer['data']['materials'][0]['quote']['confidence'], $answer['data']['materials'][0]['quote']['quotedOn'],
         ]);
         $this->assertSame('25', $answer['data']['materials'][1]['priceEgpPerKg']);
-        $this->assertSame(['landed_cost.overlay_not_recorded'], $answer['warnings']);
+        $this->assertSame(['landed_cost.quote_only'], $answer['warnings']);
+        $this->assertNull($answer['data']['materials'][0]['deliveredCostEgpPerKg'], 'no shipment: no delivered figure, never the quote relabelled');
         $this->assertGuardAccepts('الخامة A بـ 10 جنيه للكيلو والخامة B بـ 25.', $answer);
+    }
+
+    /** A complete shipment of 100 kg at 10 EGP/kg + 100 EGP of freight: 11 EGP per kg delivered. */
+    private function completeShipment(TradeMaterial $material, string $reference = 'SH-TOOL'): Shipment
+    {
+        $shipment = Shipment::factory()->vatDisabled()->create(['reference' => $reference, 'shipment_date' => '2026-11-05']);
+        ShipmentLine::factory()->create(['shipment_id' => $shipment->id, 'trade_material_id' => $material->id, 'quantity' => '100', 'unit_price' => '10']);
+        ShipmentCharge::factory()->create(['shipment_id' => $shipment->id, 'amount' => '100', 'currency' => 'EGP']);
+
+        return $shipment;
+    }
+
+    public function test_landed_cost_of_a_shipment_is_the_engines_delivered_cost_without_the_old_overlay_warning(): void
+    {
+        $this->costedProduct(Tenant::factory()->create()->id);
+        $shipment = $this->completeShipment($this->materialA);
+
+        $answer = $this->tool('landed_cost', ['shipmentId' => $shipment->id]);
+
+        $this->assertTrue($answer['ok'], json_encode($answer['missing']));
+        $this->assertSame(['SH-TOOL', '2026-11-05'], [$answer['data']['shipment']['reference'], $answer['data']['shipment']['shipmentDate']]);
+        $line = $answer['data']['shipment']['lines'][0];
+        $this->assertSame(['Material A', '11', '11', '100'], [$line['material'], $line['deliveredUnitCostEgpPerKg'], $line['exVatUnitCostEgpPerKg'], $line['chargesEgp']]);
+        $this->assertSame('freight', $line['shares'][0]['type']);
+        $this->assertNotContains('landed_cost.overlay_not_recorded', $answer['warnings']);
+        $this->assertGuardAccepts('الخامة A واصلة بـ 11 جنيه للكيلو.', $answer);
+    }
+
+    public function test_landed_cost_of_an_incomplete_shipment_names_the_gaps_and_gives_no_cost(): void
+    {
+        $this->costedProduct(Tenant::factory()->create()->id);
+        $shipment = $this->completeShipment($this->materialA);
+        $shipment->update(['vat_mode' => null]);
+
+        $answer = $this->tool('landed_cost', ['shipmentId' => $shipment->id]);
+
+        $this->assertFalse($answer['ok']);
+        $this->assertNull($answer['data']['shipment']['lines'][0]['deliveredUnitCostEgpPerKg']);
+        $this->assertNotSame([], $answer['missing']);
+        $this->assertSame('landed_cost.shipment_not_found', $this->tool('landed_cost', ['shipmentId' => self::MISSING_ID])['missing'][0]['reason']);
+        $this->assertSame('landed_cost.nothing_asked', $this->tool('landed_cost', [])['missing'][0]['reason']);
+    }
+
+    public function test_landed_cost_of_materials_shows_the_delivered_cost_beside_the_quote_and_never_instead_of_it(): void
+    {
+        $this->costedProduct(Tenant::factory()->create()->id);
+        $this->completeShipment($this->materialA);
+
+        $answer = $this->tool('landed_cost', ['materialIds' => [$this->materialA->id, $this->materialB->id]]);
+
+        $this->assertTrue($answer['ok'], json_encode($answer['missing']));
+        [$a, $b] = $answer['data']['materials'];
+        $this->assertSame(['10', '11', 'SH-TOOL'], [$a['priceEgpPerKg'], $a['deliveredCostEgpPerKg'], $a['delivered']['shipment']]);
+        $this->assertSame(['25', null, null], [$b['priceEgpPerKg'], $b['deliveredCostEgpPerKg'], $b['delivered']]);
+        $this->assertSame(['landed_cost.quote_only'], $answer['warnings'], 'material B has no complete shipment');
     }
 
     public function test_landed_cost_reports_a_material_with_no_price_as_missing_and_never_as_zero(): void

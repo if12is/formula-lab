@@ -17,6 +17,7 @@ require __DIR__.'/formulation.php';
 require __DIR__.'/families.php';
 require __DIR__.'/packaging.php';
 require __DIR__.'/costing.php';
+require __DIR__.'/landed.php';
 require __DIR__.'/lab.php';
 require __DIR__.'/production.php';
 require __DIR__.'/pricing.php';

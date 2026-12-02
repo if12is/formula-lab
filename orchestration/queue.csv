@@ -47,8 +47,8 @@
 46,G-04,G,agent,G-03,done,SanadClient في Formula Lab (Laravel HTTP client، Bearer token، idempotency key، retries، logging)
 47,G-05,G,agent,G-04,done,مزامنة الأصناف: الخامات والفوارغ والكراتين متسجلة كمنتجات في Sanad بفئات؛ Formula Lab يربطها بـ trade_materials/items بـ external_id
 48,G-06,G,human,G-04,partial,مزامنة الموردين والمشتريات (قراءة فقط) لحساب متوسط سعر الشراء الفعلي
-49,G-07,G,agent,G-06,todo,Landed cost overlay: بنود الشحن والجمارك والتخليص والتمويل تتسجل في Formula Lab مربوطة بـ purchase_id من Sanad وتتوزع على أصنافه
-50,G-08,G,agent,A-13,todo,FX مؤرخ + VAT مدخلات حسب المصفوفة الضريبية
+49,G-07,G,agent,G-06,partial,Landed cost overlay: بنود الشحن والجمارك والتخليص والتمويل تتسجل في Formula Lab مربوطة بـ purchase_id من Sanad وتتوزع على أصنافه
+50,G-08,G,agent,A-13,partial,FX مؤرخ + VAT مدخلات حسب المصفوفة الضريبية
 51,G-09,G,agent,I-01,done,نشر المنتج التام لـ Sanad (SKU، باركود، وحدة، تكلفة الوحدة، سعر بيع، أسعار جملة للموزعين) بعد اعتماد التكلفة
 52,G-10,G,agent,G-04,done,Mock server لـ Sanad API للتطوير والـ e2e (نفس العقد)
 53,H-01,H,agent,,partial,مكتبة مكونات التغليف: نوع، خامة (PET/HDPE/زجاج/ألومنيوم/كرتون)، سعة اسمية، سعة الحافة (brimful)، وزن، عنق/تسنين، مورد

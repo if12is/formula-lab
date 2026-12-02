@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Formula;
 
 use App\Enums\Confidence;
 use App\Enums\ExportKind;
+use App\Enums\Landed\PriceBasis;
 use App\Enums\SourceKind;
 use App\Exceptions\Domain\BusinessRuleViolationException;
 use App\Http\Controllers\Controller;
@@ -35,9 +36,12 @@ class FormulaCostReportController extends Controller
             ? $formula->versions()->where('version', $number)->firstOrFail()
             : ($this->approvalService->latestApprovedVersion($formula) ?? $formula->versions()->reorder()->orderByDesc('version')->firstOrFail());
         $latest = $this->approvalService->latest($formula);
+        // The default is the stored price quotes; the delivered cost of shipments is used only when the reader asks for it (G-07).
+        $basis = PriceBasis::tryFrom((string) $request->query('price_basis')) ?? PriceBasis::from(config('landed.default_price_basis'));
 
         return Inertia::render('Formulas/CostReport', [
-            'report' => $this->reportService->report($formula, $version),
+            'report' => $this->reportService->report($formula, $version, $basis, $this->window($request, 'purchase_from'), $this->window($request, 'purchase_to')),
+            'priceBasisOptions' => PriceBasis::options(),
             'document' => $this->printDocumentService->forVersion(ExportKind::CostReport, $formula, $version)->toArray(),
             'approval' => $latest === null ? null : [
                 'id' => $latest->getKey(),
@@ -52,7 +56,7 @@ class FormulaCostReportController extends Controller
             'confidenceOptions' => Confidence::options(),
             'sourceKindOptions' => SourceKind::selectableOptions(),
             'urls' => ['sources' => route('sources.search', [], false), 'sourceStore' => route('sources.store', [], false)],
-            'canApprove' => $version->isApproved() && $version->getKey() === $this->approvalService->latestApprovedVersion($formula)?->getKey(),
+            'canApprove' => $basis === PriceBasis::Quote && $version->isApproved() && $version->getKey() === $this->approvalService->latestApprovedVersion($formula)?->getKey(),
         ]);
     }
 
@@ -65,5 +69,13 @@ class FormulaCostReportController extends Controller
         }
 
         return back()->with('success', __('cost_report.approved'));
+    }
+
+    /** The purchase window (a date, YYYY-MM-DD) from the query; anything else is ignored rather than guessed. */
+    private function window(Request $request, string $key): ?string
+    {
+        $value = (string) $request->query($key, '');
+
+        return preg_match('/^\d{4}-\d{2}-\d{2}$/', $value) === 1 ? $value : null;
     }
 }

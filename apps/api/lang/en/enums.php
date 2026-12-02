@@ -173,6 +173,30 @@ return [
         'owner_decision' => 'Owner decision',
         'unverified_entry' => 'Unverified entry',
     ],
+    'charge_type' => [
+        'freight' => 'Freight',
+        'duty' => 'Customs duty',
+        'clearance' => 'Clearance',
+        'financing' => 'Financing',
+        'insurance' => 'Insurance',
+        'port' => 'Port and handling',
+        'other' => 'Other',
+    ],
+    'allocation_basis' => [
+        'value' => 'Invoice value',
+        'weight' => 'Weight',
+        'volume' => 'Volume',
+        'quantity' => 'Packages (count)',
+    ],
+    'charge_mode' => [
+        'amount' => 'A paid amount',
+        'line_rates' => 'From each line\'s duty rate',
+    ],
+    'price_basis' => [
+        'quote' => 'Stored price quotes',
+        'delivered' => 'Delivered cost of shipments',
+        'purchases' => 'Actual purchase price (Sanad purchases)',
+    ],
     'tax_mode' => [
         'disabled' => 'Tax disabled',
         'rate' => 'Rate',

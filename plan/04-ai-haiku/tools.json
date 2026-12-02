@@ -278,10 +278,14 @@
  },
  {
   "name": "landed_cost",
-  "description": "Deterministic engine: the delivered price per kg (EGP) of trade materials, from their newest usable price quote, with the quote source, confidence and date. Give materialIds (up to 10). A material with no usable price is reported in missing, never as zero. The freight, duty and clearance overlay is not recorded yet, so the price is the stored quote only: say so.",
+  "description": "Deterministic engine: the landed (delivered) cost per kg in EGP. Give shipmentId to get the delivered unit cost of every material of one recorded shipment (invoice + freight, duty, clearance and the other charges, each shared by its own basis, + input VAT that is not recovered), with the share of every charge and the source and confidence. Give materialIds (up to 10) to get each material's newest stored price quote and, beside it, its delivered cost from the newest complete shipment (null when it has none). A figure the shipment lacks, such as the dated exchange rate or a duty rate, is reported in missing, never as zero. The stored quote is the default price; the delivered cost is shown beside it, never replaces it.",
   "input_schema": {
    "type": "object",
    "properties": {
+    "shipmentId": {
+     "type": "string",
+     "description": "Id of a recorded shipment to work the landed cost of."
+    },
     "materialIds": {
      "type": "array",
      "items": {
@@ -290,9 +294,7 @@
      "description": "Ids of the trade materials to price."
     }
    },
-   "required": [
-    "materialIds"
-   ],
+   "required": [],
    "additionalProperties": false
   }
  },

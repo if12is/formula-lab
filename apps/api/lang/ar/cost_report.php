@@ -45,6 +45,7 @@ return [
     ],
     'origin' => [
         'invoice' => 'فاتورة',
+        'delivered' => 'تكلفة واصلة',
         'manual' => 'إدخال يدوي',
     ],
     'unit_cost' => [

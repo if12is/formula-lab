@@ -8,7 +8,7 @@
  */
 import { computed, ref } from 'vue';
 import { Head, router, useForm } from '@inertiajs/vue3';
-import { Alert, Badge, Button, Card, DescriptionList, FormField, Select, Textarea } from '@kit';
+import { Alert, Badge, Button, Card, DatePicker, DescriptionList, FormField, Select, Textarea } from '@kit';
 import ExplainableNum from '../../components/explain/ExplainableNum.vue';
 import ConfidenceBadge from '../../components/materials/ConfidenceBadge.vue';
 import Num from '../../components/Num.vue';
@@ -25,6 +25,7 @@ const props = defineProps({
     approval: { type: Object, default: null },
     versions: { type: Array, required: true },
     canApprove: { type: Boolean, required: true },
+    priceBasisOptions: { type: Array, required: true },
     confidenceOptions: { type: Array, required: true },
     sourceKindOptions: { type: Array, required: true },
     urls: { type: Object, required: true },
@@ -55,7 +56,22 @@ const summary = computed(() => [
 ]);
 
 const materialHref = (id) => path('materials.show', { material: id, tab: 'prices' });
-const pickVersion = (value) => router.get(path('formulas.cost-report', formula.value.id), { version: value }, { preserveState: false });
+const delivered = computed(() => props.report.price_basis === 'delivered');
+const purchases = computed(() => props.report.price_basis === 'purchases');
+// The purchase window (G-06) lives in the URL with the rest of the state; empty ends are open.
+const windowFrom = ref(new URLSearchParams(window.location.search).get('purchase_from') ?? '');
+const windowTo = ref(new URLSearchParams(window.location.search).get('purchase_to') ?? '');
+const reportQuery = (extra = {}) => ({
+    version: props.report.version.number,
+    price_basis: props.report.price_basis,
+    ...(purchases.value && windowFrom.value ? { purchase_from: String(windowFrom.value) } : {}),
+    ...(purchases.value && windowTo.value ? { purchase_to: String(windowTo.value) } : {}),
+    ...extra,
+});
+const applyWindow = () => router.get(path('formulas.cost-report', formula.value.id), reportQuery(), { preserveState: false });
+const pickVersion = (value) => router.get(path('formulas.cost-report', formula.value.id), reportQuery({ version: value }), { preserveState: false });
+// The delivered cost of shipments is used only when it is chosen here; the default is always the stored price quotes.
+const pickBasis = (value) => router.get(path('formulas.cost-report', formula.value.id), { version: props.report.version.number, price_basis: value }, { preserveState: false });
 const approve = () => form.post(path('formulas.cost-approvals.store', formula.value.id), { preserveScroll: true, onSuccess: () => form.reset() });
 </script>
 
@@ -73,8 +89,28 @@ const approve = () => form.post(path('formulas.cost-approvals.store', formula.va
                 <FormField :label="t('cost_report.version')" class="w-full sm:max-w-xs">
                     <Select :model-value="String(report.version.number)" :options="versionOptions" data-testid="version-select" @update:model-value="pickVersion" />
                 </FormField>
+                <FormField :label="t('landed.cost_report.basis_label')" :hint="t('landed.cost_report.basis_hint')" class="w-full sm:max-w-xs">
+                    <Select :model-value="report.price_basis" :options="priceBasisOptions" data-testid="price-basis-select" @update:model-value="pickBasis" />
+                </FormField>
                 <Button :href="path('formulas.versions.edit', { formula: formula.id, version: report.version.number })" variant="link" icon="ph:arrow-u-up-left">{{ t('cost_report.back_to_formula') }}</Button>
             </div>
+
+            <div v-if="purchases" class="flex flex-wrap items-end gap-3 print:hidden" data-testid="purchase-window">
+                <FormField :label="t('purchase_prices.cost_report.window_from')" class="w-full sm:max-w-xs">
+                    <DatePicker v-model="windowFrom" @update:model-value="applyWindow" />
+                </FormField>
+                <FormField :label="t('purchase_prices.cost_report.window_to')" class="w-full sm:max-w-xs">
+                    <DatePicker v-model="windowTo" @update:model-value="applyWindow" />
+                </FormField>
+            </div>
+
+            <Alert v-if="purchases" tone="info" icon="ph:receipt" :title="t('purchase_prices.cost_report.title')" data-testid="purchases-basis-note">
+                {{ t('purchase_prices.cost_report.description') }}
+            </Alert>
+
+            <Alert v-if="delivered" tone="info" icon="ph:truck" :title="t('landed.cost_report.delivered_title')" data-testid="delivered-basis-note">
+                {{ t('landed.cost_report.delivered_description') }}
+            </Alert>
 
             <Card :title="t('cost_report.summary.title')" data-testid="report-summary">
                 <div class="flex flex-col gap-4">
@@ -120,7 +156,7 @@ const approve = () => form.post(path('formulas.cost-approvals.store', formula.va
                             <div class="flex flex-col gap-1">
                                 <span class="text-label text-ink-3">{{ t('cost_report.lines.origin') }}</span>
                                 <span class="flex flex-wrap items-center gap-2">
-                                    <Badge :tone="line.quote.origin === 'invoice' ? 'success' : 'neutral'" size="sm" :icon="line.quote.origin === 'invoice' ? 'ph:receipt' : 'ph:pencil-simple'" data-testid="line-origin" :data-origin="line.quote.origin">{{ t(`cost_report.origin.${line.quote.origin}`) }}</Badge>
+                                    <Badge :tone="line.quote.origin === 'invoice' ? 'success' : line.quote.origin === 'delivered' ? 'info' : 'neutral'" size="sm" :icon="line.quote.origin === 'invoice' ? 'ph:receipt' : line.quote.origin === 'delivered' ? 'ph:truck' : 'ph:pencil-simple'" data-testid="line-origin" :data-origin="line.quote.origin">{{ t(`cost_report.origin.${line.quote.origin}`) }}</Badge>
                                     <ConfidenceBadge :confidence="line.quote.confidence" />
                                 </span>
                             </div>
@@ -130,6 +166,7 @@ const approve = () => form.post(path('formulas.cost-approvals.store', formula.va
                                     <a v-if="line.quote.source_url" :href="line.quote.source_url" target="_blank" rel="noopener" class="text-primary-ink underline underline-offset-2">{{ line.quote.source_title }}</a>
                                     <template v-else>{{ line.quote.source_title }}</template>
                                 </span>
+                                <a v-if="line.quote.shipment" :href="line.quote.shipment.href" class="text-label text-primary-ink underline underline-offset-2" data-testid="line-shipment">{{ t('landed.cost_report.shipment_link', { reference: line.quote.shipment.reference }) }}</a>
                                 <span class="text-label text-ink-3">{{ t('cost_report.lines.dated') }} <bdi dir="ltr">{{ line.quote.quoted_on }}</bdi></span>
                             </div>
                             <div class="flex flex-col gap-1">
@@ -204,6 +241,7 @@ const approve = () => form.post(path('formulas.cost-approvals.store', formula.va
                         </FormField>
                         <Button type="submit" icon="ph:seal-check" class="self-start" :loading="form.processing" data-testid="approve-cost">{{ t('cost_report.approval.submit') }}</Button>
                     </form>
+                    <Alert v-else-if="delivered" tone="info" icon="ph:info" data-testid="approval-quote-only">{{ t('landed.cost_report.approval_quote_only') }}</Alert>
                     <Alert v-else tone="info" icon="ph:info">{{ t('cost_report.approval.needs_approved_version') }}</Alert>
                 </div>
             </Card>

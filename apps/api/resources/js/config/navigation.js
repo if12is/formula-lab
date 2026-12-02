@@ -18,6 +18,7 @@ export const navigation = [
         items: [
             { id: 'formulas', href: '/formulas', icon: 'ph:flask', labelKey: 'nav.formulas' },
             { id: 'materials', href: '/materials', icon: 'ph:cube', labelKey: 'nav.materials' },
+            { id: 'shipments', href: '/shipments', icon: 'ph:truck', labelKey: 'nav.shipments', requires: 'cost' },
             { id: 'families', href: '/families', icon: 'ph:tree-structure', labelKey: 'nav.families' },
             { id: 'templates', href: '/templates', icon: 'ph:files', labelKey: 'nav.templates' },
             { id: 'packaging', href: '/packaging', icon: 'ph:package', labelKey: 'nav.packaging' },

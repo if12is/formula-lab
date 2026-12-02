@@ -21,6 +21,9 @@ use App\Models\ProductionDeviation;
 use App\Models\ProductionOrder;
 use App\Models\PropertyValue;
 use App\Models\RuleSet;
+use App\Models\Shipment;
+use App\Models\ShipmentCharge;
+use App\Models\ShipmentLine;
 use App\Models\Source;
 use App\Models\Substance;
 use App\Models\TierProfile;
@@ -76,6 +79,9 @@ return [
         'packaging_compatibilities' => PackagingCompatibility::class,
         'packaging_boms' => PackagingBom::class,
         'packaging_bom_lines' => PackagingBomLine::class,
+        'shipments' => Shipment::class,
+        'shipment_lines' => ShipmentLine::class,
+        'shipment_charges' => ShipmentCharge::class,
         'material_compositions' => MaterialComposition::class,
         'property_values' => PropertyValue::class,
         'substances' => Substance::class,

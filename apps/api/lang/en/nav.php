@@ -12,6 +12,7 @@ return [
     'families' => 'Product families',
     'templates' => 'Formula templates',
     'materials' => 'Materials',
+    'shipments' => 'Shipments',
     'packaging' => 'Packaging',
     'calculators' => 'Calculators',
     'compliance' => 'Compliance',

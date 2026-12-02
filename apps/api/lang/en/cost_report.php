@@ -46,6 +46,7 @@ return [
     'origin' => [
         'invoice' => 'Invoice',
         'manual' => 'Manual entry',
+        'delivered' => 'Delivered cost',
     ],
     'unit_cost' => [
         'title' => 'Product unit cost',

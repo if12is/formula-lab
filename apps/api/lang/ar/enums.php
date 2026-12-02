@@ -173,6 +173,30 @@ return [
         'owner_decision' => 'قرار صاحب المشروع',
         'unverified_entry' => 'إدخال غير موثّق',
     ],
+    'charge_type' => [
+        'freight' => 'الشحن',
+        'duty' => 'الجمارك',
+        'clearance' => 'التخليص',
+        'financing' => 'التمويل',
+        'insurance' => 'التأمين',
+        'port' => 'الميناء والمناولة',
+        'other' => 'أخرى',
+    ],
+    'allocation_basis' => [
+        'value' => 'قيمة الفاتورة',
+        'weight' => 'الوزن',
+        'volume' => 'الحجم',
+        'quantity' => 'العبوات (العدد)',
+    ],
+    'charge_mode' => [
+        'amount' => 'مبلغ مدفوع',
+        'line_rates' => 'من نسبة جمارك كل سطر',
+    ],
+    'price_basis' => [
+        'quote' => 'عروض الأسعار المخزنة',
+        'delivered' => 'التكلفة الواصلة للشحنات',
+        'purchases' => 'متوسط سعر الشراء الفعلي (مشتريات سند)',
+    ],
     'tax_mode' => [
         'disabled' => 'تعطيل الضريبة',
         'rate' => 'نسبة',

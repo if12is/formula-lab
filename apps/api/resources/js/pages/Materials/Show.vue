@@ -18,6 +18,7 @@ import FragranceOilPanel from '../../components/materials/FragranceOilPanel.vue'
 import IfraCertificateModal from '../../components/materials/IfraCertificateModal.vue';
 import ConfidenceBadge from '../../components/materials/ConfidenceBadge.vue';
 import MaterialFormModal from '../../components/materials/MaterialFormModal.vue';
+import MaterialShipmentsPanel from '../../components/landed/MaterialShipmentsPanel.vue';
 import PriceModal from '../../components/materials/PriceModal.vue';
 import PurchasePricesPanel from '../../components/materials/PurchasePricesPanel.vue';
 import PropertyModal from '../../components/materials/PropertyModal.vue';
@@ -378,6 +379,8 @@ async function removePrice(row) {
                         <IconButton icon="ph:trash" variant="danger-soft" size="sm" :label="t('materials.price.remove_label')" @click="removePrice(row)" />
                     </template>
                 </DataTable>
+
+                <MaterialShipmentsPanel :material-id="material.id" class="mt-6" />
             </TabPanel>
 
             <TabPanel value="purchase_prices">

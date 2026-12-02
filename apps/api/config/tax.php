@@ -51,6 +51,16 @@ return [
         'retrieved_at' => '2026-11-23',
     ],
 
+    /*
+    | Input VAT on purchased materials (G-08). Whether the VAT paid on an import is recovered (so it is NOT part of the material's cost) or is a
+    | cost depends on the company's VAT registration and on the taxable status of what it makes: both are the accountant's decision
+    | (orchestration/HUMAN-TODO.md, TAX). `default_recoverable` is therefore null: no default. A shipment states its own choice; with neither,
+    | the delivered cost stops and reports the gap. Set true/false here only once the accountant has decided, for every shipment without its own choice.
+    */
+    'input_vat' => [
+        'default_recoverable' => null,
+    ],
+
     /* Decimal places of the rate sent to Sanad (contract 4.2 shows "14.00"). */
     'sanad_rate_places' => 2,
 ];
