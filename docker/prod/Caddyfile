@@ -1,0 +1,50 @@
+# Edge of Formula Lab (V-02). SITE_ADDRESS is the public domain (Caddy gets and renews the certificate by itself);
+# use `:80` for a plain-HTTP trial behind another proxy. ACME_EMAIL is where Let's Encrypt sends expiry notices.
+{
+	email {$ACME_EMAIL}
+	admin off
+}
+
+{$SITE_ADDRESS} {
+	root * /app/apps/api/public
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		X-Frame-Options SAMEORIGIN
+		-Server
+	}
+
+	request_body {
+		max_size 16MB
+	}
+
+	# Interim gate until accounts exist (U-01): everything except the health route and the Sanad device API
+	# (which has its own bearer tokens) asks for the shared edge login. Remove once U-01 ships.
+	@gated not path /up /api/sanad/*
+	basic_auth @gated {
+		{$BASIC_AUTH_USER} {$BASIC_AUTH_HASH}
+	}
+
+	@hashedAssets path /build/*
+	header @hashedAssets Cache-Control "public, max-age=31536000, immutable"
+
+	php_fastcgi {$API_UPSTREAM:api:9000} {
+		# The health route is also what the compose healthcheck of the api container pings.
+		read_timeout 60s
+	}
+	file_server
+
+	log {
+		output stdout
+		format json
+	}
+}
+
+# Container healthcheck endpoint: loopback only, never published.
+http://127.0.0.1:8081 {
+	bind 127.0.0.1
+	respond /healthz "ok" 200
+}

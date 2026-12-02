@@ -207,8 +207,8 @@
 206,U-08,U,agent,,todo,2FA (TOTP) + إدارة الجلسات والأجهزة
 207,U-09,U,agent,,todo,ترخيص موقّع Ed25519 (جهاز، مدة، مميزات) يتحقق أوفلاين بدل رمز الجهاز
 208,U-10,U,agent,,partial,نسخة احتياطية مشفرة + hash تحقق + استرجاع تجريبي قبل الكتابة
-209,V-01,V,agent,,todo,"Dockerfiles (api, web, worker, etl-cron)"
-210,V-02,V,agent,,todo,docker-compose.prod.yml + Postgres + Redis + Caddy/Nginx (HTTPS)
+209,V-01,V,agent,,partial,"Dockerfiles (api, web, worker, etl-cron)"
+210,V-02,V,agent,,partial,docker-compose.prod.yml + Postgres + Redis + Caddy/Nginx (HTTPS)
 211,V-03,V,agent,E-01,todo,Cron للـ ETL (CosIng أسبوعي، أسعار يومي)
 212,V-04,V,agent,,todo,Monitoring (Uptime + logs + أخطاء) 
 213,V-05,V,agent,,todo,CI/CD للنشر مع migrations آمنة

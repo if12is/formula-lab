@@ -1,0 +1,31 @@
+# Build context for docker/prod/Dockerfile. Anything not listed in the COPY lines of that file is excluded here too,
+# so a secret (.env), a local vendor/node_modules or a test artefact can never reach an image layer.
+**/.git
+**/.env
+**/.env.*
+!**/.env.example
+**/node_modules
+**/vendor
+**/coverage
+**/dist
+**/*.log
+.github
+.claude
+test-results
+playwright-report
+e2e
+plan
+docs
+orchestration
+scripts
+apps/api/tests
+apps/api/public/build
+apps/api/public/hot
+apps/api/storage/app/*
+apps/api/storage/framework/*/*
+apps/api/storage/logs/*
+apps/api/storage/inertia-devtools
+packages/*/tests
+**/*.md
+docker-compose*.yml
+.dockerignore
