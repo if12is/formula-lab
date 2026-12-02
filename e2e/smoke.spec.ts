@@ -12,7 +12,7 @@ test.describe('app shell', () => {
     const nav = sidebar.getByRole('navigation');
     await expect(nav).toBeVisible();
     // dashboard, formulas, materials, families, templates, packaging, calculators, compliance, lab, lab protocols, COA, tiers, EDA files, price lists, price ladder, production, lot trace, settings, export log, exchange rates
-    await expect(nav.getByRole('link')).toHaveCount(20);
+    await expect(nav.getByRole('link')).toHaveCount(22);
     await expect(nav.getByRole('link', { name: 'لوحة التحكم' })).toHaveAttribute('aria-current', 'page');
     await expect(page.getByRole('heading', { level: 1, name: 'لوحة التحكم' })).toBeVisible();
     await expect(page).toHaveTitle('لوحة التحكم - Formula Lab');
