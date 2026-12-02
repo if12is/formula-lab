@@ -98,6 +98,7 @@ return [
     'production_send_blocked' => 'Order :order was not sent to Sanad. :reasons',
     'production_sanad_step_refused' => 'Sanad did not accept :step for order :order: :reason',
     'production_batch_closed' => 'Batch :batch is completed: its record no longer changes.',
+    'production_cost_batch_not_closed' => 'Batch :batch is not closed yet: its figures can still change, so its actual cost is not recorded before it closes.',
     'production_batch_already_started' => 'The batch of order :order has already started.',
     'production_line_not_in_batch' => 'This line does not belong to this batch.',
     'production_check_not_in_batch' => 'Check point :check of step :step is not in the batch snapshot.',

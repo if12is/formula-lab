@@ -241,7 +241,7 @@ const approve = () => form.post(path('formulas.cost-approvals.store', formula.va
                         </FormField>
                         <Button type="submit" icon="ph:seal-check" class="self-start" :loading="form.processing" data-testid="approve-cost">{{ t('cost_report.approval.submit') }}</Button>
                     </form>
-                    <Alert v-else-if="delivered" tone="info" icon="ph:info" data-testid="approval-quote-only">{{ t('landed.cost_report.approval_quote_only') }}</Alert>
+                    <Alert v-else-if="delivered || purchases" tone="info" icon="ph:info" data-testid="approval-quote-only">{{ t('landed.cost_report.approval_quote_only') }}</Alert>
                     <Alert v-else tone="info" icon="ph:info">{{ t('cost_report.approval.needs_approved_version') }}</Alert>
                 </div>
             </Card>

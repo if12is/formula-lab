@@ -21,6 +21,7 @@ use App\Models\FormulaVersionProvenance;
 use App\Models\FormulaVersionTransition;
 use App\Models\LabMeasurement;
 use App\Models\ProductionBatchCheck;
+use App\Models\ProductionBatchCostSnapshot;
 use App\Models\TermsAcceptance;
 use App\Models\TestedValueMark;
 use Illuminate\Database\Eloquent\Model;
@@ -56,6 +57,7 @@ class QualityTablesTest extends TestCase
         'formula_version_transitions' => FormulaVersionTransition::class,
         'lab_measurements' => LabMeasurement::class,
         'production_batch_checks' => ProductionBatchCheck::class,
+        'production_batch_cost_snapshots' => ProductionBatchCostSnapshot::class,
         'terms_acceptances' => TermsAcceptance::class,
         'tested_value_marks' => TestedValueMark::class,
     ];

@@ -23,6 +23,7 @@ return [
     'price_lists' => 'Price lists',
     'production' => 'Production',
     'production_trace' => 'Lot trace',
+    'production_batch_costs' => 'Actual batch costs',
     'settings' => 'Settings',
     'exchange_rates' => 'Exchange rates',
     'coa' => 'Certificates of analysis (COA)',

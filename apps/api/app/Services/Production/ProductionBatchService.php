@@ -9,6 +9,7 @@ use App\Actions\Production\RecordBatchWeightAction;
 use App\Actions\Production\RecordProductionDeviationAction;
 use App\Actions\Production\StartProductionBatchAction;
 use App\Actions\Production\UpdateBatchResultsAction;
+use App\Exceptions\Domain\BusinessRuleViolationException;
 use App\Exceptions\Domain\ProductionException;
 use App\Models\ProductionBatch;
 use App\Models\ProductionBatchCheck;
@@ -30,6 +31,7 @@ final class ProductionBatchService
         private readonly CompleteProductionBatchAction $completeBatch,
         private readonly ProductionBatchEvaluator $evaluator,
         private readonly ProductionAudience $audience,
+        private readonly BatchActualCostService $actualCost,
     ) {}
 
     /** @throws ProductionException */
@@ -96,6 +98,15 @@ final class ProductionBatchService
             throw ProductionException::cannotComplete($batch->batch_number, $blockers);
         }
 
-        return ($this->completeBatch)($batch, $user);
+        $completed = ($this->completeBatch)($batch, $user);
+
+        // Q-06: the first record of what the batch really cost, made when it closes. A failure here never undoes the closing: the person can record it from the batch page.
+        try {
+            $this->actualCost->record($completed, $user);
+        } catch (BusinessRuleViolationException $exception) {
+            report($exception);
+        }
+
+        return $completed;
     }
 }

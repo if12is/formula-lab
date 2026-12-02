@@ -23,6 +23,7 @@ return [
     'price_lists' => 'قوائم الأسعار',
     'production' => 'الإنتاج',
     'production_trace' => 'تتبع اللوط',
+    'production_batch_costs' => 'تكلفة الدفعات الفعلية',
     'settings' => 'الإعدادات',
     'exchange_rates' => 'أسعار الصرف',
     'coa' => 'شهادات التحليل (COA)',

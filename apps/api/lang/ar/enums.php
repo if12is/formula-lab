@@ -352,4 +352,15 @@ return [
         'succeeded' => 'نجح',
         'failed' => 'فشل',
     ],
+    'cost_variance_direction' => [
+        'over' => 'أعلى من المحسوبة',
+        'under' => 'أقل من المحسوبة',
+        'equal' => 'مطابقة للمحسوبة',
+    ],
+    'cost_price_source' => [
+        'delivered' => 'تكلفة واصلة (شحنة)',
+        'purchases' => 'متوسط الشراء المرجح',
+        'recorded' => 'تكلفة مسجلة على السطر',
+        'quote' => 'سعر مخزّن (بديل)',
+    ],
 ];

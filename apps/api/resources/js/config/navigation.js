@@ -45,6 +45,7 @@ export const navigation = [
             { id: 'price-ladder', href: '/price-ladder', icon: 'ph:stairs', labelKey: 'nav.price_ladder', requires: 'price' },
             { id: 'production', href: '/production', icon: 'ph:factory', labelKey: 'nav.production' },
             { id: 'production-trace', href: '/production/trace', icon: 'ph:path', labelKey: 'nav.production_trace', parentId: 'production' },
+            { id: 'production-batch-costs', href: '/production/batch-costs', icon: 'ph:chart-line-up', labelKey: 'nav.production_batch_costs', parentId: 'production', requires: 'cost' },
         ],
     },
     {

@@ -56,6 +56,7 @@ return [
         'formula_version_transitions',
         'lab_measurements',
         'production_batch_checks',
+        'production_batch_cost_snapshots',
         'terms_acceptances',
         'tested_value_marks',
     ],

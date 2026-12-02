@@ -28,6 +28,22 @@ return [
     'deviation_threshold_pct' => env('PRODUCTION_DEVIATION_THRESHOLD_PCT') === '' ? null : env('PRODUCTION_DEVIATION_THRESHOLD_PCT'),
 
     /*
+    | Q-06: the actual cost of a batch (App\Services\Production\BatchActualCostService). The costing method is FIXED and documented, and the owner may overturn
+    | it (orchestration/HUMAN-TODO.md Q-06): the weighted average (engine `weightedAveragePurchasePrice`) of the actual Sanad purchases over a look-back window
+    | ending at the batch date, because FIFO would need stock-consumption layers that live only in Sanad.
+    |
+    |   cost_lookback_days    : the window, in days before the batch date. An OPERATING ASSUMPTION, not a rule: 180 days (about two purchasing seasons) is
+    |                           this build's default so the first figure can be shown; `PRODUCTION_COST_LOOKBACK_DAYS=` (empty) leaves the window open on the left.
+    |   allow_quote_fallback  : may the stored price quote price a material line no actual source (delivered cost, purchases) can? Default OFF: the line is then
+    |                           a named gap. ON flags every such line "fallback" on the screen and in the snapshot.
+    |   cost_variance_threshold_pct : % of the calculated cost above which a variance is flagged. NO value is assumed: null until the owner decides, and
+    |                           the variance is shown without a verdict while it is null. Not the 5 % price re-approval rule and not the weight deviation threshold.
+    */
+    'cost_lookback_days' => env('PRODUCTION_COST_LOOKBACK_DAYS') === '' ? null : (int) env('PRODUCTION_COST_LOOKBACK_DAYS', 180),
+    'allow_quote_fallback' => (bool) env('PRODUCTION_COST_ALLOW_QUOTE_FALLBACK', false),
+    'cost_variance_threshold_pct' => env('PRODUCTION_COST_VARIANCE_THRESHOLD_PCT') === '' ? null : env('PRODUCTION_COST_VARIANCE_THRESHOLD_PCT'),
+
+    /*
     | Roles that may approve a deviation or a production order: empty until the owner names them, so nobody can (the safe default;
     | U-01 brings real accounts). Comma separated. Who sees prices, costs and percentages is the central policy, config/field_visibility.php.
     */

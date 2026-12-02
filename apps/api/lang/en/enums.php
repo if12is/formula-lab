@@ -352,4 +352,15 @@ return [
         'succeeded' => 'Succeeded',
         'failed' => 'Failed',
     ],
+    'cost_variance_direction' => [
+        'over' => 'Above calculated',
+        'under' => 'Below calculated',
+        'equal' => 'Equal to calculated',
+    ],
+    'cost_price_source' => [
+        'delivered' => 'Delivered cost (shipment)',
+        'purchases' => 'Weighted-average purchases',
+        'recorded' => 'Cost recorded on the line',
+        'quote' => 'Stored quote (fallback)',
+    ],
 ];

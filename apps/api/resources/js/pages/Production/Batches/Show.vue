@@ -8,6 +8,7 @@
 import { computed, ref } from 'vue';
 import { Head, router } from '@inertiajs/vue3';
 import { Alert, Badge, Button, Card, DataTable, DescriptionList, EmptyState, PageHeader, useConfirm } from '@kit';
+import ActualCostPanel from '../../../components/production/ActualCostPanel.vue';
 import AlkaliPanel from '../../../components/production/AlkaliPanel.vue';
 import BatchResultsCard from '../../../components/production/BatchResultsCard.vue';
 import CheckReadingModal from '../../../components/production/CheckReadingModal.vue';
@@ -37,6 +38,7 @@ const props = defineProps({
     audience: { type: Object, required: true },
     choices: { type: Object, required: true },
     cost: { type: Object, default: null },
+    actual_cost: { type: Object, default: null },
     urls: { type: Object, required: true },
 });
 
@@ -216,6 +218,8 @@ async function complete() {
             <BatchResultsCard :batch="batch" :waste="waste" :sees-prices="audience.sees_prices" :url="urls.results" />
 
             <AlkaliPanel :alkali="alkali" :url="urls.self" />
+
+            <ActualCostPanel v-if="actual_cost" :actual-cost="actual_cost" />
 
             <CostPanel v-if="cost" :cost="cost" />
 

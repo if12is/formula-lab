@@ -93,4 +93,9 @@ class ProductionException extends BusinessRuleViolationException
     {
         return new self(__('exceptions.production_alkali_not_applicable'));
     }
+
+    public static function costBatchNotClosed(string $batch): self
+    {
+        return new self(__('exceptions.production_cost_batch_not_closed', ['batch' => $batch]));
+    }
 }

@@ -3,7 +3,7 @@
  * deviation (Q-11), the waste comparison (Q-04), the alkali recomputed with lot COA values (Q-03) and the actual batch cost (Q-09).
  * The Laravel app calls this from App\Support\Engine\EngineRunner and shows the answer; it calculates nothing itself.
  *
- * stdin : JSON `{ "op": "weighing-sheet" | "deviation" | "waste" | "lot-alkali" | "actual-cost" | "check-limits" | "contract-decimals" | "lot-unit-cost" | "deviations", "input": { ... } }`
+ * stdin : JSON `{ "op": "weighing-sheet" | "deviation" | "waste" | "lot-alkali" | "actual-cost" | "batch-actual-cost" | "check-limits" | "contract-decimals" | "lot-unit-cost" | "deviations", "input": { ... } }`
  *         input is the argument object of weighingSheet / evaluateDeviation / compareWaste / recomputeAlkaliWithLots (+ `thresholdPct`) /
  *         actualBatchCost, with every number a decimal string.
  * stdout: JSON `{ ok: true, value, warnings }` or `{ ok: false, missing, warnings }`
@@ -11,6 +11,7 @@
  * Exit 0 for any answer; non-zero only when the input is not JSON, or the op is unknown.
  */
 import { actualBatchCost, invoiceCostPerBaseUnit } from '../src/production/actual-cost';
+import { batchActualCost } from '../src/production/batch-actual-cost';
 import { contractDecimal } from '../src/production/contract-decimal';
 import { checkLimits, compareWaste, evaluateDeviation } from '../src/production/deviation';
 import { recomputeAlkaliWithLots } from '../src/production/lot-alkali';
@@ -57,6 +58,10 @@ switch (request.op) {
   }
   case 'actual-cost':
     answer = actualBatchCost(input as unknown as Parameters<typeof actualBatchCost>[0]);
+    break;
+  case 'batch-actual-cost':
+    // Q-06: the report always travels as the value (its own `ok` and `missing` say whether it is complete); the lines are shown even with gaps.
+    answer = { ok: true, value: batchActualCost(input as unknown as Parameters<typeof batchActualCost>[0]), warnings: [] };
     break;
   case 'lot-unit-cost':
     answer = invoiceCostPerBaseUnit(input as unknown as Parameters<typeof invoiceCostPerBaseUnit>[0]);
