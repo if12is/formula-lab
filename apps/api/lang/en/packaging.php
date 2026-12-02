@@ -143,6 +143,14 @@ return [
         ],
     ],
     'bom' => [
+        'observed' => [
+            'label' => 'Observed in production',
+            'batches' => '{count} completed batches',
+            'use' => 'Use in the line',
+            'use_hint' => 'Opens the line form with the observed percent; choose the source and confidence before saving.',
+            'none' => 'Not enough completed production batches',
+            'assumption' => 'Assumes the quantity planned on the production order is the exact need with no allowance, and that the consumed count is what the batch recorded.',
+        ],
         'title' => 'Packaging BOM per SKU',
         'description' => 'Each SKU with its container, closure, label, box and its share of the carton and pallet, plus the pack image. The packaging cost per unit comes from the engine, and no figure goes without its source.',
         'open' => 'Packaging BOM',

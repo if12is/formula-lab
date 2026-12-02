@@ -7,12 +7,14 @@
 import { computed, ref } from 'vue';
 import { Head, Link, router } from '@inertiajs/vue3';
 import { Badge, Button, Card, DataTable, DescriptionList, EmptyState, IconButton, PageHeader, useConfirm } from '@kit';
+import ExplainableNum from '../../../components/explain/ExplainableNum.vue';
 import ConfidenceBadge from '../../../components/materials/ConfidenceBadge.vue';
 import Num from '../../../components/Num.vue';
 import BomCostPreview from '../../../components/packaging/BomCostPreview.vue';
 import BomFormModal from '../../../components/packaging/BomFormModal.vue';
 import BomImagePanel from '../../../components/packaging/BomImagePanel.vue';
 import BomLineFormModal from '../../../components/packaging/BomLineFormModal.vue';
+import { useEngineText } from '../../../composables/useEngineText';
 import { useI18n } from '../../../composables/useI18n';
 import { path } from '../../../lib/routes';
 
@@ -29,6 +31,7 @@ const props = defineProps({
 });
 
 const { t } = useI18n();
+const { reasonOf } = useEngineText();
 const { confirm } = useConfirm();
 const bomFormOpen = ref(false);
 const lineFormOpen = ref(false);
@@ -58,6 +61,11 @@ function addLine() {
 function editLine(row) {
     editingLine.value = row;
     lineFormOpen.value = true;
+}
+
+/** H-04: the line form opens with the percent the batches show in the reject field; the source and confidence stay for the person to choose. */
+function useObservedReject(row) {
+    editLine({ ...row, reject_pct: row.observed_reject.pct });
 }
 
 async function removeLine(row) {
@@ -116,11 +124,12 @@ async function removeBom() {
                     <template #actions>
                         <Button icon="ph:plus" size="sm" data-testid="bom-line-add" @click="addLine">{{ t('packaging.bom.lines.add') }}</Button>
                     </template>
+                    <p class="mb-3 max-w-prose text-label text-ink-3">{{ t('packaging.bom.observed.assumption') }}</p>
                     <DataTable
                         :columns="columns"
                         :rows="lines"
                         row-key="id"
-                        :mobile-columns="['name', 'qty_per_unit', 'price_egp']"
+                        :mobile-columns="['name', 'qty_per_unit', 'reject_pct', 'price_egp']"
                         :caption="t('packaging.bom.lines.title')"
                     >
                         <template #cell-name="{ row }">
@@ -138,7 +147,25 @@ async function removeBom() {
                         </template>
                         <template #cell-level="{ row }">{{ t(`enums.pack_level.${row.level}`) }}</template>
                         <template #cell-qty_per_unit="{ row }"><Num :value="row.qty_per_unit" reason-key="packaging.bom.not_recorded" /></template>
-                        <template #cell-reject_pct="{ row }"><Num :value="row.reject_pct" reason-key="packaging.bom.not_recorded"><template #suffix> %</template></Num></template>
+                        <template #cell-reject_pct="{ row }">
+                            <span class="flex flex-col gap-1">
+                                <Num :value="row.reject_pct" reason-key="packaging.bom.not_recorded"><template #suffix> %</template></Num>
+                                <span v-if="row.observed_reject" class="flex flex-col gap-1 text-label text-ink-3" :data-testid="`observed-reject-${row.id}`" :data-state="row.observed_reject.ok ? 'ok' : 'missing'">
+                                    <template v-if="row.observed_reject.ok">
+                                        <span class="flex flex-wrap items-center gap-1">
+                                            {{ t('packaging.bom.observed.label') }}:
+                                            <ExplainableNum :value="row.observed_reject.pct" :trace="row.observed_reject.trace" :decimals="3" :label="`${row.name}: ${t('packaging.bom.observed.label')}`"><template #suffix> %</template></ExplainableNum>
+                                        </span>
+                                        <span class="flex flex-wrap items-center gap-1">
+                                            <ConfidenceBadge :confidence="row.observed_reject.confidence" />
+                                            {{ t('packaging.bom.observed.batches', { count: row.observed_reject.totals.batches }) }}
+                                        </span>
+                                        <Button variant="link" size="sm" icon="ph:arrow-fat-line-down" class="self-start" :title="t('packaging.bom.observed.use_hint')" :data-testid="`observed-reject-use-${row.id}`" @click="useObservedReject(row)">{{ t('packaging.bom.observed.use') }}</Button>
+                                    </template>
+                                    <template v-else>{{ t('packaging.bom.observed.none') }}: {{ reasonOf(row.observed_reject.missing[0]) }}</template>
+                                </span>
+                            </span>
+                        </template>
                         <template #cell-price_egp="{ row }"><Num :value="row.price_egp" reason-key="packaging.bom.not_recorded" /></template>
                         <template #row-actions="{ row }">
                             <span class="flex justify-end gap-1">

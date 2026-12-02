@@ -20,6 +20,8 @@ enum SourceKind: string
     case LabMeasurement = 'lab_measurement';
     /** System-made: the shared source of prices typed into the formula editor. Never offered in forms. */
     case UnverifiedEntry = 'unverified_entry';
+    /** System-made: the weighted-average actual purchase price computed from the Sanad purchase mirror (G-06). Never offered in forms. */
+    case SanadPurchases = 'sanad_purchases';
     /** System-made: a decision the owner recorded (for example the tax a product may use). Never offered in forms. */
     case OwnerDecision = 'owner_decision';
 
@@ -32,7 +34,7 @@ enum SourceKind: string
     {
         return array_values(array_filter(
             self::options(),
-            fn (array $option): bool => ! in_array($option['value'], [self::UnverifiedEntry->value, self::OwnerDecision->value], true),
+            fn (array $option): bool => ! in_array($option['value'], [self::UnverifiedEntry->value, self::OwnerDecision->value, self::SanadPurchases->value], true),
         ));
     }
 

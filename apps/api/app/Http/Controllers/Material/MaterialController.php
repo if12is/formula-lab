@@ -16,6 +16,7 @@ use App\Services\Material\MaterialDetailService;
 use App\Services\Material\MaterialListService;
 use App\Services\Material\MaterialOptionService;
 use App\Services\Material\MaterialService;
+use App\Services\Purchase\PurchasePriceListService;
 use App\Support\Currencies;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Http\JsonResponse;
@@ -27,13 +28,14 @@ use Inertia\Response as InertiaResponse;
 class MaterialController extends Controller
 {
     /** The tabs of the material page; the first is the default. */
-    private const TABS = ['properties', 'prices', 'composition', 'fragrance', 'audit'];
+    private const TABS = ['properties', 'prices', 'purchase_prices', 'composition', 'fragrance', 'audit'];
 
     public function __construct(
         private MaterialListService $materialListService,
         private MaterialDetailService $materialDetailService,
         private MaterialOptionService $materialOptionService,
         private MaterialService $materialService,
+        private PurchasePriceListService $purchasePriceListService,
     ) {}
 
     public function index(Request $request): InertiaResponse
@@ -57,9 +59,12 @@ class MaterialController extends Controller
     public function show(Request $request, TradeMaterial $material): InertiaResponse
     {
         $tab = $request->query('tab');
+        $purchases = fn (): array => $this->purchasePriceListService->present($request, $material);
 
         return Inertia::render('Materials/Show', [
             ...$this->materialDetailService->detail($material),
+            // G-06: read from the Sanad mirror only when the tab is open (the page asks for it again when the tab is chosen).
+            'purchasePrices' => $tab === 'purchase_prices' ? $purchases() : Inertia::optional($purchases),
             'tab' => in_array($tab, self::TABS, true) ? $tab : self::TABS[0],
             'statusOptions' => TradeMaterialStatus::options(),
             'functionalClassOptions' => FunctionalClass::options(),

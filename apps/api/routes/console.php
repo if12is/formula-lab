@@ -16,3 +16,6 @@ Schedule::command('backup:run')->dailyAt((string) config('backup.schedule.daily_
 Schedule::command('backup:restore-test')
     ->monthlyOn((int) config('backup.schedule.restore_test_day'), (string) config('backup.schedule.restore_test_at'))
     ->withoutOverlapping();
+
+// G-06: Sanad suppliers and purchases into the read-only mirror (a no-op until the LAN address and token are configured).
+Schedule::command('sanad:sync-purchases')->hourly()->withoutOverlapping();

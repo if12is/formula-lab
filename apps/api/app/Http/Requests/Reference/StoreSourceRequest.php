@@ -20,7 +20,7 @@ class StoreSourceRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'kind' => ['required', Rule::enum(SourceKind::class)->except(SourceKind::UnverifiedEntry)],
+            'kind' => ['required', Rule::enum(SourceKind::class)->except([SourceKind::UnverifiedEntry, SourceKind::SanadPurchases])],
             'title' => ['required', 'string', 'max:'.config('formula.max_text_length')],
             'url' => ['nullable', 'string', 'max:2048', 'regex:/^https?:\/\/\S+$/i'],
             'license' => ['nullable', 'string', 'max:'.config('formula.max_text_length')],

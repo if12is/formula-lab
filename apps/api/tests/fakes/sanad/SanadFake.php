@@ -112,6 +112,12 @@ final class SanadFake
         self::collection('purchases', [$rows], $nextCursor);
     }
 
+    /** @param  list<list<array<string, mixed>>>  $pages  One list of rows per page; the cursors are page-2, page-3 ... */
+    public static function purchasePages(array $pages): void
+    {
+        self::collection('purchases', $pages);
+    }
+
     /** @param  list<array<string, mixed>>  $rows */
     public static function stock(array $rows, ?string $nextCursor = null): void
     {

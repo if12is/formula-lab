@@ -169,6 +169,7 @@ return [
         'reference' => 'مرجع علمي',
         'community' => 'مصدر مجتمعي',
         'lab_measurement' => 'قياس معملي',
+        'sanad_purchases' => 'مشتريات سند الفعلية',
         'owner_decision' => 'قرار صاحب المشروع',
         'unverified_entry' => 'إدخال غير موثّق',
     ],

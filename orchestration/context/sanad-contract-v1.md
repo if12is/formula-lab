@@ -335,3 +335,21 @@ Same envelope and paging as §4.1 (`{data, next_cursor}`, order `(updated_at, uu
 - **Acks.** `applied` / `failed` (re-queued, <= 5) / `conflict` (not re-queued) are recorded on the Formula Lab list; an ack for a row that is no longer the list's current publication is ignored.
 - **Customers feed** is cached read-only (uuid, code, name, name_en, is_active, is_wholesale, price_list_uuid); no balances, phones or addresses are stored. Archived customers (tombstones) stay in the cache marked deleted.
 - **Mock / fakes** serve §8.2 to §8.5 (201/200, `created`, `removed`, `items_count`, 422 on a number/`"0"`/negative price or non-EGP currency or unknown product, atomic; 404 unknown list/customer; inactive list refuses customers). Note: Laravel's `ConvertEmptyStringsToNull` turns `""` into `null`, so an empty-string price removes the product.
+
+## 9. Purchases and suppliers read by Formula Lab (G-06, H-04): used as is, plus what is REQUESTED FROM SANAD
+
+Formula Lab only reads `GET /api/v1/manufacturing/{suppliers|purchases}` (cursor + `updated_since`, tombstones `{uuid, deleted:true, deleted_at}`) into read-only cache tables (`sanad_suppliers_cache`, `sanad_purchase_lines`) with a per-entity cursor (`sanad_sync_cursors`); the hourly `sanad:sync-purchases` is idempotent. The actual purchase price of a material is a weighted average computed by the engine (`packages/engine/src/purchase`), never in PHP.
+
+Assumptions made today (NOT confirmed by Sanad; each one is a request below):
+
+| # | Requested from Sanad | What Formula Lab assumes meanwhile |
+| --- | --- | --- |
+| S1 | `unit_cost` is per purchase UOM, **excluding VAT**, in EGP; `tax_rate` per line | taken as ex-VAT; a line with a currency other than EGP makes the price missing |
+| S2 | A per-line `currency` field | absent = treated as EGP |
+| S3 | Line discount: amount, and whether `subtotal` is before or after it | `discount_amount` is subtracted: net = qty x unit_cost - discount; missing discount makes the price missing |
+| S4 | `received_quantity` (receipt) separate from invoiced `quantity` | the invoiced quantity is used; confidence L2 only when received = invoiced, else L3 |
+| S5 | A closed status vocabulary (`received`, `cancelled`, `returned`, ...) | only `received` counts; cancelled, returned and not-received are excluded and listed with the reason |
+| S6 | Return documents (credit notes) linked to the purchase line | not available: a returned purchase is excluded whole, partial returns are not netted |
+| S7 | **Rejected quantity at receipt** per line (and reason) | not available: reject % (H-04) comes only from completed production batches (planned vs consumed packaging vs finished units), never from purchases |
+
+Until S1 to S7 are answered the figures are shown with the evidence they rest on, and the cost report uses them only when the user picks the basis "actual purchase price".

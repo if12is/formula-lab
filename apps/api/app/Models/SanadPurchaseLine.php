@@ -24,7 +24,7 @@ class SanadPurchaseLine extends Model
     protected $fillable = [
         'sanad_uuid', 'tenant_id', 'sanad_purchase_uuid', 'sanad_supplier_uuid', 'sanad_product_uuid', 'item_id',
         'purchase_date', 'purchase_status', 'quantity', 'purchase_uom', 'base_quantity', 'received_quantity',
-        'unit_cost', 'discount_amount', 'tax_amount', 'subtotal', 'currency', 'batch_number',
+        'unit_cost', 'discount_amount', 'tax_rate', 'tax_amount', 'subtotal', 'currency', 'invoice_number', 'batch_number',
         'expiry_date', 'production_date', 'sanad_updated_at', 'synced_at',
     ];
 
@@ -40,6 +40,7 @@ class SanadPurchaseLine extends Model
             'received_quantity' => DecimalString::class,
             'unit_cost' => DecimalString::class,
             'discount_amount' => DecimalString::class,
+            'tax_rate' => DecimalString::class,
             'tax_amount' => DecimalString::class,
             'subtotal' => DecimalString::class,
             'sanad_updated_at' => 'datetime',

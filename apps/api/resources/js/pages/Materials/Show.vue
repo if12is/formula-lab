@@ -19,6 +19,7 @@ import IfraCertificateModal from '../../components/materials/IfraCertificateModa
 import ConfidenceBadge from '../../components/materials/ConfidenceBadge.vue';
 import MaterialFormModal from '../../components/materials/MaterialFormModal.vue';
 import PriceModal from '../../components/materials/PriceModal.vue';
+import PurchasePricesPanel from '../../components/materials/PurchasePricesPanel.vue';
 import PropertyModal from '../../components/materials/PropertyModal.vue';
 import PropertyValueText from '../../components/materials/PropertyValueText.vue';
 import Num from '../../components/Num.vue';
@@ -36,6 +37,8 @@ const props = defineProps({
     composition: { type: Array, required: true },
     fragrance: { type: Object, default: null },
     audit: { type: Array, required: true },
+    /** G-06: the Sanad purchase lines and their weighted average; sent only once the purchase tab is open. */
+    purchasePrices: { type: Object, default: undefined },
     tab: { type: String, required: true },
     statusOptions: { type: Array, required: true },
     functionalClassOptions: { type: Array, required: true },
@@ -66,11 +69,17 @@ function selectTab(value) {
     url.searchParams.set('tab', value);
     // Only the address changes; Inertia's own history state stays as it is.
     window.history.replaceState(window.history.state, '', url);
+
+    // The purchase tab is read from the Sanad mirror only when it is opened.
+    if (value === 'purchase_prices' && props.purchasePrices === undefined) {
+        router.reload({ only: ['purchasePrices'], preserveScroll: true });
+    }
 }
 
 const tabs = computed(() => [
     { value: 'properties', label: t('materials.tabs.properties'), count: props.properties.length },
     { value: 'prices', label: t('materials.tabs.prices'), count: props.prices.length },
+    { value: 'purchase_prices', label: t('purchase_prices.tab') },
     { value: 'composition', label: t('materials.tabs.composition'), count: props.composition.length },
     ...(props.fragrance ? [{ value: 'fragrance', label: t('materials.tabs.fragrance'), count: props.fragrance.certificates.length }] : []),
     { value: 'audit', label: t('materials.tabs.audit'), count: props.audit.length },
@@ -369,6 +378,11 @@ async function removePrice(row) {
                         <IconButton icon="ph:trash" variant="danger-soft" size="sm" :label="t('materials.price.remove_label')" @click="removePrice(row)" />
                     </template>
                 </DataTable>
+            </TabPanel>
+
+            <TabPanel value="purchase_prices">
+                <PurchasePricesPanel v-if="purchasePrices" :material="material" :data="purchasePrices" />
+                <p v-else class="text-label text-ink-3" data-testid="purchase-loading">{{ t('common.loading') }}</p>
             </TabPanel>
 
             <TabPanel value="composition">

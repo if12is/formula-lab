@@ -10,6 +10,9 @@ return [
     'request_in_flight' => 'الطلب قيد التنفيذ.',
     'throttled' => 'طلبات كثيرة، حاول لاحقاً.',
     'command' => [
+        'sync_not_configured' => 'ربط سند غير مضبوط (العنوان والمفتاح): لا قراءة للموردين والمشتريات.',
+        'sync_done' => 'تمت قراءة موردي ومشتريات :tenant: :accepted مقبول، :conflicts مرفوض، :pages صفحة.',
+        'sync_failed' => 'فشلت قراءة موردي ومشتريات :tenant: :reason',
         'created' => 'تم إنشاء جهاز سند ":name".',
         'token_notice' => 'المفتاح (يظهر مرة واحدة، احفظه في سند الآن): :token',
         'tenant_unresolved' => 'مرر --tenant=<id>: تعذر اختيار المستأجر تلقائياً.',

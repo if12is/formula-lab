@@ -10,6 +10,9 @@ return [
     'request_in_flight' => 'The request is still being processed.',
     'throttled' => 'Too many requests; retry later.',
     'command' => [
+        'sync_not_configured' => 'The Sanad link is not configured (address and token): suppliers and purchases are not read.',
+        'sync_done' => 'Read suppliers and purchases of :tenant: :accepted accepted, :conflicts refused, :pages pages.',
+        'sync_failed' => 'Reading suppliers and purchases of :tenant failed: :reason',
         'created' => 'Sanad device ":name" created.',
         'token_notice' => 'Token (shown once, store it in Sanad now): :token',
         'tenant_unresolved' => 'Pass --tenant=<id>: the tenant could not be chosen automatically.',

@@ -73,6 +73,8 @@ final class ApplySanadPurchaseChangeAction
                 'tax_amount' => $line['tax_amount'] ?? null,
                 'subtotal' => $line['subtotal'] ?? null,
                 'currency' => $payload['currency'] ?? 'EGP',
+                'invoice_number' => $payload['invoice_number'] ?? null,
+                'tax_rate' => $line['tax_rate'] ?? null,
                 'batch_number' => $line['batch_number'] ?? null,
                 'expiry_date' => $line['expiry_date'] ?? null,
                 'production_date' => $line['production_date'] ?? null,

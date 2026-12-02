@@ -8,10 +8,13 @@ use App\Models\PackagingBomLine;
 use App\Models\SanadProduct;
 use App\Models\TradeMaterial;
 use App\Support\DecimalNormalizer;
+use App\Support\Engine\GapText;
 
 /** What the BOM editor shows: the BOM, its lines as typed (a figure not recorded stays null), and the lookups of the line form. */
 final class PackagingBomDetailService
 {
+    public function __construct(private readonly PackagingRejectObservedService $observedRejects) {}
+
     /**
      * @return array<string, mixed>
      */
@@ -40,7 +43,10 @@ final class PackagingBomDetailService
     {
         $number = fn (?string $value): ?string => $value === null ? null : DecimalNormalizer::normalize($value);
 
-        return $bom->lines()->with(['tradeMaterial', 'source'])->get()
+        $rows = $bom->lines()->with(['tradeMaterial', 'source'])->get();
+        $observed = $this->observedRejects->reports($rows->pluck('trade_material_id')->all());
+
+        return $rows
             ->map(fn (PackagingBomLine $line): array => [
                 'id' => $line->getKey(),
                 'trade_material_id' => $line->trade_material_id,
@@ -54,8 +60,30 @@ final class PackagingBomDetailService
                 'source_id' => $line->source_id,
                 'source_title' => $line->source?->title,
                 'confidence' => $line->confidence?->value,
+                'observed_reject' => $this->observed($observed[$line->trade_material_id] ?? null),
             ])
             ->all();
+    }
+
+    /**
+     * What the finished batches say the reject % is (H-04), for the line to show beside the figure typed by hand.
+     *
+     * @param  array<string, mixed>|null  $report  The engine's report for the component.
+     * @return array<string, mixed>|null
+     */
+    private function observed(?array $report): ?array
+    {
+        return $report === null ? null : [
+            'ok' => $report['ok'],
+            'pct' => $report['displayPct'],
+            'value' => $report['value'],
+            'trace' => $report['trace'],
+            'totals' => $report['totals'],
+            'confidence' => $report['value']['confidence'] ?? null,
+            'valid_from' => $report['value']['validFrom'] ?? null,
+            'missing' => array_map(fn (array $gap): array => GapText::present($gap), $report['missing']),
+            'warnings' => $report['warnings'],
+        ];
     }
 
     /** @return list<array{value: string, label: string, description: string}> Every packaging component the library has, to pick a line from. */

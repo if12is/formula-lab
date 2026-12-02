@@ -109,6 +109,7 @@ return [
         'sanad_suppliers_cache' => 'Sanad integration cache',
         'sanad_customers_cache' => 'Sanad integration cache',
         'sanad_purchase_lines' => 'Sanad integration cache',
+        'sanad_sync_cursors' => 'Sanad integration bookkeeping (where the last pull stopped)',
         'sanad_devices' => 'Sanad integration link',
         'sanad_outbox' => 'Sanad integration queue',
         'assistant_requests' => 'usage log of the assistant (tokens, cost, status); holds no formula, question or reply',

@@ -169,6 +169,7 @@ return [
         'reference' => 'Scientific reference',
         'community' => 'Community source',
         'lab_measurement' => 'Lab measurement',
+        'sanad_purchases' => 'Actual Sanad purchases',
         'owner_decision' => 'Owner decision',
         'unverified_entry' => 'Unverified entry',
     ],
