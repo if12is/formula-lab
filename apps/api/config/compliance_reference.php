@@ -10,6 +10,9 @@ return [
     | What the "%" of a CosIng annex limit means. The export does not say (the plain cell is just "0.5 %"), so it is UNDECIDED (null)
     | and no CosIng limit is compared: the check says "cannot evaluate: basis unknown". When the owner decides, set COMPLIANCE_COSING_PERCENT_BASIS=w/w
     | (the only basis the engine knows); Annex II prohibitions need no basis and always run.
+    | Searched in the official sources that could be opened on 2026-12-04 (Regulation (EC) No 1223/2009 text on legislation.gov.uk, the CosIng page
+    | of the Commission): none states the basis of the plain column, so it stays null. What was read and what could not be opened (eur-lex,
+    | docsroom): docs/cosing-percent-basis.md.
     */
     'cosing_percent_basis' => env('COMPLIANCE_COSING_PERCENT_BASIS') ?: null,
 

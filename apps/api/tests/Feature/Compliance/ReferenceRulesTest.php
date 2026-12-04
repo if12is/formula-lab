@@ -32,6 +32,13 @@ class ReferenceRulesTest extends TestCase
         config(['compliance_reference.cosing_percent_basis' => null]);
     }
 
+    public function test_the_cosing_percent_basis_ships_undecided_because_no_official_source_states_it(): void
+    {
+        // The shipped default (no env override) is null: the basis was searched in the official sources (docs/cosing-percent-basis.md) and not found.
+        $this->assertNull((require config_path('compliance_reference.php'))['cosing_percent_basis']);
+        $this->assertFileExists(base_path('../../docs/cosing-percent-basis.md'));
+    }
+
     /** @param array<string, mixed> $over */
     private function cosing(CosingAnnex $annex, array $over = []): CosingEntry
     {
