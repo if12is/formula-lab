@@ -4,18 +4,21 @@ namespace App\Services\Tiers;
 
 use App\Actions\Tiers\RecordOptimizerProvenanceAction;
 use App\Enums\ProductTier;
+use App\Exceptions\Domain\BusinessRuleViolationException;
 use App\Exceptions\Domain\OptimizedVersionException;
 use App\Models\Formula;
 use App\Models\FormulaVersion;
 use App\Models\User;
 use App\Services\Formula\FormulaVersionService;
+use App\Services\Quality\MeasurementService;
 use Illuminate\Support\Facades\DB;
 
 /**
  * J-09: an optimized answer becomes a new version of the product, always a draft. The optimizer is run again on the saved profile (the
  * screen's numbers are never trusted back from the browser), so the lines are exactly what the optimizer gives for those inputs, and the
  * inputs, the tier profile, the solver version and the input hash are written with the version. Nothing here moves the version on: approval is
- * the lab workflow's (O-02) and needs a completed trial.
+ * the lab workflow's (O-02) and needs a completed trial. W-03: once the draft is saved, the cost per kg of the version the optimizer started from
+ * and of the draft are measured (the engine's cost report of both) and recorded; a failure of that measurement never undoes the saved draft.
  */
 final class OptimizedVersionService
 {
@@ -23,6 +26,7 @@ final class OptimizedVersionService
         private readonly TierSolveService $solver,
         private readonly FormulaVersionService $versions,
         private readonly RecordOptimizerProvenanceAction $recordProvenance,
+        private readonly MeasurementService $measurements,
     ) {}
 
     /**
@@ -46,11 +50,21 @@ final class OptimizedVersionService
             'is_qs' => false,
         ], $answer['formula']);
 
-        return DB::transaction(function () use ($formula, $tier, $lines, $user, $run, $answer): FormulaVersion {
+        $baseline = $formula->versions()->reorder()->orderByDesc('version')->first();
+
+        $version = DB::transaction(function () use ($formula, $tier, $lines, $user, $run, $answer): FormulaVersion {
             $version = $this->versions->createVersion($formula, $lines, __('tiers.save_version.reason', ['tier' => $tier->label()]), $user);
-            ($this->recordProvenance)($version, $tier, $run['record'], $run['request'], $answer);
+            ($this->recordProvenance)($version, $tier, $run['record'], $run['request'], $answer, $run['names']);
 
             return $version;
         });
+
+        try {
+            $this->measurements->recordOptimizerComparison($formula, $baseline, $version, $answer, $user);
+        } catch (BusinessRuleViolationException $exception) {
+            report($exception);
+        }
+
+        return $version;
     }
 }

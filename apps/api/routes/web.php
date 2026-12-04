@@ -30,6 +30,7 @@ require __DIR__.'/settings.php';
 require __DIR__.'/terms.php';
 require __DIR__.'/exports.php';
 require __DIR__.'/coa.php';
+require __DIR__.'/quality.php';
 require __DIR__.'/data-qa.php';
 
 // Sidebar destinations that are not built yet. A section leaves this list when it gets its own route.

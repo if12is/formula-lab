@@ -17,6 +17,7 @@ use App\Models\ProductionBatchLine;
 use App\Models\ProductionDeviation;
 use App\Models\ProductionOrder;
 use App\Models\User;
+use App\Services\Quality\MeasurementService;
 
 /** The single write path of a production batch: its start, weights, readings, deviations, results and closing (Q-02, Q-11, Q-04, Q-09). */
 final class ProductionBatchService
@@ -32,6 +33,7 @@ final class ProductionBatchService
         private readonly ProductionBatchEvaluator $evaluator,
         private readonly ProductionAudience $audience,
         private readonly BatchActualCostService $actualCost,
+        private readonly MeasurementService $measurements,
     ) {}
 
     /** @throws ProductionException */
@@ -103,6 +105,13 @@ final class ProductionBatchService
         // Q-06: the first record of what the batch really cost, made when it closes. A failure here never undoes the closing: the person can record it from the batch page.
         try {
             $this->actualCost->record($completed, $user);
+        } catch (BusinessRuleViolationException $exception) {
+            report($exception);
+        }
+
+        // W-03: the waste and the yield of the batch from what was recorded on it, kept once. A failure here never undoes the closing either.
+        try {
+            $this->measurements->recordBatchOutcome($completed, $user);
         } catch (BusinessRuleViolationException $exception) {
             report($exception);
         }

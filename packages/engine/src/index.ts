@@ -54,3 +54,4 @@ export * from './decision';
 export * from './lab';
 export * from './production';
 export * from './dashboard/kpis';
+export * from './quality';

@@ -7,7 +7,6 @@ use App\Enums\FieldGroup;
 use App\Enums\FormulaStatus;
 use App\Enums\Production\DeviationApprovalStatus;
 use App\Enums\Production\ProductionOrderStatus;
-use App\Enums\RuleSetStatus;
 use App\Models\Formula;
 use App\Models\FormulaCostApproval;
 use App\Models\FormulaPublication;
@@ -109,11 +108,7 @@ final class DashboardService
 
     private function versionFor(Formula $formula, ?FormulaCostApproval $approval): ?FormulaVersion
     {
-        if ($approval !== null) {
-            return $approval->formulaVersion;
-        }
-
-        return $formula->versions()->reorder()->orderByDesc('version')->first();
+        return $this->approvals->reportingVersion($formula, $approval);
     }
 
     private function sellPrice(Formula $formula): ?string
@@ -130,7 +125,7 @@ final class DashboardService
      */
     private function rulesFor(): array
     {
-        return array_values(array_filter($this->ruleSets->ruleSets(), fn (array $ruleSet): bool => $ruleSet['status'] === RuleSetStatus::Published->value));
+        return $this->ruleSets->publishedRuleSets();
     }
 
     /**

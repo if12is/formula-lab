@@ -14,8 +14,9 @@ final class RecordOptimizerProvenanceAction
     /**
      * @param  array<string, mixed>  $request  What was sent to the optimizer.
      * @param  array<string, mixed>  $answer  What it answered (status optimal).
+     * @param  array<string, string>  $names  Material names by id.
      */
-    public function __invoke(FormulaVersion $version, ProductTier $tier, ?TierProfile $profile, array $request, array $answer): FormulaVersionProvenance
+    public function __invoke(FormulaVersion $version, ProductTier $tier, ?TierProfile $profile, array $request, array $answer, array $names = []): FormulaVersionProvenance
     {
         return FormulaVersionProvenance::query()->create([
             'formula_version_id' => $version->getKey(),
@@ -28,6 +29,13 @@ final class RecordOptimizerProvenanceAction
             'input_hash' => $answer['inputHash'],
             'output_hash' => $answer['outputHash'],
             'cost_per_kg' => $answer['costPerKg'],
+            // The price the optimizer chose for each material of the answer: what X-01 counts as the values this version was made from.
+            'used_values' => array_map(fn (array $line): array => [
+                'materialId' => $line['materialId'],
+                'materialName' => $names[$line['materialId']] ?? $line['materialId'],
+                'sourceId' => $line['priceSourceId'],
+                'confidence' => $line['priceConfidence'],
+            ], $answer['formula']),
         ]);
     }
 }

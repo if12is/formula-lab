@@ -28,6 +28,8 @@ return [
     'exchange_rates' => 'Exchange rates',
     'coa' => 'Certificates of analysis (COA)',
     'data_qa' => 'Data cleaning',
+    'data_quality' => 'Data quality',
+    'measurements' => 'Performance measurements',
     'exports' => 'Export log',
     'terms' => 'Terms of use',
     'lab_protocols' => 'Test protocols',

@@ -35,6 +35,8 @@ export const navigation = [
             { id: 'lab', href: '/lab', icon: 'ph:test-tube', labelKey: 'nav.lab' },
             { id: 'lab-protocols', href: '/lab/protocols', icon: 'ph:list-checks', labelKey: 'nav.lab_protocols', parentId: 'lab' },
             { id: 'coa', href: '/coa', icon: 'ph:file-magnifying-glass', labelKey: 'nav.coa' },
+            { id: 'data-quality', href: '/data-quality', icon: 'ph:chart-pie-slice', labelKey: 'nav.data_quality' },
+            { id: 'measurements', href: '/measurements', icon: 'ph:ruler', labelKey: 'nav.measurements' },
             { id: 'data-qa', href: '/data-qa', icon: 'ph:broom', labelKey: 'nav.data_qa', requires: 'percentage' },
         ],
     },

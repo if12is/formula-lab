@@ -28,6 +28,8 @@ return [
     'exchange_rates' => 'أسعار الصرف',
     'coa' => 'شهادات التحليل (COA)',
     'data_qa' => 'تنضيف البيانات',
+    'data_quality' => 'جودة البيانات',
+    'measurements' => 'قياسات الأداء',
     'exports' => 'سجل التصدير',
     'terms' => 'شروط الاستخدام',
     'lab_protocols' => 'بروتوكولات الاختبار',

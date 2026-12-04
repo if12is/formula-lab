@@ -363,6 +363,38 @@ return [
         'recorded' => 'تكلفة مسجلة على السطر',
         'quote' => 'سعر مخزّن (بديل)',
     ],
+    'data_quality_calc' => [
+        'cost_report' => 'تقرير التكلفة',
+        'compliance' => 'فحص المطابقة',
+        'formula_version' => 'نسخة تركيبة من المُحسِّن',
+        'batch_actual_cost' => 'التكلفة الفعلية للدفعة',
+    ],
+    'usage_status' => [
+        'known' => 'بمستوى ثقة',
+        'unknown' => 'مستوى الثقة غير مسجّل',
+        'missing' => 'ناقصة',
+    ],
+    'usage_value_kind' => [
+        'price' => 'سعر',
+        'unit_cost' => 'تكلفة الوحدة',
+        'composition' => 'تركيب الخامة',
+        'ifra_limit' => 'حد IFRA',
+        'ifra_category' => 'فئة IFRA للمنتج',
+        'active_matter' => 'المادة الفعالة',
+        'tier_profile' => 'ملف الفئة',
+    ],
+    'measurement_kind' => [
+        'optimizer_cost_before' => 'تكلفة الكيلو قبل المُحسِّن',
+        'optimizer_cost_after' => 'تكلفة الكيلو بعد المُحسِّن',
+        'batch_waste_pct' => 'هالك الدفعة',
+        'batch_yield_pct' => 'ناتج الدفعة',
+        'batch_calc_ms' => 'وقت حساب الدفعة',
+    ],
+    'measurement_source' => [
+        'cost_report' => 'تقرير التكلفة من المحرك',
+        'batch_record' => 'أرقام مسجّلة على الدفعة',
+        'monotonic_clock' => 'ساعة قياس الزمن (monotonic)',
+    ],
     'data_qa_check' => [
         'sap_outside_range' => 'SAP برة النطاق',
         'sap_range_unknown' => 'نطاق SAP غير معروف',

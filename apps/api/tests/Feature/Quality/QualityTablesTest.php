@@ -13,6 +13,8 @@ use App\Models\CoaExtraction;
 use App\Models\CoaExtractionEvent;
 use App\Models\CoaExtractionField;
 use App\Models\DataQaDecision;
+use App\Models\DataQualityRun;
+use App\Models\DataQualityUse;
 use App\Models\DatasetVersion;
 use App\Models\DecisionOverride;
 use App\Models\ExportLog;
@@ -21,6 +23,7 @@ use App\Models\FormulaPublication;
 use App\Models\FormulaVersionProvenance;
 use App\Models\FormulaVersionTransition;
 use App\Models\LabMeasurement;
+use App\Models\PerformanceMeasurement;
 use App\Models\ProductionBatchCheck;
 use App\Models\ProductionBatchCostSnapshot;
 use App\Models\TermsAcceptance;
@@ -50,6 +53,8 @@ class QualityTablesTest extends TestCase
         'coa_extraction_fields' => CoaExtractionField::class,
         'coa_extractions' => CoaExtraction::class,
         'data_qa_decisions' => DataQaDecision::class,
+        'data_quality_runs' => DataQualityRun::class,
+        'data_quality_uses' => DataQualityUse::class,
         'dataset_versions' => DatasetVersion::class,
         'decision_overrides' => DecisionOverride::class,
         'export_logs' => ExportLog::class,
@@ -58,6 +63,7 @@ class QualityTablesTest extends TestCase
         'formula_version_provenances' => FormulaVersionProvenance::class,
         'formula_version_transitions' => FormulaVersionTransition::class,
         'lab_measurements' => LabMeasurement::class,
+        'performance_measurements' => PerformanceMeasurement::class,
         'production_batch_checks' => ProductionBatchCheck::class,
         'production_batch_cost_snapshots' => ProductionBatchCostSnapshot::class,
         'terms_acceptances' => TermsAcceptance::class,

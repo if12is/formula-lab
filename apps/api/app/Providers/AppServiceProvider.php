@@ -15,6 +15,8 @@ use App\Support\Assistant\NumberGuard;
 use App\Support\Backup\DatabaseDriver;
 use App\Support\Backup\PostgresDriver;
 use App\Support\Clock\Clock;
+use App\Support\Clock\HrtimeMonotonicClock;
+use App\Support\Clock\MonotonicClock;
 use App\Support\Clock\SystemClock;
 use App\Support\Coa\DocumentTextReader;
 use App\Support\Coa\PdftotextReader;
@@ -40,6 +42,8 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(MessagesClient::class, HttpMessagesClient::class);
         // The clock behind records that carry a trusted time (terms acceptance, export log); tests bind a FixedClock.
         $this->app->bind(Clock::class, SystemClock::class);
+        // The elapsed time behind duration measurements (W-03); tests bind a scripted one.
+        $this->app->bind(MonotonicClock::class, HrtimeMonotonicClock::class);
         // One keyring per process: unwrapped tenant data keys are cached in memory only (U-02).
         $this->app->singleton(TenantKeyring::class);
 

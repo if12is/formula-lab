@@ -2,6 +2,7 @@
 
 namespace App\Services\Compliance;
 
+use App\Enums\RuleSetStatus;
 use App\Models\RuleSet;
 use App\Support\Compliance\RuleSetAssembler;
 
@@ -13,6 +14,16 @@ use App\Support\Compliance\RuleSetAssembler;
 final class ComplianceEditorService
 {
     public function __construct(private RuleSetAssembler $assembler) {}
+
+    /**
+     * The rule sets a compliance check runs: only the published ones.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function publishedRuleSets(): array
+    {
+        return array_values(array_filter($this->ruleSets(), fn (array $ruleSet): bool => $ruleSet['status'] === RuleSetStatus::Published->value));
+    }
 
     /** @return list<array<string, mixed>> */
     public function ruleSets(): array

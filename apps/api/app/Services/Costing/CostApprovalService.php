@@ -32,6 +32,14 @@ final class CostApprovalService
         return $formula->versions()->reorder()->where('status', FormulaStatus::Approved)->orderByDesc('version')->first();
     }
 
+    /** The version a product's cost figures are about: the one its newest approval was made on, else its newest version (null when it has none). */
+    public function reportingVersion(Formula $formula, ?FormulaCostApproval $approval = null): ?FormulaVersion
+    {
+        $approval ??= $this->latest($formula);
+
+        return $approval?->formulaVersion ?? $formula->versions()->reorder()->orderByDesc('version')->first();
+    }
+
     /** The newest approval ever recorded, valid or not. */
     public function latest(Formula $formula): ?FormulaCostApproval
     {

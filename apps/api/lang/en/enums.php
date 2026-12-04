@@ -363,6 +363,38 @@ return [
         'recorded' => 'Cost recorded on the line',
         'quote' => 'Stored quote (fallback)',
     ],
+    'data_quality_calc' => [
+        'cost_report' => 'Cost report',
+        'compliance' => 'Compliance check',
+        'formula_version' => 'Optimizer-made formula version',
+        'batch_actual_cost' => 'Actual batch cost',
+    ],
+    'usage_status' => [
+        'known' => 'With a confidence level',
+        'unknown' => 'Confidence level not recorded',
+        'missing' => 'Missing',
+    ],
+    'usage_value_kind' => [
+        'price' => 'Price',
+        'unit_cost' => 'Unit cost',
+        'composition' => 'Material composition',
+        'ifra_limit' => 'IFRA limit',
+        'ifra_category' => 'Product IFRA category',
+        'active_matter' => 'Active matter',
+        'tier_profile' => 'Tier profile',
+    ],
+    'measurement_kind' => [
+        'optimizer_cost_before' => 'Cost per kg before the optimizer',
+        'optimizer_cost_after' => 'Cost per kg after the optimizer',
+        'batch_waste_pct' => 'Batch waste',
+        'batch_yield_pct' => 'Batch yield',
+        'batch_calc_ms' => 'Batch calculation time',
+    ],
+    'measurement_source' => [
+        'cost_report' => 'The engine\'s cost report',
+        'batch_record' => 'Figures recorded on the batch',
+        'monotonic_clock' => 'Monotonic clock',
+    ],
     'data_qa_check' => [
         'sap_outside_range' => 'SAP outside its range',
         'sap_range_unknown' => 'SAP range unknown',

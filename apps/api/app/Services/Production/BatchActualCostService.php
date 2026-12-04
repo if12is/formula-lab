@@ -8,6 +8,8 @@ use App\Exceptions\Domain\ProductionException;
 use App\Models\ProductionBatch;
 use App\Models\ProductionBatchCostSnapshot;
 use App\Models\User;
+use App\Services\Quality\MeasurementService;
+use App\Support\Clock\MonotonicClock;
 use App\Support\Engine\GapText;
 use App\Support\Engine\ProductionEngine;
 use Illuminate\Support\Facades\DB;
@@ -27,6 +29,8 @@ final class BatchActualCostService
         private readonly BatchCostInputService $inputs,
         private readonly ProductionEngine $engine,
         private readonly RecordBatchCostSnapshotAction $record,
+        private readonly MonotonicClock $monotonic,
+        private readonly MeasurementService $measurements,
     ) {}
 
     /**
@@ -58,6 +62,8 @@ final class BatchActualCostService
 
     /**
      * Records a run on a closed batch. When the newest run on record was made on exactly the same input, it is returned and nothing is appended.
+     * W-03: how long the calculation took (the engine call and the inputs it reads) is measured with the monotonic clock around it and recorded
+     * with the run, whether or not the run added a new row.
      *
      * @throws ProductionException When the batch is still open: its figures can still change.
      * @throws EngineException When the engine cannot answer.
@@ -68,17 +74,20 @@ final class BatchActualCostService
             throw ProductionException::costBatchNotClosed($batch->batch_number);
         }
 
+        $startedNs = $this->monotonic->nanoseconds();
         $run = $this->compute($batch);
+        $finishedNs = $this->monotonic->nanoseconds();
 
-        return DB::transaction(function () use ($batch, $run, $user): ProductionBatchCostSnapshot {
+        return DB::transaction(function () use ($batch, $run, $user, $startedNs, $finishedNs): ProductionBatchCostSnapshot {
             // Two people pressing the button at once must not append the same run twice.
             ProductionBatch::query()->whereKey($batch->getKey())->lockForUpdate()->first();
             $latest = $this->latest($batch);
-            if ($latest !== null && $latest->input_hash === $run['report']['inputHash']) {
-                return $latest;
-            }
+            $snapshot = $latest !== null && $latest->input_hash === $run['report']['inputHash']
+                ? $latest
+                : ($this->record)($batch, $run['input'], $run['report'], $run['context'], $run['window'], $user?->getKey());
+            $this->measurements->recordBatchCalcTime($batch, $snapshot, $startedNs, $finishedNs, $user);
 
-            return ($this->record)($batch, $run['input'], $run['report'], $run['context'], $run['window'], $user?->getKey());
+            return $snapshot;
         });
     }
 

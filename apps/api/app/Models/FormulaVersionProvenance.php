@@ -21,7 +21,7 @@ class FormulaVersionProvenance extends Model
 
     public const UPDATED_AT = null;
 
-    protected $fillable = ['formula_version_id', 'origin', 'tier_profile_id', 'tier', 'optimizer_inputs', 'optimizer_version', 'solver', 'input_hash', 'output_hash', 'cost_per_kg'];
+    protected $fillable = ['formula_version_id', 'origin', 'tier_profile_id', 'tier', 'optimizer_inputs', 'optimizer_version', 'solver', 'input_hash', 'output_hash', 'cost_per_kg', 'used_values'];
 
     protected static function booted(): void
     {
@@ -35,7 +35,7 @@ class FormulaVersionProvenance extends Model
     /** @return array<string, string> */
     protected function casts(): array
     {
-        return ['origin' => FormulaVersionOrigin::class, 'optimizer_inputs' => 'array', 'created_at' => 'datetime'];
+        return ['origin' => FormulaVersionOrigin::class, 'optimizer_inputs' => 'array', 'used_values' => 'array', 'created_at' => 'datetime'];
     }
 
     /** @return BelongsTo<FormulaVersion, $this> */

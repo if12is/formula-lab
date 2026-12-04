@@ -41,6 +41,8 @@ return [
         'assistant' => 'scripts/assistant.ts',
         'data-qa' => 'scripts/data-qa.ts',
         'eda-checklist' => 'scripts/eda-checklist.ts',
+        'data-quality' => 'scripts/data-quality.ts',
+        'measurements' => 'scripts/measurements.ts',
         // The optimizer package's own script (P-02): paths are relative to package_path.
         'optimize-tier' => '../optimizer/scripts/optimize.ts',
     ],
