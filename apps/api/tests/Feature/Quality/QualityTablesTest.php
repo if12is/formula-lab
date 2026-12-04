@@ -8,6 +8,7 @@ use App\Models\AssistantConsentEvent;
 use App\Models\AssistantDisclosure;
 use App\Models\AuditLog;
 use App\Models\BackupRun;
+use App\Models\EtlRun;
 use App\Models\CalcRun;
 use App\Models\CoaExtraction;
 use App\Models\CoaExtractionEvent;
@@ -51,6 +52,7 @@ class QualityTablesTest extends TestCase
         'assistant_disclosures' => AssistantDisclosure::class,
         'audit_log' => AuditLog::class,
         'backup_runs' => BackupRun::class,
+        'etl_runs' => EtlRun::class,
         'calc_runs' => CalcRun::class,
         'coa_extraction_events' => CoaExtractionEvent::class,
         'coa_extraction_fields' => CoaExtractionField::class,
