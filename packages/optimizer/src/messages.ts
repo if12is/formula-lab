@@ -35,6 +35,7 @@ export const OPTIMIZER_MESSAGE_KEYS: readonly MessageKeySpec[] = [
   // warnings
   k('optimizer.warning.rounding_margin_applied'),
   k('optimizer.warning.solver_precision_fallback'),
+  k('optimizer.warning.tiebreak_incomplete'),
   k('optimizer.warning.measured_requirements_not_enforced', 'detail'),
   k('optimizer.warning.function_bound_unset', 'detail'),
   k('optimizer.warning.scenario_invalid', 'detail'),

@@ -31,6 +31,12 @@ export const HIGHS_OPTIONS = {
   // time_limit intentionally not set: HiGHS default is no limit (+inf).
 } as const;
 
+/**
+ * HiGHS's default primal_feasibility_tolerance (we do not override it: the options above are the recorded contract). A basis it reports may violate
+ * rows and bounds by up to this much; tiebreak.ts sizes its cap slack from it.
+ */
+export const HIGHS_PRIMAL_FEASIBILITY_TOLERANCE = '0.0000001';
+
 export interface SolverInfo {
   name: 'highs-wasm';
   packageVersion: string;

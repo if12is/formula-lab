@@ -1,0 +1,16 @@
+== light-desktop
+                        —        جم 625.0         —      Journey Surfactant E2E-CJ-MX91RKPW-LIGHT-DESKTOP             1
+                        —       جم 1875.0         —             Journey Water E2E-CJ-MX91RKPW-LIGHT-DESKTOP           2
+                                                                                                     مجموع األوزان :جم 2500
+== light-mobile
+                        —         جم 625.0         —       Journey Surfactant E2E-CJ-MX91SKXV-LIGHT-MOBILE           1
+                        —        جم 1875.0         —            Journey Water E2E-CJ-MX91SKXV-LIGHT-MOBILE           2
+                                                                                                    مجموع األوزان :جم 2500
+== dark-desktop
+                        —        جم 625.0         —       Journey Surfactant E2E-CJ-MX91TW5Q-DARK-DESKTOP             1
+                        —       جم 1875.0         —             Journey Water E2E-CJ-MX91TW5Q-DARK-DESKTOP            2
+                                                                                                     مجموع األوزان :جم 2500
+== dark-mobile
+                        —         جم 625.0         —        Journey Surfactant E2E-CJ-MX91UR54-DARK-MOBILE          1
+                        —        جم 1875.0         —            Journey Water E2E-CJ-MX91UR54-DARK-MOBILE           2
+                                                                                                   مجموع األوزان :جم 2500

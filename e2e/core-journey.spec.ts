@@ -21,7 +21,8 @@ import { signInAsQualityManager } from './support/sign-in';
  * The approval of a version needs a completed lab trial (covered by the lab and workflow specs), so the production leg uses the approved version 1;
  * the tier result is saved as the draft version 2 and checked for compliance. The PDF is the browser's own print-to-PDF of the print preview (the app
  * has no server-side PDF): the file is saved next to the screenshots and its text is read back with pdftotext.
- * Screenshots and the two PDFs go to orchestration/evidence/T-05-T-06-P-09/.
+ * Screenshots and the two PDFs go to orchestration/evidence/T-05-T-06-P-09/. The weighing-sheet PDF holds both lines (625 g and 1875 g) from the desktop and the phone alike (BF-2:
+ * the kit's row slide animation was caught mid-flight when the phone's print layout swapped its cards for the table; see PreviewShell.vue).
  */
 const OUT = 'orchestration/evidence/T-05-T-06-P-09';
 const tinker = (php: string): string => execSync(`php artisan tinker --execute='${php}'`, { cwd: 'apps/api', stdio: 'pipe', encoding: 'utf8' }).trim();
@@ -204,16 +205,10 @@ for (const theme of ['light', 'dark'] as const) {
         const weighingPdf = `${OUT}/weighing-sheet-${theme}-${device}.pdf`;
         writeFileSync(weighingPdf, await page.pdf({ format: 'A4', printBackground: true }));
         const weighingText = pdfText(weighingPdf);
+        // Every line of the sheet is on the paper, from a desktop AND from a 390px phone (BF-2: a phone's PDF used to lose every line after the first).
         expect(weighingText).toContain('625');
+        expect(weighingText).toContain('1875');
         expect(weighingText).toContain('2500');
-        if (device === 'desktop') {
-          expect(weighingText).toContain('1875');
-        } else {
-          // FINDING (reported, not fixed here: the weighing sheet is Q-02's): a PDF printed from a 390px phone viewport shows only the FIRST line of the
-          // sheet table (the 1875 g water line is missing from the paper, the total below it is right). See orchestration/HUMAN-TODO.md T-05.
-          test.info().annotations.push({ type: 'finding', description: 'Weighing sheet PDF from a phone viewport drops every line after the first.' });
-          expect(weighingText).not.toContain('1875');
-        }
         expect(weighingText).toContain(sheetHash.slice(0, 32));
 
         await page.goto(`/formulas/${formulaId}/cost-report?preview=1`);

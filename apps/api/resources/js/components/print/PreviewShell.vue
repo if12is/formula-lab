@@ -147,4 +147,16 @@ async function print() {
 .fl-paper[data-previewing='true'] .print\:hidden {
     display: none !important;
 }
+
+/*
+ * BF-2: a phone prints on paper that is wider than the phone. The kit's DataTable swaps its phone cards for the full table when the width crosses 640px
+ * (which the print layout does at A4 width) and its row FLIP animation (Web Animations `translate`, 240 ms) slides every keyed row from its old place; the
+ * PDF was captured mid-slide, so every row after the first was off the paper. An !important declaration beats a running animation, so on paper no
+ * keyed element is ever displaced, whatever the viewport the print started from.
+ */
+@media print {
+    .fl-paper [data-flip-key] {
+        translate: none !important;
+    }
+}
 </style>

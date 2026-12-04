@@ -20,8 +20,8 @@ export default defineConfig({
     { name: 'chromium', use: { ...devices['Desktop Chrome'] }, testIgnore: EXCLUSIVE },
     { name: 'exclusive-eda', use: { ...devices['Desktop Chrome'] }, testMatch: /j09-n08-evidence\.spec\.ts/, dependencies: ['chromium'] },
     { name: 'exclusive-rates', use: { ...devices['Desktop Chrome'] }, testMatch: /currency\.spec\.ts/, dependencies: ['exclusive-eda'] },
-    // core-journey seeds active, priced materials with an active matter: they join the optimizer's pool, which tiers-ladder-dashboard reads
-    // (and the optimizer's tie-break stage can fail on a larger pool), so the journey runs alone, last.
+    // core-journey seeds active, priced materials with an active matter: they join the optimizer's pool, which tiers-ladder-dashboard reads,
+    // so the journey runs alone, last. (The tie-break failure that used to come with a larger pool was fixed in BF-1.)
     { name: 'exclusive-journey', use: { ...devices['Desktop Chrome'] }, testMatch: /core-journey\.spec\.ts/, dependencies: ['exclusive-rates'] },
   ],
   webServer: [

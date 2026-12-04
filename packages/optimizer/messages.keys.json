@@ -15,6 +15,7 @@
     "optimizer.input.duplicate_material",
     "optimizer.warning.rounding_margin_applied",
     "optimizer.warning.solver_precision_fallback",
+    "optimizer.warning.tiebreak_incomplete",
     "optimizer.warning.measured_requirements_not_enforced",
     "optimizer.warning.function_bound_unset",
     "optimizer.warning.scenario_invalid",
@@ -100,6 +101,7 @@
     ],
     "optimizer.warning.rounding_margin_applied": [],
     "optimizer.warning.solver_precision_fallback": [],
+    "optimizer.warning.tiebreak_incomplete": [],
     "optimizer.warning.measured_requirements_not_enforced": [
       "detail"
     ],

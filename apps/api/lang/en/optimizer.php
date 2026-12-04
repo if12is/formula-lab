@@ -26,6 +26,7 @@ return [
     'warning' => [
         'rounding_margin_applied' => 'A safety margin was applied to the constraints so the rounded solution stays compliant.',
         'solver_precision_fallback' => 'The solution used the solver precision (6 significant digits) instead of exact recovery; the final exact verification was still performed.',
+        'tiebreak_incomplete' => 'The solution is cost-optimal and meets every constraint, but the tie-break between equal-cost formulas stopped early because of solver numerics.',
         'measured_requirements_not_enforced' => 'Measured requirements (:detail) are confirmed in the lab and are not part of the calculation.',
         'function_bound_unset' => 'Function bounds for ":detail" are empty (no constraint).',
         'scenario_invalid' => 'The price scenario for material :detail is invalid (unknown material or invalid change).',

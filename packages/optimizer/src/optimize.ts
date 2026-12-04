@@ -336,6 +336,7 @@ type CoreResult =
       costStage: { rowDual: Map<string, number>; reducedCost: Map<string, number> };
       attempt: 1 | 2;
       exact: boolean;
+      tieBreakComplete: boolean;
       solves: number;
     }
   | { kind: 'infeasible'; conflicts: Conflict[]; solves: number }
@@ -361,7 +362,7 @@ function solvePrepared(p: Prepared, materials: readonly PreparedMaterial[]): Cor
     const values = roundSolution(base, res.values);
     const check = verify(base, values);
     if (check.ok) {
-      return { kind: 'optimal', model: base, values, checks: check.rows, costStage: { rowDual: res.costStage.rowDual, reducedCost: res.costStage.reducedCost }, attempt, exact: res.exact, solves };
+      return { kind: 'optimal', model: base, values, checks: check.rows, costStage: { rowDual: res.costStage.rowDual, reducedCost: res.costStage.reducedCost }, attempt, exact: res.exact, tieBreakComplete: res.tieBreak.completedStages === res.tieBreak.totalStages, solves };
     }
     firstViolation ??= check.violations[0];
   }
@@ -484,6 +485,9 @@ export async function optimize(input: OptimizerInput): Promise<OptimizerOutput> 
   }
   if (!core.exact) {
     warnings.push('optimizer.warning.solver_precision_fallback');
+  }
+  if (!core.tieBreakComplete) {
+    warnings.push('optimizer.warning.tiebreak_incomplete');
   }
   const rowByName = new Map(core.model.rows.map((r) => [r.id, r]));
   const binding: BindingConstraint[] = core.checks
