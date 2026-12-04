@@ -38,6 +38,7 @@ return [
         'packaging-bom-cost' => 'scripts/packaging-bom-cost.ts',
         'purchase-price' => 'scripts/purchase-price.ts',
         'landed-cost' => 'scripts/landed-cost.ts',
+        'delivered-coverage' => 'scripts/delivered-coverage.ts',
         'assistant' => 'scripts/assistant.ts',
         'data-qa' => 'scripts/data-qa.ts',
         'eda-checklist' => 'scripts/eda-checklist.ts',

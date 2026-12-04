@@ -1,0 +1,18 @@
+<?php
+
+use App\Enums\Landed\PriceBasis;
+
+/*
+| Costing (F-13): which price basis the cost report, the tier optimizer (/tiers/solve and the tiers page selector) and the assistant's
+| calculate_formula cost materials with when the person has not chosen one. ONE setting, read through PriceBasis::configured().
+|
+|   quote      the stored price quotes (the default)
+|   delivered  the delivered unit cost of the complete shipments that carry the material (G-07)
+|   purchases  the actual weighted-average purchase price from Sanad (G-06)
+|
+| A value outside that list is refused with a translated message, never replaced by a fallback. The approval and the publishing of a cost are
+| ALWAYS on the stored quotes, whatever this says. This is an operational preference, not a commercial or regulatory figure.
+*/
+return [
+    'default_price_basis' => env('COSTING_DEFAULT_PRICE_BASIS', PriceBasis::Quote->value),
+];

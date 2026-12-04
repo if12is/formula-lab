@@ -19,9 +19,12 @@ use Illuminate\Support\Str;
  * Demo data for the intake screens (S-11), for the e2e specs and the review screenshots. It sits on top of LandedCostDemoSeeder (run it first with
  * the same LANDED_DEMO_CODE): that seeder's complete shipment (delivered 112 / 222 / 332 EGP per kg for A / B / C) and incomplete shipment are linked to
  * Sanad purchases that exist only as the read-only cache rows (invoice numbers INV-<code>-1/2/3):
- *  - purchase 1: lines A (lot confirmed COA), B (lot with a COA waiting for review), C (no lot number); the complete shipment;
+ * Sanad's `batch_number` is an internal receipt id (BTH-...), never the supplier's lot; the supplier's lot is `supplier_lot_no`. No person has linked
+ * anything yet, so a lot match is only "probable" and a line without a supplier lot is "unlinked":
+ *  - purchase 1: lines A (supplier lot with an equal confirmed COA: probable), B (supplier lot with an equal COA waiting for review: probable),
+ *    C (no supplier lot, a waiting COA of its material that a person can link); the complete shipment;
  *  - purchase 2: line A, the incomplete shipment, no certificate;
- *  - purchase 3: line B, no shipment, a rejected certificate.
+ *  - purchase 3: line B, no shipment, a rejected COA with an equal lot.
  * A code that has its purchases already is left alone. Run with `php artisan db:seed --class=IntakeDemoSeeder`.
  */
 class IntakeDemoSeeder extends Seeder
@@ -60,11 +63,12 @@ class IntakeDemoSeeder extends Seeder
             $this->certificate($materials['A'], "L-{$code}-A", CoaExtractionStatus::Confirmed);
             $this->certificate($materials['B'], "L-{$code}-B", CoaExtractionStatus::Extracted);
             $this->certificate($materials['B'], "L-{$code}-Z", CoaExtractionStatus::Rejected);
+            $this->certificate($materials['C'], "L-{$code}-C", CoaExtractionStatus::Extracted);
         });
     }
 
     /**
-     * @param  list<array{0: string, 1: string|null}>  $lines  Product letter and lot number.
+     * @param  list<array{0: string, 1: string|null}>  $lines  Product letter and the supplier's lot number.
      * @param  array<string, SanadProduct>  $products
      */
     private function purchase(Tenant $tenant, SanadSupplier $supplier, string $code, int $number, string $date, array $lines, array $products): string
@@ -73,7 +77,7 @@ class IntakeDemoSeeder extends Seeder
         foreach ($lines as [$letter, $lot]) {
             SanadPurchaseLine::factory()->create([
                 'tenant_id' => $tenant->id, 'sanad_purchase_uuid' => $uuid, 'sanad_supplier_uuid' => $supplier->uuid, 'sanad_product_uuid' => $products[$letter]->uuid,
-                'purchase_date' => $date, 'invoice_number' => "INV-{$code}-{$number}", 'batch_number' => $lot, 'purchase_uom' => 'kg',
+                'purchase_date' => $date, 'invoice_number' => "INV-{$code}-{$number}", 'supplier_lot_no' => $lot, 'batch_number' => 'BTH-'.strtoupper(substr(md5($uuid.$letter), 0, 8)), 'purchase_uom' => 'kg',
             ]);
         }
 

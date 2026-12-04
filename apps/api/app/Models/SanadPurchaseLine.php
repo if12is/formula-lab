@@ -7,7 +7,10 @@ use Database\Factories\SanadPurchaseLineFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-/** READ-ONLY CACHE of a Sanad PurchaseItem: overwritten by sync, never edited locally. */
+/**
+ * READ-ONLY CACHE of a Sanad PurchaseItem: overwritten by sync, never edited locally. `batch_number` is Sanad's internal id generated at receipt
+ * (NOT the supplier's lot); `supplier_lot_no` is the supplier's own lot when Sanad sends it (contract request S8), else null.
+ */
 class SanadPurchaseLine extends Model
 {
     /** @use HasFactory<SanadPurchaseLineFactory> */
@@ -24,7 +27,7 @@ class SanadPurchaseLine extends Model
     protected $fillable = [
         'sanad_uuid', 'tenant_id', 'sanad_purchase_uuid', 'sanad_supplier_uuid', 'sanad_product_uuid', 'item_id',
         'purchase_date', 'purchase_status', 'quantity', 'purchase_uom', 'base_quantity', 'received_quantity',
-        'unit_cost', 'discount_amount', 'tax_rate', 'tax_amount', 'subtotal', 'currency', 'invoice_number', 'batch_number',
+        'unit_cost', 'discount_amount', 'tax_rate', 'tax_amount', 'subtotal', 'currency', 'invoice_number', 'batch_number', 'supplier_lot_no',
         'expiry_date', 'production_date', 'sanad_updated_at', 'synced_at',
     ];
 

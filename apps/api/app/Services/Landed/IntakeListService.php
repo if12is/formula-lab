@@ -12,7 +12,7 @@ use Illuminate\Http\Request;
 /**
  * S-11, read side of the intake list: the Sanad purchases (the read-only cache of their lines, grouped by purchase) each with the landed cost
  * recorded for it and the state of the certificates of analysis of its lots. The purchase itself lives in Sanad; nothing here edits it.
- * Filtered, sorted and paginated through ListQuery. A lot's certificate is matched by LotCoaSql (one rule for the list and for the page).
+ * Filtered, sorted and paginated through ListQuery. A line's certificate is matched by LotCoaSql (one rule for the list and for the page): only a person's link counts as confirmed or waiting; a lot match is shown apart as probable.
  */
 final class IntakeListService
 {
@@ -41,10 +41,12 @@ final class IntakeListService
                 ['value' => 'partial', 'labelKey' => 'landed.intake.filters.coa_options.partial'],
                 ['value' => 'none', 'labelKey' => 'landed.intake.filters.coa_options.none'],
                 ['value' => 'pending', 'labelKey' => 'landed.intake.filters.coa_options.pending'],
+                ['value' => 'probable', 'labelKey' => 'landed.intake.filters.coa_options.probable'],
             ], labelKey: 'landed.intake.filters.coa', using: fn (Builder $q, string $value) => match ($value) {
                 'complete' => $q->whereColumn('coa_confirmed', 'lines_count'),
                 'partial' => $q->where('coa_confirmed', '>', 0)->whereColumn('coa_confirmed', '<', 'lines_count'),
                 'none' => $q->where('coa_confirmed', 0),
+                'probable' => $q->where('coa_probable', '>', 0),
                 default => $q->where('coa_pending', '>', 0),
             })
             ->dateRange('purchase_date', labelKey: 'landed.intake.filters.purchase_date')
@@ -62,11 +64,12 @@ final class IntakeListService
         return $page;
     }
 
-    /** One row per Sanad purchase: its header, how many lines and how many of them have a confirmed / a waiting certificate, and the shipments recorded for it. */
+    /** One row per Sanad purchase: its header, how many lines and how many of them have a confirmed / a waiting certificate that a person linked, and how many only a probable match, and the shipments recorded for it. */
     private function grouped(): Builder
     {
         $lines = SanadPurchaseLine::query()
             ->select('sanad_purchase_lines.*')
+            ->selectRaw(LotCoaSql::link('sanad_purchase_lines').' as coa_link')
             ->selectRaw(LotCoaSql::status('sanad_purchase_lines').' as coa_status')
             ->selectRaw('s.name as supplier_name')
             ->leftJoin('sanad_suppliers_cache as s', 's.uuid', '=', 'sanad_purchase_lines.sanad_supplier_uuid');
@@ -81,8 +84,9 @@ final class IntakeListService
             ->selectRaw('min(l.sanad_supplier_uuid::text) as supplier_uuid')
             ->selectRaw('min(l.supplier_name) as supplier_name')
             ->selectRaw('count(*) as lines_count')
-            ->selectRaw("sum(case when l.coa_status = 'confirmed' then 1 else 0 end) as coa_confirmed")
-            ->selectRaw("sum(case when l.coa_status = 'extracted' then 1 else 0 end) as coa_pending")
+            ->selectRaw("sum(case when l.coa_link = 'verified' and l.coa_status = 'confirmed' then 1 else 0 end) as coa_confirmed")
+            ->selectRaw("sum(case when l.coa_link = 'verified' and l.coa_status = 'extracted' then 1 else 0 end) as coa_pending")
+            ->selectRaw("sum(case when l.coa_link = 'probable' and l.coa_status <> 'rejected' then 1 else 0 end) as coa_probable")
             ->selectRaw('(select count(*) from shipments sh where sh.sanad_purchase_uuid = l.sanad_purchase_uuid) as shipments_count')
             ->groupBy('l.sanad_purchase_uuid');
     }
@@ -103,6 +107,7 @@ final class IntakeListService
             'lines_count' => (int) $row->getAttribute('lines_count'),
             'coa_confirmed' => (int) $row->getAttribute('coa_confirmed'),
             'coa_pending' => (int) $row->getAttribute('coa_pending'),
+            'coa_probable' => (int) $row->getAttribute('coa_probable'),
             'href' => route('shipments.intake.show', $uuid, false),
         ];
     }

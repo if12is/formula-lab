@@ -47,6 +47,7 @@ return [
         'coa_extraction_events',
         'coa_extraction_fields',
         'coa_extractions',
+        'coa_lot_links',
         'data_qa_decisions',
         'data_quality_runs',
         'data_quality_uses',

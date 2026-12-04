@@ -93,6 +93,7 @@ final class ChangePayloadRules
             'items.*.tax_amount' => self::decimal(),
             'items.*.subtotal' => self::decimal(),
             'items.*.batch_number' => ['nullable', 'string', 'max:100'],
+            'items.*.supplier_lot_no' => ['nullable', 'string', 'max:100'],
             'items.*.production_date' => ['nullable', 'date_format:Y-m-d'],
             'items.*.expiry_date' => ['nullable', 'date_format:Y-m-d'],
         ];

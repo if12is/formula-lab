@@ -38,7 +38,7 @@ const draftOf = (field) => ({
 });
 const drafts = reactive(Object.fromEntries(props.fields.map((field) => [field.id, draftOf(field)])));
 
-const form = useForm({ lot_no: props.extraction.lot_no ?? '', valid_from: props.extraction.document_date, supplier: props.extraction.supplier ?? '', fields: [] });
+const form = useForm({ lot_no: props.extraction.lot_no ?? props.extraction.expected_lot_no ?? '', valid_from: props.extraction.document_date, supplier: props.extraction.supplier ?? '', fields: [] });
 const rejectForm = useForm({ reason: '' });
 const rejecting = ref(false);
 
@@ -82,10 +82,16 @@ function reject() {
     rejectForm.post(props.urls.reject, { preserveScroll: true, onSuccess: () => { rejecting.value = false; } });
 }
 
+// The lot the person expected at intake against the lot the model read: compared trimmed and case-insensitively, like the server's matching.
+const sameLot = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
+const lotMismatch = computed(() => Boolean(props.extraction.expected_lot_no && props.extraction.lot_no) && !sameLot(props.extraction.expected_lot_no, props.extraction.lot_no));
+const lotPrefilled = computed(() => open.value && !props.extraction.lot_no && Boolean(props.extraction.expected_lot_no));
+
 const details = computed(() => [
     { term: t('coa.review.material'), key: 'material' },
     { term: t('coa.review.supplier'), value: props.extraction.supplier ?? t('common.no_data') },
     { term: t('coa.review.lot_no'), value: props.decided?.lot_no ?? props.extraction.lot_no ?? t('common.no_data'), mono: true },
+    ...(props.extraction.expected_lot_no ? [{ term: t('coa.review.expected_lot_no'), value: props.extraction.expected_lot_no, mono: true }] : []),
     { term: t('coa.review.document_date'), value: props.extraction.document_date ?? t('common.no_data'), mono: true },
     { term: t('coa.review.sha256'), value: props.extraction.file.sha256, mono: true },
 ]);
@@ -106,6 +112,8 @@ const details = computed(() => [
             <Alert v-if="open" tone="warning" icon="ph:warning" :title="t('coa.review.unconfirmed_title')" data-testid="coa-unconfirmed">{{ t('coa.review.unconfirmed') }}</Alert>
             <Alert v-else-if="extraction.status === 'confirmed'" tone="success" icon="ph:seal-check" data-testid="coa-confirmed">{{ t('coa.review.confirmed_note') }}</Alert>
             <Alert v-else tone="info" icon="ph:prohibit" data-testid="coa-rejected">{{ t('coa.review.rejected_note') }}</Alert>
+            <Alert v-if="lotMismatch" tone="warning" icon="ph:warning" data-testid="coa-lot-mismatch">{{ t('coa.review.lot_mismatch', { read: extraction.lot_no, expected: extraction.expected_lot_no }) }}</Alert>
+            <Alert v-if="lotPrefilled" tone="info" icon="ph:info" data-testid="coa-lot-prefilled">{{ t('coa.review.lot_prefilled') }}</Alert>
             <Alert v-if="extraction.text_check === 'unverified'" tone="info" icon="ph:eye" :title="t('coa.review.unverified_title')" data-testid="coa-unverified">{{ t('coa.review.unverified') }}</Alert>
 
             <div class="grid gap-4 lg:grid-cols-2">

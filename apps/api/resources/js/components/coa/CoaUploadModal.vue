@@ -5,7 +5,7 @@
  */
 import { ref, watch } from 'vue';
 import { useForm } from '@inertiajs/vue3';
-import { Alert, Button, FileUploader, FormField, Modal } from '@kit';
+import { Alert, Button, FileUploader, FormField, Input, Modal } from '@kit';
 import AssistantConsentPrompt from '../assistant/AssistantConsentPrompt.vue';
 import EntitySelect from '../form/EntitySelect.vue';
 import { useAssistantConsent } from '../../composables/useAssistantConsent';
@@ -13,7 +13,7 @@ import { useI18n } from '../../composables/useI18n';
 
 const props = defineProps({
     upload: { type: Object, required: true },
-    /** A material chosen in advance ({ trade_material_id, label }), e.g. from the intake page of a received lot. */
+    /** A material (and the supplier's lot) chosen in advance ({ trade_material_id, label, lot }), e.g. from the intake page of a received line. */
     preset: { type: Object, default: null },
 });
 
@@ -24,7 +24,7 @@ const consent = useAssistantConsent();
 const CERTIFICATE = 'supplier_certificate';
 
 const files = ref([]);
-const form = useForm({ trade_material_id: props.preset?.trade_material_id ?? null, file: null });
+const form = useForm({ trade_material_id: props.preset?.trade_material_id ?? null, expected_lot_no: props.preset?.lot ?? '', file: null });
 
 watch(open, (isOpen) => {
     if (isOpen) {
@@ -32,6 +32,7 @@ watch(open, (isOpen) => {
         form.clearErrors();
         files.value = [];
         form.trade_material_id = props.preset?.trade_material_id ?? null;
+        form.expected_lot_no = props.preset?.lot ?? '';
     }
 });
 
@@ -54,6 +55,9 @@ function submit() {
                 :error="form.errors.trade_material_id"
                 required
             />
+            <FormField :label="t('coa.upload.expected_lot')" :hint="t('coa.upload.expected_lot_hint')" :error="form.errors.expected_lot_no">
+                <Input v-model="form.expected_lot_no" ltr maxlength="100" data-testid="coa-expected-lot" />
+            </FormField>
             <FormField :label="t('coa.upload.file')" :hint="t('coa.upload.file_hint', { max: upload.maxMb })" :error="form.errors.file" required>
                 <FileUploader v-model="files" :auto-upload="false" layout="list" :accept="upload.accept" :max-files="1" :max-size="upload.maxMb" data-testid="coa-file-input" />
             </FormField>

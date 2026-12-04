@@ -24,7 +24,7 @@ class CoaExtraction extends Model
 
     protected $fillable = [
         'tenant_id', 'trade_material_id', 'uploaded_by', 'file_path', 'file_name', 'file_mime', 'file_size', 'file_sha256',
-        'supplier', 'lot_no', 'document_date', 'text_check', 'model', 'input_tokens', 'output_tokens', 'raw_answer', 'created_at',
+        'supplier', 'lot_no', 'expected_lot_no', 'document_date', 'text_check', 'model', 'input_tokens', 'output_tokens', 'raw_answer', 'created_at',
     ];
 
     protected static function booted(): void

@@ -1,21 +1,33 @@
 <script setup>
 /**
- * The certificate of analysis of one received lot: the certificate's own state (extracted, confirmed, rejected) or why there is none to
- * show (no certificate yet, the line has no lot number to match, its product is not linked to a material).
+ * How sure the link between a received line and a certificate of analysis is, as one badge: verified (a person linked it), probable (the supplier
+ * lot equals the certificate's lot; never verified by the system), unlinked, or no material to link to. With a certificate, its own status
+ * (extracted, confirmed, rejected) follows. One source for the intake page.
  */
+import { computed } from 'vue';
 import { Badge } from '@kit';
 import CoaStatusBadge from '../coa/CoaStatusBadge.vue';
 import { useI18n } from '../../composables/useI18n';
 
-defineProps({
-    state: { type: String, required: true },
+const props = defineProps({
+    link: { type: String, required: true },
+    status: { type: String, default: null },
 });
 
+const LOOKS = {
+    verified: { tone: 'success', icon: 'ph:seal-check' },
+    probable: { tone: 'info', icon: 'ph:question' },
+    unlinked: { tone: 'warning', icon: 'ph:link-break' },
+    no_material: { tone: 'neutral', icon: 'ph:minus-circle' },
+};
+
 const { t } = useI18n();
-const CERTIFICATE_STATES = ['extracted', 'confirmed', 'rejected'];
+const look = computed(() => LOOKS[props.link] ?? LOOKS.unlinked);
 </script>
 
 <template>
-    <CoaStatusBadge v-if="CERTIFICATE_STATES.includes(state)" :status="state" />
-    <Badge v-else :tone="state === 'none' ? 'warning' : 'neutral'" size="sm" dot>{{ t(`landed.intake.coa_state.${state}`) }}</Badge>
+    <div class="flex flex-wrap items-center gap-1.5">
+        <Badge :tone="look.tone" :icon="look.icon" size="sm">{{ t(`landed.intake.link_state.${link}`) }}</Badge>
+        <CoaStatusBadge v-if="status" :status="status" />
+    </div>
 </template>

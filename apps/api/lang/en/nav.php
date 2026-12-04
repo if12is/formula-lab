@@ -13,6 +13,7 @@ return [
     'templates' => 'Formula templates',
     'materials' => 'Materials',
     'shipments' => 'Shipments',
+    'shipments_intake' => 'Material intake',
     'packaging' => 'Packaging',
     'calculators' => 'Calculators',
     'compliance' => 'Compliance',

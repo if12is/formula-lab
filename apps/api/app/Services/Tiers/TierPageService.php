@@ -30,7 +30,7 @@ final class TierPageService
             'tier' => $tier->value,
             'tierOptions' => ProductTier::options(),
             'priceBasisOptions' => PriceBasis::options(),
-            'defaultPriceBasis' => (string) config('landed.default_price_basis'),
+            'defaultPriceBasis' => PriceBasis::configured()->value,
             'profile' => $formula === null ? null : $this->profiles->form($formula->product_type, $tier),
             'sourceKindOptions' => SourceKind::selectableOptions(),
             'urls' => [

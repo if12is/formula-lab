@@ -33,6 +33,7 @@ final class CoaExtractionDetailService
                 ],
                 'supplier' => $extraction->supplier,
                 'lot_no' => $extraction->lot_no,
+                'expected_lot_no' => $extraction->expected_lot_no,
                 'document_date' => $extraction->document_date?->toDateString(),
                 'text_check' => $extraction->text_check,
                 'model' => $extraction->model,

@@ -203,6 +203,27 @@ class CoaExtractionTest extends TestCase
         $this->assertNull($extraction->lot_no);
     }
 
+    public function test_the_lot_expected_from_the_intake_line_is_kept_beside_the_reading_and_never_replaces_it(): void
+    {
+        $this->modelReports([$this->reported()], ['supplier' => 'Acme Chemicals', 'lotNo' => 'L240115']);
+
+        $this->post(route('coa.store'), ['trade_material_id' => $this->material->id, 'expected_lot_no' => '  SUP-9  ', 'file' => $this->pdf()])->assertRedirect();
+
+        $extraction = CoaExtraction::query()->firstOrFail();
+        $this->assertSame('SUP-9', $extraction->expected_lot_no);
+        $this->assertSame('L240115', $extraction->lot_no, 'the lot read from the document stays what the document says');
+        $this->get(route('coa.show', $extraction))->assertInertia(fn ($page) => $page->where('extraction.expected_lot_no', 'SUP-9')->where('extraction.lot_no', 'L240115'));
+    }
+
+    public function test_without_an_expected_lot_nothing_is_stored_for_it(): void
+    {
+        $this->modelReports([$this->reported()], ['supplier' => 'Acme Chemicals', 'lotNo' => 'L240115']);
+
+        $extraction = app(CoaExtractionService::class)->extract($this->pdf(), $this->material, null, $this->consentKey, '   ');
+
+        $this->assertNull($extraction->expected_lot_no);
+    }
+
     public function test_a_quote_that_is_not_in_the_text_lowers_the_reading_confidence(): void
     {
         $this->modelReports([$this->reported(['quote' => 'Density 1.2610 measured at the plant'])]);

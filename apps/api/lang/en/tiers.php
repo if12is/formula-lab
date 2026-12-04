@@ -87,7 +87,7 @@ return [
         'qs_material' => 'Balancing material (q.s.)',
         'qs_hint' => 'The material that completes the formula to 100 %, usually water.',
         'price_basis' => 'Price basis',
-        'price_basis_hint' => 'Stored price quotes by default. The delivered cost or the actual purchase average is used only where a complete figure exists: a material without one is left out and named, never replaced by its stored quote.',
+        'price_basis_hint' => 'The default comes from COSTING_DEFAULT_PRICE_BASIS. The delivered cost or the actual purchase average is used only where a complete figure exists: a material without one is left out and named, never replaced by its stored quote.',
         'scenario_pct' => 'Price change of each material in the answer',
         'scenario_hint' => 'A sensitivity scenario: the formula is solved again with each material price raised (or lowered with a minus sign) by this percent.',
         'reverse_title' => 'From the target price to a cost limit',

@@ -20,6 +20,8 @@ class StoreCoaDocumentRequest extends FormRequest
     {
         return [
             'trade_material_id' => ['required', 'uuid', 'exists:trade_materials,id'],
+            // The lot expected when the certificate is uploaded from an intake line: informational, never used to match.
+            'expected_lot_no' => ['nullable', 'string', 'max:100'],
             'file' => ['required', 'file', 'mimes:'.implode(',', (array) config('coa.file.mimes')), 'max:'.(int) config('coa.file.max_kb')],
         ];
     }

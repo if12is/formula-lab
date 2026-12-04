@@ -137,6 +137,23 @@ class PriceBasisCostingTest extends TestCase
             ->has('priceBasisOptions', 3));
     }
 
+    public function test_a_delivered_default_applies_to_the_optimizer_the_tiers_page_and_the_assistant_and_an_explicit_choice_still_wins(): void
+    {
+        $this->shipment([[$this->water, '1000', '1'], [$this->surfactant, '100', '100']], '1100');
+        config(['costing.default_price_basis' => 'delivered']);
+        $lines = [['materialId' => $this->water->id, 'percentWW' => '80'], ['materialId' => $this->surfactant->id, 'percentWW' => '20']];
+
+        $answer = $this->solve()->assertOk()->json();
+        $this->assertSame(['delivered', '22.88'], [$answer['price_basis'], $answer['cost_per_kg']]);
+        $this->assertSame(['quote', '20.8'], [$this->solve(['price_basis' => 'quote'])->json('price_basis'), $this->solve(['price_basis' => 'quote'])->json('cost_per_kg')]);
+
+        $this->get(route('tiers.index', ['formula' => $this->formula->id]))->assertInertia(fn ($page) => $page->where('defaultPriceBasis', 'delivered'));
+
+        $tool = $this->calculate(['lines' => $lines]);
+        $this->assertSame(['delivered', '22.88'], [$tool['data']['priceBasis'], $tool['data']['total']['value']]);
+        $this->assertSame('20.8', $this->calculate(['lines' => $lines, 'priceBasis' => 'quote'])['data']['total']['value']);
+    }
+
     /** @return array{ok: bool, data: array<string, mixed>, missing: list<array<string, mixed>>, warnings: list<string>} */
     private function calculate(array $input): array
     {

@@ -53,10 +53,11 @@ final class CoaExtractionService
 
     /**
      * @param  string|null  $consentKey  The browser session whose consent covers sending a supplier certificate to the provider (P-10).
+     * @param  string|null  $expectedLotNo  The lot the person expected (the supplier lot of the intake line it was uploaded from): kept beside the reading, never used to match.
      *
      * @throws BusinessRuleViolationException When there is no consent, the file cannot be read, the provider fails or its answer is not usable (nothing is kept then).
      */
-    public function extract(UploadedFile $upload, TradeMaterial $material, ?int $userId = null, ?string $consentKey = null): CoaExtraction
+    public function extract(UploadedFile $upload, TradeMaterial $material, ?int $userId = null, ?string $consentKey = null, ?string $expectedLotNo = null): CoaExtraction
     {
         // P-10: the certificate is the supplier's document; it reaches the provider only with the session's consent. Checked before anything is stored.
         $this->consent->authorize($consentKey, self::DISCLOSURE_SURFACE, [AssistantDataCategory::SupplierCertificate]);
@@ -73,7 +74,7 @@ final class CoaExtractionService
             $answer = ($this->runExtraction)($file['path'], $file['mime'], $usage);
             $fields = array_map(fn (array $raw): array => $this->checker->check($raw, $document), $answer->fields);
 
-            $extraction = ($this->recordExtraction)($material, $tenantId, $file, $this->header($answer, $document, $usage), $fields, $userId);
+            $extraction = ($this->recordExtraction)($material, $tenantId, $file, $this->header($answer, $document, $usage, $expectedLotNo), $fields, $userId);
         } catch (BusinessRuleViolationException $exception) {
             ($this->discardFile)($file['path']);
             $this->recordUsage(AssistantRequestStatus::Failed, $usage, $started, $userId, $tenantId, $exception instanceof AssistantException ? $exception->reason : 'coa_unusable');
@@ -100,8 +101,8 @@ final class CoaExtractionService
         ($this->rejectExtraction)($extraction, $reason, $userId);
     }
 
-    /** @return array{supplier: string|null, lot_no: string|null, document_date: string|null, text_check: string, model: string, input_tokens: int, output_tokens: int, raw_answer: array<string, mixed>} */
-    private function header(CoaAnswer $answer, CoaDocumentText $document, TurnUsage $usage): array
+    /** @return array{supplier: string|null, lot_no: string|null, expected_lot_no: string|null, document_date: string|null, text_check: string, model: string, input_tokens: int, output_tokens: int, raw_answer: array<string, mixed>} */
+    private function header(CoaAnswer $answer, CoaDocumentText $document, TurnUsage $usage, ?string $expectedLotNo): array
     {
         // A supplier or lot the document text does not contain is not kept: the person types it.
         $inDocument = fn (?string $text): ?string => $text !== null && (! $document->checked() || $document->contains($text)) ? $text : null;
@@ -109,6 +110,7 @@ final class CoaExtractionService
         return [
             'supplier' => $inDocument($answer->supplier),
             'lot_no' => $inDocument($answer->lotNo),
+            'expected_lot_no' => $expectedLotNo === null || trim($expectedLotNo) === '' ? null : trim($expectedLotNo),
             'document_date' => $answer->documentDate,
             'text_check' => $document->checked() ? 'verified' : 'unverified',
             'model' => (string) config('assistant.model'),

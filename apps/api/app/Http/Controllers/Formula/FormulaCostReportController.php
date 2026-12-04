@@ -37,7 +37,7 @@ class FormulaCostReportController extends Controller
             : ($this->approvalService->latestApprovedVersion($formula) ?? $formula->versions()->reorder()->orderByDesc('version')->firstOrFail());
         $latest = $this->approvalService->latest($formula);
         // The default is the stored price quotes; the delivered cost of shipments is used only when the reader asks for it (G-07).
-        $basis = PriceBasis::tryFrom((string) $request->query('price_basis')) ?? PriceBasis::from(config('landed.default_price_basis'));
+        $basis = PriceBasis::tryFrom((string) $request->query('price_basis')) ?? PriceBasis::configured();
 
         return Inertia::render('Formulas/CostReport', [
             'report' => $this->reportService->report($formula, $version, $basis, $this->window($request, 'purchase_from'), $this->window($request, 'purchase_to')),

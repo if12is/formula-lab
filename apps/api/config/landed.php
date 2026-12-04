@@ -27,8 +27,8 @@ return [
     /* Decimal places an allocated charge is split in (the smallest coin: 2). A charge typed with more places is refused, never rounded. */
     'allocation_places' => 2,
 
-    /* Which price the cost report costs materials with when nothing is chosen: the stored price quote. The delivered cost is used only when asked for. */
-    'default_price_basis' => 'quote',
+    /* The reference a draft shipment made from a Sanad purchase starts with (then its invoice number): the person renames it when filling it in. */
+    'draft_reference_prefix' => 'DRAFT',
 
     /* Newest shipments a material's price area lists. */
     'material_shipments_limit' => 5,

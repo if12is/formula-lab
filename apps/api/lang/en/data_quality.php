@@ -13,6 +13,20 @@ return [
     'search_placeholder' => 'Search by product, material or source',
     'method' => 'The share is worked out from the values actually used (those with a confidence level and those whose level is not recorded). A missing value is counted beside them and stays out of the denominator, because what was not found has no level.',
     'unrecorded_versions' => 'Optimizer versions saved before the values used were recorded are not counted: {count}',
+    /* F-13: how ready the approved formulas are for costing on the delivered basis. */
+    'coverage' => [
+        'title' => 'Delivered-cost readiness',
+        'description' => 'The share of the materials used in the currently approved formulas (the newest approved version of each, every material counted once) that have a complete delivered cost from a complete shipment. Worked out by the engine.',
+        'percent' => 'Materials with a complete delivered cost',
+        'used' => 'Materials used',
+        'covered' => 'Of them with a delivered cost',
+        'formulas' => 'Approved formulas',
+        'nothing_used' => 'No approved formula has materials, so there is no share (and it is not 0%).',
+        'current_basis' => 'Current default price basis: {basis}',
+        'note' => 'When coverage is high, set COSTING_DEFAULT_PRICE_BASIS=delivered. No threshold is imposed: the decision is yours. Approval and publishing stay on the stored price quotes.',
+        'uncovered_title' => 'Materials without a complete delivered cost',
+        'more' => 'and {count} more',
+    ],
     'snapshot' => [
         'title' => 'Snapshot shown',
         'taken_at' => 'Taken at',

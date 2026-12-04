@@ -14,7 +14,7 @@ final class RecordCoaExtractionAction
 {
     /**
      * @param  array{path: string, name: string, mime: string, size: int, sha256: string}  $file
-     * @param  array{supplier: string|null, lot_no: string|null, document_date: string|null, text_check: string, model: string, input_tokens: int, output_tokens: int, raw_answer: array<string, mixed>}  $header
+     * @param  array{supplier: string|null, lot_no: string|null, expected_lot_no?: string|null, document_date: string|null, text_check: string, model: string, input_tokens: int, output_tokens: int, raw_answer: array<string, mixed>}  $header
      * @param  list<array<string, mixed>>  $fields  Each as CoaFieldChecker::check returns it.
      */
     public function __invoke(TradeMaterial $material, string $tenantId, array $file, array $header, array $fields, ?int $userId): CoaExtraction

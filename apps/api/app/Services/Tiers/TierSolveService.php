@@ -81,7 +81,7 @@ final class TierSolveService
     public function runFor(string $productType, ProductTier $tier, ?Formula $formula, array $input): array
     {
         // F-13: the materials are priced with the stored quotes unless the caller names another basis (the delivered cost, or the actual purchases).
-        $basis = PriceBasis::tryFrom((string) ($input['price_basis'] ?? '')) ?? PriceBasis::from((string) config('landed.default_price_basis'));
+        $basis = PriceBasis::tryFrom((string) ($input['price_basis'] ?? '')) ?? PriceBasis::configured();
         $offered = $this->offeredMaterials->offered($basis);
         $record = $this->profiles->find($productType, $tier);
         $profile = ['productType' => $productType, 'tier' => $tier->value, ...($record?->profile ?? $this->profiles->body([]))];

@@ -46,7 +46,7 @@ class CoaExtractionController extends Controller
         ]);
     }
 
-    /** @return array{trade_material_id: string, label: string}|null */
+    /** @return array{trade_material_id: string, label: string, lot: string|null}|null */
     private function uploadPreset(Request $request): ?array
     {
         $id = (string) $request->query('trade_material_id', '');
@@ -55,13 +55,15 @@ class CoaExtractionController extends Controller
         }
         $material = TradeMaterial::query()->find($id);
 
-        return $material === null ? null : ['trade_material_id' => (string) $material->getKey(), 'label' => $material->trade_name];
+        $lot = trim(mb_substr((string) $request->query('lot', ''), 0, 100));
+
+        return $material === null ? null : ['trade_material_id' => (string) $material->getKey(), 'label' => $material->trade_name, 'lot' => $lot === '' ? null : $lot];
     }
 
     public function store(StoreCoaDocumentRequest $request): RedirectResponse
     {
         try {
-            $extraction = $this->extractionService->extract($request->file('file'), TradeMaterial::query()->findOrFail($request->validated('trade_material_id')), $request->user()?->getKey(), $this->sessionKey->for($request));
+            $extraction = $this->extractionService->extract($request->file('file'), TradeMaterial::query()->findOrFail($request->validated('trade_material_id')), $request->user()?->getKey(), $this->sessionKey->for($request), $request->validated('expected_lot_no'));
         } catch (BusinessRuleViolationException $exception) {
             return back()->with('error', $exception->getMessage());
         }

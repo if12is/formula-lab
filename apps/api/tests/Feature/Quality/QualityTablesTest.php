@@ -12,6 +12,7 @@ use App\Models\CalcRun;
 use App\Models\CoaExtraction;
 use App\Models\CoaExtractionEvent;
 use App\Models\CoaExtractionField;
+use App\Models\CoaLotLink;
 use App\Models\DataQaDecision;
 use App\Models\DataQualityRun;
 use App\Models\DataQualityUse;
@@ -54,6 +55,7 @@ class QualityTablesTest extends TestCase
         'coa_extraction_events' => CoaExtractionEvent::class,
         'coa_extraction_fields' => CoaExtractionField::class,
         'coa_extractions' => CoaExtraction::class,
+        'coa_lot_links' => CoaLotLink::class,
         'data_qa_decisions' => DataQaDecision::class,
         'data_quality_runs' => DataQualityRun::class,
         'data_quality_uses' => DataQualityUse::class,

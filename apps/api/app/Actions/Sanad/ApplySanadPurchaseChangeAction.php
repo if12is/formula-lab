@@ -76,6 +76,7 @@ final class ApplySanadPurchaseChangeAction
                 'invoice_number' => $payload['invoice_number'] ?? null,
                 'tax_rate' => $line['tax_rate'] ?? null,
                 'batch_number' => $line['batch_number'] ?? null,
+                'supplier_lot_no' => $line['supplier_lot_no'] ?? null,
                 'expiry_date' => $line['expiry_date'] ?? null,
                 'production_date' => $line['production_date'] ?? null,
                 'sanad_updated_at' => $updatedAt,

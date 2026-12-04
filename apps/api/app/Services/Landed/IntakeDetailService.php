@@ -3,6 +3,7 @@
 namespace App\Services\Landed;
 
 use App\Enums\Landed\IntakeLandedState;
+use App\Models\CoaLotLink;
 use App\Models\SanadProduct;
 use App\Models\SanadPurchaseLine;
 use App\Models\SanadSupplier;
@@ -27,6 +28,7 @@ final class IntakeDetailService
     {
         $lines = SanadPurchaseLine::query()
             ->select('sanad_purchase_lines.*')
+            ->selectRaw(LotCoaSql::link('sanad_purchase_lines').' as coa_link')
             ->selectRaw(LotCoaSql::status('sanad_purchase_lines').' as coa_status')
             ->selectRaw(LotCoaSql::id('sanad_purchase_lines').' as coa_id')
             ->where('sanad_purchase_uuid', $purchaseUuid)
@@ -42,6 +44,7 @@ final class IntakeDetailService
         $products = SanadProduct::query()->whereIn('uuid', $lines->pluck('sanad_product_uuid')->unique()->all())->pluck('name', 'uuid');
         $supplier = $first->sanad_supplier_uuid === null ? null : SanadSupplier::query()->where('uuid', $first->sanad_supplier_uuid)->value('name');
         $status = (string) $first->purchase_status;
+        $links = $this->verifiedLinks($lines);
 
         return [
             'purchase' => [
@@ -58,10 +61,10 @@ final class IntakeDetailService
                 'record_href' => route('shipments.index', ['purchase' => $purchaseUuid], false),
             ],
             // By material name then lot: the cache has no line order, and a page that reshuffles between loads is hard to check against the invoice.
-            'lines' => $lines->map(fn (SanadPurchaseLine $line): array => $this->line($line, $materials, $products, $landed))
-                ->sortBy([fn (array $a, array $b): int => strcmp((string) ($a['material']['name'] ?? $a['product'] ?? ''), (string) ($b['material']['name'] ?? $b['product'] ?? '')), fn (array $a, array $b): int => strcmp((string) $a['lot'], (string) $b['lot']), fn (array $a, array $b): int => strcmp($a['id'], $b['id'])])
+            'lines' => $lines->map(fn (SanadPurchaseLine $line): array => $this->line($line, $materials, $products, $landed, $links->get($line->sanad_uuid)))
+                ->sortBy([fn (array $a, array $b): int => strcmp((string) ($a['material']['name'] ?? $a['product'] ?? ''), (string) ($b['material']['name'] ?? $b['product'] ?? '')), fn (array $a, array $b): int => strcmp((string) $a['supplier_lot_no'], (string) $b['supplier_lot_no']), fn (array $a, array $b): int => strcmp($a['id'], $b['id'])])
                 ->values()->all(),
-            'urls' => ['list' => route('shipments.intake.index', [], false), 'coa' => route('coa.index', [], false)],
+            'urls' => ['list' => route('shipments.intake.index', [], false), 'coa' => route('coa.index', [], false), 'draft' => route('shipments.intake.draft-shipment', $purchaseUuid, false)],
         ];
     }
 
@@ -88,12 +91,24 @@ final class IntakeDetailService
     }
 
     /**
+     * The link in force (the newest) of each line that a person linked, with who, when and why.
+     *
+     * @param  Collection<int, SanadPurchaseLine>  $lines
+     * @return Collection<string, CoaLotLink>
+     */
+    private function verifiedLinks(Collection $lines): Collection
+    {
+        return CoaLotLink::query()->with('linker')->whereIn('sanad_purchase_line_uuid', $lines->pluck('sanad_uuid')->all())
+            ->orderByDesc('linked_at')->orderByDesc('id')->get()->unique('sanad_purchase_line_uuid')->keyBy('sanad_purchase_line_uuid');
+    }
+
+    /**
      * @param  Collection<string, TradeMaterial>  $materials
      * @param  Collection<string, string>  $products
      * @param  array{state: IntakeLandedState, shipment: array<string, mixed>|null, materials: array<string, array{value: string|null, confidence: string|null}>}  $landed
      * @return array<string, mixed>
      */
-    private function line(SanadPurchaseLine $line, Collection $materials, Collection $products, array $landed): array
+    private function line(SanadPurchaseLine $line, Collection $materials, Collection $products, array $landed, ?CoaLotLink $link): array
     {
         $material = $materials->get($line->sanad_product_uuid);
         $number = fn (mixed $value): ?string => $value === null ? null : DecimalNormalizer::normalize((string) $value);
@@ -104,7 +119,10 @@ final class IntakeDetailService
             'id' => $line->sanad_uuid,
             'product' => $products->get($line->sanad_product_uuid),
             'material' => $material === null ? null : ['id' => (string) $material->getKey(), 'name' => $material->trade_name, 'href' => route('materials.show', ['material' => $material->getKey(), 'tab' => 'prices'], false)],
-            'lot' => $line->batch_number,
+            // `receipt_id` is Sanad's internal batch number made at receipt: NOT the supplier's lot, never matched to a certificate. `supplier_lot_no` is
+            // the supplier's own lot when Sanad sends it (contract request S8), else null.
+            'receipt_id' => $line->batch_number,
+            'supplier_lot_no' => $line->supplier_lot_no,
             'quantity' => $number($line->quantity),
             'received_quantity' => $number($line->received_quantity),
             'uom' => $line->purchase_uom,
@@ -116,11 +134,20 @@ final class IntakeDetailService
                 'value' => $landed['state'] === IntakeLandedState::Complete ? ($onShipment['value'] ?? null) : null,
                 'confidence' => $landed['state'] === IntakeLandedState::Complete ? ($onShipment['confidence'] ?? null) : null,
             ],
-            // `no_material`: the product is not linked to a material; `no_lot`: the line has no batch number to match; else the certificate's own state or `none`.
+            // `link`: verified (a person linked it), probable (the supplier lot equals the certificate's lot; never verified by the system), unlinked, or
+            // no_material (the product is not linked to a material, so there is nothing to link to). `status` is the linked certificate's own status.
             'coa' => [
-                'state' => $material === null ? 'no_material' : ($line->batch_number === null || trim($line->batch_number) === '' ? 'no_lot' : ($coaStatus ?? 'none')),
+                'link' => $material === null ? 'no_material' : ($line->getAttribute('coa_link') ?? 'unlinked'),
+                'status' => $coaStatus,
                 'href' => $line->getAttribute('coa_id') === null ? null : route('coa.show', $line->getAttribute('coa_id'), false),
-                'upload_href' => $material === null ? null : route('coa.index', ['trade_material_id' => $material->getKey(), 'upload' => 1], false),
+                'upload_href' => $material === null ? null : route('coa.index', array_filter(['trade_material_id' => $material->getKey(), 'upload' => 1, 'lot' => $line->supplier_lot_no]), false),
+                'link_url' => $material === null ? null : route('shipments.intake.coa-link', $line->sanad_uuid, false),
+                'options_url' => $material === null ? null : route('shipments.intake.coa-options', $line->sanad_uuid, false),
+                'verified' => $link === null || $line->getAttribute('coa_link') !== 'verified' ? null : [
+                    'by' => $link->linker?->name,
+                    'at' => $link->linked_at->toIso8601String(),
+                    'reason' => $link->reason,
+                ],
             ],
         ];
     }

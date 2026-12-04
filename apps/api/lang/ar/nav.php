@@ -12,6 +12,7 @@ return [
     'families' => 'عائلات المنتجات',
     'templates' => 'قوالب التركيبات',
     'shipments' => 'الشحنات',
+    'shipments_intake' => 'استلام الخامات',
     'materials' => 'الخامات',
     'packaging' => 'التغليف',
     'calculators' => 'الحاسبات',

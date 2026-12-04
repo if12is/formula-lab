@@ -1,7 +1,7 @@
 <script setup>
 /**
- * Intake of Sanad purchases (S-11): each purchase with the landed cost recorded for it (a shipment, complete or not) and how many of its lots
- * already have a confirmed certificate of analysis. The purchases live in Sanad and are read-only here. Filtered, sorted and paged through
+ * Intake of Sanad purchases (S-11): each purchase with the landed cost recorded for it (a shipment, complete or not) and how many of its lines
+ * have a confirmed certificate of analysis that a person linked (a lot match alone is only "probable"). The purchases live in Sanad and are read-only here. Filtered, sorted and paged through
  * ListFilters / useListQuery (state in the URL). A row opens the purchase at intake.
  */
 import { computed } from 'vue';
@@ -32,7 +32,7 @@ const columns = computed(() => [
 ]);
 
 const filtered = computed(() => query.activeCount.value > 0);
-const coaTone = (row) => (row.coa_confirmed === row.lines_count ? 'success' : row.coa_confirmed > 0 || row.coa_pending > 0 ? 'warning' : 'neutral');
+const coaTone = (row) => (row.coa_confirmed === row.lines_count ? 'success' : row.coa_confirmed > 0 || row.coa_pending > 0 || row.coa_probable > 0 ? 'warning' : 'neutral');
 </script>
 
 <template>
@@ -80,6 +80,7 @@ const coaTone = (row) => (row.coa_confirmed === row.lines_count ? 'success' : ro
                     <div class="flex flex-col items-start gap-1">
                         <Badge :tone="coaTone(row)" size="sm" icon="ph:certificate">{{ t('landed.intake.coa_summary', { done: row.coa_confirmed, total: row.lines_count }) }}</Badge>
                         <span v-if="row.coa_pending > 0" class="text-label text-ink-3">{{ t('landed.intake.coa_pending', { n: row.coa_pending }) }}</span>
+                        <span v-if="row.coa_probable > 0" class="text-label text-ink-3" data-testid="intake-probable-count">{{ t('landed.intake.coa_probable', { n: row.coa_probable }) }}</span>
                     </div>
                 </template>
                 <template #empty>

@@ -9,7 +9,7 @@ const bar = (page: Page) => page.locator('nav.kit-topnav');
 
 // What config/navigation.js promises: [group label, its items], in Arabic.
 const GROUPS: Array<[string, string[]]> = [
-  ['التركيبات', ['التركيبات', 'الخامات', 'الشحنات', 'عائلات المنتجات', 'قوالب التركيبات', 'التغليف', 'الحاسبات', 'الفئات والمُحسِّن']],
+  ['التركيبات', ['التركيبات', 'الخامات', 'الشحنات', 'استلام الخامات', 'عائلات المنتجات', 'قوالب التركيبات', 'التغليف', 'الحاسبات', 'الفئات والمُحسِّن']],
   ['الجودة', ['المطابقة', 'ملفات هيئة الدواء', 'المعمل', 'بروتوكولات الاختبار', 'شهادات التحليل (COA)', 'جودة البيانات', 'قياسات الأداء', 'تنضيف البيانات']],
   ['التشغيل', ['قوائم الأسعار', 'سلّم السعر', 'الإنتاج', 'تتبع اللوط', 'تكلفة الدفعات الفعلية']],
   ['النظام', ['الإعدادات', 'سجل التصدير', 'صحة النظام', 'أسعار الصرف', 'الترخيص']],
@@ -75,7 +75,7 @@ test.describe('top navigation', () => {
     }
 
     await bar(page).getByRole('button', { name: 'التركيبات' }).click();
-    await page.getByRole('menuitem', { name: 'الخامات' }).click();
+    await page.getByRole('menuitem', { name: 'الخامات', exact: true }).click();
     await expect(page).toHaveURL(/\/materials$/);
     await expect(bar(page).getByRole('button', { name: 'التركيبات' })).toHaveAttribute('aria-current', 'true');
   });
@@ -146,7 +146,7 @@ test.describe('top navigation on a phone', () => {
     }
     await expectNoHorizontalScroll(page);
 
-    await drawer.getByRole('link', { name: 'الخامات' }).click();
+    await drawer.getByRole('link', { name: 'الخامات', exact: true }).click();
     await expect(page).toHaveURL(/\/materials$/);
     await expect(drawer).toHaveAttribute('inert', '');
   });

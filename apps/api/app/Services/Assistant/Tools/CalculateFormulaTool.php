@@ -46,7 +46,7 @@ final class CalculateFormulaTool implements AssistantTool
                         'additionalProperties' => false,
                     ],
                 ],
-                'priceBasis' => ['type' => 'string', 'enum' => PriceBasis::values(), 'description' => 'Which price the materials are costed with. Leave out for the stored price quote.'],
+                'priceBasis' => ['type' => 'string', 'enum' => PriceBasis::values(), 'description' => 'Which price the materials are costed with. Leave out for the configured default basis.'],
             ],
             'additionalProperties' => false,
         ];
@@ -67,7 +67,7 @@ final class CalculateFormulaTool implements AssistantTool
             'lines.*.percentWW' => ['required', 'string', 'regex:/^\d+(\.\d+)?$/'],
             'priceBasis' => ['nullable', Rule::enum(PriceBasis::class)],
         ]);
-        $basis = PriceBasis::tryFrom((string) ($valid['priceBasis'] ?? '')) ?? PriceBasis::Quote;
+        $basis = PriceBasis::tryFrom((string) ($valid['priceBasis'] ?? '')) ?? PriceBasis::configured();
         $versionId = $valid['formulaVersionId'] ?? null;
         $lines = $valid['lines'] ?? null;
 

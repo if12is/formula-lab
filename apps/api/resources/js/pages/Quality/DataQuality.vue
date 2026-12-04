@@ -5,7 +5,7 @@
  * opens the values behind it in the list below (search, filters and sort live in the URL), each with the link that fixes it.
  */
 import { computed } from 'vue';
-import { Head, router } from '@inertiajs/vue3';
+import { Head, Link, router } from '@inertiajs/vue3';
 import { Alert, Button, Card, DataTable, EmptyState, PageHeader, Pagination, StatCard } from '@kit';
 import ListFilters from '../../components/list/ListFilters.vue';
 import ConfidenceShares from '../../components/quality/ConfidenceShares.vue';
@@ -18,6 +18,7 @@ const props = defineProps({
     summary: { type: Object, default: null },
     list: { type: Object, default: null },
     unrecordedVersions: { type: Number, default: null },
+    coverage: { type: Object, default: null },
     urls: { type: Object, required: true },
 });
 
@@ -69,6 +70,25 @@ const takenAt = computed(() => (props.snapshot ? new Intl.DateTimeFormat(undefin
                 </Button>
             </template>
         </PageHeader>
+
+        <Card v-if="coverage" :title="t('data_quality.coverage.title')" class="mb-4" data-testid="delivered-coverage">
+            <p class="mb-3 text-label text-ink-3">{{ t('data_quality.coverage.description') }}</p>
+            <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+                <StatCard :label="t('data_quality.coverage.percent')" :value="share(coverage.percent)" :reason="t('data_quality.coverage.nothing_used')" data-stat="coverage-percent" />
+                <StatCard :label="t('data_quality.coverage.used')" :value="coverage.used" data-stat="coverage-used" />
+                <StatCard :label="t('data_quality.coverage.covered')" :value="coverage.covered" data-stat="coverage-covered" />
+                <StatCard :label="t('data_quality.coverage.formulas')" :value="String(coverage.formulas_count)" data-stat="coverage-formulas" />
+            </div>
+            <p class="mt-3 text-label text-ink-2" data-testid="coverage-basis">{{ t('data_quality.coverage.current_basis', { basis: coverage.default_basis_label }) }}</p>
+            <Alert tone="info" icon="ph:info" class="mt-3" data-testid="coverage-note">{{ t('data_quality.coverage.note') }}</Alert>
+            <div v-if="coverage.uncovered.length" class="mt-3" data-testid="coverage-uncovered">
+                <p class="text-label font-semibold text-ink">{{ t('data_quality.coverage.uncovered_title') }}</p>
+                <ul class="mt-1 flex flex-wrap gap-x-4 gap-y-1">
+                    <li v-for="material in coverage.uncovered" :key="material.id"><Link :href="material.href" class="text-primary underline-offset-2 hover:underline">{{ material.name }}</Link></li>
+                </ul>
+                <p v-if="coverage.uncovered_count > coverage.uncovered.length" class="mt-1 text-label text-ink-3">{{ t('data_quality.coverage.more', { count: coverage.uncovered_count - coverage.uncovered.length }) }}</p>
+            </div>
+        </Card>
 
         <EmptyState v-if="!snapshot" icon="ph:chart-pie-slice" :title="t('data_quality.no_snapshot_title')" :description="t('data_quality.no_snapshot_description')" data-testid="no-snapshot">
             <template #actions>

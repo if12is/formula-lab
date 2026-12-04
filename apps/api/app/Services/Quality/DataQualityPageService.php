@@ -7,12 +7,13 @@ use App\Enums\Confidence;
 use App\Enums\FieldGroup;
 use App\Enums\Quality\DataQualityCalc;
 use App\Enums\Quality\UsageValueKind;
+use App\Exceptions\Domain\EngineException;
 use App\Http\Filters\ListQuery;
 use App\Models\DataQualityRun;
 use App\Models\DataQualityUse;
 use App\Models\Formula;
 use App\Models\User;
-use App\Exceptions\Domain\EngineException;
+use App\Services\Landed\DeliveredCoverageService;
 use App\Services\Quality\Usage\FormulaVersionUsageSource;
 use App\Services\Security\FieldVisibilityService;
 use App\Support\Engine\QualityEngine;
@@ -42,6 +43,7 @@ final class DataQualityPageService
         private readonly FormulaVersionUsageSource $versions,
         private readonly FamilyOptions $familyOptions,
         private readonly MeasurementReasons $reasons,
+        private readonly DeliveredCoverageService $coverage,
     ) {}
 
     /**
@@ -66,6 +68,8 @@ final class DataQualityPageService
                 'engine_version' => $run->engine_version,
             ],
             'urls' => ['snapshot' => route('data-quality.snapshot', [], false)],
+            // F-13: live, not part of the snapshot. Cost data, so only for a role that sees cost.
+            'coverage' => $seesCost ? $this->coverage->report() : null,
             'calcs' => array_map(fn (DataQualityCalc $calc): array => ['value' => $calc->value, 'label' => $calc->label()], $calcs),
             'levels' => array_map(fn (Confidence $level): array => ['value' => $level->value, 'label' => $level->label()], Confidence::cases()),
         ];

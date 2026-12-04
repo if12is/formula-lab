@@ -54,7 +54,7 @@
       "delivered",
       "purchases"
      ],
-     "description": "Which price the materials are costed with. Leave out for the stored price quote."
+     "description": "Which price the materials are costed with. Leave out for the configured default basis."
     }
    },
    "additionalProperties": false

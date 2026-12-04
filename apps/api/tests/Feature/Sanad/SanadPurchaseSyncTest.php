@@ -8,6 +8,7 @@ use App\Models\SanadRef;
 use App\Models\SanadSupplier;
 use App\Models\SanadSyncCursor;
 use App\Services\Sanad\SanadPurchaseSyncService;
+use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Sleep;
@@ -59,6 +60,23 @@ class SanadPurchaseSyncTest extends SanadTestCase
         $this->assertSame('1287.50', $line->unit_cost);
         $this->assertSame('جركن 25 كجم', $line->purchase_uom);
         $this->assertSame(1, SanadRef::query()->where('entity_type', 'purchase')->count());
+    }
+
+    public function test_the_suppliers_lot_is_read_when_sanad_sends_it_and_receipt_batch_number_stays_a_separate_field(): void
+    {
+        SanadFake::purchases([
+            $this->purchase('eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee', items: [
+                SanadFake::purchaseItem(['uuid' => '31111111-1111-4111-8111-111111111111', 'product_uuid' => self::PRODUCT, 'batch_number' => 'BTH-2026-00001', 'supplier_lot_no' => 'SUP-LOT-9']),
+                SanadFake::purchaseItem(['uuid' => '32222222-2222-4222-8222-222222222222', 'product_uuid' => self::PRODUCT, 'batch_number' => 'BTH-2026-00002']),
+            ]),
+        ]);
+
+        $this->sync->pull($this->tenant->id);
+
+        $withLot = SanadPurchaseLine::query()->findOrFail('31111111-1111-4111-8111-111111111111');
+        $without = SanadPurchaseLine::query()->findOrFail('32222222-2222-4222-8222-222222222222');
+        $this->assertSame(['BTH-2026-00001', 'SUP-LOT-9'], [$withLot->batch_number, $withLot->supplier_lot_no]);
+        $this->assertSame(['BTH-2026-00002', null], [$without->batch_number, $without->supplier_lot_no], 'absent from the payload means null, never the batch number');
     }
 
     public function test_pulling_twice_changes_nothing_and_the_second_run_asks_only_for_what_changed_since_the_newest_row(): void
@@ -174,7 +192,7 @@ class SanadPurchaseSyncTest extends SanadTestCase
 
     public function test_the_command_is_scheduled(): void
     {
-        $events = collect(app(\Illuminate\Console\Scheduling\Schedule::class)->events())->map(fn ($event) => $event->command);
+        $events = collect(app(Schedule::class)->events())->map(fn ($event) => $event->command);
 
         $this->assertTrue($events->contains(fn (string $command) => str_contains($command, 'sanad:sync-purchases')));
     }

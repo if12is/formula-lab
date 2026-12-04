@@ -17,6 +17,9 @@ Route::prefix('shipments')->name('shipments.')->group(function (): void {
     // S-11: the landed cost and the certificates of analysis of the Sanad purchases at intake (the purchase itself stays in Sanad).
     Route::get('intake', [LandedIntakeController::class, 'index'])->name('intake.index');
     Route::get('intake/{purchase}', [LandedIntakeController::class, 'show'])->whereUuid('purchase')->name('intake.show');
+    Route::post('intake/{purchase}/draft-shipment', [LandedIntakeController::class, 'draftShipment'])->whereUuid('purchase')->name('intake.draft-shipment');
+    Route::get('intake/lines/{line}/coa-options', [LandedIntakeController::class, 'coaOptions'])->whereUuid('line')->name('intake.coa-options');
+    Route::post('intake/lines/{line}/coa-link', [LandedIntakeController::class, 'linkCoa'])->whereUuid('line')->name('intake.coa-link');
     Route::get('material/{material}', [ShipmentController::class, 'forMaterial'])->whereUuid('material')->name('material');
     Route::prefix('{shipment}')->whereUuid('shipment')->group(function (): void {
         Route::get('/', [ShipmentController::class, 'show'])->name('show');
