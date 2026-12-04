@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Compliance\ReferenceRulesController;
 use App\Http\Controllers\Compliance\RuleController;
 use App\Http\Controllers\Compliance\RuleSetController;
 use Illuminate\Support\Facades\Route;
@@ -13,6 +14,10 @@ Route::prefix('compliance')->name('compliance.')->group(function (): void {
     Route::get('/', [RuleSetController::class, 'index'])->name('index');
     Route::post('/', [RuleSetController::class, 'store'])->name('store');
     Route::get('product-types', [RuleSetController::class, 'productTypes'])->name('product-types');
+
+    // N-03 / M-05 / N-10: the imported CosIng and IFRA rows read as rules.
+    Route::get('reference-coverage', [ReferenceRulesController::class, 'coverage'])->name('reference.coverage');
+    Route::post('reference-rows', [ReferenceRulesController::class, 'rows'])->name('reference.rows');
 
     Route::prefix('{ruleSet}')->whereUuid('ruleSet')->scopeBindings()->group(function (): void {
         Route::get('/', [RuleSetController::class, 'show'])->name('show');

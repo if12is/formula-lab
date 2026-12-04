@@ -11,9 +11,11 @@ import { computed, ref } from 'vue';
 import { Alert, Button, Card, FormField, MultiSelect, SegmentedControl } from '@kit';
 import { path } from '../../lib/routes';
 import { useI18n } from '../../composables/useI18n';
+import { useReferenceScreening } from '../../composables/useReferenceScreening';
 import { combinedStatus, complianceState, evaluateIfra, evaluateRuleSet, formulaComposition, gapsByMaterial, ruleSetsForProductType } from '../../lib/compliance';
 import DisinfectionNotice from './DisinfectionNotice.vue';
 import IfraBlock from './IfraBlock.vue';
+import ReferenceBlock from './ReferenceBlock.vue';
 import RuleResults from './RuleResults.vue';
 import StatusBadge from '../StatusBadge.vue';
 
@@ -30,6 +32,8 @@ const { t } = useI18n();
 const selectedIds = ref(ruleSetsForProductType(props.ruleSets, props.formula.product_type).map((ruleSet) => ruleSet.id));
 const rinse = ref('any');
 const ifraCategory = ref(props.formula.ifra_category ?? '');
+
+const reference = useReferenceScreening({ draft: props.draft, formula: props.formula, ifraCategory });
 
 const options = computed(() => props.ruleSets.map((ruleSet) => ({
     value: ruleSet.id,
@@ -64,10 +68,19 @@ const evaluations = computed(() => {
 
 const ifra = computed(() => (state.value === 'ready' ? evaluateIfra(props.draft.lines.value, props.draft.materials, ifraCategory.value) : null));
 
-const overall = computed(() => (state.value === 'ready' ? combinedStatus([...evaluations.value.map((evaluation) => evaluation.overall), ...(ifra.value ? [ifra.value.report.overall] : [])]) : null));
+/** The regulatory screening's own status. Until its rows are in (loading) or when they failed to load, it is UNKNOWN: never a pass before it has run. */
+const referenceStatus = computed(() => {
+    if (reference.status.value === 'error' || reference.status.value === 'loading') {
+        return ['UNKNOWN'];
+    }
+
+    return reference.result.value?.ok ? [reference.result.value.report.overall] : [];
+});
+
+const overall = computed(() => (state.value === 'ready' ? combinedStatus([...evaluations.value.map((evaluation) => evaluation.overall), ...(ifra.value ? [ifra.value.report.overall] : []), ...referenceStatus.value]) : null));
 
 /** Materials whose composition (or its source) stops a rule being decided: where to go to fill it in. */
-const compositionGaps = computed(() => gapsByMaterial(evaluations.value.flatMap((evaluation) => evaluation.report?.missing ?? []))
+const compositionGaps = computed(() => gapsByMaterial([...evaluations.value.flatMap((evaluation) => evaluation.report?.missing ?? []), ...(reference.result.value?.ok ? reference.result.value.report.missing : [])])
     .map((gap) => ({ ...gap, label: labelOf(gap.materialId), href: path('materials.show', { material: gap.materialId, tab: 'composition' }) })));
 </script>
 
@@ -116,6 +129,8 @@ const compositionGaps = computed(() => gapsByMaterial(evaluations.value.flatMap(
                 <Alert v-if="evaluations.length === 0" tone="info" icon="ph:info" data-testid="no-selection">{{ t('compliance.panel.no_selection') }}</Alert>
                 <RuleResults v-for="evaluation in evaluations" :key="evaluation.ruleSet.id" :evaluation="evaluation" :label-of="labelOf" :entities="entities" :sources="sources" />
             </template>
+
+            <ReferenceBlock v-if="state === 'ready'" :status="reference.status.value" :result="reference.result.value" :ifra-category="ifraCategory" :entities="entities" :sources="sources" />
 
             <IfraBlock
                 v-model:category="ifraCategory"

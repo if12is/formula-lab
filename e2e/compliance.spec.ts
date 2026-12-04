@@ -146,6 +146,9 @@ test('materials: the Composition tab starts unknown, takes sourced components an
   await page.getByRole('button', { name: /حذف المكوّن TEST-0009/ }).click();
   await page.getByRole('alertdialog').getByRole('button', { name: 'حذف' }).click();
   await expect(page.getByTestId('composition-over')).toHaveCount(0);
+  // N-03: the reference screening treats an incomplete composition as "cannot evaluate", so the PASS below needs it marked complete.
+  await page.getByTestId('composition-complete').click();
+  await expect(page.getByText('تم الحفظ.')).toBeVisible();
 
   await createMaterial(page, waterName);
   await addComponent(page, { cas: '7732-18-5', inci: 'AQUA', pct: '100' });

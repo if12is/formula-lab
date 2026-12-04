@@ -10,6 +10,7 @@ import { Badge, Button, DataTable, EmptyState, PageHeader, Pagination, Tooltip }
 import ListFilters from '../../components/list/ListFilters.vue';
 import RuleSetFormModal from '../../components/compliance/RuleSetFormModal.vue';
 import StatusBadge from '../../components/StatusBadge.vue';
+import { path } from '../../lib/routes';
 import { useI18n } from '../../composables/useI18n';
 import { useListQuery } from '../../composables/useListQuery';
 
@@ -41,6 +42,7 @@ const filtered = computed(() => query.activeCount.value > 0);
     <div class="kit-page is-full">
         <PageHeader :title="t('compliance.title')" :description="t('compliance.description')">
             <template #actions>
+                <Button :href="path('compliance.reference.coverage')" variant="secondary" icon="ph:chart-bar" data-testid="reference-coverage-open">{{ t('compliance.reference.coverage_link') }}</Button>
                 <Button icon="ph:plus" data-testid="new-rule-set" @click="creating = true">{{ t('compliance.new') }}</Button>
             </template>
         </PageHeader>
