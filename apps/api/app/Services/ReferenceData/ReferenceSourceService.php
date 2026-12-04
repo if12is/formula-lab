@@ -15,7 +15,7 @@ final class ReferenceSourceService
         $sources = [];
 
         foreach ($view->datasets() as $dataset) {
-            $import = ReferenceImport::query()->where('dataset', $dataset)->latest('created_at')->first();
+            $import = ReferenceImport::query()->where('dataset', $dataset)->newestFirst()->first();
 
             if ($import !== null) {
                 $sources[] = $this->presentImport($dataset, $import);

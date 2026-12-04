@@ -29,7 +29,7 @@ final class BuildImportQualityAction
     /** @return array<string, mixed> */
     public function __invoke(ReferenceImport $import): array
     {
-        $previous = ReferenceImport::query()->where('dataset', $import->dataset)->whereKeyNot($import->getKey())->latest('created_at')->first();
+        $previous = ReferenceImport::query()->where('dataset', $import->dataset)->whereKeyNot($import->getKey())->newestFirst()->first();
         [$nulls, $total] = $this->nulls($import->dataset);
         $conflicts = $this->conflicts($import);
         $limit = (int) config('reference_data.quality.conflict_list_limit', 100);

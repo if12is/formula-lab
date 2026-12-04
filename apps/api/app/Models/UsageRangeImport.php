@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Database\Factories\UsageRangeImportFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -22,6 +23,16 @@ class UsageRangeImport extends Model
         'dataset', 'source_url', 'retrieved_at', 'document_version', 'file_name', 'file_sha256', 'file_bytes', 'stored_path',
         'rows_read', 'rows_in_scope', 'rows_used', 'rows_excluded', 'filters', 'groups_new', 'groups_changed', 'groups_removed', 'groups_unchanged', 'licence_note',
     ];
+
+    /**
+     * Newest import first. `seq` is monotonic; `created_at` has second precision and ties.
+     *
+     * @param  Builder<UsageRangeImport>  $query
+     */
+    public function scopeNewestFirst(Builder $query): void
+    {
+        $query->orderByDesc('seq');
+    }
 
     /** @return array<string, string> */
     protected function casts(): array

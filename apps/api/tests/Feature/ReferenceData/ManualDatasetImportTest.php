@@ -98,7 +98,7 @@ class ManualDatasetImportTest extends TestCase
 
         $this->assertSame(0, $this->codex('codex-oils-synthetic-v2.csv'));
 
-        $import = ReferenceImport::query()->latest('created_at')->latest('id')->first();
+        $import = ReferenceImport::query()->newestFirst()->first();
         $this->assertSame([4, 1, 1, 1, 2], [$import->rows_read, $import->rows_new, $import->rows_changed, $import->rows_removed, $import->rows_unchanged]);
         $this->assertNotNull(CodexOilValue::query()->where('property', 'fa:C12:0')->sole()->removed_at, 'a vanished row is marked, never deleted');
         $this->assertSame('105', CodexOilValue::query()->where('property', 'sap')->where('oil_key', 'synthetic-oil-a')->sole()->min_value);
@@ -158,7 +158,7 @@ class ManualDatasetImportTest extends TestCase
         $this->did('did-synthetic-v1.csv');
         $this->did('did-synthetic-v2.csv');
 
-        $import = ReferenceImport::query()->latest('created_at')->latest('id')->first();
+        $import = ReferenceImport::query()->newestFirst()->first();
         $this->assertSame([1, 0, 1, 1], [$import->rows_read, $import->rows_new, $import->rows_changed, $import->rows_removed]);
         $this->assertNotNull(DidEntry::query()->where('did_number', 'SYN-2')->sole()->removed_at);
         $this->assertSame('13', DidEntry::query()->where('did_number', 'SYN-1')->sole()->parameters['param_one']['value']);

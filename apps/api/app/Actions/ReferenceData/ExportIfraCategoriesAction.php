@@ -17,7 +17,7 @@ final class ExportIfraCategoriesAction
     /** @return int The number of categories written. */
     public function __invoke(string $path): int
     {
-        $import = ReferenceImport::query()->where('dataset', ReferenceDataset::IfraCategories)->latest('created_at')->first();
+        $import = ReferenceImport::query()->where('dataset', ReferenceDataset::IfraCategories)->newestFirst()->first();
         $categories = IfraCategory::query()->whereNull('removed_at')->orderBy('position')->get();
         $types = IfraProductType::query()->whereNull('removed_at')->get()->sortBy('product_type', SORT_STRING)->groupBy('category_code');
 

@@ -48,7 +48,7 @@ class ImportQualityReportTest extends TestCase
         $this->cosing('cosing-annex-iii-synthetic-v1.csv');
         $this->cosing('cosing-annex-iii-synthetic-v2.csv');
 
-        $latest = ReferenceImport::query()->latest('created_at')->latest('id')->first();
+        $latest = ReferenceImport::query()->newestFirst()->first();
         $this->assertSame($latest->rows_read - 5, $latest->quality['previous']['delta_rows_read']);
         $this->assertSame($latest->rows_removed, $latest->quality['counts']['removed']);
         $this->assertTrue($latest->quality['needs_attention'] || $latest->rows_removed === 0);

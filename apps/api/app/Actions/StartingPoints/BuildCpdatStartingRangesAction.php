@@ -19,7 +19,7 @@ final class BuildCpdatStartingRangesAction
     public function __invoke(array $picks): array
     {
         $minRecords = (int) config('starting_points.cpdat.min_records');
-        $import = UsageRangeImport::query()->where('dataset', config('usage_ranges.dataset'))->latest('created_at')->first();
+        $import = UsageRangeImport::query()->where('dataset', config('usage_ranges.dataset'))->newestFirst()->first();
         $ranges = [];
         $skipped = [];
 

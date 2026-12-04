@@ -94,7 +94,7 @@ class ReferenceImportTest extends TestCase
         $this->cosing('cosing-annex-iii-synthetic-v1.csv');
         $this->cosing('cosing-annex-iii-synthetic-v1.csv', ['--force' => true]);
 
-        $second = ReferenceImport::query()->latest('created_at')->latest('id')->get()->firstWhere('rows_unchanged', 5);
+        $second = ReferenceImport::query()->newestFirst()->get()->firstWhere('rows_unchanged', 5);
         $this->assertNotNull($second);
         $this->assertSame([0, 0, 0], [$second->rows_new, $second->rows_changed, $second->rows_removed]);
         $this->assertSame(5, CosingEntry::query()->count());
@@ -130,9 +130,27 @@ class ReferenceImportTest extends TestCase
         $this->cosing('cosing-annex-iii-synthetic-v1.csv');
 
         $this->assertNull(CosingEntry::query()->where('ref_number', '3')->sole()->removed_at);
-        $third = ReferenceImport::query()->where('document_version', 'Last update: 02/02/2030')->latest('created_at')->latest('id')->get()->first(fn (ReferenceImport $import): bool => $import->report['returned']['count'] === 1);
+        $third = ReferenceImport::query()->where('document_version', 'Last update: 02/02/2030')->newestFirst()->get()->first(fn (ReferenceImport $import): bool => $import->report['returned']['count'] === 1);
         $this->assertNotNull($third);
         $this->assertStringContainsString('Synthetic gamma', $third->report['returned']['listed'][0]);
+    }
+
+    public function test_imports_made_in_the_same_instant_are_still_compared_with_the_newest_one(): void
+    {
+        // created_at has second precision: with the time frozen every import ties on it, and only the sequence tells which is the newest.
+        $this->travelTo('2030-04-05 10:00:00');
+
+        $this->cosing('cosing-annex-iii-synthetic-v1.csv');
+        $this->cosing('cosing-annex-iii-synthetic-v2.csv');
+        $this->cosing('cosing-annex-iii-synthetic-v1.csv');
+
+        $stamps = ReferenceImport::query()->pluck('created_at')->map->toDateTimeString()->unique();
+        $this->assertCount(1, $stamps, 'all three imports share one created_at');
+        $this->assertSame(3, ReferenceImport::query()->count(), 'v1 again is NOT "unchanged": the newest import is v2');
+        $this->assertNull(CosingEntry::query()->where('ref_number', '3')->sole()->removed_at);
+
+        $newest = ReferenceImport::query()->newestFirst()->first();
+        $this->assertSame(1, $newest->report['returned']['count']);
     }
 
     public function test_a_dry_run_reports_but_keeps_nothing(): void
@@ -224,7 +242,7 @@ class ReferenceImportTest extends TestCase
         $this->artisan('etl:ifra', ['--only' => 'standards', '--overview' => $this->buildIfraOverview(1)])->assertExitCode(0);
         $this->artisan('etl:ifra', ['--only' => 'standards', '--overview' => $this->buildIfraOverview(2)])->assertExitCode(0);
 
-        $second = ReferenceImport::query()->latest('created_at')->latest('id')->get()->firstWhere('rows_new', 1);
+        $second = ReferenceImport::query()->newestFirst()->get()->firstWhere('rows_new', 1);
         $this->assertSame([3, 1, 1, 1, 1], [$second->rows_read, $second->rows_new, $second->rows_changed, $second->rows_removed, $second->rows_unchanged]);
         $this->assertSame('2.5', IfraStandardLimit::query()->whereHas('standard', fn ($query) => $query->where('standard_key', 'IFRA_STD_901'))->where('category_code', '4')->sole()->limit_percent);
         $this->assertEquals(['old' => 'limit|2.2|', 'new' => 'limit|2.5|'], $second->report['changed']['listed'][0]['limits']['4']);

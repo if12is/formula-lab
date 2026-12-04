@@ -49,7 +49,7 @@ final class ReferenceImportRunner
 
         try {
             $file = $this->store->__invoke($dataset->value, $path, $name, ! $dryRun);
-            $last = ReferenceImport::query()->where('dataset', $dataset)->latest('created_at')->first();
+            $last = ReferenceImport::query()->where('dataset', $dataset)->newestFirst()->first();
 
             if (! $force && $last !== null && $last->file_sha256 === $file->sha256) {
                 return new ReferenceImportResult($dataset, $last, true, $dryRun, null, $file->sha256);

@@ -57,7 +57,7 @@ final class CpdatImportService
                 throw UsageRangeImportException::notAnArchive($name);
             }
 
-            $last = UsageRangeImport::query()->where('dataset', config('usage_ranges.dataset'))->latest('created_at')->first();
+            $last = UsageRangeImport::query()->where('dataset', config('usage_ranges.dataset'))->newestFirst()->first();
 
             if (! $force && $last !== null && $last->file_sha256 === $file->sha256) {
                 return ['import' => $last, 'unchanged' => true, 'dryRun' => $dryRun, 'groups' => 0];

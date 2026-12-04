@@ -13,7 +13,7 @@ final class UsageRangePageService
     /** @return array<string, mixed> */
     public function page(Request $request): array
     {
-        $import = UsageRangeImport::query()->where('dataset', config('usage_ranges.dataset'))->latest('created_at')->first();
+        $import = UsageRangeImport::query()->where('dataset', config('usage_ranges.dataset'))->newestFirst()->first();
 
         return [
             'list' => $this->list->list($request),

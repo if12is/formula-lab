@@ -21,7 +21,7 @@ final class LicenceRegisterService
     public function entries(): array
     {
         $entries = [];
-        $latest = ReferenceImport::query()->latest('created_at')->get()->unique(fn (ReferenceImport $import): string => $import->dataset->value)->keyBy(fn (ReferenceImport $import): string => $import->dataset->value);
+        $latest = ReferenceImport::query()->newestFirst()->get()->unique(fn (ReferenceImport $import): string => $import->dataset->value)->keyBy(fn (ReferenceImport $import): string => $import->dataset->value);
 
         foreach (ReferenceDataset::cases() as $dataset) {
             $licence = (array) config('reference_data.licences.'.$dataset->licenceKey());
