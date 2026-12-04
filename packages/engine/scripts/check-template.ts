@@ -3,7 +3,7 @@
  * App\Support\Engine\EngineRunner before a formula is created from a template, so PHP never balances a q.s. line, sums a formula or
  * judges a limit itself.
  *
- * stdin : JSON `{ "template", "fill", "materials", "ruleSets", "context" }` (the shape of the engine's TemplateUseInput)
+ * stdin : JSON `{ "template", "fill", "materials", "ruleSets", "context", "reference"? }` (the shape of the engine's TemplateUseInput; `reference` = the imported CosIng / IFRA rows for the CAS numbers used, K-09 on N-03/N-10)
  * stdout: JSON `{ "ok": true, "report": TemplateUseReport }` or `{ "ok": false, "missing": [{ materialId?, property, reason }] }`
  * Run   : node --experimental-transform-types --import ./scripts/node-ts/register.mjs scripts/check-template.ts
  * Exit 0 for any answer; non-zero only when the input is not JSON or lacks a template.
@@ -37,5 +37,6 @@ const result = checkTemplateUse({
   materials: given.materials ?? [],
   ruleSets: given.ruleSets ?? [],
   context: given.context as TemplateUseInput['context'],
+  ...(given.reference !== undefined && { reference: given.reference }),
 });
 process.stdout.write(JSON.stringify(result.ok ? { ok: true, report: result.value } : { ok: false, missing: result.missing }));

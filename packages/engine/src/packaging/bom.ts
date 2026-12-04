@@ -10,7 +10,7 @@
  * (H-04) and there is no default: an explicit 0 is a value, an absent one is a gap. Every gap of every
  * item is listed at once.
  */
-import type { SourcedValue } from '../contract';
+import type { MissingData, SourcedValue } from '../contract';
 import { cartonsToPieces, palletsToPieces, type PackingConfig } from '../core/count-units';
 import { dec } from '../core/decimal';
 import type { SourcedScalar } from '../core/parse';
@@ -49,6 +49,14 @@ export interface PackagingBomInput extends MoneyContext {
   compatibility?: { pairs: readonly CompatPair[]; policy?: CompatPolicy };
 }
 
+/**
+ * A stored BOM (one SKU's packaging list) is costed through `packagingBomCost`, whose input must carry the compatibility pairs:
+ * the type says so, and the function refuses at run time too, for a caller that is not type checked.
+ */
+export interface CheckedPackagingBomInput extends PackagingBomInput {
+  compatibility: { pairs: readonly CompatPair[]; policy?: CompatPolicy };
+}
+
 export interface PackagingCost {
   lines: CostLine[];
   /** EGP per selling unit. */
@@ -59,6 +67,10 @@ export const PACKAGING_REASONS = {
   DUPLICATE_ITEM: 'packaging.duplicate_item',
   REJECT_OUT_OF_RANGE: 'packaging.reject_out_of_range',
   INVALID_PACKING: 'packaging.invalid_packing_config',
+  /** A stored BOM was sent without the declared pairs: its closures cannot be checked, so it is not costed. */
+  COMPATIBILITY_NOT_SUPPLIED: 'packaging_compat.not_supplied',
+  /** An item without its kind could be a closure the check would skip, so a stored BOM is refused. */
+  ITEM_KIND_MISSING: 'packaging_compat.item_kind_missing',
 } as const;
 
 /** Pieces per level as a trace leaf; `unit` needs nothing. */
@@ -131,4 +143,28 @@ export function packagingCostPerUnit(input: PackagingBomInput): Result<Packaging
   const okLines = lines.map((l) => (l as { ok: true; value: CostLine }).value);
   const total = sumTraced('Packaging cost per unit = Σ items', okLines.map((l) => l.perUnit));
   return ok({ lines: okLines, total }, warnings);
+}
+
+/**
+ * Packaging cost per selling unit of a STORED BOM (H-02 acceptance: no BOM with a closure that does not fit is costed).
+ * Same arithmetic as `packagingCostPerUnit`, but the compatibility check cannot be skipped: the declared pairs are required
+ * (an empty list is a declaration that none exist, so every closure fails) and every item must say what kind it is, because an
+ * item of unknown kind could be a closure the check would pass over. Ad-hoc calculators that hold no neck finishes keep using
+ * `packagingCostPerUnit`.
+ */
+export function packagingBomCost(input: CheckedPackagingBomInput): Result<PackagingCost> {
+  const gaps: MissingData[] = [];
+  if ((input as PackagingBomInput).compatibility === undefined) {
+    gaps.push({ property: 'compatibility', reason: PACKAGING_REASONS.COMPATIBILITY_NOT_SUPPLIED });
+  }
+  for (const item of input.items) {
+    if (item.kind === undefined || item.kind === '') {
+      gaps.push({ materialId: item.itemId, property: 'kind', reason: PACKAGING_REASONS.ITEM_KIND_MISSING });
+    }
+  }
+  const core = gaps.length > 0 && (input as PackagingBomInput).compatibility === undefined ? undefined : packagingCostPerUnit(input);
+  if (gaps.length === 0 && core !== undefined) {
+    return core;
+  }
+  return missing([...gaps, ...(core === undefined || core.ok ? [] : core.missing)], core?.warnings ?? []);
 }

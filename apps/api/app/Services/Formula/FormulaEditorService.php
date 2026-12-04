@@ -31,6 +31,7 @@ final class FormulaEditorService
         private TaxRegimeService $taxRegimeService,
         private FormulaWorkflowService $formulaWorkflowService,
         private StartingRangeService $startingRangeService,
+        private IfraCategoryHintService $ifraCategoryHints,
     ) {}
 
     /**
@@ -64,6 +65,8 @@ final class FormulaEditorService
                 'claims' => $formula->claims ?? [],
                 // The registry group of the product's family: the disinfectant notice (N-12) reads it, the engine decides.
                 'family_group' => $formula->productFamily?->group,
+                // The IFRA categories of the imported guidance and the one it gives this family (L-09): a hint, never set by itself.
+                'ifra_hints' => $this->ifraCategoryHints->forFormula($formula),
             ],
             'version' => [
                 'id' => $version->getKey(),

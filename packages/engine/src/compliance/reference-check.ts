@@ -24,6 +24,7 @@ import {
   type SourcedComposition,
 } from './composition';
 import { evaluateCompliance, overallStatus, type ComplianceReport, type RuleResult } from './evaluate';
+import { normalizeIfraCategory } from './ifra-category';
 import {
   buildReferenceRules,
   referenceRuleSet,
@@ -85,12 +86,6 @@ export interface ReferenceReport {
   screened: { cas: string[]; rules: number; cannotEvaluate: number };
   ifraCategory: string | null;
   ruleSetHash: string | null;
-}
-
-/** "Cat 4", "category 4", " 5a " -> "4", "5A": only spelling is normalised; the code must still be one the imported table lists. */
-export function normalizeIfraCategory(text: string | undefined): string | null {
-  const trimmed = (text ?? '').trim().toUpperCase().replace(/^(CATEGORY|CAT)\b\.?\s*/, '').trim();
-  return trimmed === '' ? null : trimmed;
 }
 
 interface ScreenedMaterial {

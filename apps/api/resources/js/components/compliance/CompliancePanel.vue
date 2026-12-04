@@ -136,6 +136,7 @@ const compositionGaps = computed(() => gapsByMaterial([...evaluations.value.flat
                 v-model:category="ifraCategory"
                 :formula-id="formula.id"
                 :saved-category="formula.ifra_category"
+                :hints="formula.ifra_hints ?? null"
                 :ifra="ifra"
                 :label-of="labelOf"
                 :entities="entities"

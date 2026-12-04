@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { money, scalar } from '../costing/test-fixtures';
-import { packagingCostPerUnit, type PackagingBomItem } from '../packaging/bom';
+import { packagingBomCost, packagingCostPerUnit, type CheckedPackagingBomInput, type PackagingBomItem } from '../packaging/bom';
 import { checkPackagingCompatibility, neckKey, type CompatItem, type CompatPair } from './compat';
 
 /*
@@ -113,5 +113,45 @@ describe('packagingCostPerUnit with the compatibility constraint (H-02): no BOM 
   it('without the compatibility input the BOM is costed as it always was (older callers)', () => {
     const r = packagingCostPerUnit({ policy: {}, items: bom('28/410') });
     expect(r.ok && r.value.total.value).toBe('5');
+  });
+});
+
+/*
+ * H-02 acceptance, closed: a STORED BOM goes through packagingBomCost, where the pairs can not be left out.
+ * Prices are TEST INPUTS: bottle 4 + cap 1 = 5 (reject 0, qty 1).
+ */
+describe('packagingBomCost (H-02): the compatibility check of a stored BOM can not be skipped', () => {
+  const part = (over: Partial<PackagingBomItem> & { itemId: string }): PackagingBomItem => ({ level: 'unit', price: money('1'), qtyPerUnit: scalar('1'), rejectPct: scalar('0'), ...over });
+  const items = (capNeck: string): PackagingBomItem[] => [
+    part({ itemId: 'bottle', kind: 'container', price: money('4'), neckFinish: '24/410' }),
+    part({ itemId: 'cap', kind: 'closure', neckFinish: capNeck }),
+  ];
+
+  it('a declared pair costs the BOM exactly like the plain function: 4 + 1 = 5', () => {
+    const r = packagingBomCost({ policy: {}, items: items('24/410'), compatibility: { pairs: [pair('24/410', '24/410')] } });
+    expect(r.ok && r.value.total.value).toBe('5');
+  });
+
+  it('an empty list of pairs is a declaration that none exist: the closure has no pair and the BOM is refused', () => {
+    const r = packagingBomCost({ policy: {}, items: items('24/410'), compatibility: { pairs: [] } });
+    expect(!r.ok && r.missing).toEqual([{ materialId: 'cap', property: 'compatibility', reason: 'packaging_compat.no_declared_pair' }]);
+  });
+
+  it('a caller that leaves the compatibility input out (not type checked) gets a refusal, not a cost of 5', () => {
+    const r = packagingBomCost({ policy: {}, items: items('24/410') } as unknown as CheckedPackagingBomInput);
+    expect(!r.ok && r.missing).toEqual([{ property: 'compatibility', reason: 'packaging_compat.not_supplied' }]);
+    expect(packagingCostPerUnit({ policy: {}, items: items('24/410') }).ok).toBe(true); // the ad-hoc function is unchanged
+  });
+
+  it('an item that does not say its kind could be a closure the check passes over, so it is named and nothing is costed', () => {
+    const noKind = [...items('24/410'), part({ itemId: 'mystery' })];
+    const r = packagingBomCost({ policy: {}, items: noKind, compatibility: { pairs: [pair('24/410', '24/410')] } });
+    expect(!r.ok && r.missing).toEqual([{ materialId: 'mystery', property: 'kind', reason: 'packaging_compat.item_kind_missing' }]);
+  });
+
+  it('the kind gap comes together with the pricing gaps of the other items', () => {
+    const list = [...items('24/410'), part({ itemId: 'mystery', price: undefined })];
+    const r = packagingBomCost({ policy: {}, items: list, compatibility: { pairs: [pair('24/410', '24/410')] } });
+    expect(!r.ok && r.missing.map((m) => `${m.materialId}:${m.property}`)).toEqual(['mystery:kind', 'mystery:price']);
   });
 });

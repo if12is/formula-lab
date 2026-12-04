@@ -220,6 +220,66 @@ describe('checkTemplateUse: engine validation, then compliance', () => {
   });
 });
 
+describe('checkTemplateUse with the regulatory screening (K-09 on N-03 and N-10)', () => {
+  // Same fictional fixtures: TEST-0001 in the formula = 5 x 10/100 + 10 x 2/100 = 0.5 + 0.2 = 0.7 % w/w.
+  const t: FormulaTemplate = {
+    ...TEMPLATE,
+    lines: [
+      { key: 'water', role: 'water', percentWW: null, qs: true, optional: false },
+      { key: 'anionic_surfactant', role: 'anionic_surfactant', percentWW: null, qs: false, optional: false },
+      { key: 'preservative', role: 'preservative', percentWW: null, qs: false, optional: false },
+    ],
+  };
+  const fill = { water: { materialId: 'M-C' }, anionic_surfactant: { materialId: 'M-A', percentWW: '5' }, preservative: { materialId: 'M-B', percentWW: '10' } };
+  const context = { ...ctx, productType: 'test_product' };
+  const FROM = { documentVersion: 'TEST v1', sourceUrl: 'https://example.test/ref', retrievedAt: '2026-12-04', confidence: 'L4_regulatory_db' } as const;
+  const annexII = { annex: 'II', refNumber: '12', entryKey: '12:key', chemicalName: 'Fictional banned', inciName: null, casNumbers: ['TEST-0001'], productType: null, maxConcentrationRaw: null, maxPercent: null, other: null, conditions: null, ...FROM };
+  const ifraRow = (limitPercent: string) => ({
+    standardKey: 'TEST-STD', name: 'Fictional restricted', casNumbers: ['TEST-0001'], types: ['restriction'], amendment: 51, prohibitionNotes: null, restrictionNotes: null,
+    limits: [{ category: '5A', kind: 'limit', limitPercent, rawText: null }], ...FROM,
+  });
+  const reference = (rows: { cosing?: unknown[]; ifra?: unknown[] }, ifraCategory?: string) => ({
+    rows: { cosing: rows.cosing ?? [], ifra: rows.ifra ?? [] } as never,
+    ifraCategories: ['4', '5A', '10A'],
+    options: { cosingApplies: true, cosingPercentBasis: { basis: 'w/w' as const, reference: 'TEST decision' }, ifraPercentBasis: { basis: 'w/w' as const, reference: 'TEST guidance' } },
+    ...(ifraCategory === undefined ? {} : { ifraCategory }),
+  });
+  const use = (ref: ReturnType<typeof reference> | undefined) => checkTemplateUse({ template: t, fill, materials: materials(), ruleSets: [], context, ...(ref === undefined ? {} : { reference: ref }) });
+
+  it('a substance of CosIng Annex II in a chosen material blocks the use (0.7 > 0), even with no rule set', () => {
+    const r = use(reference({ cosing: [annexII] }));
+    expect(r.ok).toBe(false);
+    expect(!r.ok && r.missing).toEqual([{ property: 'reference:cosing-II-12-TEST-0001', reason: TEMPLATE_REASONS.COMPLIANCE_FAILED }]);
+  });
+
+  it('an IFRA category limit applies only with the category the guidance names: 0.7 > 0.5 fails in 5A, 0.7 <= 1 passes', () => {
+    const fails = use(reference({ ifra: [ifraRow('0.5')] }, '5A'));
+    expect(!fails.ok && fails.missing).toEqual([{ property: 'reference:ifra-TEST-STD-5A-TEST-0001', reason: TEMPLATE_REASONS.COMPLIANCE_FAILED }]);
+    const passes = use(reference({ ifra: [ifraRow('1')] }, '5A'));
+    expect(passes.ok && [passes.value.overall, passes.value.reference?.overall, passes.value.reference?.ifraCategory]).toEqual(['PASS', 'PASS', '5A']);
+  });
+
+  it('without a category the IFRA limit can not be compared: UNKNOWN, never PASS, and nothing blocks', () => {
+    const r = use(reference({ ifra: [ifraRow('0.5')] }));
+    expect(r.ok && [r.value.overall, r.value.reference?.overall, r.value.reference?.ifraCategory]).toEqual(['UNKNOWN', 'UNKNOWN', null]);
+  });
+
+  it('a category that is not in the imported table is UNKNOWN too', () => {
+    const r = use(reference({ ifra: [ifraRow('0.5')] }, 'Z9'));
+    expect(r.ok && r.value.reference?.overall).toBe('UNKNOWN');
+  });
+
+  it('screening not asked for: reference is null and the old answer is unchanged (no rule set => NOT_APPLICABLE)', () => {
+    const r = use(undefined);
+    expect(r.ok && [r.value.reference, r.value.overall]).toEqual([null, 'NOT_APPLICABLE']);
+  });
+
+  it('a clean formula with nothing matching in the tables is PASS from the screening alone', () => {
+    const r = use(reference({ cosing: [{ ...annexII, casNumbers: ['TEST-0099'] }] }));
+    expect(r.ok && [r.value.overall, r.value.reference?.failing]).toEqual(['PASS', []]);
+  });
+});
+
 describe('K-04 / K-05 presets (what plan/00-research/05 states, nothing more)', () => {
   it('fabric softener: EOS, IFRA 10A, cationic active matter, viscosity and 4-week stability', () => {
     const f = familyByCode(registry, 'fabric_softener');

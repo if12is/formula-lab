@@ -16,18 +16,24 @@ import { inputLeaf, traced } from '../trace/trace';
 import type { CheckStatus } from '../core/check-status';
 import { validFormulaLines, type ComplianceLine } from './composition';
 import { overallStatus, type RuleStatus } from './evaluate';
+import { normalizeIfraCategory } from './ifra-category';
 
 export const IFRA_REASONS = {
   CATEGORY_MISSING: 'ifra.category_missing',
   CERTIFICATE_MISSING: 'ifra.certificate_missing',
   LIMIT_MISSING_FOR_CATEGORY: 'ifra.limit_missing_for_category',
+  /** Two entries of one certificate name the same category (e.g. "5a" and "5A") and nobody said which one counts. */
+  LIMIT_AMBIGUOUS_FOR_CATEGORY: 'ifra.limit_ambiguous_for_category',
   FORMULA_LINE_INVALID: 'ifra.formula_line_invalid',
 } as const;
 
 export const IFRA_MESSAGE_KEY = 'compliance.ifra.fragrance_limit';
 
 export interface IfraCertificate {
-  /** Category (e.g. "4", "5A") -> max % w/w of the finished product, each a sourced value. */
+  /**
+   * Category (e.g. "4", "5A") -> max % w/w of the finished product, each a sourced value. The spelling of the key does not matter
+   * ("Cat 5a" is "5A"); two keys that spell the same category are ambiguous and the check says UNKNOWN.
+   */
   limitsByCategory: Record<string, SourcedScalar>;
 }
 
@@ -73,7 +79,7 @@ export function checkIfraCompliance(input: IfraInput): IfraReport {
   const bad = validFormulaLines(input.lines);
   for (const fragrance of input.fragrances) {
     const id = fragrance.materialId;
-    const category = input.ifraCategory ?? null;
+    const category = normalizeIfraCategory(input.ifraCategory);
     const unknown = (reason: string, property: string): IfraResult => ({
       materialId: id,
       category,
@@ -99,7 +105,12 @@ export function checkIfraCompliance(input: IfraInput): IfraReport {
       results.push(unknown(IFRA_REASONS.CERTIFICATE_MISSING, 'ifraCertificate'));
       continue;
     }
-    const limit = Object.hasOwn(fragrance.certificate.limitsByCategory, category) ? fragrance.certificate.limitsByCategory[category] : undefined;
+    const sameCategory = Object.entries(fragrance.certificate.limitsByCategory).filter(([key]) => normalizeIfraCategory(key) === category);
+    if (sameCategory.length > 1) {
+      results.push(unknown(IFRA_REASONS.LIMIT_AMBIGUOUS_FOR_CATEGORY, 'ifraLimitPct'));
+      continue;
+    }
+    const limit = sameCategory[0]?.[1];
     if (limit === undefined) {
       results.push(unknown(IFRA_REASONS.LIMIT_MISSING_FOR_CATEGORY, 'ifraLimitPct'));
       continue;
@@ -149,9 +160,11 @@ export interface IfraLimitRow {
 export function ifraLimitsByCategory(rows: readonly IfraLimitRow[]): Record<string, SourcedScalar> {
   const withValue = rows.filter((row) => row.value !== null && row.value !== undefined);
   const limits: Record<string, SourcedScalar> = {};
-  for (const category of [...new Set(withValue.map((row) => row.category))]) {
+  // Rows are grouped by the category they mean, not the way it was typed: "5a" and "5A" are one category and `resolveValue` picks among them.
+  const keyOf = (row: IfraLimitRow): string => normalizeIfraCategory(row.category) ?? row.category;
+  for (const category of [...new Set(withValue.map(keyOf))]) {
     const candidates = withValue
-      .filter((row) => row.category === category)
+      .filter((row) => keyOf(row) === category)
       .map((row) => ({ _id: row.id, value: row.value as string, unit: row.unit, sourceId: row.sourceId, confidence: row.confidence, validFrom: row.validFrom }));
     const resolved = resolveValue('ifra_limit', candidates);
     if (resolved.ok && resolved.value.chosenBy === 'rule') {

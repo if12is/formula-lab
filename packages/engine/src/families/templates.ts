@@ -9,6 +9,8 @@
 import type { MissingData } from '../contract';
 import { evaluateCompliance, overallStatus, type ComplianceReport } from '../compliance/evaluate';
 import type { FormulaComposition, MaterialComposition } from '../compliance/composition';
+import { evaluateReferenceCompliance, type ReferenceCheckInput } from '../compliance/reference-check';
+import type { CheckStatus } from '../core/check-status';
 import type { RuleSet } from '../compliance/dsl';
 import type { ProductContext } from '../compliance/evaluate';
 import { dec, isDecimalString } from '../core/decimal';
@@ -206,6 +208,19 @@ export function instantiateTemplate(template: FormulaTemplate, fill: Record<stri
   });
 }
 
+/**
+ * The imported CosIng and IFRA rows the regulatory screening (N-03, N-10) needs for the CAS numbers of the materials used, with the
+ * decisions that make them comparable. Absent = the screening was not asked for, and the report says `reference: null`.
+ */
+export interface TemplateUseReference {
+  rows: ReferenceCheckInput['rows'];
+  /** The category codes of the imported IFRA categories table. */
+  ifraCategories: string[];
+  options: ReferenceCheckInput['options'];
+  /** Only a category the IFRA guidance names for the family outright (E-13 basis `named`); an inferred one is not given, so the rule says UNKNOWN. */
+  ifraCategory?: string;
+}
+
 export interface TemplateUseInput {
   template: FormulaTemplate;
   fill: Record<string, TemplateFill>;
@@ -214,12 +229,15 @@ export interface TemplateUseInput {
   /** The rule sets that apply to the family (already assembled). Empty = nothing to check against, reported as NOT_APPLICABLE. */
   ruleSets: RuleSet[];
   context: ProductContext;
+  reference?: TemplateUseReference;
 }
 
 export interface TemplateUseReport {
   instance: TemplateInstance;
   compliance: Array<{ ruleSetId: string; overall: ComplianceReport['overall'] | 'INVALID'; missing: MissingData[] }>;
-  /** FAIL / UNKNOWN / PASS over the rule sets, or NOT_APPLICABLE when no rule set was given. */
+  /** The regulatory screening of the formula (CosIng and IFRA rows), or null when it was not asked for. */
+  reference: { overall: CheckStatus; failing: string[]; cannotEvaluate: number; ifraCategory: string | null; missing: MissingData[] } | null;
+  /** FAIL / UNKNOWN / PASS over the rule sets and the regulatory screening, or NOT_APPLICABLE when neither was given. */
   overall: 'PASS' | 'FAIL' | 'UNKNOWN' | 'NOT_APPLICABLE';
 }
 
@@ -255,9 +273,32 @@ export function checkTemplateUse(input: TemplateUseInput): Result<TemplateUseRep
       failing.push({ property: `rule:${r.ruleId}`, reason: TEMPLATE_REASONS.COMPLIANCE_FAILED });
     }
   }
+  let reference: TemplateUseReport['reference'] = null;
+  if (input.reference !== undefined) {
+    const screened = evaluateReferenceCompliance({
+      formula: composition,
+      rows: input.reference.rows,
+      productType: input.context.productType,
+      ...(input.reference.ifraCategory !== undefined && { ifraCategory: input.reference.ifraCategory }),
+      ifraCategories: input.reference.ifraCategories,
+      options: input.reference.options,
+      ...(input.context.policy !== undefined && { policy: input.context.policy }),
+    });
+    if (screened.ok) {
+      const failed = screened.value.verdicts.filter((v) => v.status === 'FAIL').map((v) => v.id);
+      reference = { overall: screened.value.overall, failing: failed, cannotEvaluate: screened.value.screened.cannotEvaluate, ifraCategory: screened.value.ifraCategory, missing: screened.value.missing };
+      failing.push(...failed.map((id) => ({ property: `reference:${id}`, reason: TEMPLATE_REASONS.COMPLIANCE_FAILED })));
+    } else {
+      // The screening could not run: that is not a pass, it is reported as UNKNOWN with what stopped it.
+      reference = { overall: 'UNKNOWN', failing: [], cannotEvaluate: 0, ifraCategory: null, missing: screened.missing };
+    }
+  }
   if (failing.length > 0) {
     return missing(failing);
   }
-  const statuses = compliance.map((c) => (c.overall === 'INVALID' ? 'UNKNOWN' : c.overall));
-  return ok({ instance: instance.value, compliance, overall: statuses.length === 0 ? 'NOT_APPLICABLE' : overallStatus(statuses) });
+  const statuses: CheckStatus[] = compliance.map((c) => (c.overall === 'INVALID' ? 'UNKNOWN' : c.overall));
+  if (reference !== null) {
+    statuses.push(reference.overall);
+  }
+  return ok({ instance: instance.value, compliance, reference, overall: statuses.length === 0 ? 'NOT_APPLICABLE' : overallStatus(statuses) });
 }

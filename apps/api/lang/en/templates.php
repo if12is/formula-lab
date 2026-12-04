@@ -7,6 +7,7 @@ return [
     'empty_title' => 'No templates loaded',
     'empty_description' => 'The library is loaded from the engine\'s data files.',
     'used' => 'The formula was started from the template. Review its lines and run the checks.',
+    'reference_failed' => 'The regulatory screening (CosIng and IFRA) fails this formula. Row: {row}. Change the material or the share.',
     'back' => 'All templates',
     'columns' => [
         'name' => 'Template',

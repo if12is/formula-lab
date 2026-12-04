@@ -15,6 +15,9 @@ final class FamilyData
     /** @var array<string, mixed>|null */
     private ?array $registry = null;
 
+    /** @var array<string, mixed>|null */
+    private ?array $ifraMap = null;
+
     /** @return array<string, mixed> */
     public function registry(): array
     {
@@ -47,6 +50,32 @@ final class FamilyData
     public function claimCodes(): array
     {
         return array_column($this->disinfectantFlag()['claims'], 'code');
+    }
+
+    /**
+     * The E-13 entry of a product family: its IFRA category as the IFRA guidance settles it (or null), how sure that is, and what else it could be.
+     *
+     * @return array{familyCode: string, ifraCategory: string|null, basis: string, otherCandidates: list<string>, familyFileCategory: string|null, agreesWithFamilyFile: bool}|null
+     */
+    public function ifraMappingFor(string $familyCode): ?array
+    {
+        $this->ifraMap ??= $this->readJson((string) config('families.ifra_map_path'));
+
+        foreach ($this->ifraMap['mappings'] as $mapping) {
+            if ($mapping['familyCode'] === $familyCode) {
+                return $mapping;
+            }
+        }
+
+        return null;
+    }
+
+    /** @return array{document: string, confidence: string}|null The source of the E-13 map. */
+    public function ifraMapSource(): ?array
+    {
+        $this->ifraMap ??= $this->readJson((string) config('families.ifra_map_path'));
+
+        return $this->ifraMap['source'] ?? null;
     }
 
     /** @return list<array{id: string, status: string, calculatorKey: string|null}> */

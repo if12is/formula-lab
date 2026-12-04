@@ -185,6 +185,8 @@ return [
         'pair_confidence_L7_rejected_by_policy' => 'The declared pair rests only on an estimate (L7) and the check does not use it. Declare it again with a better source.',
         'pair_invalid' => 'A declared pair has no finish or no source.',
         'container_without_closure' => 'This container has no closure or pump in the BOM.',
+        'not_supplied' => 'Send the declared pairs: a stored BOM is not costed without the compatibility check.',
+        'item_kind_missing' => 'Say what kind this component is (container, closure ...): a component without a kind could be a closure the check would skip.',
         'pair_is_estimate' => 'The pair that allows this closure rests on an estimate (L7).',
     ],
     'hlb' => [
@@ -252,6 +254,7 @@ return [
         'category_missing' => 'The product IFRA category is not set.',
         'certificate_missing' => 'There is no IFRA certificate for this fragrance oil.',
         'limit_missing_for_category' => 'The certificate has no limit for this category, the values conflict, or the source is untrusted.',
+        'limit_ambiguous_for_category' => 'The certificate has more than one limit for the same category written in different ways (such as 5a and 5A). Keep one.',
         'formula_line_invalid' => 'A formula line has an invalid share.',
     ],
     'dsl' => [

@@ -78,7 +78,9 @@ class TemplateUseTest extends TestCase
         $this->assertSame(['85.8', '12', '1.5', '0.2', '0.5'], array_column($report['instance']['lines'], 'percentWW'));
         $this->assertSame('100', $report['instance']['sum']);
         $this->assertSame('0', $report['instance']['deviation']);
-        $this->assertSame('NOT_APPLICABLE', $report['overall']);
+        // No rule set applies, but the regulatory screening (K-09 on N-03/N-10) ran and could not decide: these materials have no composition. Not a pass.
+        $this->assertSame('UNKNOWN', $report['overall']);
+        $this->assertSame('UNKNOWN', $report['reference']['overall']);
     }
 
     public function test_an_optional_line_with_a_material_is_kept_and_balances_the_water(): void

@@ -57,7 +57,9 @@ class TemplateController extends Controller
         $errors = [];
 
         foreach ($exception->gaps as $gap) {
-            $text = EngineReasonText::of($gap['reason']);
+            $text = str_starts_with($gap['property'], 'reference:')
+                ? __('templates.reference_failed', ['row' => substr($gap['property'], strlen('reference:'))])
+                : EngineReasonText::of($gap['reason']);
 
             if (preg_match('/^line:(\w+)$/', $gap['property'], $match) === 1) {
                 $field = str_ends_with($gap['reason'], 'percent_missing') ? 'percent_ww' : 'material_id';

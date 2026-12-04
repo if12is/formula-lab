@@ -51,6 +51,14 @@ describe('S-12 packaging-bom-cost script', () => {
     );
   });
 
+  it('refuses a stored BOM whose item does not say its kind: it could be a closure the pair check would pass over (H-02)', () => {
+    const noKind = item('cap', 'closure', '1', { neckFinish: '24/410 PP' });
+    delete (noKind as { kind?: unknown }).kind;
+    const answer = JSON.parse(run({ items: [item('bottle', 'container', '3', { neckFinish: '24/410' }), noKind], pairs: [pair] }).stdout);
+    expect(answer.ok).toBe(false);
+    expect(answer.missing).toEqual([{ materialId: 'cap', property: 'kind', reason: 'packaging_compat.item_kind_missing' }]);
+  });
+
   it('exits non-zero, with a message, when stdin is not JSON or lacks items and pairs', () => {
     expect(run('not json').status).toBe(2);
     expect(run({ items: [] }).status).toBe(2);

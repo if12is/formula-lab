@@ -1,5 +1,5 @@
 /**
- * The packaging cost per selling unit of one SKU's BOM (S-12), by the engine's own packagingCostPerUnit (H-03) with the declared closure
+ * The packaging cost per selling unit of one SKU's BOM (S-12), by the engine's own packagingBomCost (packagingCostPerUnit, H-03, with the compatibility check that cannot be skipped) with the declared closure
  * pairs of H-02. The Laravel app calls this from App\Support\Engine\EngineRunner for the BOM editor's cost preview; PHP and the browser
  * never add, divide or round a cost.
  *
@@ -8,7 +8,7 @@
  * Run   : node --experimental-transform-types --import ./scripts/node-ts/register.mjs scripts/packaging-bom-cost.ts
  * Exit 0 for any answer; non-zero only when the input is not JSON or lacks `items` and `pairs`.
  */
-import { packagingCostPerUnit, type PackagingBomInput } from '../src/packaging/bom';
+import { packagingBomCost, type CheckedPackagingBomInput } from '../src/packaging/bom';
 
 async function readStdin(): Promise<string> {
   const chunks: Buffer[] = [];
@@ -32,11 +32,11 @@ if (typeof input !== 'object' || input === null || !Array.isArray(given.items) |
   process.exit(2);
 }
 
-const bom: PackagingBomInput = {
-  items: given.items as PackagingBomInput['items'],
-  packing: given.packing as PackagingBomInput['packing'],
-  fxRates: given.fxRates as PackagingBomInput['fxRates'],
-  policy: (given.policy ?? {}) as PackagingBomInput['policy'],
-  compatibility: { pairs: given.pairs as NonNullable<PackagingBomInput['compatibility']>['pairs'] },
+const bom: CheckedPackagingBomInput = {
+  items: given.items as CheckedPackagingBomInput['items'],
+  packing: given.packing as CheckedPackagingBomInput['packing'],
+  fxRates: given.fxRates as CheckedPackagingBomInput['fxRates'],
+  policy: (given.policy ?? {}) as CheckedPackagingBomInput['policy'],
+  compatibility: { pairs: given.pairs as CheckedPackagingBomInput['compatibility']['pairs'] },
 };
-process.stdout.write(JSON.stringify(packagingCostPerUnit(bom)));
+process.stdout.write(JSON.stringify(packagingBomCost(bom)));

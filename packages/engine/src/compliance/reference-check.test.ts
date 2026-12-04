@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { evaluateReferenceCompliance, normalizeIfraCategory, referenceCandidateCas, type ReferenceCheckInput, type ReferenceReport } from './reference-check';
+import { normalizeIfraCategory } from './ifra-category';
+import { evaluateReferenceCompliance, referenceCandidateCas, type ReferenceCheckInput, type ReferenceReport } from './reference-check';
 import {
   buildReferenceRules,
   REFERENCE_REASONS,

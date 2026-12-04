@@ -5,15 +5,19 @@ namespace App\Actions\Template;
 use App\Exceptions\Domain\EngineException;
 use App\Exceptions\Domain\TemplateUseRejectedException;
 use App\Models\FormulaTemplate;
+use App\Models\ProductFamily;
 use App\Models\TradeMaterial;
+use App\Services\Compliance\ReferenceRowsService;
 use App\Services\Material\MaterialCompositionService;
 use App\Support\Compliance\RuleSetAssembler;
 use App\Support\Engine\EngineRunner;
+use App\Support\Families\FamilyData;
 use Illuminate\Database\Eloquent\Collection;
 
 /**
- * Asks the engine to validate a filled template and run the compliance engine over it (engine checkTemplateUse). PHP only
- * gathers what the engine reads (the materials' compositions and the rule sets scoped to the family) and never decides a sum or a limit.
+ * Asks the engine to validate a filled template and run the compliance engine over it (engine checkTemplateUse), with the regulatory
+ * screening of the imported CosIng and IFRA rows (N-03, N-10). PHP only gathers what the engine reads (the materials' compositions,
+ * the rule sets scoped to the family, the reference rows of the CAS numbers used) and never decides a sum or a limit.
  */
 final class CheckTemplateUseAction
 {
@@ -21,6 +25,8 @@ final class CheckTemplateUseAction
         private EngineRunner $engine,
         private MaterialCompositionService $compositionService,
         private RuleSetAssembler $assembler,
+        private ReferenceRowsService $referenceRows,
+        private FamilyData $familyData,
     ) {}
 
     /**
@@ -55,9 +61,10 @@ final class CheckTemplateUseAction
                 $compositions,
             )),
             'ruleSets' => $this->assembler->forProductType($family->code),
-            // The family's IFRA category and rinse-off nature are unverified research, so they are not given to the rules:
-            // a rule that needs them stays UNKNOWN instead of being decided on a guess.
-            'context' => ['productType' => $family->code],
+            // The rinse-off nature of the family is unverified research, so it is not given to the rules: a rule that needs it stays
+            // UNKNOWN instead of being decided on a guess. The IFRA category is given only where the IFRA guidance names the family outright.
+            'context' => array_filter(['productType' => $family->code, 'ifraCategory' => $this->namedIfraCategory($family->code)], fn (?string $value): bool => $value !== null),
+            'reference' => $this->reference($family, $compositions),
         ]);
 
         if (($answer['ok'] ?? false) !== true) {
@@ -65,6 +72,37 @@ final class CheckTemplateUseAction
         }
 
         return $answer['report'];
+    }
+
+    /** The IFRA category of the family when the guidance settles it by naming the family's product (E-13 basis `named`); an inferred or unmapped one is never given. */
+    private function namedIfraCategory(string $familyCode): ?string
+    {
+        $mapping = $this->familyData->ifraMappingFor($familyCode);
+
+        return $mapping !== null && $mapping['basis'] === 'named' ? $mapping['ifraCategory'] : null;
+    }
+
+    /**
+     * The imported reference rows of the CAS numbers in the chosen materials, with the decisions that make them comparable.
+     *
+     * @param  array<string, array{components: list<array<string, string>>}|null>  $compositions
+     * @return array<string, mixed>
+     */
+    private function reference(ProductFamily $family, array $compositions): array
+    {
+        $cas = collect($compositions)->filter()->flatMap(fn (array $composition): array => array_column($composition['components'], 'cas'))->filter()->unique()->values()->all();
+        $answer = $this->referenceRows->forCas($cas);
+
+        return [
+            'rows' => $answer['rows'],
+            'ifraCategories' => $answer['ifraCategories'],
+            'options' => [
+                'cosingApplies' => in_array($family->group, $answer['cosingFamilyGroups'], true),
+                'cosingPercentBasis' => $answer['options']['cosingPercentBasis'],
+                'ifraPercentBasis' => $answer['options']['ifraPercentBasis'],
+            ],
+            ...array_filter(['ifraCategory' => $this->namedIfraCategory($family->code)], fn (?string $value): bool => $value !== null),
+        ];
     }
 
     /** @return array<string, mixed> The template as the engine's FormulaTemplate reads it. */
