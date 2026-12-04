@@ -2,7 +2,7 @@
 
 namespace App\Support\UsageRanges;
 
-/** One reported amount of one substance in one product, in weight-fraction units (see FractionScale): the lowest and highest the product states, and the point used for the median. */
+/** One reported amount of one substance in one product, in weight-fraction units (see FractionScale): the lowest and highest the product states, and its single figure (null when it states only a range: the engine uses the mid-point). */
 final readonly class CpdatRecord
 {
     public function __construct(
@@ -17,6 +17,6 @@ final readonly class CpdatRecord
         public string $dataSource,
         public int $low,
         public int $high,
-        public int $point,
+        public ?int $central,
     ) {}
 }

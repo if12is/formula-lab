@@ -146,11 +146,9 @@ final class CpdatCompositionReader
         if ($central !== null) {
             $low = $lower ?? $central;
             $high = $upper ?? $central;
-            $point = $central;
         } elseif ($lower !== null && $upper !== null) {
             $low = $lower;
             $high = $upper;
-            $point = intdiv($lower + $upper, 2);
         } else {
             $counts->exclude('one_sided');
 
@@ -163,7 +161,7 @@ final class CpdatCompositionReader
             return null;
         }
 
-        if ($low === 0 && $high === 10 ** 17) {
+        if ($low === 0 && $high === FractionScale::WHOLE) {
             $counts->exclude('whole_range');
 
             return null;
@@ -173,7 +171,7 @@ final class CpdatCompositionReader
 
         return new CpdatRecord(
             $dtxsid !== '' ? $dtxsid : 'CAS:'.$cas, $dtxsid !== '' ? $dtxsid : null, $cas, $name, $general, $family, $get('PUC Product Type'),
-            $get('Data Document ID'), $get('Data Source'), $low, $high, $point,
+            $get('Data Document ID'), $get('Data Source'), $low, $high, $central,
         );
     }
 

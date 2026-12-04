@@ -135,6 +135,20 @@ class ArchitectureTest extends TestCase
         }
     }
 
+    /** E-06: every number is the engine's, so the usage-range code in PHP only groups and parses; it may not compute a statistic. */
+    public function test_usage_range_code_computes_no_statistic_in_php(): void
+    {
+        $files = [...$this->files('Support/UsageRanges'), ...$this->files('Actions/UsageRanges'), ...$this->files('Services/UsageRanges')];
+        $this->assertNotEmpty($files);
+
+        foreach ($files as $file) {
+            $code = (string) preg_replace('#/\*.*?\*/|//[^\n]*#s', '', (string) file_get_contents($file));
+            $this->assertSame(0, preg_match('/\b(?:intdiv|array_sum|array_product|min|max|bcadd|bcdiv|bcmul|bcsub|floor|ceil|round|fdiv)\s*\(/', $code), basename($file).' computes a number: statistics belong to packages/engine');
+        }
+
+        $this->assertStringContainsString("'usage-stats'", (string) file_get_contents(app_path('Support/UsageRanges/UsageRangeAggregator.php')));
+    }
+
     public function test_env_is_only_read_in_config_files(): void
     {
         foreach ($this->files('') as $path) {

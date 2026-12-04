@@ -1,0 +1,16 @@
+{
+  "csv_rows_read": 3574049,
+  "in_scope": 2154467,
+  "records_used": 59728,
+  "python_groups": 14213,
+  "stored_groups": 14213,
+  "identical_groups": 14213,
+  "only_in_python": 0,
+  "only_in_db": 0,
+  "value_mismatches": 0,
+  "examples": {
+    "only_in_python": [],
+    "only_in_db": [],
+    "mismatches": []
+  }
+}

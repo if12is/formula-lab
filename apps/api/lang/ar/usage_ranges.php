@@ -92,5 +92,6 @@ return [
         'missing_column' => ':file مفيهوش العمود ":column"، يعني الشكل اتغير ومفيش حاجة اتستوردت.',
         'no_records' => ':file مفيهوش أي سجل صالح في فئات المنظفات والتجميل.',
         'download_failed' => 'ما قدرناش ننزّل :url (:reason).',
+        'statistic_refused' => 'محرك الحساب رفض أرقام :group (:reason)، فمفيش حاجة اتستوردت.',
     ],
 ];

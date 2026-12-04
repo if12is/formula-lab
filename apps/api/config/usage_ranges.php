@@ -41,6 +41,17 @@ return [
         'unit_types' => ['percent', 'weight fraction'],
     ],
 
+    /*
+    | How the statistics are worked out. PHP only groups the records and hands whole numbers to the engine (scripts/usage-stats.ts); it never
+    | computes a minimum, median or maximum. To keep memory bounded the used records are spread over `buckets` temporary files by the group they
+    | belong to, one bucket is read back at a time, and groups go to the engine in batches of at most `batch_groups` groups or `batch_values` values.
+    */
+    'stats' => [
+        'buckets' => 64,
+        'batch_groups' => 2000,
+        'batch_values' => 200000,
+    ],
+
     /* A download this large is read from the proxy: allow it time (seconds). */
     'download_timeout_seconds' => 900,
 

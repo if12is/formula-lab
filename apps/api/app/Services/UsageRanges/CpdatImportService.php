@@ -9,6 +9,7 @@ use App\Exceptions\Domain\ReferenceDataFormatException;
 use App\Exceptions\Domain\UsageRangeImportException;
 use App\Models\UsageRangeImport;
 use App\Support\Clock\Clock;
+use App\Support\Engine\EngineRunner;
 use App\Support\UsageRanges\CpdatCompositionReader;
 use App\Support\UsageRanges\CpdatReadCounts;
 use App\Support\UsageRanges\UsageRangeAggregator;
@@ -27,6 +28,7 @@ final class CpdatImportService
         private CpdatCompositionReader $reader,
         private ImportUsageRangesAction $write,
         private Clock $clock,
+        private EngineRunner $engine,
     ) {}
 
     /**
@@ -64,7 +66,7 @@ final class CpdatImportService
             }
 
             $counts = new CpdatReadCounts;
-            $aggregator = new UsageRangeAggregator;
+            $aggregator = new UsageRangeAggregator($this->engine);
 
             foreach ($this->reader->read($path, $counts) as $record) {
                 $aggregator->add($record);

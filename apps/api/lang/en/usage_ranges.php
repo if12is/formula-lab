@@ -92,5 +92,6 @@ return [
         'missing_column' => ':file has no column ":column", so the layout changed and nothing was imported.',
         'no_records' => ':file held no usable record in the detergent and cosmetic categories.',
         'download_failed' => 'Could not download :url (:reason).',
+        'statistic_refused' => 'The calculation engine refused the figures of :group (:reason), so nothing was imported.',
     ],
 ];

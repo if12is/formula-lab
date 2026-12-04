@@ -29,4 +29,9 @@ class UsageRangeImportException extends BusinessRuleViolationException
     {
         return new self(__('usage_ranges.exceptions.download_failed', ['url' => $url, 'reason' => $reason]));
     }
+
+    public static function statisticRefused(string $group, string $reason): self
+    {
+        return new self(__('usage_ranges.exceptions.statistic_refused', ['group' => $group, 'reason' => $reason]));
+    }
 }

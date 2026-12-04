@@ -46,6 +46,8 @@ return [
         'data-quality' => 'scripts/data-quality.ts',
         'measurements' => 'scripts/measurements.ts',
         'reference-rules' => 'scripts/reference-rules.ts',
+        // E-06: min / median / max of usage amounts, NDJSON in and out (EngineRunner::runLines).
+        'usage-stats' => 'scripts/usage-stats.ts',
         // The optimizer package's own script (P-02): paths are relative to package_path.
         'optimize-tier' => '../optimizer/scripts/optimize.ts',
     ],
