@@ -22,7 +22,7 @@ test.describe('probes', () => {
     expect(body.ready).toBe(true);
     expect(body.checks.database).toBe('ok');
     expect(body.checks.storage).toBe('ok');
-    expect(Object.keys(body.checks).sort()).toEqual(['backup', 'database', 'queue', 'sanad_sync', 'storage']);
+    expect(Object.keys(body.checks).sort()).toEqual(['backup', 'database', 'etl', 'queue', 'sanad_sync', 'storage']);
     expect(JSON.stringify(body)).not.toMatch(/minutes|hours|detail/);
   });
 });

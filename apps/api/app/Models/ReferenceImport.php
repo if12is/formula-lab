@@ -22,7 +22,7 @@ class ReferenceImport extends Model
 
     protected $fillable = [
         'dataset', 'source_url', 'retrieved_at', 'document_version', 'file_name', 'file_sha256', 'file_bytes', 'stored_path',
-        'rows_read', 'rows_new', 'rows_changed', 'rows_removed', 'rows_unchanged', 'gaps', 'report', 'licence_note',
+        'rows_read', 'rows_new', 'rows_changed', 'rows_removed', 'rows_unchanged', 'gaps', 'report', 'licence_note', 'quality',
     ];
 
     /** @return array<string, string> */
@@ -33,6 +33,7 @@ class ReferenceImport extends Model
             'retrieved_at' => 'date:Y-m-d',
             'gaps' => 'array',
             'report' => 'array',
+            'quality' => 'array',
         ];
     }
 }

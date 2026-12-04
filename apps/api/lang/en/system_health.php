@@ -62,6 +62,14 @@ return [
         'stale' => 'The last pull from Sanad was :minutes min ago; the limit is :max min.',
         'failed' => 'The last attempt to pull from Sanad failed.',
     ],
+    'etl' => [
+        'ok' => ':job: last successful run :hours h ago.',
+        'never' => ':job has never run. Make sure the scheduler is running.',
+        'only_skipped' => ':job only ever skipped: its source is not configured.',
+        'failed_never_succeeded' => ':job has run but never succeeded. See the run history.',
+        'stale' => ':job: the last successful run was :hours h ago; the limit is :max h.',
+        'failed_since' => ':job: the last success was :hours h ago and a run failed after it. See the run history.',
+    ],
     'command' => [
         'line' => ':check: :status. :detail',
         'overall' => 'Overall status: :status',

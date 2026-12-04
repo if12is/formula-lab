@@ -438,11 +438,46 @@ return [
         'storage' => 'التخزين',
         'backup' => 'آخر نسخة احتياطية',
         'sanad_sync' => 'آخر مزامنة مع سند',
+        'etl' => 'الاستيراد المجدول',
+    ],
+    'codex_standard' => [
+        'cxs_210' => 'CXS 210 (زيوت نباتية)',
+        'cxs_211' => 'CXS 211 (دهون حيوانية)',
+    ],
+    'review_status' => [
+        'needs_review' => 'محتاج مراجعة',
+        'reviewed' => 'اتراجع',
+    ],
+    'etl_job' => [
+        'etl:cosing' => 'استيراد CosIng',
+        'etl:ifra' => 'استيراد IFRA',
+        'etl:codex' => 'استيراد Codex',
+        'etl:did' => 'استيراد قايمة DID',
+        'etl:prices' => 'مزامنة الأسعار (سند)',
+    ],
+    'etl_run_status' => [
+        'succeeded' => 'نجحت',
+        'failed' => 'فشلت',
+        'skipped' => 'اتخطّت',
+    ],
+    'etl_trigger' => [
+        'schedule' => 'المجدول',
+        'manual' => 'يدوي',
+    ],
+    'licence_export_format' => [
+        'csv' => 'CSV',
+        'md' => 'Markdown',
+        'json' => 'JSON',
     ],
     'reference_view' => [
         'cosing' => 'ملاحق CosIng',
         'ifra' => 'معايير IFRA',
         'categories' => 'فئات IFRA',
+        'codex' => 'زيوت Codex',
+        'did' => 'قايمة DID',
+        'quality' => 'جودة الاستيراد',
+        'runs' => 'سجل التشغيل',
+        'licences' => 'التراخيص',
     ],
     'reference_dataset' => [
         'cosing_annex_ii' => 'CosIng الملحق II (مواد ممنوعة)',
@@ -452,6 +487,8 @@ return [
         'cosing_annex_vi' => 'CosIng الملحق VI (فلاتر UV)',
         'ifra_standards' => 'معايير IFRA (الحدود حسب الفئة)',
         'ifra_categories' => 'فئات IFRA وأنواع المنتجات',
+        'codex_oils' => 'نطاقات زيوت Codex CXS 210/211',
+        'did_list' => 'قايمة DID 2023 الجزء A',
     ],
     'cosing_annex' => [
         'II' => 'الملحق II: ممنوع',

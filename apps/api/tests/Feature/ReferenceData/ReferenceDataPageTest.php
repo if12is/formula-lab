@@ -34,7 +34,7 @@ class ReferenceDataPageTest extends TestCase
         $this->get(route('reference-data.show', ['view' => 'cosing']))->assertInertia(fn (Assert $page) => $page
             ->component('ReferenceData/Index')
             ->where('view', 'cosing')
-            ->has('tabs', 3)
+            ->has('tabs', 8)
             ->where('tabs.0.count', 0)
             ->has('list.rows', 0)
             ->has('licence')

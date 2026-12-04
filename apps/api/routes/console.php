@@ -24,3 +24,12 @@ Schedule::command('sanad:sync-purchases')->hourly()->withoutOverlapping();
 Schedule::command('monitoring:self-check')
     ->cron('*/'.max(1, (int) config('monitoring.self_check.every_minutes')).' * * * *')
     ->withoutOverlapping();
+
+// V-03: the reference imports on a schedule, each leaving a row in etl_runs (lock, history, failure warning in the self-check): CosIng weekly, the Sanad price pull daily.
+// The hand-extracted datasets (etl:codex, etl:did) are never scheduled: a person opens the standard.
+Schedule::command('etl:cosing --scheduled')
+    ->weeklyOn((int) config('reference_data.schedule.cosing.day'), (string) config('reference_data.schedule.cosing.at'))
+    ->withoutOverlapping();
+Schedule::command('etl:prices --scheduled')
+    ->dailyAt((string) config('reference_data.schedule.prices.at'))
+    ->withoutOverlapping();

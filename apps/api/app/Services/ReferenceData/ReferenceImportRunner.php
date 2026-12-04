@@ -2,6 +2,7 @@
 
 namespace App\Services\ReferenceData;
 
+use App\Actions\ReferenceData\BuildImportQualityAction;
 use App\Actions\ReferenceData\DownloadSourceFileAction;
 use App\Actions\ReferenceData\StoreSourceFileAction;
 use App\Actions\ReferenceData\WriteImportReportAction;
@@ -22,6 +23,7 @@ final class ReferenceImportRunner
         private DownloadSourceFileAction $download,
         private StoreSourceFileAction $store,
         private WriteImportReportAction $report,
+        private BuildImportQualityAction $quality,
     ) {}
 
     /**
@@ -59,6 +61,7 @@ final class ReferenceImportRunner
 
             try {
                 $import = $write();
+                $import->forceFill(['quality' => $this->quality->__invoke($import)])->save();
                 $reportPath = $dryRun ? null : $this->report->__invoke($import);
                 $dryRun ? DB::rollBack() : DB::commit();
             } catch (\Throwable $exception) {

@@ -4,6 +4,8 @@ namespace App\Console\Commands;
 
 use App\Actions\ReferenceData\ExportIfraCategoriesAction;
 use App\Console\Commands\Concerns\PrintsReferenceImportResult;
+use App\Console\Commands\Concerns\TracksEtlRun;
+use App\Enums\Etl\EtlJob;
 use App\Exceptions\Domain\ReferenceDataFormatException;
 use App\Services\ReferenceData\IfraImportService;
 use Illuminate\Console\Command;
@@ -12,6 +14,7 @@ use Illuminate\Console\Command;
 class EtlIfraCommand extends Command
 {
     use PrintsReferenceImportResult;
+    use TracksEtlRun;
 
     protected $signature = 'etl:ifra
         {--only= : standards (limits per category) or categories (the category tables); both by default}
@@ -39,25 +42,25 @@ class EtlIfraCommand extends Command
             'standards' => fn () => $service->importStandards($this->option('overview'), $force, $dryRun),
             'categories' => fn () => $service->importCategories($this->option('guidance'), $force, $dryRun),
         ];
-        $failed = false;
 
-        foreach ($steps as $name => $step) {
-            if ($only !== null && $only !== $name) {
-                continue;
+        return $this->trackEtlRun(EtlJob::Ifra, function () use ($steps, $only, $dryRun, $export): int {
+            foreach ($steps as $name => $step) {
+                if ($only !== null && $only !== $name) {
+                    continue;
+                }
+
+                try {
+                    $this->printResult($step());
+                } catch (ReferenceDataFormatException $exception) {
+                    $this->failEtl(__('reference_data.command.failed', ['dataset' => __("reference_data.command.step_{$name}"), 'reason' => $exception->getMessage()]));
+                }
             }
 
-            try {
-                $this->printResult($step());
-            } catch (ReferenceDataFormatException $exception) {
-                $failed = true;
-                $this->error(__('reference_data.command.failed', ['dataset' => __("reference_data.command.step_{$name}"), 'reason' => $exception->getMessage()]));
+            if (! $dryRun && is_string($this->option('export-json')) && $this->option('export-json') !== '') {
+                $this->line(__('reference_data.command.exported', ['count' => $export($this->option('export-json')), 'path' => $this->option('export-json')]));
             }
-        }
 
-        if (! $dryRun && is_string($this->option('export-json')) && $this->option('export-json') !== '') {
-            $this->line(__('reference_data.command.exported', ['count' => $export($this->option('export-json')), 'path' => $this->option('export-json')]));
-        }
-
-        return $failed ? self::FAILURE : self::SUCCESS;
+            return $this->etlExitCode();
+        });
     }
 }

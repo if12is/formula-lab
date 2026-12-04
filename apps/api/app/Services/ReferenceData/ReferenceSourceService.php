@@ -25,10 +25,12 @@ final class ReferenceSourceService
         return $sources;
     }
 
-    /** @return array{attribution: string, statement: string, verified: bool, licence: string|null} */
-    public function licence(ReferenceView $view): array
+    /** @return array{attribution: string, statement: string, verified: bool, licence: string|null}|null Null on the screens about the imports themselves. */
+    public function licence(ReferenceView $view): ?array
     {
-        return config('reference_data.licences.'.$view->licenceKey());
+        $key = $view->licenceKey();
+
+        return $key === null ? null : config('reference_data.licences.'.$key);
     }
 
     /** @return array<string, mixed> */
@@ -48,7 +50,7 @@ final class ReferenceSourceService
             'rows_removed' => $import->rows_removed,
             'url' => str_starts_with($import->source_url, 'http') ? $import->source_url : null,
             'from_local_file' => str_starts_with($import->source_url, 'local-file:'),
-            'confidence' => config('reference_data.confidence'),
+            'confidence' => $dataset->confidence(),
         ];
     }
 }

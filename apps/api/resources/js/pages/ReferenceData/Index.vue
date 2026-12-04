@@ -1,8 +1,10 @@
 <script setup>
 /**
- * Reference data (E-01, E-07, E-13): a read-only browser of what the import commands read from the publishers: the CosIng annexes (II to VI),
- * the IFRA standards with their limit per product category (51st Amendment) and the IFRA categories with the product types placed in them.
- * Each tab says where its rows came from (document version, the day it was read, the file's SHA-256, its confidence) and carries the licence
+ * Reference data (E-01, E-02, E-05, E-07, E-11, E-12, E-13, V-03): a read-only browser of what the import commands read from the publishers: the CosIng
+ * annexes (II to VI), the IFRA standards with their limit per product category (51st Amendment), the IFRA categories with the product types placed in
+ * them, the Codex oil ranges and the DID list (both typed in from the source with a review flag), the quality report of every import, the run history of
+ * the scheduled imports and the licence register.
+ * Each data tab says where its rows came from (document version, the day it was read, the file's SHA-256, its confidence) and carries the licence
  * and attribution note. Nothing is typed in here: imports run from the command line, and a value the source does not state is a dash.
  *
  * Every tab filters by search (name, CAS, INCI), annex or category, status and more; the state is kept in the address.
@@ -11,7 +13,12 @@ import { computed, ref } from 'vue';
 import { Head, router } from '@inertiajs/vue3';
 import { Alert, Badge, Card, DataTable, EmptyState, PageHeader, Pagination, TabPanel, Tabs } from '@kit';
 import ListFilters from '../../components/list/ListFilters.vue';
+import CodexTable from '../../components/referencedata/CodexTable.vue';
 import CosingEntryDrawer from '../../components/referencedata/CosingEntryDrawer.vue';
+import DidTable from '../../components/referencedata/DidTable.vue';
+import EtlRunsTable from '../../components/referencedata/EtlRunsTable.vue';
+import ImportQualityTable from '../../components/referencedata/ImportQualityTable.vue';
+import LicenceRegisterTable from '../../components/referencedata/LicenceRegisterTable.vue';
 import IfraLimitValue from '../../components/referencedata/IfraLimitValue.vue';
 import IfraStandardDrawer from '../../components/referencedata/IfraStandardDrawer.vue';
 import ReferenceSourcePanel from '../../components/referencedata/ReferenceSourcePanel.vue';
@@ -25,7 +32,8 @@ const props = defineProps({
     categories: { type: Array, required: true },
     tableCategories: { type: Array, required: true },
     sources: { type: Array, required: true },
-    licence: { type: Object, required: true },
+    licence: { type: Object, default: null },
+    schedule: { type: Array, default: () => [] },
     importCommand: { type: String, required: true },
 });
 
@@ -93,7 +101,7 @@ function open(row) {
             <Tabs :model-value="view" :items="tabItems" :aria-label="t('reference_data.title')" @update:model-value="goTo">
                 <TabPanel :value="view">
                     <div class="flex flex-col gap-4">
-                        <ReferenceSourcePanel :sources="sources" :licence="licence" :import-command="importCommand" />
+                        <ReferenceSourcePanel v-if="licence" :sources="sources" :licence="licence" :import-command="importCommand" />
 
                         <Card v-if="view === 'categories' && categories.length" :title="t('reference_data.categories.summary_title')" :description="t('reference_data.categories.summary_description')">
                             <DataTable :columns="categoryColumns" :rows="categories" row-key="code" :mobile-columns="['code', 'description']" :title="t('reference_data.categories.summary_title')" data-testid="categories-table">
@@ -176,6 +184,12 @@ function open(row) {
                                 </template>
                             </DataTable>
                         </template>
+
+                        <CodexTable v-else-if="view === 'codex'" :list="list" :query="query" :import-command="importCommand" />
+                        <DidTable v-else-if="view === 'did'" :list="list" :query="query" :import-command="importCommand" />
+                        <ImportQualityTable v-else-if="view === 'quality'" :list="list" :query="query" :import-command="importCommand" />
+                        <EtlRunsTable v-else-if="view === 'runs'" :list="list" :query="query" :schedule="schedule" :import-command="importCommand" />
+                        <LicenceRegisterTable v-else-if="view === 'licences'" :list="list" :query="query" :import-command="importCommand" />
 
                         <template v-else>
                             <DataTable

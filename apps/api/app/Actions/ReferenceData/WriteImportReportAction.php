@@ -60,6 +60,10 @@ final class WriteImportReportAction
         $lines[] = '';
         $lines = [...$lines, ...$this->gapLines($import->gaps)];
 
+        if (is_array($import->quality)) {
+            $lines = [...$lines, ...$this->qualityLines($import->quality)];
+        }
+
         if ($import->licence_note !== null) {
             $lines[] = '';
             $lines[] = '## '.__('reference_data.report.licence');
@@ -68,6 +72,31 @@ final class WriteImportReportAction
         }
 
         return implode("\n", $lines)."\n";
+    }
+
+    /**
+     * @param  array<string, mixed>  $quality
+     * @return list<string>
+     */
+    private function qualityLines(array $quality): array
+    {
+        $lines = ['', '## '.__('reference_data.report.quality'), ''];
+
+        if ($quality['previous'] !== null) {
+            $lines[] = '- '.__('reference_data.report.quality_previous', ['date' => $quality['previous']['retrieved_at'], 'rows' => $quality['previous']['rows_read'], 'delta' => sprintf('%+d', $quality['previous']['delta_rows_read'])]);
+        }
+
+        foreach ($quality['nulls'] as $item) {
+            $lines[] = '- '.__('reference_data.report.quality_null', ['field' => $item['field'], 'null' => $item['null'], 'total' => $item['total']]);
+        }
+
+        $lines[] = '- '.__('reference_data.report.quality_conflicts', ['count' => $quality['conflicts']['count']]);
+
+        foreach ($quality['conflicts']['listed'] as $conflict) {
+            $lines[] = "  - [{$conflict['kind']}] {$conflict['label']}: {$conflict['detail']}";
+        }
+
+        return $lines;
     }
 
     /** @param  array<string, mixed>  $item */

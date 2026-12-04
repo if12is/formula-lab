@@ -1,0 +1,4 @@
+did_number,name,cas,ec,parameter,label,value,unit,source_url,source_page,retrieved_on,document_version,extracted_by,reviewed_by,reviewed_on
+SYN-9,Synthetic ingredient nine,,,param_one,Synthetic parameter one,1,synthetic unit,https://example.test/synthetic-did,p. 1,2030-04-05,SYNTHETIC,typist one,,
+SYN-9,Synthetic ingredient nine,,,param_one,Synthetic parameter one,2,synthetic unit,https://example.test/synthetic-did,p. 1,2030-04-05,SYNTHETIC,typist one,,
+SYN-9,Another name,,,param_two,x,1,,https://example.test/synthetic-did,p. 1,2030-04-05,SYNTHETIC,typist one,,

@@ -4,6 +4,7 @@ namespace App\Services\Monitoring;
 
 use App\Actions\Monitoring\CheckBackupFreshnessAction;
 use App\Actions\Monitoring\CheckDatabaseAction;
+use App\Actions\Monitoring\CheckEtlRunsAction;
 use App\Actions\Monitoring\CheckQueueAction;
 use App\Actions\Monitoring\CheckSanadSyncAction;
 use App\Actions\Monitoring\CheckStorageAction;
@@ -21,13 +22,14 @@ final class SystemHealthService
         private readonly CheckStorageAction $storage,
         private readonly CheckBackupFreshnessAction $backup,
         private readonly CheckSanadSyncAction $sanadSync,
+        private readonly CheckEtlRunsAction $etl,
         private readonly Clock $clock,
     ) {}
 
     public function report(): HealthReport
     {
         /** @var list<HealthCheckResult> $results */
-        $results = [($this->database)(), ($this->queue)(), ($this->storage)(), ($this->backup)(), ($this->sanadSync)()];
+        $results = [($this->database)(), ($this->queue)(), ($this->storage)(), ($this->backup)(), ($this->sanadSync)(), ($this->etl)()];
 
         $critical = (array) config('monitoring.health.critical');
         $ready = true;

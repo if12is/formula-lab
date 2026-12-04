@@ -16,9 +16,23 @@ enum ReferenceDataset: string
     case CosingAnnexVI = 'cosing_annex_vi';
     case IfraStandards = 'ifra_standards';
     case IfraCategories = 'ifra_categories';
+    case CodexOils = 'codex_oils';
+    case DidList = 'did_list';
 
     public static function forAnnex(CosingAnnex $annex): self
     {
         return self::from('cosing_annex_'.strtolower($annex->value));
+    }
+
+    /** The entry of config/reference_data.php `licences` this dataset falls under (E-12). */
+    public function licenceKey(): string
+    {
+        return (string) config('reference_data.licence_sources.'.$this->value);
+    }
+
+    /** The confidence level its rows are stored with: the licence entry's, so a standard (L3) and a database (L4) are told apart. */
+    public function confidence(): string
+    {
+        return (string) (config('reference_data.licences.'.$this->licenceKey().'.confidence') ?? config('reference_data.confidence'));
     }
 }

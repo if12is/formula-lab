@@ -4,7 +4,7 @@ namespace App\Enums\ReferenceData;
 
 use App\Enums\Concerns\HasOptions;
 
-/** The three read-only screens of the reference data (one tab each). */
+/** The screens of the reference data (one tab each): the imported datasets, the quality reports of the imports, the run history and the licence register. */
 enum ReferenceView: string
 {
     use HasOptions;
@@ -12,6 +12,11 @@ enum ReferenceView: string
     case Cosing = 'cosing';
     case Ifra = 'ifra';
     case Categories = 'categories';
+    case Codex = 'codex';
+    case Did = 'did';
+    case Quality = 'quality';
+    case Runs = 'runs';
+    case Licences = 'licences';
 
     /** @return list<ReferenceDataset> The imports that feed this screen. */
     public function datasets(): array
@@ -20,12 +25,21 @@ enum ReferenceView: string
             self::Cosing => [ReferenceDataset::CosingAnnexII, ReferenceDataset::CosingAnnexIII, ReferenceDataset::CosingAnnexIV, ReferenceDataset::CosingAnnexV, ReferenceDataset::CosingAnnexVI],
             self::Ifra => [ReferenceDataset::IfraStandards],
             self::Categories => [ReferenceDataset::IfraCategories],
+            self::Codex => [ReferenceDataset::CodexOils],
+            self::Did => [ReferenceDataset::DidList],
+            self::Quality, self::Runs, self::Licences => [],
         };
     }
 
-    /** The licence entry of config/reference_data.php this screen falls under. */
-    public function licenceKey(): string
+    /** Whether the tab lists imported rows (and so carries the "where this came from" panel). */
+    public function isDataset(): bool
     {
-        return $this === self::Cosing ? 'cosing' : 'ifra';
+        return $this->datasets() !== [];
+    }
+
+    /** The licence entry of config/reference_data.php this screen falls under (null for the screens about the imports themselves). */
+    public function licenceKey(): ?string
+    {
+        return $this->datasets() === [] ? null : $this->datasets()[0]->licenceKey();
     }
 }

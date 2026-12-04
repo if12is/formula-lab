@@ -56,12 +56,120 @@ return [
             'statement' => 'CosIng page: "Please note that CosIng database has informative purpose and no legal value." and "CosIng is a non-legally binding information database ... Only Regulation (EC) No 1223/2009 and its Annexes establish whether, and under which conditions, substances may be used in cosmetic products."',
             'attribution' => 'Source: European Commission, CosIng database (Regulation (EC) No 1223/2009, Annexes II to VI).',
             'verified' => false,
+            'source' => 'CosIng Annexes II to VI',
+            'publisher' => 'European Commission, DG GROW',
+            'url' => 'https://single-market-economy.ec.europa.eu/sectors/cosmetics/cosmetic-ingredient-database_en',
+            'confidence' => Confidence::L4RegulatoryDb->value,
+            'share_alike' => null,
+            'ships_data' => false,
+            'ships_note' => 'Kept in the install\'s own database (cosing_entries); not part of the engine data package and not in any export.',
         ],
         'ifra' => [
             'licence' => null,
             'statement' => 'ifrafragrance.org footer: "Copyright © 2026 IFRA". The overview sheet says: "The information included in the individual IFRA Standards prevail over the information from this Excel file. IFRA cannot guarantee the correctness of the content and therefore recommends to verify the information with the individual Standards in case of doubts."',
             'attribution' => 'Source: IFRA Standards, 51st Amendment (International Fragrance Association), Copyright IFRA.',
             'verified' => false,
+            'source' => 'IFRA Standards 51st Amendment (overview sheet, guidance, per-standard PDFs)',
+            'publisher' => 'IFRA (International Fragrance Association)',
+            'url' => 'https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards/ifra-standards-documentation',
+            'confidence' => Confidence::L4RegulatoryDb->value,
+            'share_alike' => null,
+            // The IFRA category list and the product-family map (not the per-substance limits) are in packages/engine/data.
+            'ships_data' => true,
+            'ships_note' => 'The 18 category names and the product-type placement ship in packages/engine/data/ifra-categories.json; the per-substance limits stay in the install\'s database.',
         ],
+        'codex' => [
+            'licence' => null,
+            'statement' => 'Not read: www.fao.org, workspace.fao.org and www.codexalimentarius.org answered 403 (CONNECT refused by the environment proxy) on 2026-12-04, so neither the standards nor the Codex terms of use could be opened.',
+            'attribution' => 'Source: Codex Alimentarius Commission (FAO/WHO), CXS 210-1999 Standard for named vegetable oils and CXS 211-1999 Standard for named animal fats.',
+            'verified' => false,
+            'source' => 'Codex Alimentarius CXS 210 and CXS 211 (tables typed in by hand)',
+            'publisher' => 'Codex Alimentarius Commission (FAO/WHO)',
+            'url' => 'https://www.fao.org/fao-who-codexalimentarius/codex-texts/list-standards/en/',
+            'confidence' => Confidence::L3Standard->value,
+            'share_alike' => null,
+            'ships_data' => false,
+            'ships_note' => 'No value is imported yet. Once imported the ranges live in the install\'s database; a seed file is a later decision (HUMAN-TODO E-02).',
+        ],
+        'did' => [
+            'licence' => null,
+            'statement' => 'Not read: environment.ec.europa.eu, ec.europa.eu/environment and eur-lex.europa.eu were not reachable on 2026-12-04 (proxy 403 / WAF challenge), so neither the DID list nor its terms of use could be opened.',
+            'attribution' => 'Source: European Commission, EU Ecolabel, Detergents Ingredients Database (DID list) 2023, Part A.',
+            'verified' => false,
+            'source' => 'DID list 2023 Part A (typed in by hand)',
+            'publisher' => 'European Commission, EU Ecolabel',
+            'url' => 'https://environment.ec.europa.eu/topics/circular-economy-topics/eu-ecolabel/product-groups-and-criteria/cleaning_en',
+            'confidence' => Confidence::L4RegulatoryDb->value,
+            'share_alike' => null,
+            'ships_data' => false,
+            'ships_note' => 'No value is imported yet. Once imported the entries live in the install\'s database.',
+        ],
+    ],
+
+    /*
+    | E-12: which licence entry each imported dataset falls under. A test fails for any ReferenceDataset case missing here, so a new importer
+    | cannot ship without its licence being written down (or its absence admitted as null).
+    */
+    'licence_sources' => [
+        'cosing_annex_ii' => 'cosing',
+        'cosing_annex_iii' => 'cosing',
+        'cosing_annex_iv' => 'cosing',
+        'cosing_annex_v' => 'cosing',
+        'cosing_annex_vi' => 'cosing',
+        'ifra_standards' => 'ifra',
+        'ifra_categories' => 'ifra',
+        'codex_oils' => 'codex',
+        'did_list' => 'did',
+    ],
+
+    /*
+    | Sources the plan names but that have no importer yet (E-08, E-09). Listed so the obligations are known before the first byte is imported.
+    | The licence is the one the plan's research note records; its text has NOT been read from the publisher (verified = false).
+    */
+    'planned_licences' => [
+        'soapformulator' => [
+            'task' => 'E-08',
+            'source' => 'soapformulator.com oil data',
+            'publisher' => 'soapformulator.com',
+            'url' => 'https://soapformulator.com/oils',
+            'licence' => 'ODbL',
+            'attribution' => 'Attribution to the source database is required (ODbL), as the plan records it (plan/00-research/02-interim-data-sources.md).',
+            'share_alike' => true,
+            'ships_data' => false,
+            'ships_note' => 'Not imported. Share-alike would apply to any database derived from it, so it must stay out of shipped data unless the owner accepts that (HUMAN-TODO E-12).',
+            'statement' => 'Licence taken from the project plan; the publisher\'s licence page was not opened.',
+            'confidence' => Confidence::L6Community->value,
+            'verified' => false,
+        ],
+        'open_beauty_facts' => [
+            'task' => 'E-09',
+            'source' => 'Open Beauty Facts product dump',
+            'publisher' => 'Open Beauty Facts contributors',
+            'url' => 'https://world.openbeautyfacts.org',
+            'licence' => 'ODbL',
+            'attribution' => 'Attribution to Open Beauty Facts is required (ODbL), as the plan records it (plan/00-research/02-interim-data-sources.md).',
+            'share_alike' => true,
+            'ships_data' => false,
+            'ships_note' => 'Not imported. Kept as a separate dataset (E-09) so share-alike never reaches the formula or cost tables.',
+            'statement' => 'Licence taken from the project plan; the publisher\'s licence page was not opened.',
+            'confidence' => Confidence::L6Community->value,
+            'verified' => false,
+        ],
+    ],
+
+    /*
+    | V-03: when the scheduler runs the imports, and how old the newest successful run may be before the monitoring self-check warns.
+    | Cadence and tolerance are operating choices (HUMAN-TODO V-03), not regulatory values. Weekly: day 0 = Sunday.
+    */
+    'schedule' => [
+        'cosing' => ['frequency' => 'weekly', 'day' => 0, 'at' => '03:30', 'max_age_hours' => (int) env('ETL_COSING_MAX_AGE_HOURS', 192)],
+        'prices' => ['frequency' => 'daily', 'at' => '04:10', 'max_age_hours' => (int) env('ETL_PRICES_MAX_AGE_HOURS', 36)],
+        /* A lock left by a crashed run expires after this many minutes. */
+        'lock_minutes' => 120,
+    ],
+
+    /* The quality report lists conflicts by name up to this many; the counts are always complete. */
+    'quality' => [
+        'conflict_list_limit' => 100,
     ],
 ];

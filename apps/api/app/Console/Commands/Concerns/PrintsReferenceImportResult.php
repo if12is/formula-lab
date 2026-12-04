@@ -4,11 +4,12 @@ namespace App\Console\Commands\Concerns;
 
 use App\Support\DTOs\ReferenceImportResult;
 
-/** The console summary of one reference import, shared by the `etl:*` commands. */
+/** The console summary of one reference import, shared by the `etl:*` commands (which use TracksEtlRun too: the result also goes into the run's summary). */
 trait PrintsReferenceImportResult
 {
     private function printResult(ReferenceImportResult $result): void
     {
+        $this->recordEtlResult($result);
         $dataset = $result->dataset->label();
 
         if ($result->unchanged) {

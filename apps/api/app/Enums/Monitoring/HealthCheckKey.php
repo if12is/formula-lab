@@ -14,4 +14,5 @@ enum HealthCheckKey: string
     case Storage = 'storage';
     case Backup = 'backup';
     case SanadSync = 'sanad_sync';
+    case Etl = 'etl';
 }

@@ -438,11 +438,46 @@ return [
         'storage' => 'Storage',
         'backup' => 'Last backup',
         'sanad_sync' => 'Last Sanad sync',
+        'etl' => 'Scheduled imports',
+    ],
+    'codex_standard' => [
+        'cxs_210' => 'CXS 210 (vegetable oils)',
+        'cxs_211' => 'CXS 211 (animal fats)',
+    ],
+    'review_status' => [
+        'needs_review' => 'Needs review',
+        'reviewed' => 'Reviewed',
+    ],
+    'etl_job' => [
+        'etl:cosing' => 'CosIng import',
+        'etl:ifra' => 'IFRA import',
+        'etl:codex' => 'Codex import',
+        'etl:did' => 'DID list import',
+        'etl:prices' => 'Price sync (Sanad)',
+    ],
+    'etl_run_status' => [
+        'succeeded' => 'Succeeded',
+        'failed' => 'Failed',
+        'skipped' => 'Skipped',
+    ],
+    'etl_trigger' => [
+        'schedule' => 'Scheduler',
+        'manual' => 'By hand',
+    ],
+    'licence_export_format' => [
+        'csv' => 'CSV',
+        'md' => 'Markdown',
+        'json' => 'JSON',
     ],
     'reference_view' => [
         'cosing' => 'CosIng annexes',
         'ifra' => 'IFRA standards',
         'categories' => 'IFRA categories',
+        'codex' => 'Codex oils',
+        'did' => 'DID list',
+        'quality' => 'Import quality',
+        'runs' => 'Run history',
+        'licences' => 'Licences',
     ],
     'reference_dataset' => [
         'cosing_annex_ii' => 'CosIng Annex II (prohibited substances)',
@@ -452,6 +487,8 @@ return [
         'cosing_annex_vi' => 'CosIng Annex VI (UV filters)',
         'ifra_standards' => 'IFRA standards (limits by category)',
         'ifra_categories' => 'IFRA categories and product types',
+        'codex_oils' => 'Codex CXS 210/211 oil ranges',
+        'did_list' => 'DID list 2023 Part A',
     ],
     'cosing_annex' => [
         'II' => 'Annex II: prohibited',

@@ -1,0 +1,5 @@
+standard,oil_key,oil_name,property,min,max,unit,condition_note,raw_text,source_url,source_page,retrieved_on,document_version,extracted_by,reviewed_by,reviewed_on
+cxs_210,synthetic-oil-a,Synthetic oil A,sap,100,110,synthetic unit,,,https://example.test/synthetic-codex,p. 7,2030-04-05,SYNTHETIC v1,typist one,,
+cxs_210,synthetic-oil-a,Synthetic oil A,density,"0,9",0.95,synthetic unit,synthetic condition,,https://example.test/synthetic-codex,p. 7,2030-04-05,SYNTHETIC v1,typist one,Reviewer Z,2030-04-06
+cxs_210,synthetic-oil-a,Synthetic oil A,fa:C12:0,,ND,,,,https://example.test/synthetic-codex,p. 8,2030-04-05,SYNTHETIC v1,typist one,,
+cxs_211,synthetic-fat-b,Synthetic fat B,iodine,40,50,synthetic unit,,,https://example.test/synthetic-codex,p. 3,2030-04-05,SYNTHETIC v1,typist one,,

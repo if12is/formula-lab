@@ -3,6 +3,8 @@
 namespace App\Console\Commands;
 
 use App\Console\Commands\Concerns\PrintsReferenceImportResult;
+use App\Console\Commands\Concerns\TracksEtlRun;
+use App\Enums\Etl\EtlJob;
 use App\Enums\ReferenceData\CosingAnnex;
 use App\Exceptions\Domain\ReferenceDataFormatException;
 use App\Services\ReferenceData\CosingImportService;
@@ -12,12 +14,14 @@ use Illuminate\Console\Command;
 class EtlCosingCommand extends Command
 {
     use PrintsReferenceImportResult;
+    use TracksEtlRun;
 
     protected $signature = 'etl:cosing
         {--annex=* : Only these annexes (II, III, IV, V, VI); all five by default}
         {--file= : Read this CSV file instead of downloading (one annex only)}
         {--force : Import even when the file is identical to the last import\'s}
-        {--dry-run : Read, compare and report, but keep nothing}';
+        {--dry-run : Read, compare and report, but keep nothing}
+        {--scheduled : Marks the run as started by the scheduler (the run history says so)}';
 
     protected $description = 'Import CosingAnnex II to VI (cosmetic regulation annexes) with source, version, file hash and report';
 
@@ -38,17 +42,16 @@ class EtlCosingCommand extends Command
             return self::FAILURE;
         }
 
-        $failed = false;
-
-        foreach ($annexes as $annex) {
-            try {
-                $this->printResult($service->import($annex, $this->option('file'), (bool) $this->option('force'), (bool) $this->option('dry-run')));
-            } catch (ReferenceDataFormatException $exception) {
-                $failed = true;
-                $this->error(__('reference_data.command.failed', ['dataset' => $annex->label(), 'reason' => $exception->getMessage()]));
+        return $this->trackEtlRun(EtlJob::Cosing, function () use ($annexes, $service): int {
+            foreach ($annexes as $annex) {
+                try {
+                    $this->printResult($service->import($annex, $this->option('file'), (bool) $this->option('force'), (bool) $this->option('dry-run')));
+                } catch (ReferenceDataFormatException $exception) {
+                    $this->failEtl(__('reference_data.command.failed', ['dataset' => $annex->label(), 'reason' => $exception->getMessage()]));
+                }
             }
-        }
 
-        return $failed ? self::FAILURE : self::SUCCESS;
+            return $this->etlExitCode();
+        });
     }
 }

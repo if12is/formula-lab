@@ -1,0 +1,3 @@
+standard,oil_key,oil_name,property,min,max,unit,condition_note,raw_text,source_url,source_page,retrieved_on,document_version,extracted_by,reviewed_by,reviewed_on
+cxs_210,synthetic-oil-a,Synthetic oil A,sap,120,110,synthetic unit,,,https://example.test/synthetic-codex,p. 7,2030-04-05,SYNTHETIC,typist one,,
+cxs_999,synthetic-oil-b,Synthetic oil B,sap,1,2,,,,,,not-a-date,,,,

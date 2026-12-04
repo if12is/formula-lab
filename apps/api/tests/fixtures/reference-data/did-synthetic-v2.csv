@@ -1,0 +1,3 @@
+did_number,name,cas,ec,parameter,label,value,unit,source_url,source_page,retrieved_on,document_version,extracted_by,reviewed_by,reviewed_on
+SYN-1,Synthetic ingredient one,50-00-0,,param_one,Synthetic parameter one,13,synthetic unit,https://example.test/synthetic-did,p. 1,2030-04-05,SYNTHETIC DID v1,typist one,,
+SYN-1,Synthetic ingredient one,50-00-0,,param_two,Synthetic parameter two,<1,synthetic unit,https://example.test/synthetic-did,p. 1,2030-04-05,SYNTHETIC DID v1,typist one,,

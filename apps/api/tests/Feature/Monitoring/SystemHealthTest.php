@@ -161,7 +161,7 @@ class SystemHealthTest extends TestCase
             ->assertJsonPath('ready', true)
             ->assertJsonPath('checks.database', 'ok')
             ->assertJsonPath('checks.storage', 'ok')
-            ->assertJsonStructure(['status', 'ready', 'checks' => ['database', 'queue', 'storage', 'backup', 'sanad_sync']]);
+            ->assertJsonStructure(['status', 'ready', 'checks' => ['database', 'queue', 'storage', 'backup', 'sanad_sync', 'etl']]);
         $this->assertNotEmpty($response->headers->get('X-Request-Id'));
         // A public probe shows no detail text, no timestamps, no counts.
         $this->assertStringNotContainsString('age_minutes', $response->getContent());
@@ -205,6 +205,6 @@ class SystemHealthTest extends TestCase
                 ->where('lastSelfCheck', null)
                 ->where('criticalKeys', ['database', 'queue', 'storage'])
                 ->where('urls.ready', '/health/ready')
-                ->has('report.checks', 5));
+                ->has('report.checks', 6));
     }
 }
