@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('coa')->name('coa.')->group(function (): void {
     Route::get('/', [CoaExtractionController::class, 'index'])->name('index');
-    Route::post('/', [CoaExtractionController::class, 'store'])->name('store');
+    Route::post('/', [CoaExtractionController::class, 'store'])->middleware('throttle:uploads')->name('store');
 
     Route::prefix('{extraction}')->whereUuid('extraction')->group(function (): void {
         Route::get('/', [CoaExtractionController::class, 'show'])->name('show');

@@ -13,7 +13,7 @@ Route::prefix('eda')->name('eda.')->group(function (): void {
 
     Route::prefix('{formula}')->whereUuid('formula')->scopeBindings()->group(function (): void {
         Route::get('/', [EdaChecklistController::class, 'show'])->name('show');
-        Route::post('items/{itemCode}', [EdaChecklistController::class, 'save'])->where('itemCode', '[a-z][a-z0-9_]*')->name('items.save');
+        Route::post('items/{itemCode}', [EdaChecklistController::class, 'save'])->where('itemCode', '[a-z][a-z0-9_]*')->middleware('throttle:uploads')->name('items.save');
         Route::get('items/{itemCode}/file', [EdaChecklistController::class, 'file'])->where('itemCode', '[a-z][a-z0-9_]*')->name('items.file');
     });
 });

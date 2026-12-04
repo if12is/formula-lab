@@ -6,6 +6,7 @@ use App\Enums\EdaItemStatus;
 use App\Models\EdaChecklistEntry;
 use App\Models\Formula;
 use App\Models\User;
+use App\Support\Security\SafeFileName;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -27,7 +28,7 @@ final class RecordEdaChecklistEntryAction
             $name = $attached ? $entry->file_name : null;
             if ($attached && $file !== null) {
                 $path = $file->store(config('eda.directory').'/'.$formula->getKey(), config('eda.disk'));
-                $name = $file->getClientOriginalName();
+                $name = SafeFileName::from($file->getClientOriginalName());
             }
 
             $entry->fill([

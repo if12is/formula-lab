@@ -3,6 +3,7 @@
 namespace App\Actions\Coa;
 
 use App\Exceptions\Domain\CoaException;
+use App\Support\Security\SafeFileName;
 use Illuminate\Http\UploadedFile;
 
 /** Keeps an uploaded certificate on the private disk and returns what identifies it: where, its name, type, size and SHA-256. */
@@ -24,7 +25,7 @@ final class StoreCoaFileAction
 
         return [
             'path' => $path,
-            'name' => mb_substr($file->getClientOriginalName(), 0, 255),
+            'name' => SafeFileName::from($file->getClientOriginalName()),
             'mime' => (string) ($file->getMimeType() ?? $file->getClientMimeType()),
             'size' => (int) $file->getSize(),
             'sha256' => $hash,

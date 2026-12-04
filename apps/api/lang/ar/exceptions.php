@@ -142,4 +142,8 @@ return [
     'crypto_decrypt_failed' => 'تعذّر فك تشفير :column: البيانات اتغيّرت أو متشفرة بمفتاح عميل تاني أو المفتاح غلط. مفيش قيمة بديلة بتتعرض.',
     'crypto_not_encrypted' => 'القيمة المخزنة في :column مش مشفرة. شغّل crypto:encrypt-compositions (أو راجع الداتا)، ومفيش قراءة من غير تشفير.',
     'crypto_verification_failed' => 'تحقق البصمة بعد التشفير فشل للنسخة :version، فالتشفير اتلغى ليها والداتا زي ما كانت.',
+    'outbound_url_invalid' => 'عنوان :purpose غير صالح: لازم رابط كامل بنظام http أو https.',
+    'outbound_url_scheme' => 'عنوان :purpose مرفوض: المسموح https بس (http لروابط الشبكة المحلية المعتمدة بس).',
+    'outbound_url_credentials' => 'عنوان :purpose مرفوض: ممنوع اسم مستخدم أو كلمة سر جوه الرابط، استخدم مفتاح الإعدادات.',
+    'outbound_url_forbidden_address' => 'عنوان :purpose مرفوض: المضيف :host بيشاور على عنوان داخلي أو محجوز.',
 ];

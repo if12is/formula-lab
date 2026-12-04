@@ -63,6 +63,7 @@ class AppServiceProvider extends ServiceProvider
         $this->registerExactDecimalColumn();
         $this->registerSanadRateLimiter();
         $this->registerAssistantRateLimiter();
+        $this->registerUploadRateLimiter();
 
         // Y-04: who may override a blocked decision (replaced by a real permission when RBAC lands, U-01).
         Gate::define('decisions.override', fn (User $user): bool => app(OverrideAuthorizer::class)->allows($user));
@@ -97,6 +98,16 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('sanad', fn (Request $request): Limit => Limit::perMinute(config('sanad.inbound.requests_per_minute'))
             ->by($request->bearerToken() !== null ? hash('sha256', $request->bearerToken()) : (string) $request->ip())
             ->response(fn (Request $request, array $headers) => response()->json(['message' => __('sanad.throttled')], 429, $headers)));
+    }
+
+    /** U-06: limit for the file upload routes (certificates, pack images, EDA documents), per client (per IP until accounts exist, U-01). */
+    private function registerUploadRateLimiter(): void
+    {
+        RateLimiter::for('uploads', fn (Request $request): Limit => Limit::perMinute((int) config('security.rate_limits.uploads_per_minute'))
+            ->by((string) ($request->user()?->getAuthIdentifier() ?? $request->ip()))
+            ->response(fn (Request $request, array $headers) => $request->expectsJson()
+                ? response()->json(['message' => __('security.throttled')], 429, $headers)
+                : response(__('security.throttled'), 429, $headers)));
     }
 
     /** Limit for the assistant route, per client (per IP until accounts exist, U-01). */

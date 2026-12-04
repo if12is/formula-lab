@@ -35,7 +35,7 @@ Route::prefix('packaging')->name('packaging.')->group(function (): void {
             Route::delete('/', [PackagingBomController::class, 'destroy'])->name('destroy');
             Route::get('cost', [PackagingBomController::class, 'cost'])->name('cost');
             Route::get('image', [PackagingBomImageController::class, 'show'])->name('image.show');
-            Route::post('image', [PackagingBomImageController::class, 'store'])->name('image.store');
+            Route::post('image', [PackagingBomImageController::class, 'store'])->middleware('throttle:uploads')->name('image.store');
             Route::delete('image', [PackagingBomImageController::class, 'destroy'])->name('image.destroy');
             Route::post('lines', [PackagingBomLineController::class, 'store'])->name('lines.store');
             Route::put('lines/{line}', [PackagingBomLineController::class, 'update'])->whereUuid('line')->scopeBindings()->name('lines.update');

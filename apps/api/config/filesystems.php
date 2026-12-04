@@ -33,7 +33,8 @@ return [
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),
-            'serve' => true,
+            // U-06: the private disk holds certificates and EDA files; nothing uses temporary URLs, so the framework's /storage/{path} route stays off.
+            'serve' => (bool) env('FILESYSTEM_LOCAL_SERVE', false),
             'throw' => false,
             'report' => false,
         ],

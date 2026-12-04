@@ -142,4 +142,8 @@ return [
     'crypto_decrypt_failed' => 'Could not decrypt :column: the data was altered, was encrypted with another tenant\'s key, or the key is wrong. No fallback value is shown.',
     'crypto_not_encrypted' => 'The value stored in :column is not encrypted. Run crypto:encrypt-compositions (or check the data); nothing is read without encryption.',
     'crypto_verification_failed' => 'The hash check after encryption failed for version :version, so its encryption was rolled back and the data is unchanged.',
+    'outbound_url_invalid' => 'The :purpose URL is not valid: a full http or https URL is required.',
+    'outbound_url_scheme' => 'The :purpose URL is refused: https only (http only for the approved local-network links).',
+    'outbound_url_credentials' => 'The :purpose URL is refused: no user name or password inside the URL, use the settings key.',
+    'outbound_url_forbidden_address' => 'The :purpose URL is refused: host :host points to an internal or reserved address.',
 ];

@@ -3,6 +3,7 @@
 namespace App\Integrations\Anthropic;
 
 use App\Exceptions\Domain\AssistantException;
+use App\Support\Security\OutboundUrlGuard;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Http;
 
@@ -19,12 +20,16 @@ final class HttpMessagesClient implements MessagesClient
             throw AssistantException::notConfigured();
         }
 
+        $baseUrl = rtrim((string) config('assistant.provider.base_url'), '/');
+        // U-06: the provider address is configuration, and still goes through the SSRF guard (public https only).
+        app(OutboundUrlGuard::class)->assert($baseUrl, 'assistant');
+
         try {
             $response = Http::withHeaders(['x-api-key' => $key, 'anthropic-version' => (string) config('assistant.provider.api_version')])
                 ->acceptJson()
                 ->asJson()
                 ->timeout((int) config('assistant.provider.timeout_seconds'))
-                ->post(rtrim((string) config('assistant.provider.base_url'), '/').'/v1/messages', $payload);
+                ->post($baseUrl.'/v1/messages', $payload);
         } catch (ConnectionException) {
             throw AssistantException::unreachable();
         }

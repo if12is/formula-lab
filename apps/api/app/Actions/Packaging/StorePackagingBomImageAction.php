@@ -3,6 +3,7 @@
 namespace App\Actions\Packaging;
 
 use App\Exceptions\Domain\PackagingBomException;
+use App\Support\Security\SafeFileName;
 use Illuminate\Http\UploadedFile;
 
 /** Keeps an uploaded pack image on the private disk and returns what identifies it: where, its name, type, size and SHA-256. */
@@ -24,7 +25,7 @@ final class StorePackagingBomImageAction
 
         return [
             'image_path' => $path,
-            'image_name' => mb_substr($file->getClientOriginalName(), 0, 255),
+            'image_name' => SafeFileName::from($file->getClientOriginalName()),
             'image_mime' => (string) ($file->getMimeType() ?? $file->getClientMimeType()),
             'image_size' => (int) $file->getSize(),
             'image_sha256' => $hash,

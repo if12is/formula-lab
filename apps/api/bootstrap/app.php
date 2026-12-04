@@ -10,6 +10,7 @@ use App\Http\Middleware\EnsureIdempotency;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\RequireTermsAcceptance;
 use App\Http\Middleware\SetLocale;
+use App\Http\Middleware\SecurityHeaders;
 use App\Support\Monitoring\ErrorReporter;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
@@ -42,6 +43,9 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->prepend(AssignRequestId::class);
 
         $middleware->alias([
+        // U-06: security headers (CSP with a per-request nonce, nosniff, referrer policy, frame-ancestors) on every response.
+        $middleware->append(SecurityHeaders::class);
+
             'sanad.device' => AuthenticateSanadDevice::class,
             'idempotent' => EnsureIdempotency::class,
             'sanad.mock' => AuthenticateMockSanad::class,

@@ -6,6 +6,7 @@ use App\Exceptions\Domain\SanadIntegrationException;
 use App\Support\DTOs\SanadPage;
 use App\Support\RequestFingerprint;
 use App\Support\Sanad\NoFloats;
+use App\Support\Security\OutboundUrlGuard;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Http\Client\RequestException;
@@ -255,6 +256,9 @@ final class SanadClient
         if ($baseUrl === '' || $token === '') {
             throw SanadIntegrationException::notConfigured();
         }
+
+        // U-06: the address is configuration, and still goes through the SSRF guard (LAN addresses are allowed for this purpose by design).
+        app(OutboundUrlGuard::class)->assert($baseUrl, 'sanad');
 
         return Http::baseUrl(rtrim($baseUrl, '/'))
             ->withToken($token)
