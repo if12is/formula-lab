@@ -85,6 +85,10 @@ export function openDatabase(path: string): Db {
     }
   } else {
     const row = db.prepare("SELECT value FROM sync_meta WHERE key = 'schema_version'").get() as { value: string } | undefined;
+    if (row !== undefined && Number(row.value) > MIRROR_SCHEMA.schemaVersion) {
+      // written by a newer app: never open it (we cannot know what changed); the update flow's schema guard says the same before install
+      throw new Error(`schema_newer_than_supported: local database schema ${row.value} is newer than this app's ${MIRROR_SCHEMA.schemaVersion}`);
+    }
     if (row?.value !== String(MIRROR_SCHEMA.schemaVersion)) {
       throw new Error(`local database schema version ${row?.value ?? '?'} differs from the app's ${MIRROR_SCHEMA.schemaVersion}: a migration is needed (not in the first slice)`);
     }

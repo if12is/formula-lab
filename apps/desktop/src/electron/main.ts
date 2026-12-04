@@ -9,7 +9,14 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from
 import { randomUUID } from 'node:crypto';
 import { join } from 'node:path';
 import { LocalApi } from '../api/local-api';
-import { openDatabase } from '../db/database';
+import { MIRROR_SCHEMA } from '../db/mirror';
+import { getMeta, openDatabase } from '../db/database';
+import { NetworkPermission } from '../network/permission';
+import updateConfigFile from '../../db/update-config.json' with { type: 'json' };
+import { parseUpdateConfig, type UpdateConfig } from '../update/config';
+import { UpdateService, type UpdateFetch } from '../update/service';
+import { StagingOnlyInstaller } from '../update/staging-installer';
+import { backupDatabase } from '../update/safety';
 import plans from '../../db/plans.json' with { type: 'json' };
 import licensePublicKeyText from '../../db/license-public-key.txt';
 import { CHANNELS, IPC_PREFIX, type Channel } from './channels';
@@ -25,6 +32,14 @@ const licensePublicKey = !app.isPackaged && process.env.FL_LICENSE_PUBLIC_KEY ? 
 const clock = { now: () => new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'), newId: () => randomUUID() };
 
 let api: LocalApi;
+let updates: UpdateService;
+const network = new NetworkPermission();
+
+// The update feed comes from the bundled config; only an unpackaged (development/test) run may override it from the environment.
+const updateConfig: UpdateConfig = parseUpdateConfig(!app.isPackaged && process.env.FL_UPDATE_CONFIG ? JSON.parse(process.env.FL_UPDATE_CONFIG) : updateConfigFile);
+
+// The main process may talk to the network only through these two clients, and only while `network.allowed()`; the window itself stays offline.
+const updateFetch: UpdateFetch = (url, init) => fetch(url, { redirect: init.redirect });
 
 function isLocal(url: string): boolean {
   return url.startsWith('file://') || url.startsWith('devtools://') || url.startsWith('data:');
@@ -45,6 +60,14 @@ const handlers: Record<Channel, (...args: never[]) => unknown> = {
   createFormula: (input: Parameters<LocalApi['createFormula']>[0]) => api.createFormula(input),
   addDraftVersion: (formulaId: string, lines: Parameters<LocalApi['addDraftVersion']>[1], reason: string) => api.addDraftVersion(formulaId, lines, reason),
   addPrice: (input: Parameters<LocalApi['addPrice']>[0]) => api.addPrice(input),
+  updateStatus: () => updates.status(),
+  updateCheck: () => updates.check(),
+  updateStage: () => updates.stage(),
+  updateInstall: (acknowledgeOutbox: boolean) => updates.installOnRestart({ acknowledgeOutbox }),
+  updateSetNetwork: (allowed: boolean) => {
+    network.set(allowed === true);
+    return updates.status();
+  },
   conflicts: () => api.conflicts(),
   resolve: (id: number, choice: 'keep_server' | 'keep_local') => api.resolve(id, choice),
   pullFromFile: async () => {
@@ -99,7 +122,30 @@ app.whenReady().then(() => {
   session.defaultSession.webRequest.onBeforeRequest((details, callback) => callback({ cancel: !isLocal(details.url) }));
 
   const dbPath = join(dataDir, 'formula-lab.sqlite');
-  api = new LocalApi(openDatabase(dbPath), clock, {
+  const db = openDatabase(dbPath);
+  const stateFile = join(dataDir, 'update-state.json');
+  updates = new UpdateService({
+    config: () => updateConfig,
+    currentVersion: __APP_VERSION__,
+    networkAllowed: network.allowed,
+    fetch: updateFetch,
+    now: clock.now,
+    installer: new StagingOnlyInstaller(join(dataDir, 'updates')),
+    database: {
+      pendingOutbox: () => Number((db.prepare("SELECT COUNT(*) AS n FROM outbox WHERE status = 'pending'").get() as { n: number }).n),
+      schemaVersion: () => Number(getMeta(db, 'schema_version')),
+      appSchemaVersion: MIRROR_SCHEMA.schemaVersion,
+      backup: (from, to) => backupDatabase(db, dbPath, from, to),
+    },
+    store: {
+      load: () => (existsSync(stateFile) ? { lastCheckAt: (JSON.parse(readFileSync(stateFile, 'utf8')) as { lastCheckAt?: string }).lastCheckAt ?? null } : { lastCheckAt: null }),
+      save: (state) => writeFileSync(stateFile, `${JSON.stringify(state)}\n`),
+    },
+  });
+  if (updateConfig.enabled && updateConfig.intervalSeconds !== null) {
+    setInterval(() => void updates.autoCheckTick(), updateConfig.intervalSeconds * 1000).unref();
+  }
+  api = new LocalApi(db, clock, {
     licensePublicKey,
     knownPlans: plans.plans,
     readLicense: () => (existsSync(licensePath) ? readFileSync(licensePath, 'utf8') : null),
@@ -117,6 +163,9 @@ app.whenReady().then(() => {
   });
 }).catch((error: unknown) => {
   console.error(error);
+  if (String((error as Error)?.message).startsWith('schema_newer_than_supported')) {
+    dialog.showErrorBox('Formula Lab', String((error as Error).message));
+  }
   app.exit(1);
 });
 

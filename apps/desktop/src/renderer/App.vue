@@ -30,6 +30,7 @@ watch(() => route.fullPath, refresh);
                 <NavItem href="/materials" icon="ph:flask" :label="t('nav.materials')" />
                 <NavItem href="/formulas" icon="ph:list-checks" :label="t('nav.formulas')" :badge="pending || null" />
                 <NavItem href="/conflicts" icon="ph:git-merge" :label="t('nav.conflicts')" :badge="conflicts || null" badge-tone="alert" />
+                <NavItem href="/updates" icon="ph:arrow-circle-up" :label="t('nav.updates')" />
             </SidebarSection>
         </template>
         <template #topbar-end>

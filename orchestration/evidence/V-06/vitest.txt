@@ -1,0 +1,21 @@
+
+> @fl/desktop@0.1.0 test /home/user/formula-lab/apps/desktop
+> vitest run
+
+
+ RUN  v3.2.7 /home/user/formula-lab/apps/desktop
+
+ ✓ tests/license.test.ts (8 tests) 335ms
+   ✓ license verification (fresh licenses issued by PHP in this run) > a fresh throwaway key pair + license:issue round trip verifies in TypeScript,  323ms
+ ✓ tests/offline.test.ts (27 tests) 159ms
+ ✓ tests/sync.test.ts (24 tests) 235ms
+ ✓ tests/update.test.ts (19 tests) 51ms
+ ✓ tests/sync-auto.test.ts (21 tests) 153ms
+ ✓ tests/mirror-schema.test.ts (7 tests) 19ms
+ ✓ tests/electron-determinism.test.ts (4 tests) 1157ms
+
+ Test Files  7 passed (7)
+      Tests  110 passed (110)
+   Start at  20:42:18
+   Duration  2.59s (transform 1.23s, setup 0ms, collect 3.66s, tests 2.11s, environment 1ms, prepare 443ms)
+

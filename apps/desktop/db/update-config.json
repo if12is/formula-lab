@@ -1,0 +1,7 @@
+{
+  "_comment": "Desktop update channel (V-06). OFF by default, no feed URL, no interval: where update files are hosted, the channel policy and the check interval are the owner's decisions (orchestration/HUMAN-TODO.md, V-06). Nothing here ever touches the network without the user's permission (src/network/permission.ts). Manifest of a channel = <feedUrl>/<channel>.json.",
+  "enabled": false,
+  "channel": "stable",
+  "feedUrl": null,
+  "intervalSeconds": null
+}

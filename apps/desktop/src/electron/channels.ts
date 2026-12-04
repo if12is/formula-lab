@@ -7,6 +7,7 @@ export const CHANNELS = [
   'createFormula', 'addDraftVersion', 'addPrice',
   'conflicts', 'resolve',
   /** user actions that open a file dialog in the main process */
+  'updateStatus', 'updateCheck', 'updateStage', 'updateInstall', 'updateSetNetwork',
   'pullFromFile', 'exportPushBatch', 'importPushResults', 'installLicense',
 ] as const;
 

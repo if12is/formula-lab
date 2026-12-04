@@ -11,6 +11,7 @@ import Formulas from './pages/Formulas.vue';
 import FormulaShow from './pages/FormulaShow.vue';
 import FormulaForm from './pages/FormulaForm.vue';
 import Conflicts from './pages/Conflicts.vue';
+import Updates from './pages/Updates.vue';
 import { useT } from './composables/useT';
 
 // Hash history: the page is a local file, there is no server to answer other paths.
@@ -24,6 +25,7 @@ const router = createRouter({
         { path: '/formulas/:id', component: FormulaShow, props: true },
         { path: '/formulas/:id/version', component: FormulaForm, props: (route) => ({ mode: 'version', id: route.params.id }) },
         { path: '/conflicts', component: Conflicts },
+        { path: '/updates', component: Updates },
     ],
 });
 
