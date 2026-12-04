@@ -24,6 +24,15 @@ return [
         'factory' => 'Factory',
     ],
 
+    'billing' => [
+        'monthly' => 'month',
+        'annual' => 'year',
+    ],
+
+    'offers' => [
+        'offline_lifetime' => 'Offline lifetime licence (one payment, one device)',
+    ],
+
     'features' => [
         'calculators' => 'Calculators',
         'formulas' => 'Formulas, materials and packaging',
@@ -71,11 +80,21 @@ return [
         'included_no' => 'Locked',
         'no_screens_yet' => 'It has no screens yet (accounts and roles are U-01).',
         'plans_title' => 'Plans',
-        'plans_description' => 'The plans and their features. Prices, billing periods and trial lengths are not decided yet and no number was invented.',
+        'plans_description' => 'The plans, their features and prices. The prices are an owner-delegated proposal (not a market-proven figure) and are under review.',
         'price' => 'Price',
         'price_undecided' => 'Not decided yet',
+        'price_free' => 'Free',
+        'per_period' => 'per',
+        'saving_label' => 'Saves against twelve monthly payments',
+        'vat_note' => 'Prices are in {currency}, excluding VAT. The VAT treatment is not decided yet.',
+        'first_year_lock' => 'First-year introductory pricing: a customer keeps the price they signed up at for the first year.',
+        'review_date' => 'Price review date',
+        'review_date_undecided' => 'Not decided yet',
+        'offer_not_on_sale' => 'Not on sale yet: it needs the offline desktop build (S-09). Price not decided.',
         'trial' => 'Trial length',
         'trial_undecided' => 'Not decided yet',
+        'trial_unit' => 'days, started and ended by the signed license dates',
+        'trial_none' => 'No trial needed',
     ],
 
     'command' => [

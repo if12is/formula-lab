@@ -10,6 +10,7 @@ import { expectNoHorizontalScroll, setTheme, settle } from './support/kit';
  * PHP (libsodium) verifier accepts a signature made by another implementation. Arabic RTL, light and dark, desktop and 390px mobile.
  */
 const OUT = 'orchestration/evidence/W-01-U-09';
+const OUT_PRICING = 'orchestration/evidence/W-01-pricing';
 const LICENSED = `http://127.0.0.1:${E2E_LICENSE_PORT}`;
 
 const base = { tenant: 'مصنع الاختبار', issued_at: '2026-12-01T00:00:00Z', expires_at: '2099-01-01T00:00:00Z' };
@@ -22,7 +23,7 @@ const licenses: Record<string, E2eLicenseClaims> = {
 
 test.describe.configure({ mode: 'serial' });
 
-const shots = async (page: Page, name: string): Promise<void> => {
+const shots = async (page: Page, name: string, out: string = OUT): Promise<void> => {
   for (const device of [
     { name: 'desktop', viewport: { width: 1440, height: 900 } },
     { name: 'mobile', viewport: { width: 390, height: 844 } },
@@ -32,7 +33,7 @@ const shots = async (page: Page, name: string): Promise<void> => {
       await setTheme(page, theme);
       await settle(page);
       await expectNoHorizontalScroll(page);
-      await page.screenshot({ path: `${OUT}/${name}-${theme}-${device.name}.png`, fullPage: true });
+      await page.screenshot({ path: `${out}/${name}-${theme}-${device.name}.png`, fullPage: true });
     }
   }
   await setTheme(page, 'light');
@@ -91,9 +92,29 @@ test.describe('plan enforcement and the signed license', () => {
     await expect(page.locator('[data-feature="tiers"]')).toBeVisible();
     await expect(page.locator('tr', { has: page.locator('[data-feature="production"]') }).locator('[data-included]')).toHaveText('مقفولة');
     await expect(page.locator('tr', { has: page.locator('[data-feature="tiers"]') }).locator('[data-included]')).toHaveText('مفتوحة');
-    // Prices and trial lengths are undecided: a dash with its reason, never a number.
-    await expect(page.getByTestId('plans')).toContainText('لسه ما اتحددش');
+    // W-01 pricing: owner-delegated proposal in EGP, excluding VAT; the savings come from the server (PlanPricing), the view only prints them.
+    const plans = page.getByTestId('plans');
+    const pro = plans.locator('[data-plan="professional"]');
+    await expect(pro.locator('[data-period="monthly"]')).toContainText('199');
+    await expect(pro.locator('[data-period="monthly"]')).toContainText('EGP');
+    await expect(pro.locator('[data-period="annual"]')).toContainText('1,990');
+    await expect(pro.locator('[data-period="annual"] [data-testid="plan-saving"]')).toContainText('398');
+    await expect(pro.locator('[data-period="annual"] [data-testid="plan-saving"]')).toContainText('16.667');
+    await expect(pro.getByTestId('plan-trial')).toContainText('14');
+    const factory = plans.locator('[data-plan="factory"]');
+    await expect(factory.locator('[data-period="monthly"]')).toContainText('399');
+    await expect(factory.locator('[data-period="annual"]')).toContainText('3,990');
+    await expect(factory.locator('[data-period="annual"] [data-testid="plan-saving"]')).toContainText('798');
+    await expect(factory.locator('[data-period="annual"] [data-testid="plan-saving"]')).toContainText('16.667');
+    await expect(plans.locator('[data-plan="free"]')).toContainText('مجاني');
+    await expect(plans.locator('[data-plan="free"] [data-testid="plan-saving"]')).toHaveCount(0);
+    await expect(page.getByTestId('vat-note')).toContainText('من غير ضريبة القيمة المضافة');
+    await expect(page.getByTestId('first-year-lock')).toBeVisible();
+    await expect(page.getByTestId('review-date')).toContainText('لسه ما اتحددش');
+    await expect(page.getByTestId('planned-offer')).toContainText('S-09');
     await shots(page, 'license-professional');
+    await page.getByTestId('plans').scrollIntoViewIfNeeded();
+    await shots(page, 'plans-pricing', OUT_PRICING);
   });
 
   test('a factory license opens production and lot trace', async ({ page }) => {

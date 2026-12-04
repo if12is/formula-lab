@@ -8,7 +8,14 @@
 | factory = production + lots + several users. Which screen belongs to which feature below is a PROPOSAL the owner confirms
 | (orchestration/HUMAN-TODO.md, W-01): the owner named the three bundles, not every route.
 |
-| Prices, billing periods and trial lengths are NOT decided: they stay null here (HUMAN-TODO W-01) and the screen says so; no number is invented.
+| Prices (W-01 pricing, 2026-12-04): OWNER-DELEGATED PROPOSAL, not a market-proven figure. The owner delegated the pricing to the assistant on
+| 2026-12-04 ("near / above / below the competitor by your judgement, we are a new product"); the figures below are that judgement, derived in
+| plan/02-specs/pricing.md against the competitor numbers in plan/00-research/03-competitor-pricing.md, and flagged for the owner's review
+| in orchestration/HUMAN-TODO.md. Prices are DECIMAL STRINGS (never floats) in `currency`, keyed by billing period (App\Enums\License\BillingPeriod);
+| a period that is not offered is null, never 0. VAT is NOT included and its treatment is not decided (owner decision pending): the screen says
+| "excluding VAT" and no VAT amount is computed or invented. What an annual payment saves is computed by App\Support\License\PlanPricing.
+| `trial_days` is carried by the signed license itself: a trial is a license whose `expires_at` is `issued_at` + trial_days, so it ends by itself
+| (the competitor activates a 7-day trial by hand).
 |
 | `features`  the feature keys a plan adds on top of the plans it `includes`.
 | `routes`    route-name patterns (`*` wildcard, as Str::is) of one feature. The FIRST feature (in the order below) whose pattern matches a
@@ -21,27 +28,44 @@ return [
     /* What a visitor gets while enforcement is on and there is no valid license (none installed, unreadable, tampered, expired...). */
     'fallback_plan' => 'free',
 
+    /* ISO code of every price below. Excluding VAT (see the header). */
+    'currency' => 'EGP',
+
+    /*
+    | First-year introductory pricing: a customer keeps the price they signed up at for their first year. `review_date` is the date the owner
+    | will review the prices; null = not decided (HUMAN-TODO W-01). No date is invented.
+    */
+    'introductory' => [
+        'first_year_lock' => true,
+        'review_date' => null,
+    ],
+
+    /*
+    | Offers that are planned but not on sale: not plans (no features, no license can carry them). The offline lifetime licence (one payment,
+    | one device) needs the Electron offline build (S-09); its price stays null until then (HUMAN-TODO W-01).
+    */
+    'planned_offers' => [
+        'offline_lifetime' => ['price' => null, 'requires' => 'S-09'],
+    ],
+
     'plans' => [
         'free' => [
             'includes' => [],
             'features' => ['calculators'],
-            'price' => null,
-            'billing_period' => null,
+            'prices' => ['monthly' => '0', 'annual' => '0'],
             'trial_days' => null,
         ],
         'professional' => [
             'includes' => ['free'],
             'features' => ['formulas', 'costing', 'tiers', 'compliance', 'lab', 'data_quality', 'assistant'],
-            'price' => null,
-            'billing_period' => null,
-            'trial_days' => null,
+            'prices' => ['monthly' => '199', 'annual' => '1990'],
+            'trial_days' => 14,
         ],
         'factory' => [
             'includes' => ['professional'],
             'features' => ['production', 'lot_trace', 'multi_user'],
-            'price' => null,
-            'billing_period' => null,
-            'trial_days' => null,
+            'prices' => ['monthly' => '399', 'annual' => '3990'],
+            'trial_days' => 14,
         ],
     ],
 

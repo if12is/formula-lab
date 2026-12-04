@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\License;
 
+use App\Enums\License\BillingPeriod;
 use App\Services\License\PlanCatalog;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
@@ -46,13 +47,38 @@ class PlanCatalogTest extends TestCase
         $this->assertNull($this->catalog()->featureForRoute(null));
     }
 
-    public function test_prices_billing_periods_and_trials_are_undecided_not_invented(): void
+    public function test_prices_are_decimal_strings_keyed_by_a_known_billing_period_and_the_owner_delegated_figures(): void
     {
+        $this->assertSame('EGP', config('plans.currency'));
+        $prices = [];
         foreach (config('plans.plans') as $plan => $definition) {
-            $this->assertNull($definition['price'], "price of {$plan}");
-            $this->assertNull($definition['billing_period'], "billing period of {$plan}");
-            $this->assertNull($definition['trial_days'], "trial of {$plan}");
+            foreach ($definition['prices'] as $period => $amount) {
+                $this->assertContains($period, BillingPeriod::values(), "billing period of {$plan}");
+                $this->assertIsString($amount, "price of {$plan}/{$period} is a string, never a float");
+                $this->assertMatchesRegularExpression('/^\d+(\.\d+)?$/', $amount);
+            }
+            $prices[$plan] = $definition['prices'];
         }
+
+        $this->assertSame(['monthly' => '0', 'annual' => '0'], $prices['free']);
+        $this->assertSame(['monthly' => '199', 'annual' => '1990'], $prices['professional']);
+        $this->assertSame(['monthly' => '399', 'annual' => '3990'], $prices['factory']);
+    }
+
+    public function test_trials_are_14_days_for_paid_plans_and_absent_for_free(): void
+    {
+        $this->assertNull(config('plans.plans.free.trial_days'));
+        $this->assertSame(14, config('plans.plans.professional.trial_days'));
+        $this->assertSame(14, config('plans.plans.factory.trial_days'));
+    }
+
+    public function test_the_review_date_and_the_offline_lifetime_price_stay_undecided(): void
+    {
+        $this->assertTrue(config('plans.introductory.first_year_lock'));
+        $this->assertNull(config('plans.introductory.review_date'));
+        $this->assertNull(config('plans.planned_offers.offline_lifetime.price'));
+        $this->assertSame('S-09', config('plans.planned_offers.offline_lifetime.requires'));
+        $this->assertNotContains('offline_lifetime', $this->catalog()->planKeys());
     }
 
     public function test_every_plan_feature_exists_and_every_feature_belongs_to_a_plan(): void
