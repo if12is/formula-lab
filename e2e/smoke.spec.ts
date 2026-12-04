@@ -11,8 +11,8 @@ test.describe('app shell', () => {
     await expect(sidebar.getByText('Formula Lab').first()).toBeVisible();
     const nav = sidebar.getByRole('navigation');
     await expect(nav).toBeVisible();
-    // dashboard, formulas, materials, families, templates, packaging, calculators, compliance, lab, lab protocols, COA, tiers, EDA files, price lists, price ladder, production, lot trace, settings, export log, system health, exchange rates
-    await expect(nav.getByRole('link')).toHaveCount(26);
+    // dashboard, formulas, materials, families, templates, packaging, calculators, compliance, lab, lab protocols, COA, tiers, EDA files, price lists, price ladder, production, lot trace, settings, export log, system health, exchange rates, license
+    await expect(nav.getByRole('link')).toHaveCount(27);
     await expect(nav.getByRole('link', { name: 'لوحة التحكم' })).toHaveAttribute('aria-current', 'page');
     await expect(page.getByRole('heading', { level: 1, name: 'لوحة التحكم' })).toBeVisible();
     await expect(page).toHaveTitle('لوحة التحكم - Formula Lab');

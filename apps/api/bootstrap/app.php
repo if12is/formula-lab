@@ -5,12 +5,13 @@ use App\Http\Middleware\ApplyFieldVisibility;
 use App\Http\Middleware\AssignRequestId;
 use App\Http\Middleware\AuthenticateMockSanad;
 use App\Http\Middleware\AuthenticateSanadDevice;
+use App\Http\Middleware\EnforceLicensedPlan;
 use App\Http\Middleware\EnsureAssistantEnabled;
 use App\Http\Middleware\EnsureIdempotency;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\RequireTermsAcceptance;
-use App\Http\Middleware\SetLocale;
 use App\Http\Middleware\SecurityHeaders;
+use App\Http\Middleware\SetLocale;
 use App\Support\Monitoring\ErrorReporter;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
@@ -42,10 +43,10 @@ return Application::configure(basePath: dirname(__DIR__))
         // V-04: first on every request (web, api, probes): the request id every log line of the request carries.
         $middleware->prepend(AssignRequestId::class);
 
-        $middleware->alias([
         // U-06: security headers (CSP with a per-request nonce, nosniff, referrer policy, frame-ancestors) on every response.
         $middleware->append(SecurityHeaders::class);
 
+        $middleware->alias([
             'sanad.device' => AuthenticateSanadDevice::class,
             'idempotent' => EnsureIdempotency::class,
             'sanad.mock' => AuthenticateMockSanad::class,
@@ -66,6 +67,8 @@ return Application::configure(basePath: dirname(__DIR__))
             HandleInertiaRequests::class,
             // U-07: inside the Inertia middleware, so every page and JSON reload is stripped of the groups the role may not see.
             ApplyFieldVisibility::class,
+            // W-01/U-09: inside the field-visibility middleware; a no-op unless config license.enforce is on.
+            EnforceLicensedPlan::class,
             // S-16: after the Inertia middleware, so its redirect is an Inertia-aware one.
             RequireTermsAcceptance::class,
         ]);

@@ -32,6 +32,7 @@ return [
     'measurements' => 'قياسات الأداء',
     'exports' => 'سجل التصدير',
     'system_health' => 'صحة النظام',
+    'license' => 'الترخيص',
     'terms' => 'شروط الاستخدام',
     'lab_protocols' => 'بروتوكولات الاختبار',
     'user' => [

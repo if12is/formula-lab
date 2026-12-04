@@ -59,6 +59,7 @@ export const navigation = [
             { id: 'exports', href: '/exports', icon: 'ph:printer', labelKey: 'nav.exports' },
             { id: 'system-health', href: '/system/health', icon: 'ph:heartbeat', labelKey: 'nav.system_health' },
             { id: 'exchange-rates', href: '/settings/exchange-rates', icon: 'ph:currency-circle-dollar', labelKey: 'nav.exchange_rates', parentId: 'settings' },
+            { id: 'license', href: '/settings/license', icon: 'ph:seal-check', labelKey: 'nav.license', parentId: 'settings' },
         ],
     },
 ];

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Settings\ExchangeRateController;
+use App\Http\Controllers\Settings\LicenseController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -14,3 +15,5 @@ Route::prefix('settings/exchange-rates')->name('settings.exchange-rates.')->grou
     Route::get('lookup', [ExchangeRateController::class, 'lookup'])->name('lookup');
     Route::put('{rate}', [ExchangeRateController::class, 'update'])->whereUuid('rate')->name('update');
 });
+
+Route::get('settings/license', [LicenseController::class, 'show'])->name('settings.license.show');

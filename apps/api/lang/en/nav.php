@@ -32,6 +32,7 @@ return [
     'measurements' => 'Performance measurements',
     'exports' => 'Export log',
     'system_health' => 'System health',
+    'license' => 'License',
     'terms' => 'Terms of use',
     'lab_protocols' => 'Test protocols',
     'user' => [

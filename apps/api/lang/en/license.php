@@ -1,0 +1,98 @@
+<?php
+
+return [
+    'title' => 'License',
+    'page_title' => 'License',
+    'description' => 'The license installed on this copy, its plan, its expiry and the features it unlocks. A license is a signed file the app verifies offline with the public key only.',
+
+    'status' => [
+        'valid' => 'Valid',
+        'missing' => 'No license installed',
+        'no_public_key' => 'The license public key is not configured',
+        'unreadable' => 'The license file cannot be read',
+        'bad_signature' => 'The signature is wrong (the file was changed or signed by another key)',
+        'unknown_plan' => 'The license plan is unknown',
+        'not_yet_valid' => 'The license has not started yet',
+        'expired' => 'The license has expired',
+        'wrong_tenant' => 'The license belongs to another customer',
+        'wrong_device' => 'The license is bound to another device',
+    ],
+
+    'plans' => [
+        'free' => 'Free',
+        'professional' => 'Professional',
+        'factory' => 'Factory',
+    ],
+
+    'features' => [
+        'calculators' => 'Calculators',
+        'formulas' => 'Formulas, materials and packaging',
+        'costing' => 'Costing, prices and shipments',
+        'tiers' => 'Tiers and optimizer',
+        'compliance' => 'Compliance, certificates of analysis and authority files',
+        'lab' => 'Lab',
+        'data_quality' => 'Data quality and measurements',
+        'assistant' => 'Formulation assistant',
+        'lot_trace' => 'Lot trace and batch costs',
+        'production' => 'Production',
+        'multi_user' => 'Several users',
+    ],
+
+    'upgrade' => [
+        'title' => 'This feature needs an upgrade',
+        'message' => 'The feature ":feature" is not included in the current license.',
+        'feature' => 'Feature',
+        'required_plan' => 'Lowest plan that includes it',
+        'current_plan' => 'Your current plan',
+        'license_status' => 'License status',
+        'no_plan' => 'Not available in any plan',
+        'view_license' => 'View the license',
+        'contact' => 'To upgrade, contact whoever administers this copy.',
+    ],
+
+    'screen' => [
+        'status_title' => 'License status',
+        'enforced_on' => 'Plan enforcement is on: screens outside the license features are locked.',
+        'enforced_off' => 'Plan enforcement is off on this copy (LICENSE_ENFORCE): every screen works and the license is only shown.',
+        'effective_fallback' => 'Without a valid license the {plan} plan applies.',
+        'details_title' => 'License details',
+        'tenant' => 'Customer',
+        'plan' => 'Plan',
+        'issued_at' => 'Issued',
+        'expires_at' => 'Expires',
+        'device' => 'Device',
+        'device_any' => 'Not bound to a device',
+        'effective_plan' => 'Effective plan',
+        'no_license' => 'No license file is installed. Install it by copying the file to the server at the configured path (LICENSE_PATH).',
+        'features_title' => 'Features',
+        'features_description' => 'Each feature, the lowest plan that includes it and whether the effective license unlocks it.',
+        'columns' => ['feature' => 'Feature', 'minimum_plan' => 'Lowest plan', 'included' => 'In your license'],
+        'included_yes' => 'Unlocked',
+        'included_no' => 'Locked',
+        'no_screens_yet' => 'It has no screens yet (accounts and roles are U-01).',
+        'plans_title' => 'Plans',
+        'plans_description' => 'The plans and their features. Prices, billing periods and trial lengths are not decided yet and no number was invented.',
+        'price' => 'Price',
+        'price_undecided' => 'Not decided yet',
+        'trial' => 'Trial length',
+        'trial_undecided' => 'Not decided yet',
+    ],
+
+    'command' => [
+        'keys_generated' => 'The private key was written to :path. Keep it away from the repository. The public key (put it in the app settings):',
+        'out_required' => '--out is required and must name a file that does not exist (the command never overwrites a file).',
+        'issued' => 'License issued to :path.',
+        'status' => 'License status: :status',
+    ],
+
+    'errors' => [
+        'no_private_key' => 'The private key path is not configured (LICENSE_PRIVATE_KEY_PATH).',
+        'private_key_unreadable' => 'The private key file :path is missing or not a valid Ed25519 key.',
+        'unknown_plan' => 'The plan :plan is not in config/plans.php.',
+        'unknown_feature' => 'The feature :feature is not in config/plans.php.',
+        'invalid_date' => 'The value of :field is invalid (:value): use UTC like 2026-12-01T00:00:00Z.',
+        'expiry_not_after_issue' => 'The expiry must be after the issue date.',
+        'empty_tenant' => 'The customer name is required.',
+        'key_file_exists' => 'The file :path exists: the command never overwrites a key.',
+    ],
+];

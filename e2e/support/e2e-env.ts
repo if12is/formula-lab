@@ -7,6 +7,8 @@ export const E2E_DATABASE = process.env.E2E_DATABASE ?? 'formula_lab_e2e';
 export const E2E_PORT = process.env.E2E_PORT ?? '8000';
 /** A second server on the next port with the terms-of-use gate ON (S-16): the main server runs with it off so the other specs are not sent to the terms screen. */
 export const E2E_GATE_PORT = String(Number(E2E_PORT) + 1);
+/** A third server on E2E_PORT+3 with plan enforcement ON (W-01/U-09): it trusts the fixture public key and reads the license file the license spec rewrites. */
+export const E2E_LICENSE_PORT = String(Number(E2E_PORT) + 3);
 /** A scripted stand-in for the model provider (e2e/support/anthropic-stub.mjs): the assistant specs read back what the app sent it. */
 export const E2E_PROVIDER_PORT = String(Number(E2E_PORT) + 2);
 

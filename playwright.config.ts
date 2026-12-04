@@ -1,7 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
-import { E2E_GATE_PORT, E2E_PORT, E2E_PROVIDER_PORT, e2eServerEnv } from './e2e/support/e2e-env';
+import { E2E_GATE_PORT, E2E_LICENSE_PORT, E2E_PORT, E2E_PROVIDER_PORT, e2eServerEnv } from './e2e/support/e2e-env';
+import { E2E_LICENSE_PATH, E2E_LICENSE_PUBLIC_KEY } from './e2e/support/e2e-license';
 
-const EXCLUSIVE = [/j09-n08-evidence\.spec\.ts/, /currency\.spec\.ts/];
+const EXCLUSIVE = [/j09-n08-evidence\.spec\.ts/, /currency\.spec\.ts/, /core-journey\.spec\.ts/];
 
 // The spec workers shell out to artisan (seeders, tinker) too: they must hit the same disposable database as the server.
 Object.assign(process.env, e2eServerEnv());
@@ -19,6 +20,9 @@ export default defineConfig({
     { name: 'chromium', use: { ...devices['Desktop Chrome'] }, testIgnore: EXCLUSIVE },
     { name: 'exclusive-eda', use: { ...devices['Desktop Chrome'] }, testMatch: /j09-n08-evidence\.spec\.ts/, dependencies: ['chromium'] },
     { name: 'exclusive-rates', use: { ...devices['Desktop Chrome'] }, testMatch: /currency\.spec\.ts/, dependencies: ['exclusive-eda'] },
+    // core-journey seeds active, priced materials with an active matter: they join the optimizer's pool, which tiers-ladder-dashboard reads
+    // (and the optimizer's tie-break stage can fail on a larger pool), so the journey runs alone, last.
+    { name: 'exclusive-journey', use: { ...devices['Desktop Chrome'] }, testMatch: /core-journey\.spec\.ts/, dependencies: ['exclusive-rates'] },
   ],
   webServer: [
     {
@@ -44,6 +48,15 @@ export default defineConfig({
       url: `http://127.0.0.1:${E2E_GATE_PORT}/up`,
       reuseExistingServer: false,
       env: { ...e2eServerEnv(), TERMS_GATE_ENFORCED: 'true' },
+      timeout: 180_000,
+    },
+    {
+      // Same app and database with the plan enforced (W-01/U-09), trusting the fixture public key and reading the license file e2e/w01-u09-license.spec.ts rewrites.
+      command: `php artisan serve --host 127.0.0.1 --port ${E2E_LICENSE_PORT}`,
+      cwd: 'apps/api',
+      url: `http://127.0.0.1:${E2E_LICENSE_PORT}/up`,
+      reuseExistingServer: false,
+      env: { ...e2eServerEnv(), LICENSE_ENFORCE: 'true', LICENSE_PUBLIC_KEY: E2E_LICENSE_PUBLIC_KEY, LICENSE_PATH: E2E_LICENSE_PATH },
       timeout: 180_000,
     },
   ],

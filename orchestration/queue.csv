@@ -205,7 +205,7 @@
 204,U-06,U,agent,,partial,مراجعة أمان قبل الإطلاق (OWASP top 10)
 205,U-07,U,agent,,done,صلاحيات حقول على السيرفر: دور الإنتاج ما يستلمش أسعار ولا تكاليف من الـ API أصلًا
 206,U-08,U,agent,,todo,2FA (TOTP) + إدارة الجلسات والأجهزة
-207,U-09,U,agent,,todo,ترخيص موقّع Ed25519 (جهاز، مدة، مميزات) يتحقق أوفلاين بدل رمز الجهاز
+207,U-09,U,agent,,partial,ترخيص موقّع Ed25519 (جهاز، مدة، مميزات) يتحقق أوفلاين بدل رمز الجهاز
 208,U-10,U,agent,,partial,نسخة احتياطية مشفرة + hash تحقق + استرجاع تجريبي قبل الكتابة
 209,V-01,V,agent,,partial,"Dockerfiles (api, web, worker, etl-cron)"
 210,V-02,V,agent,,partial,docker-compose.prod.yml + Postgres + Redis + Caddy/Nginx (HTTPS)
@@ -214,7 +214,7 @@
 213,V-05,V,agent,,partial,CI/CD للنشر مع migrations آمنة
 214,V-06,V,agent,,todo,قناة تحديث Electron (auto-update)
 215,V-07,V,agent,,todo,مزامنة تلقائية + يدوية (outbox + idempotency) وتعارضات بتتعرض للحل
-216,W-01,W,agent,,todo,باقات: مجاني (حاسبات)، احترافي (تركيبات + فئات + مطابقة)، مصنع (إنتاج + lot + تعدد مستخدمين)
+216,W-01,W,agent,,partial,باقات: مجاني (حاسبات)، احترافي (تركيبات + فئات + مطابقة)، مصنع (إنتاج + lot + تعدد مستخدمين)
 217,W-02,W,human,,todo,Beta مع 10 مصانع من Phase A + onboarding بداتاهم
 218,W-03,W,agent,,done,قياس: تكلفة الكيلو قبل/بعد المُحسِّن، الهالك، وقت حساب الدفعة
 219,W-04,W,human,,todo,محتوى تعليمي عربي (فيديوهات قصيرة لكل حاسبة)
