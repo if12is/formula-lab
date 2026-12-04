@@ -140,7 +140,7 @@ services:
       migrate:
         condition: service_completed_successfully
 
-  # The scheduler: backup:run, backup:restore-test, idempotency:prune, assistant:expire-consents (routes/console.php).
+  # The scheduler: backup:run, backup:restore-test, idempotency:prune, assistant:expire-consents, sanad:sync-purchases, monitoring:self-check (routes/console.php).
   etl-cron:
     <<: *php-service
     image: ${REGISTRY:-formula-lab}/etl-cron:${IMAGE_TAG:-local}

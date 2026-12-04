@@ -425,4 +425,17 @@ return [
         'rejected' => 'Rejected',
         'resolved' => 'Resolved',
     ],
+    'health_status' => [
+        'ok' => 'Healthy',
+        'not_configured' => 'Not configured',
+        'warning' => 'Warning',
+        'failing' => 'Failing',
+    ],
+    'health_check_key' => [
+        'database' => 'Database',
+        'queue' => 'Queue',
+        'storage' => 'Storage',
+        'backup' => 'Last backup',
+        'sanad_sync' => 'Last Sanad sync',
+    ],
 ];

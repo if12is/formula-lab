@@ -31,6 +31,7 @@ return [
     'data_quality' => 'جودة البيانات',
     'measurements' => 'قياسات الأداء',
     'exports' => 'سجل التصدير',
+    'system_health' => 'صحة النظام',
     'terms' => 'شروط الاستخدام',
     'lab_protocols' => 'بروتوكولات الاختبار',
     'user' => [

@@ -1,0 +1,101 @@
+name: Deploy
+
+# V-05: build the four images, then deploy to the server behind a manual approval.
+#
+#   verify  : the whole CI pipeline (lint, typecheck, vitest, phpunit on Postgres, build, e2e) on the commit being released
+#   images  : docker build of api / web / worker / etl-cron, pushed to the registry tagged with the commit sha
+#   deploy  : job bound to the `production` GitHub environment. Add "required reviewers" to that environment (Settings > Environments):
+#             the job waits there until a person approves. Then it runs scripts/deploy/remote-deploy.sh on the server over SSH:
+#             backup:run + verify, deploy:preflight (refuses destructive migrations without a marker), migrate --pretend,
+#             up -d (the one-shot migrate service), smoke test, rollback notes. Runbook: orchestration/context/deployment-runbook.md
+#
+# Nothing here names a server, a domain or a registry: they come from repository variables and secrets (HUMAN-TODO V-05 lists them).
+# Not run by anyone yet: the first run on a real server is the real test.
+
+on:
+  # Pick the branch or tag to release in the "Run workflow" dialog: the release is the commit the run starts on.
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: ./.github/workflows/ci.yml
+    secrets: inherit
+
+  images:
+    needs: verify
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.meta.outputs.tag }}
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: true
+      matrix:
+        target: [api, web, worker, etl-cron]
+    steps:
+      - uses: actions/checkout@v4
+      - id: meta
+        run: echo "tag=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ${{ vars.REGISTRY_HOST }}
+          username: ${{ secrets.REGISTRY_USERNAME }}
+          password: ${{ secrets.REGISTRY_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: docker/prod/Dockerfile
+          target: ${{ matrix.target }}
+          push: true
+          # REGISTRY (repository variable) is the path compose pulls from, e.g. ghcr.io/ORG; the tag is the commit.
+          tags: ${{ vars.REGISTRY }}/${{ matrix.target }}:${{ steps.meta.outputs.tag }}
+          # The lockfile fetches the private UI kit (HUMAN-TODO S-01 / V-01): a read-only token, passed as a BuildKit secret, never stored in a layer.
+          secrets: |
+            github_token=${{ secrets.TAIF_KIT_READ_TOKEN }}
+          cache-from: type=gha,scope=${{ matrix.target }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.target }}
+
+  deploy:
+    needs: images
+    runs-on: ubuntu-latest
+    # The manual approval gate: configure required reviewers on the `production` environment.
+    environment:
+      name: production
+      url: ${{ vars.DEPLOY_PUBLIC_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: SSH setup
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+      - name: Update the checkout on the server and run the deploy
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+          REGISTRY: ${{ vars.REGISTRY }}
+          IMAGE_TAG: ${{ needs.images.outputs.tag }}
+          HEALTH_URL: ${{ vars.DEPLOY_HEALTH_URL }}
+        run: |
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes "$DEPLOY_USER@$DEPLOY_HOST" \
+            "cd '$DEPLOY_PATH' && git fetch --tags origin && git checkout --detach '$IMAGE_TAG' && REGISTRY='$REGISTRY' IMAGE_TAG='$IMAGE_TAG' HEALTH_URL='$HEALTH_URL' scripts/deploy/remote-deploy.sh"
+      - name: Rollback notes (only when the deploy failed)
+        if: failure()
+        run: |
+          echo "::error::Deploy failed. If the release had no migration the script already restarted the previous image tag."
+          echo "::error::With a migration do NOT run migrate:rollback: restore the backup taken at the start of the deploy (orchestration/context/deployment-runbook.md, Rollback)."

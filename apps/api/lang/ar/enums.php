@@ -425,4 +425,17 @@ return [
         'rejected' => 'مرفوض',
         'resolved' => 'اتحل',
     ],
+    'health_status' => [
+        'ok' => 'سليم',
+        'not_configured' => 'غير مُعدّ',
+        'warning' => 'تنبيه',
+        'failing' => 'متعطل',
+    ],
+    'health_check_key' => [
+        'database' => 'قاعدة البيانات',
+        'queue' => 'الطابور',
+        'storage' => 'التخزين',
+        'backup' => 'آخر نسخة احتياطية',
+        'sanad_sync' => 'آخر مزامنة مع سند',
+    ],
 ];

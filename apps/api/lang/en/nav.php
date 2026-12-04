@@ -31,6 +31,7 @@ return [
     'data_quality' => 'Data quality',
     'measurements' => 'Performance measurements',
     'exports' => 'Export log',
+    'system_health' => 'System health',
     'terms' => 'Terms of use',
     'lab_protocols' => 'Test protocols',
     'user' => [

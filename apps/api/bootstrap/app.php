@@ -2,6 +2,7 @@
 
 use App\Exceptions\Domain\SanadLinkException;
 use App\Http\Middleware\ApplyFieldVisibility;
+use App\Http\Middleware\AssignRequestId;
 use App\Http\Middleware\AuthenticateMockSanad;
 use App\Http\Middleware\AuthenticateSanadDevice;
 use App\Http\Middleware\EnsureAssistantEnabled;
@@ -9,6 +10,7 @@ use App\Http\Middleware\EnsureIdempotency;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\RequireTermsAcceptance;
 use App\Http\Middleware\SetLocale;
+use App\Support\Monitoring\ErrorReporter;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Application;
@@ -26,6 +28,9 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
         then: function (): void {
+            // V-04: liveness and readiness probes, outside the web middleware group (no session, no cookies, no terms gate).
+            Route::group([], __DIR__.'/../routes/health.php');
+
             // Mock of Sanad for local development and e2e (G-10): no session, no CSRF, never in production.
             if (app()->environment('local', 'testing')) {
                 Route::group([], __DIR__.'/../routes/mock-sanad.php');
@@ -33,6 +38,9 @@ return Application::configure(basePath: dirname(__DIR__))
         },
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // V-04: first on every request (web, api, probes): the request id every log line of the request carries.
+        $middleware->prepend(AssignRequestId::class);
+
         $middleware->alias([
             'sanad.device' => AuthenticateSanadDevice::class,
             'idempotent' => EnsureIdempotency::class,
@@ -59,6 +67,11 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        // V-04: the error reporting hook (off unless config monitoring.error_reporting.enabled); the exception is still written to the log.
+        $exceptions->report(function (Throwable $exception): void {
+            app(ErrorReporter::class)->report($exception);
+        });
+
         $exceptions->shouldRenderJsonWhen(fn (Request $request): bool => $request->is('api/*', '__mock/*') || $request->expectsJson());
 
         $exceptions->render(function (SanadLinkException $exception, Request $request) {

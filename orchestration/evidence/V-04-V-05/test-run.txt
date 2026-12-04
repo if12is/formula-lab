@@ -1,0 +1,152 @@
+# V-04 / V-05 test run 2026-12-04
+PHPUnit 12.5.33 by Sebastian Bergmann and contributors.
+Runtime:       PHP 8.3.6
+Configuration: /home/user/formula-lab/apps/api/phpunit.xml
+   PASS  Tests\Feature\Monitoring\ErrorReportingTest
+  ✓ it is off by default and the default driver is null                  0.10s  
+  ✓ enabled without a driver sends nothing                               0.01s  
+  ✓ the webhook driver posts class location and request id but no messa… 0.03s  
+  ✓ the message is sent only when switched on                            0.01s  
+  ✓ the same failure is reported once per throttle window                0.01s  
+  ✓ answers to the caller are not reported                               0.01s  
+  ✓ a delivery failure never throws                                      0.02s  
+  ✓ the webhook driver without a url does nothing                        0.01s  
+  ✓ the log driver writes one structured line                            0.02s  
+  ✓ the null reporter is a no op                                         0.01s  
+  ✓ an unhandled exception in a request reaches the hook                 0.18s  
+   PASS  Tests\Feature\Monitoring\StructuredLoggingTest
+  ✓ sensitive keys are redacted at any depth and others survive          0.08s  
+  ✓ an exception is reduced to class code and location without its mess… 0.02s  
+  ✓ exception messages can be switched on                                0.02s  
+  ✓ the stderr json channel writes one json object with request id and…  0.02s  
+  ✓ the channel is defined with the redaction tap                        0.02s  
+  ✓ every request gets a request completed line without query string bu… 0.07s  
+   PASS  Tests\Feature\Monitoring\SystemHealthTest
+  ✓ backup check warns when no backup was ever recorded                  1.49s  
+  ✓ backup check is ok for a recent success and ignores verify runs      0.04s  
+  ✓ backup check warns when the newest success is older than the limit   0.03s  
+  ✓ backup check calls out a failed attempt after the last success       0.02s  
+  ✓ sanad check is not configured until address and token exist          0.02s  
+  ✓ sanad check covers never ok stale and failed                         0.04s  
+  ✓ queue check reports inline mode as not configured and database queu… 0.03s  
+  ✓ queue check warns on failed jobs                                     0.03s  
+  ✓ storage check passes and leaves no probe file behind                 0.02s  
+  ✓ storage check warns below the configured free space floor            0.02s  
+  ✓ liveness answers without touching anything                           0.04s  
+  ✓ readiness is 200 with statuses only and a request id header          0.03s  
+  ✓ readiness is 503 when a critical check fails                         0.03s  
+  ✓ a failing check that is not critical leaves the app ready            0.03s  
+  ✓ a caller supplied request id is echoed and a bad one is replaced     0.03s  
+  ✓ the health screen renders the report with details and the probe url… 0.05s  
+   PASS  Tests\Feature\Monitoring\UptimeSelfCheckTest
+  ✓ it is scheduled every configured minutes                             0.03s  
+  ✓ a healthy run exits zero logs info and stores the result for the sc… 0.03s  
+  ✓ json output is the public report                                     0.03s  
+  ✓ a not ready run exits one logs an error and calls the error hook     0.04s  
+  ✓ the screen shows the last self check once it ran                     0.07s  
+   PASS  Tests\Feature\Deploy\DeployPreflightTest
+  ✓ nothing pending passes                                               0.05s  
+  ✓ a pending additive migration passes even though its down drops the…  0.05s  
+  ✓ a pending drop column without a marker is refused                    0.08s  
+  ✓ every destructive kind is detected                                   0.04s  
+  ✓ a commented out drop and the down method are not findings            0.04s  
+  ✓ a drop inside a string with braces before it is still found in up    0.04s  
+  ✓ a marker with a reason lets it through but needs a fresh backup      0.06s  
+  ✓ a marker without a reason is refused                                 0.06s  
+  ✓ the marker reason keeps arabic text intact                           0.03s  
+  ✓ require backup demands a fresh backup for any pending migration      0.06s  
+  ✓ require backup with nothing pending passes                           0.05s  
+  ✓ json output carries the verdict for the pipeline                     0.03s  
+  ✓ a fresh install skips the scan because nothing can be lost           0.05s  
+  ✓ the current pending set of the real migrations directory is empty a… 0.03s  
+   PASS  Tests\Unit\Deployment\PipelineFilesTest
+  ✓ ci runs lint typecheck vitest phpunit with postgres and the build    0.01s  
+  ✓ deploy builds four images then waits for the production environment approval
+  ✓ the workflows name no server domain or registry value
+  ✓ the deploy script takes a backup and preflights before it migrates
+  Tests:    56 passed (214 assertions)
+  Duration: 3.60s
+Time: 00:03.510, Memory: 77.00 MB
+Deploy Preflight (Tests\Feature\Deploy\DeployPreflight)
+ ✔ Nothing pending passes
+ ✔ A pending additive migration passes even though its down drops the table
+ ✔ A pending drop column without a marker is refused
+ ✔ Every destructive kind is detected
+ ✔ A commented out drop and the down method are not findings
+ ✔ A drop inside a string with braces before it is still found in up
+ ✔ A marker with a reason lets it through but needs a fresh backup
+ ✔ A marker without a reason is refused
+ ✔ The marker reason keeps arabic text intact
+ ✔ Require backup demands a fresh backup for any pending migration
+ ✔ Require backup with nothing pending passes
+ ✔ Json output carries the verdict for the pipeline
+ ✔ A fresh install skips the scan because nothing can be lost
+ ✔ The current pending set of the real migrations directory is empty after migrating
+Error Reporting (Tests\Feature\Monitoring\ErrorReporting)
+ ✔ It is off by default and the default driver is null
+ ✔ Enabled without a driver sends nothing
+ ✔ The webhook driver posts class location and request id but no message
+ ✔ The message is sent only when switched on
+ ✔ The same failure is reported once per throttle window
+ ✔ Answers to the caller are not reported
+ ✔ A delivery failure never throws
+ ✔ The webhook driver without a url does nothing
+ ✔ The log driver writes one structured line
+ ✔ The null reporter is a no op
+ ✔ An unhandled exception in a request reaches the hook
+Pipeline Files (Tests\Unit\Deployment\PipelineFiles)
+ ✔ Ci runs lint typecheck vitest phpunit with postgres and the build
+ ✔ Deploy builds four images then waits for the production environment approval
+ ✔ The workflows name no server domain or registry value
+ ✔ The deploy script takes a backup and preflights before it migrates
+Structured Logging (Tests\Feature\Monitoring\StructuredLogging)
+ ✔ Sensitive keys are redacted at any depth and others survive
+ ✔ An exception is reduced to class code and location without its message or trace
+ ✔ Exception messages can be switched on
+ ✔ The stderr json channel writes one json object with request id and redaction
+ ✔ The channel is defined with the redaction tap
+ ✔ Every request gets a request completed line without query string but probes stay quiet
+System Health (Tests\Feature\Monitoring\SystemHealth)
+ ✔ Backup check warns when no backup was ever recorded
+ ✔ Backup check is ok for a recent success and ignores verify runs
+ ✔ Backup check warns when the newest success is older than the limit
+ ✔ Backup check calls out a failed attempt after the last success
+ ✔ Sanad check is not configured until address and token exist
+ ✔ Sanad check covers never ok stale and failed
+ ✔ Queue check reports inline mode as not configured and database queue as ok
+ ✔ Queue check warns on failed jobs
+ ✔ Storage check passes and leaves no probe file behind
+ ✔ Storage check warns below the configured free space floor
+ ✔ Liveness answers without touching anything
+ ✔ Readiness is 200 with statuses only and a request id header
+ ✔ Readiness is 503 when a critical check fails
+ ✔ A failing check that is not critical leaves the app ready
+ ✔ A caller supplied request id is echoed and a bad one is replaced
+ ✔ The health screen renders the report with details and the probe urls
+Uptime Self Check (Tests\Feature\Monitoring\UptimeSelfCheck)
+ ✔ It is scheduled every configured minutes
+ ✔ A healthy run exits zero logs info and stores the result for the screen
+ ✔ Json output is the public report
+ ✔ A not ready run exits one logs an error and calls the error hook
+ ✔ The screen shows the last self check once it ran
+OK (56 tests, 214 assertions)
+
+# scripts/deploy/remote-deploy.test.sh
+ok   - happy: exits 0
+ok   - happy: steps run in the documented order
+ok   - happy: current tag recorded
+ok   - refused: exits non-zero
+ok   - refused: never ran migrate
+ok   - refused: never started the stack
+ok   - refused: message says nothing changed
+ok   - backup failure: exits non-zero
+ok   - backup failure: no preflight
+ok   - auto rollback: exits non-zero
+ok   - auto rollback: previous tag started again
+ok   - auto rollback: current tag back to previous
+ok   - with migration: exits non-zero
+ok   - with migration: previous tag NOT started
+ok   - with migration: notes forbid migrate:rollback
+ok   - no IMAGE_TAG: refused
+
+all checks passed

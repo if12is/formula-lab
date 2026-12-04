@@ -21,9 +21,10 @@
 		max_size 16MB
 	}
 
-	# Interim gate until accounts exist (U-01): everything except the health route and the Sanad device API
-	# (which has its own bearer tokens) asks for the shared edge login. Remove once U-01 ships.
-	@gated not path /up /api/sanad/*
+	# Interim gate until accounts exist (U-01): everything except the health routes (/up, and the V-04 probes /health/live and
+	# /health/ready, which show statuses only) and the Sanad device API (which has its own bearer tokens) asks for the shared edge
+	# login. Remove once U-01 ships.
+	@gated not path /up /health/live /health/ready /api/sanad/*
 	basic_auth @gated {
 		{$BASIC_AUTH_USER} {$BASIC_AUTH_HASH}
 	}

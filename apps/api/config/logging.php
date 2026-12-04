@@ -1,5 +1,7 @@
 <?php
 
+use App\Support\Logging\StructuredLogTap;
+use Monolog\Formatter\JsonFormatter;
 use Monolog\Handler\NullHandler;
 use Monolog\Handler\StreamHandler;
 use Monolog\Handler\SyslogUdpHandler;
@@ -71,6 +73,21 @@ return [
             'level' => env('LOG_LEVEL', 'debug'),
             'days' => env('LOG_DAILY_DAYS', 14),
             'replace_placeholders' => true,
+        ],
+
+        /*
+        | V-04: one JSON object per line on stderr (what `docker logs` and any collector read), with the request id, and without composition,
+        | cost, price or credential values (App\Support\Logging\StructuredLogTap, config/monitoring.php `logging`).
+        */
+        'stderr_json' => [
+            'driver' => 'monolog',
+            'level' => env('LOG_LEVEL', 'info'),
+            'handler' => StreamHandler::class,
+            'handler_with' => ['stream' => 'php://stderr'],
+            'formatter' => JsonFormatter::class,
+            'formatter_with' => ['appendNewline' => true],
+            'tap' => [StructuredLogTap::class],
+            'processors' => [PsrLogMessageProcessor::class],
         ],
 
         'slack' => [

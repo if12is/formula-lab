@@ -36,11 +36,11 @@ Hardening in place: non-root users (PHP images 10001, Caddy 10001, Redis `redis`
 6. Start: `docker compose --env-file .env.production -f docker-compose.prod.yml up -d`. Order is automatic: postgres + redis healthy, `migrate` runs and exits, then api/worker/etl-cron, then web.
 7. First start of a new database only: `docker compose --env-file .env.production -f docker-compose.prod.yml --profile init run --rm seed-reference`.
 8. Smoke test (replace the domain and credentials):
-   - `curl -I https://DOMAIN/up` returns `200` without a login (the health route and the Sanad device API `/api/sanad/*` are the only paths outside the edge login).
+   - `curl -I https://DOMAIN/up` returns `200` without a login (the health routes `/up`, `/health/live`, `/health/ready` and the Sanad device API `/api/sanad/*` are the only paths outside the edge login). `curl https://DOMAIN/health/ready` returns `200` (monitoring: `monitoring-runbook.md`).
    - `curl -u USER:PASS -I https://DOMAIN/` returns `200` or a redirect to `/terms`.
    - `docker compose --env-file .env.production -f docker-compose.prod.yml ps`: every service `healthy` (`migrate` and `seed-reference` exited 0).
    - Run an engine-backed screen (open the dashboard or a cost report) to prove Node + engine are wired.
-   - `docker compose ... exec etl-cron php artisan schedule:list` shows the four scheduled commands; `docker compose ... exec etl-cron php artisan backup:run` then `... backup:verify` produces and checks a first backup.
+   - `docker compose ... exec etl-cron php artisan schedule:list` shows the scheduled commands (backup, restore test, idempotency prune, consent expiry, Sanad pull, `monitoring:self-check`); `docker compose ... exec etl-cron php artisan backup:run` then `... backup:verify` produces and checks a first backup.
 
 Shorthand used below: `dc="docker compose --env-file .env.production -f docker-compose.prod.yml"`.
 
@@ -62,12 +62,38 @@ To use a registry: set `REGISTRY` (e.g. `ghcr.io/ORG`) and `IMAGE_TAG` (the git 
 3. `$dc build` (or `pull`), then `$dc up -d`. Compose recreates changed services; `migrate` runs once before api/worker/etl-cron restart.
 4. Smoke test as above.
 
-Migrations that are not backward compatible with the previous version should be released in two steps (add, deploy, switch, then remove), because for a few seconds the old `api` can still be serving while `migrate` runs. The pipeline with safe migrations is V-05.
+Migrations that are not backward compatible with the previous version should be released in two steps (add, deploy, switch, then remove), because for a few seconds the old `api` can still be serving while `migrate` runs. V-05 enforces this: see "CI/CD" below.
+
+## CI/CD and safe migrations (V-05)
+
+Two workflows in `.github/workflows/`:
+
+- `ci.yml` (every push to `main`, every pull request, and called by the deploy): `js` (eslint + i18n check, typecheck, Vitest, the deploy-script test), `php` (migrate + PHPUnit on Postgres 16), `build` (Vite production build), `e2e` (Playwright), and on pull requests `migration-safety`: migrates a database to the **base** branch, then runs `deploy:preflight` over the migrations the PR adds. A destructive migration without a marker fails the PR.
+- `deploy.yml` (manual "Run workflow" on a branch, or a `v*` tag): `verify` (the whole CI) -> `images` (docker build + push of `api`, `web`, `worker`, `etl-cron`, tagged with the commit sha) -> `deploy`, a job bound to the GitHub environment `production`. **The manual approval gate is that environment's "required reviewers"** (GitHub > Settings > Environments > production): the job waits until a reviewer approves. After approval it runs `scripts/deploy/remote-deploy.sh` on the server over SSH.
+
+What `remote-deploy.sh` does, in this order (any failing step stops the deploy; nothing changes before step 3 passes):
+
+1. `pull` the images of the commit, start postgres + redis (`up -d --wait`, needs Compose 2.1.1+).
+2. `backup:run` then `backup:verify` of the current database.
+3. `deploy:preflight --require-backup`: refuses when a pending migration is destructive without a marker, or when the newest successful backup is older than `DEPLOY_BACKUP_MAX_AGE_HOURS` (1).
+4. `migrate:status --pending` and `migrate --pretend --force`: the SQL that is about to run, kept in the job log.
+5. `up -d`: the one-shot `migrate` service migrates, then api/worker/etl-cron/web are recreated. The new tag is written to `.deploy/current-image-tag` (the previous to `.deploy/previous-image-tag`).
+6. Smoke: `monitoring:self-check` inside the api container, plus `curl` of `HEALTH_URL` (`https://DOMAIN/health/ready`) when it is set.
+
+**Destructive migrations.** `php artisan deploy:preflight` lists the pending migrations and scans each file's `up()` method (not `down()`, comments ignored) for: dropping a column, table, index or constraint, renaming, changing an existing column (`->change()`), and raw `DROP`/`TRUNCATE`/`DELETE FROM`/`ALTER TABLE ... DROP|RENAME`. A migration that has one is refused unless it carries a reviewed marker with a reason on the same line:
+
+```php
+// deploy:destructive-approved the column was unused since release 12; its data is exported to the archive
+```
+
+A marker without a reason is refused too, and an approved migration forces the fresh-backup check even without `--require-backup`. The usual way is still two releases: add (and stop using the old thing), then remove. On a brand-new database (nothing migrated yet) the scan is skipped: there is nothing to lose. It is a source scan, not a proof: a migration that builds its SQL from variables at runtime can hide an operation; the backup in step 2 and the pretend output in step 4 are the other nets. Run it by hand: `$dc run --rm --no-deps api php artisan deploy:preflight [--require-backup] [--json]`.
+
+Repository variables and secrets the workflows read (none has a value in git; all are HUMAN-TODO V-05): variables `REGISTRY_HOST`, `REGISTRY`, `DEPLOY_PATH`, `DEPLOY_HEALTH_URL`, `DEPLOY_PUBLIC_URL`; secrets `REGISTRY_USERNAME`, `REGISTRY_TOKEN`, `TAIF_KIT_READ_TOKEN`, `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS`. The server needs a git checkout of the repository at `DEPLOY_PATH` with `.env.production` in it, and the SSH user must be able to run `docker`.
 
 ## Rollback
 
-- Code only (no migration in the release): set `IMAGE_TAG` to the previous commit, `$dc up -d`.
-- With a migration: restore is **not** `migrate:rollback`. Stop the stack, restore the pre-upgrade backup into a new database (`backup:restore --into=...`, see `backup-runbook.md`), switch databases, start the previous image tag.
+- Code only (no migration in the release): set `IMAGE_TAG` to the previous commit, `$dc up -d`. `remote-deploy.sh` does this by itself when its smoke test fails and the release had no pending migration.
+- With a migration: the script does **not** roll back automatically and prints these notes. Restore is **not** `migrate:rollback`. Stop the stack, restore the pre-upgrade backup into a new database (`backup:restore --into=...`, see `backup-runbook.md`), switch databases, start the previous image tag.
 
 ## Backups and keys
 
@@ -94,5 +120,5 @@ Keys to keep outside the server: `APP_KEY`, `APP_MASTER_KEY`, `BACKUP_ENCRYPTION
 ## What this setup does not do (yet)
 
 - No user accounts: the edge login (`BASIC_AUTH_*`) is a stopgap until U-01; remove the `basic_auth` block in `docker/prod/Caddyfile` then.
-- No monitoring/alerting (V-04), no CI/CD (V-05), no off-server backup copy, no horizontal scaling (one host, one `api` container; `migrate` being a separate job is what makes more replicas safe later).
+- Monitoring is probes, a health screen, structured logs and an optional error hook, not alerting: nothing pages anyone until an external uptime monitor is pointed at `/health/ready` (`monitoring-runbook.md`). The CI/CD workflows have not run against a real server yet. No off-server backup copy, no horizontal scaling (one host, one `api` container; `migrate` being a separate job is what makes more replicas safe later).
 - The Electron desktop (V-06) and mobile apps are not part of this stack.

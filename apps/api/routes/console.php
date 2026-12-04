@@ -19,3 +19,8 @@ Schedule::command('backup:restore-test')
 
 // G-06: Sanad suppliers and purchases into the read-only mirror (a no-op until the LAN address and token are configured).
 Schedule::command('sanad:sync-purchases')->hourly()->withoutOverlapping();
+
+// V-04: the uptime self-check: readiness report into the structured log, the newest result for /system/health, error hook when not ready.
+Schedule::command('monitoring:self-check')
+    ->cron('*/'.max(1, (int) config('monitoring.self_check.every_minutes')).' * * * *')
+    ->withoutOverlapping();
