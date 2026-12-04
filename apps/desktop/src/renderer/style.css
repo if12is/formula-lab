@@ -1,0 +1,5 @@
+@import 'tailwindcss';
+@import '@kit/styles/kit.css';
+
+@source './**/*.vue';
+@source './**/*.js';

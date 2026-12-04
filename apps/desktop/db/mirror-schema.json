@@ -1,0 +1,451 @@
+{
+  "$comment": "Single schema definition of the offline SQLite mirror (D-08). A subset of the PostgreSQL schema: every mirrored column must exist in PostgreSQL with a compatible type and the same nullability; every PostgreSQL column of a mirrored table must be mirrored or listed in `excluded` with a reason. Guarded by apps/api/tests/Feature/Desktop/MirrorSchemaDriftTest.php (PostgreSQL side) and apps/desktop/tests/mirror-schema.test.ts (SQLite side). Types: uuid|string|text|decimal|integer|boolean|date|timestamp. decimal is stored as TEXT in SQLite (exact, never REAL).",
+  "schemaVersion": 1,
+  "tables": {
+    "tenants": {
+      "mutable": false,
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": true
+        }
+      ],
+      "excluded": {
+        "wrapped_data_key": "the tenant data key (wrapped) never leaves the server"
+      }
+    },
+    "sources": {
+      "mutable": false,
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": true
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "url",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "license",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "retrieved_at",
+          "type": "date",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": true
+        }
+      ],
+      "excluded": {}
+    },
+    "trade_materials": {
+      "mutable": false,
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": true
+        },
+        {
+          "name": "trade_name",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "grade",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "function",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "is_mixture",
+          "type": "boolean",
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "item_kind",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "is_fragrance",
+          "type": "boolean",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": true
+        }
+      ],
+      "excluded": {
+        "substance_id": "not used by the first offline slice",
+        "sanad_product_uuid": "not used by the first offline slice",
+        "sanad_supplier_uuid": "not used by the first offline slice",
+        "composition_complete": "not used by the first offline slice",
+        "functional_classes": "not used by the first offline slice",
+        "packaging_material": "not used by the first offline slice",
+        "nominal_capacity_ml": "not used by the first offline slice",
+        "brimful_capacity_ml": "not used by the first offline slice",
+        "unit_weight_g": "not used by the first offline slice",
+        "neck_finish": "not used by the first offline slice",
+        "packaging_source_id": "not used by the first offline slice",
+        "packaging_confidence": "not used by the first offline slice",
+        "ionicity": "not used by the first offline slice"
+      }
+    },
+    "prices": {
+      "mutable": true,
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": true
+        },
+        {
+          "name": "trade_material_id",
+          "type": "uuid",
+          "nullable": false
+        },
+        {
+          "name": "sanad_supplier_uuid",
+          "type": "uuid",
+          "nullable": true
+        },
+        {
+          "name": "amount",
+          "type": "decimal",
+          "nullable": false
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "per_unit",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "quoted_on",
+          "type": "date",
+          "nullable": false
+        },
+        {
+          "name": "fx_rate",
+          "type": "decimal",
+          "nullable": true
+        },
+        {
+          "name": "fx_source",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "source_id",
+          "type": "uuid",
+          "nullable": false
+        },
+        {
+          "name": "confidence",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": true
+        }
+      ],
+      "excluded": {
+        "created_by": "server user accounts are not mirrored"
+      }
+    },
+    "exchange_rates": {
+      "mutable": false,
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": true
+        },
+        {
+          "name": "from_currency",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "to_currency",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "rate",
+          "type": "decimal",
+          "nullable": false
+        },
+        {
+          "name": "rate_date",
+          "type": "date",
+          "nullable": false
+        },
+        {
+          "name": "source_id",
+          "type": "uuid",
+          "nullable": false
+        },
+        {
+          "name": "confidence",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": true
+        }
+      ],
+      "excluded": {
+        "created_by": "server user accounts are not mirrored"
+      }
+    },
+    "formulas": {
+      "mutable": true,
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false
+        },
+        {
+          "name": "tenant_id",
+          "type": "uuid",
+          "nullable": false
+        },
+        {
+          "name": "code",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "product_type",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "tier",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": true
+        }
+      ],
+      "excluded": {
+        "ifra_category": "not used by the first offline slice",
+        "tax_mode": "not used by the first offline slice",
+        "tax_rate_pct": "not used by the first offline slice",
+        "sanad_product_uuid": "not used by the first offline slice",
+        "unit_cost": "not used by the first offline slice",
+        "unit_cost_source_id": "not used by the first offline slice",
+        "unit_cost_confidence": "not used by the first offline slice",
+        "product_family_id": "not used by the first offline slice",
+        "formula_template_id": "not used by the first offline slice",
+        "claims": "not used by the first offline slice",
+        "starting_formula_id": "not used by the first offline slice"
+      }
+    },
+    "formula_versions": {
+      "mutable": true,
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false
+        },
+        {
+          "name": "formula_id",
+          "type": "uuid",
+          "nullable": false
+        },
+        {
+          "name": "version",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "hash",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "reason",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "parent_version_id",
+          "type": "uuid",
+          "nullable": true
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": false
+        }
+      ],
+      "excluded": {
+        "created_by": "server user accounts are not mirrored"
+      }
+    },
+    "formula_lines": {
+      "mutable": true,
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false
+        },
+        {
+          "name": "formula_version_id",
+          "type": "uuid",
+          "nullable": false
+        },
+        {
+          "name": "line_no",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "trade_material_id",
+          "type": "text",
+          "nullable": false,
+          "note": "ciphertext on the server (U-02), plaintext uuid in the mirror"
+        },
+        {
+          "name": "percent_ww",
+          "type": "text",
+          "nullable": true,
+          "note": "ciphertext on the server (U-02), plaintext decimal string in the mirror"
+        },
+        {
+          "name": "is_qs",
+          "type": "boolean",
+          "nullable": false
+        },
+        {
+          "name": "phase",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "addition_temp_c",
+          "type": "text",
+          "nullable": true,
+          "note": "ciphertext on the server (U-02), plaintext decimal string in the mirror"
+        }
+      ],
+      "excluded": {}
+    }
+  }
+}

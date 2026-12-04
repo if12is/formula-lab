@@ -1,1 +1,36 @@
-{ "name": "@fl/desktop", "version": "0.0.0", "private": true }
+{
+  "name": "@fl/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Formula Lab offline desktop app (S-09): Electron shell + SQLite mirror (D-08) + outbox sync.",
+  "main": "dist/main.cjs",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json",
+    "build": "node scripts/build.mjs",
+    "start": "pnpm build && electron --no-sandbox dist/main.cjs",
+    "test:electron": "pnpm build && playwright test -c playwright.config.ts --retries=1"
+  },
+  "dependencies": {
+    "@fl/engine": "workspace:*",
+    "@fl/optimizer": "workspace:*",
+    "@iconify/vue": "^5.0.5",
+    "highs": "1.8.0",
+    "reka-ui": "^2.11.0",
+    "taif-kit": "github:if12is/taif-kit#9ce3fd2a1228262e3866dbe2af8c6ed58c4e342f",
+    "vue": "^3.5",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@tailwindcss/vite": "^4",
+    "@types/node": "^22.0.0",
+    "@vitejs/plugin-vue": "^6.0.11",
+    "electron": "45.6.1",
+    "esbuild": "0.28.2",
+    "tailwindcss": "^4",
+    "vite": "^8.3.8",
+    "vitest": "^3.0.0"
+  }
+}

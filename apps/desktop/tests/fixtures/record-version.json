@@ -1,0 +1,69 @@
+{
+  "_comment": "Golden vectors shared by apps/desktop (vitest) and apps/api (PHPUnit): the hex digests are SHA-256 of the literal canonical JSON text shown, computed independently of both implementations.",
+  "recordVersion": [
+    {
+      "table": "tenants",
+      "row": {
+        "id": "t-1",
+        "name": "Ñame ✓",
+        "created_at": null,
+        "updated_at": "2026-12-01 10:00:00"
+      },
+      "canonical": "{\"created_at\":null,\"id\":\"t-1\",\"name\":\"Ñame ✓\",\"updated_at\":\"2026-12-01 10:00:00\"}",
+      "sha256": "b9a2d365c67950c9693985e85c523d1165a72e92536601d736d01b6a2e5aef62"
+    },
+    {
+      "table": "formula_lines",
+      "row": {
+        "id": "l-1",
+        "formula_version_id": "v-1",
+        "line_no": 3,
+        "trade_material_id": "m-1",
+        "percent_ww": "12.5000",
+        "is_qs": false,
+        "phase": null,
+        "addition_temp_c": null
+      },
+      "canonical": "{\"addition_temp_c\":null,\"formula_version_id\":\"v-1\",\"id\":\"l-1\",\"is_qs\":false,\"line_no\":\"3\",\"percent_ww\":\"12.5000\",\"phase\":null,\"trade_material_id\":\"m-1\"}",
+      "sha256": "fa1e741745776526765bbe33c172ff20c588635083e41594a8113475ed245bb6"
+    }
+  ],
+  "versionHash": [
+    {
+      "lines": [
+        {
+          "line_no": 1,
+          "trade_material_id": "m-1",
+          "percent_ww": "12.50",
+          "is_qs": false,
+          "phase": null,
+          "addition_temp_c": null
+        },
+        {
+          "line_no": 2,
+          "trade_material_id": "m-2",
+          "percent_ww": null,
+          "is_qs": true,
+          "phase": "water",
+          "addition_temp_c": null
+        }
+      ],
+      "canonical": "[{\"isQs\":false,\"lineNo\":\"1\",\"percentWw\":\"12.5\",\"phase\":null,\"tradeMaterialId\":\"m-1\"},{\"isQs\":true,\"lineNo\":\"2\",\"percentWw\":null,\"phase\":\"water\",\"tradeMaterialId\":\"m-2\"}]",
+      "sha256": "c10383793bffc2110b6a2ea810dcd64e57914053185d3985ae6029fae94ee9ff"
+    },
+    {
+      "lines": [
+        {
+          "line_no": 1,
+          "trade_material_id": "m-3",
+          "percent_ww": "007.0",
+          "is_qs": false,
+          "phase": "oil",
+          "addition_temp_c": "40.0"
+        }
+      ],
+      "canonical": "[{\"additionTempC\":\"40\",\"isQs\":false,\"lineNo\":\"1\",\"percentWw\":\"7\",\"phase\":\"oil\",\"tradeMaterialId\":\"m-3\"}]",
+      "sha256": "b23de087827b2401f90f6e861e8196ae43e947eafd021272cc1fda35ef53106e"
+    }
+  ]
+}

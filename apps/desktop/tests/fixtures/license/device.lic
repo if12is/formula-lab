@@ -1,0 +1,7 @@
+{
+    "format": "fl-license",
+    "version": 1,
+    "alg": "Ed25519",
+    "payload": "eyJkZXZpY2UiOiJkZXZpY2UtMSIsImV4cGlyZXNfYXQiOiIyMDI3LTEyLTAxVDAwOjAwOjAwWiIsImZlYXR1cmVzIjpbImFzc2lzdGFudCIsImNhbGN1bGF0b3JzIiwiY29tcGxpYW5jZSIsImNvc3RpbmciLCJkYXRhX3F1YWxpdHkiLCJmb3JtdWxhcyIsImxhYiIsImxvdF90cmFjZSIsIm11bHRpX3VzZXIiLCJwcm9kdWN0aW9uIiwidGllcnMiXSwiaXNzdWVkX2F0IjoiMjAyNi0xMi0wMVQwMDowMDowMFoiLCJwbGFuIjoiZmFjdG9yeSIsInRlbmFudCI6IlRlc3QgVGVuYW50In0",
+    "signature": "20DINdpLCny1zibTXN6G8pyvtmcJ4iBh8iIUfNAQu4zIKVUFaTFbfw3-A-Gx64wsgeyaABCLSKoZNsro3oXDDw"
+}

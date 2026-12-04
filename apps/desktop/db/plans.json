@@ -1,0 +1,4 @@
+{
+  "$comment": "The plan keys of apps/api/config/plans.php, so the desktop can tell an unknown plan offline. Kept in sync by apps/api/tests/Feature/Desktop/DesktopLicenseParityTest.php.",
+  "plans": ["free", "professional", "factory"]
+}

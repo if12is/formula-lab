@@ -1,0 +1,7 @@
+{
+    "format": "fl-license",
+    "version": 1,
+    "alg": "Ed25519",
+    "payload": "eyJleHBpcmVzX2F0IjoiMjAyNi0wMi0wMVQwMDowMDowMFoiLCJmZWF0dXJlcyI6WyJjYWxjdWxhdG9ycyJdLCJpc3N1ZWRfYXQiOiIyMDI2LTAxLTAxVDAwOjAwOjAwWiIsInBsYW4iOiJmcmVlIiwidGVuYW50IjoiVGVzdCBUZW5hbnQifQ",
+    "signature": "9Rt8whdJbeLbjYhvxf16QaYVMrt-GjfkONHqjXueHzbgwegC1Yde2OxVyOrW9Arnv024oOEHGi8fBfazV-gtBw"
+}

@@ -9,9 +9,9 @@
  *      and with the pinned file. The child proves the variation took effect (its own timeZone / locale / offset are asserted).
  *   3. calculate().inputHash and outputHash (trace included) identical across all of the above.
  *
- * NOT COVERED (pending S-09, the Electron shell and the web build): the same corpus run inside Electron's Node/V8 and inside a
- * browser engine. This test is the contract those runtimes must meet: they import computeCorpus()/calculateHashes() from
- * ./corpus and must equal corpus.hashes.json. Until then "same hash on web/Electron/Node" is verified for Node only.
+ * ALSO COVERED, elsewhere (S-09): apps/desktop/tests/electron-determinism.test.ts runs this same corpus inside the real Electron
+ * binary (main process = Node 24/V8, renderer = Chromium without Node) and the optimizer's HiGHS WASM, and requires the same
+ * digests as corpus.hashes.json. NOT COVERED: a browser other than Chromium (Firefox/WebKit) and the Laravel web build in a browser.
  */
 import { spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';

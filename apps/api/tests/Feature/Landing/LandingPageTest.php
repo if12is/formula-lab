@@ -98,7 +98,9 @@ class LandingPageTest extends TestCase
             $this->assertSame(['available'], array_values(array_unique($statuses)));
         });
 
-        $this->assertDirectoryDoesNotExist(base_path('../desktop/src'));
+        // The desktop app exists as a first slice (S-09) but is not installable yet: no packaging config, so "coming soon" stays honest.
+        $this->assertFileDoesNotExist(base_path('../desktop/electron-builder.yml'));
+        $this->assertFileDoesNotExist(base_path('../desktop/forge.config.js'));
         $this->assertDirectoryDoesNotExist(base_path('../mobile/src'));
     }
 
