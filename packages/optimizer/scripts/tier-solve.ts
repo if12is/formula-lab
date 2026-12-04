@@ -6,7 +6,7 @@
  *
  * stdin : JSON `{ "profile", "profileSourceId"?, "materials": [{ materialId, quotes, activeMatter?, functions? }], "fxRates"?, "qsMaterialId"?,
  *                 "policy"?, "reversePricing"?, "scenarios"?, "tax"? }`
- *         `profileSourceId` is the one source every written figure of the profile cites; `tax` ({ setting, regimes, productFamilyId, taxType, asOf })
+ *         `profileSourceId` is the one source every written figure of the profile cites (`sourceOverrides` names another for single fields); `tax` ({ setting, regimes, productFamilyId, taxType, asOf })
  *         is the product's tax, resolved by the engine into the VAT rate of the reverse pricing.
  * stdout: JSON OptimizerOutput plus `{ "excluded": [{ materialId, property, reason }], "taxMissing": [MissingData] }`
  * Run   : (cwd packages/engine) node --experimental-transform-types --import ./scripts/node-ts/register.mjs ../optimizer/scripts/tier-solve.ts
@@ -29,6 +29,8 @@ interface Body extends Omit<OptimizerInput, 'materials'> {
   materials?: MaterialQuotes[];
   fxRates?: FxRate[];
   profileSourceId?: string | null;
+  /** A different source for single profile fields (a target price typed into the assistant chat), by field name. */
+  sourceOverrides?: Record<string, string>;
   tax?: { setting?: TaxSetting; regimes: TaxRegime[]; productFamilyId: string; taxType: string; asOf: string };
 }
 
@@ -45,7 +47,7 @@ if (typeof input !== 'object' || input === null || !('profile' in input)) {
 }
 
 const { materials, excluded } = offeredMaterials(input.materials ?? [], input.fxRates ?? []);
-const { fxRates: _fx, materials: _m, profileSourceId, tax, profile, ...rest } = input;
+const { fxRates: _fx, materials: _m, profileSourceId, sourceOverrides, tax, profile, ...rest } = input;
 void _fx;
 void _m;
 
@@ -63,7 +65,7 @@ if (reversePricing !== undefined && tax !== undefined) {
 
 let sourced: unknown = profile;
 try {
-  sourced = withProfileSource(profile as TierProfile, profileSourceId ?? null);
+  sourced = withProfileSource(profile as TierProfile, profileSourceId ?? null, sourceOverrides ?? {});
 } catch {
   // A body that is not even shaped like a profile goes to the validator as it is.
 }

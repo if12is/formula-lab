@@ -363,4 +363,34 @@ return [
         'recorded' => 'تكلفة مسجلة على السطر',
         'quote' => 'سعر مخزّن (بديل)',
     ],
+    'data_qa_check' => [
+        'sap_outside_range' => 'SAP برة النطاق',
+        'sap_range_unknown' => 'نطاق SAP غير معروف',
+        'sap_unit_mismatch' => 'وحدة SAP مختلفة عن النطاق',
+        'percent_out_of_bounds' => 'نسبة برة 0–100',
+        'composition_over_100' => 'مجموع المكونات أكتر من 100%',
+        'composition_complete_not_100' => 'تركيب «كامل» مجموعه مش 100%',
+        'price_unit_conversion_missing' => 'وحدة شراء من غير معامل تحويل',
+        'price_unit_slip' => 'انزلاق وحدة في السعر',
+    ],
+    'data_qa_severity' => [
+        'error' => 'خطأ',
+        'warning' => 'تحذير',
+        'info' => 'معلومة',
+    ],
+    'data_qa_fix_kind' => [
+        'remove_property_value' => 'حذف قيمة',
+        'mark_composition_incomplete' => 'تعليم التركيب غير كامل',
+        'remove_price' => 'حذف سعر',
+    ],
+    'data_qa_decision_kind' => [
+        'accept' => 'قبول',
+        'reject' => 'رفض',
+    ],
+    'data_qa_finding_status' => [
+        'open' => 'مفتوح',
+        'accepted' => 'مقبول',
+        'rejected' => 'مرفوض',
+        'resolved' => 'اتحل',
+    ],
 ];

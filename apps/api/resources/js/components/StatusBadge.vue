@@ -29,6 +29,9 @@ const TONES = {
     eda_readiness: { out_of_scope: 'neutral', items_not_sourced: 'warning', incomplete: 'info', ready: 'success' },
     // What Sanad answered for a message (finished good publish, production order stock effect); a stock state that needs a person is a warning, never a pass.
     sanad_delivery_status: { not_sent: 'neutral', queued: 'info', retrying: 'warning', applied: 'success', confirmed: 'success', partial: 'warning', failed: 'danger', needs_review: 'danger', conflict: 'warning' },
+    // The data cleaning assistant (P-06): an error is a value that cannot be right; information is a check that could not run, never a violation.
+    data_qa_severity: { error: 'danger', warning: 'warning', info: 'info' },
+    data_qa_finding_status: { open: 'warning', accepted: 'success', rejected: 'neutral', resolved: 'neutral' },
     price_list_sync_status: { draft: 'neutral', pending: 'info', applied: 'success', failed: 'danger', conflict: 'warning' },
 };
 

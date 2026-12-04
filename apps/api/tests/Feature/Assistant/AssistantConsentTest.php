@@ -173,6 +173,8 @@ class AssistantConsentTest extends TestCase
             'price_waterfall' => ['formula_cost'],
             'fragrance_blend' => ['formula_composition'],
             'emulsion_phases' => ['formula_composition'],
+            'data_quality_findings' => ['formula_composition', 'formula_cost'],
+            'extract_formulation_intent' => [],
         ];
 
         $declared = [];

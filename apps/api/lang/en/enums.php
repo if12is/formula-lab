@@ -363,4 +363,34 @@ return [
         'recorded' => 'Cost recorded on the line',
         'quote' => 'Stored quote (fallback)',
     ],
+    'data_qa_check' => [
+        'sap_outside_range' => 'SAP outside its range',
+        'sap_range_unknown' => 'SAP range unknown',
+        'sap_unit_mismatch' => 'SAP unit differs from the range',
+        'percent_out_of_bounds' => 'Percentage outside 0-100',
+        'composition_over_100' => 'Components add up to more than 100%',
+        'composition_complete_not_100' => '"Complete" composition not adding to 100%',
+        'price_unit_conversion_missing' => 'Purchase unit without a conversion factor',
+        'price_unit_slip' => 'Price unit slip',
+    ],
+    'data_qa_severity' => [
+        'error' => 'Error',
+        'warning' => 'Warning',
+        'info' => 'Information',
+    ],
+    'data_qa_fix_kind' => [
+        'remove_property_value' => 'Remove a value',
+        'mark_composition_incomplete' => 'Mark composition not complete',
+        'remove_price' => 'Remove a price',
+    ],
+    'data_qa_decision_kind' => [
+        'accept' => 'Accept',
+        'reject' => 'Reject',
+    ],
+    'data_qa_finding_status' => [
+        'open' => 'Open',
+        'accepted' => 'Accepted',
+        'rejected' => 'Rejected',
+        'resolved' => 'Resolved',
+    ],
 ];

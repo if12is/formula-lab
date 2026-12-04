@@ -26,13 +26,14 @@ final class OptimizedVersionService
     ) {}
 
     /**
-     * @param  array{qs_material_id?: string|null}  $input
+     * @param  array{qs_material_id?: string|null, reverse?: array<string, string|null>, target_per?: string|null, target_value?: string|null}  $input
      *
      * @throws OptimizedVersionException When the optimizer has no optimal formula for the profile.
      */
     public function saveDraft(Formula $formula, ProductTier $tier, array $input, ?User $user = null): FormulaVersion
     {
-        $run = $this->solver->run($formula, $tier, ['qs_material_id' => $input['qs_material_id'] ?? null]);
+        $target = ($input['target_value'] ?? null) === null ? [] : ['target' => ['per' => (string) $input['target_per'], 'value' => (string) $input['target_value']]];
+        $run = $this->solver->run($formula, $tier, ['qs_material_id' => $input['qs_material_id'] ?? null, 'reverse' => $input['reverse'] ?? [], ...$target]);
         $answer = $run['answer'];
 
         if (($answer['status'] ?? null) !== 'optimal' || ($answer['formula'] ?? []) === []) {

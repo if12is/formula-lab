@@ -75,4 +75,19 @@ describe('withProfileSource (the one source of a saved profile)', () => {
     expect(out.status).toBe('invalid');
     expect(out.errors[0]?.key).toBe('optimizer.profile.source_required');
   });
+
+  it('an override gives one field its own source and leaves the others on the profile source', () => {
+    const p = withProfileSource(profile({ totalActiveMinPct: '10', retailPrice: '50' }), 'SRC-1', { targetRetailPrice: 'SRC-CHAT' });
+    expect(p.sources).toEqual({ totalActiveMinPct: 'SRC-1', targetRetailPrice: 'SRC-CHAT' });
+  });
+
+  it('an override covers a field even when the profile has no source of its own', () => {
+    const p = withProfileSource(profile({ totalActiveMinPct: '10', retailPrice: '50' }), null, { targetRetailPrice: 'SRC-CHAT' });
+    expect(p.sources).toEqual({ targetRetailPrice: 'SRC-CHAT' });
+  });
+
+  it('an override for a field that holds no value adds nothing', () => {
+    const p = withProfileSource(profile({ totalActiveMinPct: '10' }), 'SRC-1', { targetRetailPrice: 'SRC-CHAT' });
+    expect(p.sources).toEqual({ totalActiveMinPct: 'SRC-1' });
+  });
 });

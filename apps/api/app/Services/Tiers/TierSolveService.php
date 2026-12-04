@@ -6,6 +6,7 @@ use App\Enums\ProductTier;
 use App\Models\Formula;
 use App\Models\Source;
 use App\Models\TierProfile;
+use App\Services\Material\SourceService;
 use App\Services\Tax\TaxRegimeService;
 use App\Support\DecimalNormalizer;
 use App\Support\Engine\EngineRunner;
@@ -24,15 +25,28 @@ final class TierSolveService
         private readonly TierProfileService $profiles,
         private readonly OfferedMaterialService $offeredMaterials,
         private readonly TaxRegimeService $tax,
+        private readonly SourceService $sources,
     ) {}
 
     /**
-     * @param  array{qs_material_id?: string|null, scenario_pct?: string|null, reverse?: array<string, string|null>}  $input
+     * @param  array{qs_material_id?: string|null, scenario_pct?: string|null, reverse?: array<string, string|null>, target?: array{per: string, value: string}}  $input
      * @return array<string, mixed>
      */
     public function solve(Formula $formula, ProductTier $tier, array $input): array
     {
-        $run = $this->run($formula, $tier, $input);
+        return $this->solveFor($formula->product_type, $tier, $formula, $input);
+    }
+
+    /**
+     * The same solve for a product type that may have no product yet (the assistant, P-07): without a product there is no tax, so a reverse
+     * price walk reports the VAT as missing instead of assuming one.
+     *
+     * @param  array{qs_material_id?: string|null, scenario_pct?: string|null, reverse?: array<string, string|null>, target?: array{per: string, value: string}}  $input
+     * @return array<string, mixed>
+     */
+    public function solveFor(string $productType, ProductTier $tier, ?Formula $formula, array $input): array
+    {
+        $run = $this->runFor($productType, $tier, $formula, $input);
         $answer = $run['answer'];
 
         $scenarioPct = $input['scenario_pct'] ?? null;
@@ -48,24 +62,42 @@ final class TierSolveService
      * One optimizer run on the saved profile and the offered materials: what was sent, what came back and the profile record it read.
      * Shared by the screen's solve and by saving the answer as a draft version (J-09), so both start from exactly the same inputs.
      *
-     * @param  array{qs_material_id?: string|null, reverse?: array<string, string|null>}  $input
+     * @param  array{qs_material_id?: string|null, reverse?: array<string, string|null>, target?: array{per: string, value: string}}  $input
      * @return array{request: array<string, mixed>, answer: array<string, mixed>, record: TierProfile|null, names: array<string, string>}
      */
     public function run(Formula $formula, ProductTier $tier, array $input): array
     {
+        return $this->runFor($formula->product_type, $tier, $formula, $input);
+    }
+
+    /**
+     * `target` is a retail price the person asked for in words (the assistant): it replaces the saved profile's target for this run only and cites
+     * the shared "unverified entry" source, because it is typed, not documented. The saved profile is never changed.
+     *
+     * @param  array{qs_material_id?: string|null, reverse?: array<string, string|null>, target?: array{per: string, value: string}}  $input
+     * @return array{request: array<string, mixed>, answer: array<string, mixed>, record: TierProfile|null, names: array<string, string>}
+     */
+    public function runFor(string $productType, ProductTier $tier, ?Formula $formula, array $input): array
+    {
         $offered = $this->offeredMaterials->offered();
-        $record = $this->profiles->find($formula->product_type, $tier);
-        $profile = ['productType' => $formula->product_type, 'tier' => $tier->value, ...($record?->profile ?? $this->profiles->body([]))];
+        $record = $this->profiles->find($productType, $tier);
+        $profile = ['productType' => $productType, 'tier' => $tier->value, ...($record?->profile ?? $this->profiles->body([]))];
+        $overrides = [];
+        if (isset($input['target'])) {
+            $profile['targetRetailPrice'] = ['per' => $input['target']['per'], 'value' => DecimalNormalizer::normalize($input['target']['value'])];
+            $overrides['targetRetailPrice'] = $this->sources->unverifiedEntry()->getKey();
+        }
         $hasTarget = ($profile['targetRetailPrice']['value'] ?? null) !== null;
 
         $request = array_filter([
             'profile' => $profile,
             'profileSourceId' => $record?->source_id,
+            'sourceOverrides' => $overrides === [] ? null : $overrides,
             'materials' => $offered['materials'],
             'fxRates' => $offered['fxRates'],
             'qsMaterialId' => $input['qs_material_id'] ?? null,
             'reversePricing' => $hasTarget ? $this->reverseInput($input['reverse'] ?? []) : null,
-            'tax' => $hasTarget ? $this->tax->engineTax($formula) : null,
+            'tax' => $hasTarget && $formula !== null ? $this->tax->engineTax($formula) : null,
         ], fn (mixed $part): bool => $part !== null);
 
         return ['request' => $request, 'answer' => $this->engine->run('tier-solve', $request), 'record' => $record, 'names' => $offered['names']];

@@ -8,6 +8,7 @@ import { computed, nextTick, ref, watch } from 'vue';
 import { usePage } from '@inertiajs/vue3';
 import { Alert, Badge, Button, Drawer, EmptyState, Textarea } from '@kit';
 import AssistantConsentPrompt from './AssistantConsentPrompt.vue';
+import AssistantDraftProposal from './AssistantDraftProposal.vue';
 import { useI18n } from '../../composables/useI18n';
 
 const open = defineModel('open', { type: Boolean, default: false });
@@ -43,7 +44,7 @@ async function send() {
 
     try {
         const response = await window.axios.post(settings.value.askUrl, { question: asked, history }, { headers: { Accept: 'application/json' } });
-        messages.value.push({ role: 'assistant', text: response.data.reply, tools: response.data.tools ?? [], status: response.data.status });
+        messages.value.push({ role: 'assistant', text: response.data.reply, tools: response.data.tools ?? [], proposals: response.data.proposals ?? [], status: response.data.status });
     } catch (failure) {
         error.value = failure.response?.data?.message ?? t('assistant_ui.chat.failed');
     } finally {
@@ -84,6 +85,7 @@ function onKeydown(event) {
                     <div v-if="message.tools?.length" class="flex flex-wrap gap-1">
                         <Badge v-for="tool in [...new Set(message.tools)]" :key="tool" size="sm" tone="neutral"><bdi dir="ltr">{{ tool }}</bdi></Badge>
                     </div>
+                    <AssistantDraftProposal v-for="proposal in message.proposals ?? []" :key="proposal.formulaId + proposal.tier" :proposal="proposal" />
                     <Alert v-if="message.status === 'fallback'" tone="warning" icon="ph:warning">{{ t('assistant_ui.chat.fallback') }}</Alert>
                 </div>
 

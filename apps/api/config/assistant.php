@@ -3,9 +3,11 @@
 use App\Services\Assistant\Tools\CalculateFormulaTool;
 use App\Services\Assistant\Tools\CheckComplianceTool;
 use App\Services\Assistant\Tools\ConvertUnitsTool;
+use App\Services\Assistant\Tools\DataQualityFindingsTool;
 use App\Services\Assistant\Tools\EmulsionPhasesTool;
 use App\Services\Assistant\Tools\ExplainResultTool;
 use App\Services\Assistant\Tools\ExtractCoaTool;
+use App\Services\Assistant\Tools\ExtractFormulationIntentTool;
 use App\Services\Assistant\Tools\FragranceBlendTool;
 use App\Services\Assistant\Tools\GetMaterialTool;
 use App\Services\Assistant\Tools\LandedCostTool;
@@ -74,6 +76,9 @@ return [
     /* Most trade materials one get_material answer lists. */
     'material_limit' => 5,
 
+    /* Most findings one data_quality_findings answer lists (an output size, not a data value). */
+    'data_qa_limit' => 10,
+
     /* Requests per minute and per client (IP until accounts exist, U-01). An operations choice, not a data value. */
     'rate_limit_per_minute' => (int) env('ASSISTANT_RATE_LIMIT_PER_MINUTE', 20),
 
@@ -85,7 +90,7 @@ return [
         'reference_prefixes' => ['ES', 'EN', 'ISO', 'IEC', 'CAS', 'IFRA', 'OIML', 'EDREX', 'INS', 'Annex', 'Category', 'Cat', 'Step', 'pH-', 'الفئة', 'فئة', 'المواصفة', 'مواصفة', 'خطوة'],
 
         /* Keys of a tool answer whose value is an identifier or a checksum: the digits inside never count as an answer's numbers. */
-        'identifier_keys' => ['id', 'availableMaterialIds', 'uuid', 'hash', 'inputHash', 'outputHash', 'dataset_version', 'datasetVersion', 'sourceId', 'source_id', 'ruleId', 'ruleSetId', 'ruleSetVersion', 'ruleVersion', 'materialId', 'materialIds', 'formulaVersionId', 'formulaId', 'packagingBomId', 'fragranceMaterialId', 'messageKey', 'key', 'reason', 'optimizerVersion', 'engineVersion', 'packageVersion', 'extractionId'],
+        'identifier_keys' => ['id', 'availableMaterialIds', 'uuid', 'hash', 'inputHash', 'outputHash', 'dataset_version', 'datasetVersion', 'sourceId', 'source_id', 'ruleId', 'ruleSetId', 'ruleSetVersion', 'ruleVersion', 'materialId', 'materialIds', 'formulaVersionId', 'formulaId', 'packagingBomId', 'fragranceMaterialId', 'messageKey', 'key', 'reason', 'optimizerVersion', 'engineVersion', 'packageVersion', 'extractionId', 'formulaCode', 'qsMaterialId', 'fingerprint'],
     ],
 
     /* The tools the model may call, in the order they are offered (App\Support\Assistant\AssistantTool). */
@@ -102,6 +107,8 @@ return [
         PriceWaterfallTool::class,
         FragranceBlendTool::class,
         EmulsionPhasesTool::class,
+        DataQualityFindingsTool::class,
+        ExtractFormulationIntentTool::class,
     ],
 
     /*

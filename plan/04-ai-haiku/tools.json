@@ -53,7 +53,7 @@
  },
  {
   "name": "optimize_tier",
-  "description": "Least-cost LP (HiGHS) for a product type and tier (economy, mid, premium) from the stored tier profile and the listed available materials. Deterministic. Returns a DRAFT formula with cost per kg and the binding constraints, or why it is infeasible, or what is missing (profile, prices, active matter). The formula stays draft until it is tested in the lab.",
+  "description": "Least-cost LP (HiGHS) for a product type and tier (economy, mid, premium) from the stored tier profile. Deterministic. Returns a DRAFT formula with cost per kg and the binding constraints, or why it is infeasible, or what is missing (profile, prices, active matter, margins, tax). With availableMaterialIds it uses exactly those materials. For a request to make a formula do NOT pass availableMaterialIds: call extract_formulation_intent first, then call this with the same productType and tier, and it optimizes the request the person stated (target price walked back to the most the formula may cost per kg by the engine). The formula stays draft until it is tested in the lab; a person decides whether to save it.",
   "input_schema": {
    "type": "object",
    "properties": {
@@ -86,7 +86,11 @@
      "items": {
       "type": "string"
      },
-     "description": "Ids of the trade materials the optimizer may use."
+     "description": "Ids of the trade materials the optimizer may use. Leave out for the person's validated request."
+    },
+    "qsMaterialId": {
+     "type": "string",
+     "description": "The material that balances the formula to 100 %, when the person named one."
     }
    },
    "required": [
@@ -249,7 +253,8 @@
       "packaging_bom",
       "price_waterfall",
       "fragrance_blend",
-      "emulsion_phases"
+      "emulsion_phases",
+      "data_quality_findings"
      ]
     }
    },
@@ -458,6 +463,160 @@
    "required": [
     "formulaVersionId"
    ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "data_quality_findings",
+  "description": "List the data-quality conflicts the engine found in the stored, sourced material data (optionally for one materialId, or one severity: error, warning, info): a SAP outside its stored range, a percentage outside 0 to 100, a composition that does not add up, a purchase unit with no conversion factor. Each finding has an explanation, the figures compared with their sources and confidence, and the PROPOSED change in words. Present them most serious first as proposals only: nothing is changed by this tool and the decision (accept or reject, with a reason) is the person's, on the review screen at reviewPath. A range that is not stored is \"range unknown\" information, not a violation.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "materialId": {
+     "type": "string",
+     "description": "Limit the findings to one trade material."
+    },
+    "severity": {
+     "type": "string",
+     "enum": [
+      "error",
+      "warning",
+      "info"
+     ],
+     "description": "Only findings of this severity."
+    }
+   },
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "extract_formulation_intent",
+  "description": "FIRST step for any request to make a formula (for example \"an economy shampoo at 35 pounds\"). Put in only what the person actually wrote; leave a field out when they did not say it, never guess it. For productFamily, tier, targetPricePer, marginBasis and formulaCode also give, in quotes, the exact words of the person you took it from (quotes.productFamily, quotes.tier, quotes.targetPrice for the price and its basis, quotes.marginBasis, quotes.formulaCode): a value whose quote is not the person's own words, or does not mean it, is refused. Numbers (price, fill in kg, margins, costs) must be the ones the person wrote. The answer lists in missing everything still to ask the person (family, tier, the price and what it is per, the fill in kg when the price is per unit, whether a saved tier profile exists); ask for exactly those, do not fill them. When missing is empty call optimize_tier with the same productType and tier.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "productFamily": {
+     "type": "string",
+     "enum": [
+      "dish_liquid",
+      "laundry_powder",
+      "laundry_liquid",
+      "floor_cleaner",
+      "glass_cleaner",
+      "bathroom_cleaner",
+      "degreaser",
+      "fabric_softener",
+      "laundry_fragrance",
+      "shampoo",
+      "conditioner",
+      "hand_soap",
+      "shower_gel",
+      "bar_soap",
+      "face_wash",
+      "alcohol_disinfectant",
+      "quat_disinfectant",
+      "room_spray",
+      "aerosol_air_freshener",
+      "reed_diffuser",
+      "candle_wax_melt",
+      "gel_air_freshener",
+      "car_air_freshener",
+      "fabric_air_freshener",
+      "lotion",
+      "cream",
+      "face_cream",
+      "body_butter",
+      "moisturising_gel",
+      "hand_cream",
+      "hair_moisturiser",
+      "sunscreen",
+      "mask",
+      "cleansing_cream",
+      "cleansing_foam"
+     ],
+     "description": "The product family code the person asked for."
+    },
+    "tier": {
+     "type": "string",
+     "enum": [
+      "economy",
+      "mid",
+      "premium"
+     ],
+     "description": "economy, mid or premium: only if the person named it."
+    },
+    "targetPriceEGP": {
+     "type": "string",
+     "description": "The price the person wants, in EGP. A decimal string, exactly as the person wrote it."
+    },
+    "targetPricePer": {
+     "type": "string",
+     "enum": [
+      "unit",
+      "kg"
+     ],
+     "description": "What the price is for: one unit (a pack, bottle, piece) or one kg. Only if the person said."
+    },
+    "packFillKg": {
+     "type": "string",
+     "description": "The fill of one unit in kg, when the price is per unit. A decimal string, exactly as the person wrote it."
+    },
+    "marginBasis": {
+     "type": "string",
+     "enum": [
+      "markup_on_cost",
+      "margin_on_price"
+     ],
+     "description": "Whether the margins are a markup on cost or a margin on price. Only if the person said."
+    },
+    "factoryMarginPct": {
+     "type": "string",
+     "description": "Factory margin %. A decimal string, exactly as the person wrote it."
+    },
+    "distributionCostPerUnit": {
+     "type": "string",
+     "description": "Distribution cost per unit, EGP. A decimal string, exactly as the person wrote it."
+    },
+    "wholesalerMarginPct": {
+     "type": "string",
+     "description": "Wholesaler margin %. A decimal string, exactly as the person wrote it."
+    },
+    "retailerMarginPct": {
+     "type": "string",
+     "description": "Retailer margin %. A decimal string, exactly as the person wrote it."
+    },
+    "nonFormulaCostPerUnit": {
+     "type": "string",
+     "description": "Packaging and other cost per unit that is not the formula, EGP. A decimal string, exactly as the person wrote it."
+    },
+    "formulaCode": {
+     "type": "string",
+     "description": "The code of an existing product (formula) the person named: its tax is used and the result can be saved as a draft of it."
+    },
+    "quotes": {
+     "type": "object",
+     "description": "The person's own words each stated value was taken from.",
+     "properties": {
+      "productFamily": {
+       "type": "string"
+      },
+      "tier": {
+       "type": "string"
+      },
+      "targetPrice": {
+       "type": "string",
+       "description": "The words with the price and what it is per."
+      },
+      "marginBasis": {
+       "type": "string"
+      },
+      "formulaCode": {
+       "type": "string"
+      }
+     },
+     "additionalProperties": false
+    }
+   },
    "additionalProperties": false
   }
  }

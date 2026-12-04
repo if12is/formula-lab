@@ -56,8 +56,8 @@ return [
     | Every other screen is served with the group's keys removed.
     */
     'routes' => [
-        'cost' => ['formulas.cost-report', 'formulas.unit-cost.update', 'materials.prices.*', 'tiers.*', 'shipments.*', 'production.batch-costs.*', 'production.batches.actual-cost.*'],
-        'price' => ['price-lists.*', 'price-ladder.*', 'formulas.publish*', 'formulas.tax.update'],
-        'percentage' => ['formulas.show', 'formulas.compare', 'formulas.salt-curve', 'formulas.versions.edit', 'formulas.versions.store', 'formulas.versions.label'],
+        'cost' => ['formulas.cost-report', 'formulas.unit-cost.update', 'materials.prices.*', 'tiers.*', 'shipments.*', 'production.batch-costs.*', 'production.batches.actual-cost.*', 'data-qa.*'],
+        'price' => ['price-lists.*', 'price-ladder.*', 'formulas.publish*', 'formulas.tax.update', 'data-qa.*'],
+        'percentage' => ['formulas.show', 'formulas.compare', 'formulas.salt-curve', 'formulas.versions.edit', 'formulas.versions.store', 'formulas.versions.label', 'data-qa.*'],
     ],
 ];

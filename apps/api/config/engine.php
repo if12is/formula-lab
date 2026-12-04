@@ -39,6 +39,7 @@ return [
         'purchase-price' => 'scripts/purchase-price.ts',
         'landed-cost' => 'scripts/landed-cost.ts',
         'assistant' => 'scripts/assistant.ts',
+        'data-qa' => 'scripts/data-qa.ts',
         'eda-checklist' => 'scripts/eda-checklist.ts',
         // The optimizer package's own script (P-02): paths are relative to package_path.
         'optimize-tier' => '../optimizer/scripts/optimize.ts',

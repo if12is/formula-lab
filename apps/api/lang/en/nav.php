@@ -27,6 +27,7 @@ return [
     'settings' => 'Settings',
     'exchange_rates' => 'Exchange rates',
     'coa' => 'Certificates of analysis (COA)',
+    'data_qa' => 'Data cleaning',
     'exports' => 'Export log',
     'terms' => 'Terms of use',
     'lab_protocols' => 'Test protocols',

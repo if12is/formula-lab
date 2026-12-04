@@ -68,7 +68,18 @@ export function offeredMaterials(items: readonly MaterialQuotes[], fxRates: read
 /**
  * The profile with `sources` filled: every field that holds a value cites `sourceId` (the one source record the person chose for the
  * profile). With no source the map stays empty, so the optimizer's own validator reports each written figure as lacking one.
+ *
+ * `overrides` names a different source for one field (P-07: a target price the person typed into the chat is not part of the saved profile's
+ * source). An override only applies to a field that holds a value; it never adds a source for an empty one.
  */
-export function withProfileSource(profile: TierProfile, sourceId: string | null): TierProfile {
-  return { ...profile, sources: sourceId === null || sourceId === '' ? {} : Object.fromEntries(sourcedFieldsOf(profile).map((field) => [field, sourceId])) };
+export function withProfileSource(profile: TierProfile, sourceId: string | null, overrides: Record<string, string> = {}): TierProfile {
+  const fields = sourcedFieldsOf(profile);
+  const sources = Object.fromEntries(fields.map((field): [string, string] | null => {
+    const own = overrides[field];
+    if (own !== undefined && own !== '') {
+      return [field, own];
+    }
+    return sourceId === null || sourceId === '' ? null : [field, sourceId];
+  }).filter((entry): entry is [string, string] => entry !== null));
+  return { ...profile, sources };
 }

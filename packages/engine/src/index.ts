@@ -46,6 +46,7 @@ export * from './pricing';
 export * from './packaging';
 export * from './costing';
 export * from './purchase';
+export * from './data-qa';
 export * from './landed';
 export * from './core/validate';
 export * from './core/canonical-hash';

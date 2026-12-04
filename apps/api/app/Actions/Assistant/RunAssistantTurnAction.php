@@ -45,7 +45,7 @@ final class RunAssistantTurnAction
         $userTexts = [$question, ...array_column(array_filter($history, fn (array $message): bool => $message['role'] === 'user'), 'text')];
         $identifierKeys = (array) config('assistant.guard.identifier_keys');
         $userNumbers = $this->guard->collect($userTexts);
-        $context = new ToolContext($consentKey);
+        $context = new ToolContext($consentKey, $userTexts);
         $toolsUsed = [];
         $toolRounds = 0;
         $maxRounds = (int) config('assistant.max_tool_rounds');
@@ -72,7 +72,7 @@ final class RunAssistantTurnAction
             $reply = $response->text();
             $violations = $reply === '' ? [] : $this->guard->violations($reply, $userNumbers + $this->guard->collect($context->results(), $identifierKeys));
             if ($reply !== '' && $violations === []) {
-                return new AssistantReply($reply, AssistantRequestStatus::Answered, $toolsUsed);
+                return new AssistantReply($reply, AssistantRequestStatus::Answered, $toolsUsed, $this->proposals($context));
             }
 
             if ($reply === '' || $usage->guardRetries >= $maxRetries) {
@@ -83,6 +83,19 @@ final class RunAssistantTurnAction
             $messages[] = $response->assistantMessage();
             $messages[] = ['role' => 'user', 'content' => __('assistant.guard_retry', ['numbers' => implode(', ', $violations)], AssistantPrompt::LOCALE)];
         }
+    }
+
+    /**
+     * The draft the person may save from this answer (P-07): read from the tool's own result, never from the model's text, and only offered; saving
+     * is the person's click on the panel (the existing draft-save action).
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function proposals(ToolContext $context): array
+    {
+        $proposal = $context->latest('optimize_tier')['data']['draftProposal'] ?? null;
+
+        return is_array($proposal) ? [$proposal] : [];
     }
 
     /**

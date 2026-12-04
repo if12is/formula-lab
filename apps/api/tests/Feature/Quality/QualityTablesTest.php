@@ -12,6 +12,7 @@ use App\Models\CalcRun;
 use App\Models\CoaExtraction;
 use App\Models\CoaExtractionEvent;
 use App\Models\CoaExtractionField;
+use App\Models\DataQaDecision;
 use App\Models\DatasetVersion;
 use App\Models\DecisionOverride;
 use App\Models\ExportLog;
@@ -48,6 +49,7 @@ class QualityTablesTest extends TestCase
         'coa_extraction_events' => CoaExtractionEvent::class,
         'coa_extraction_fields' => CoaExtractionField::class,
         'coa_extractions' => CoaExtraction::class,
+        'data_qa_decisions' => DataQaDecision::class,
         'dataset_versions' => DatasetVersion::class,
         'decision_overrides' => DecisionOverride::class,
         'export_logs' => ExportLog::class,

@@ -80,7 +80,7 @@ class AssistantFormulaToolsTest extends TestCase
         $definitions = collect(app(AssistantToolRegistry::class)->definitions())->keyBy('name');
         $names = ['landed_cost', 'packaging_bom', 'price_waterfall', 'fragrance_blend', 'emulsion_phases'];
 
-        $this->assertSame($names, array_slice($definitions->keys()->all(), -5));
+        $this->assertSame($names, array_slice($definitions->keys()->all(), -7, 5));
         // Keywords a strict (structured outputs) tool refuses; the limits are checked in PHP instead.
         $refused = ['maxItems', 'minItems', 'minimum', 'maximum', 'minLength', 'maxLength', 'pattern', 'format', 'default', 'oneOf', 'allOf', 'anyOf', 'not', '$ref', 'uniqueItems', 'exclusiveMinimum', 'exclusiveMaximum', 'multipleOf'];
         foreach ($names as $name) {
