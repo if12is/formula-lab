@@ -153,7 +153,7 @@
 152,P-06,P,agent,,done,Data cleaning assistant: يكتشف تعارضات (SAP برة نطاق Codex، active غير منطقي) ويقترح، والقرار للإنسان
 153,P-07,P,agent,,done,Formulation assistant: يحول طلب المستخدم ('عايز شامبو اقتصادي بـ 35 جنيه') لـ tier profile + optimize_tier
 154,P-08,P,agent,,done,temperature 0 + structured outputs + prompt caching للـ system prompt والـ tools
-155,P-09,P,agent,,todo,Eval set: 150 سؤال (حساب، مطابقة، فخاخ لاختلاق أرقام) وتشغيله في CI أسبوعيًا
+155,P-09,P,agent,,partial,Eval set: 150 سؤال (حساب، مطابقة، فخاخ لاختلاق أرقام) وتشغيله في CI أسبوعيًا
 156,P-10,P,agent,,done,سياسة خصوصية: التركيبات ما تتبعتش للـ AI إلا بموافقة المستخدم لكل جلسة
 157,P-11,P,agent,,done,"Tools جديدة: landed_cost, packaging_bom, price_waterfall, fragrance_blend, emulsion_phases"
 158,P-12,P,agent,,todo,Haiku يقرا فواتير الموردين وبوالص الشحن ⇒ مسودة landed cost ⇒ تأكيد إنسان
@@ -195,8 +195,8 @@
 194,T-02,T,agent,,done,Property-based tests للمحرك (scaling لا يغير النسب، Σ=100 دايمًا…)
 195,T-03,T,agent,,todo,Cross-check: نفس الحسابات في Excel مستقل يحضّره الكيميائي ومقارنة آلية
 196,T-04,T,agent,,partial,Determinism test: نفس المدخلات على ويب/Electron/Node ⇒ نفس الـ hash
-197,T-05,T,agent,,todo,Playwright e2e للرحلات الأساسية (تركيبة ⇒ فئة ⇒ مطابقة ⇒ دفعة ⇒ PDF)
-198,T-06,T,agent,,todo,AI evals (J-09) في CI
+197,T-05,T,agent,,done,Playwright e2e للرحلات الأساسية (تركيبة ⇒ فئة ⇒ مطابقة ⇒ دفعة ⇒ PDF)
+198,T-06,T,agent,,partial,AI evals (J-09) في CI
 199,U-01,U,human,,todo,RBAC: مالك، كيميائي، إنتاج (يشوف أوزان بس من غير نسب)، محاسب (تكلفة بس)
 200,U-02,U,agent,,partial,تشفير التركيبات at-rest (per-tenant key)
 201,U-03,U,agent,,done,Watermark على تقارير PDF + سجل تصدير

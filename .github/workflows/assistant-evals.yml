@@ -1,0 +1,94 @@
+name: Assistant evals
+
+# P-09 / T-06: the 150-question assistant eval (plan/04-ai-haiku/evals.md), weekly and whenever the prompt, tools, guard, model setting or
+# the eval set itself changes. With the ANTHROPIC_API_KEY repository secret it runs LIVE against the model (the only run that measures the
+# model). Without it (a fork, or the secret not set yet: HUMAN-TODO T-06) it falls back to REPLAY over the recorded transcripts and says
+# loudly that no live model was exercised. The key is only ever read from the secret store; nothing here writes it anywhere.
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "apps/api/app/Support/Assistant/**"
+      - "apps/api/app/Services/Assistant/**"
+      - "apps/api/app/Actions/Assistant/**"
+      - "apps/api/app/Integrations/Anthropic/**"
+      - "apps/api/config/assistant.php"
+      - "apps/api/lang/*/assistant.php"
+      - "apps/api/resources/assistant-evals/**"
+      - "plan/04-ai-haiku/**"
+      - ".github/workflows/assistant-evals.yml"
+
+concurrency:
+  group: assistant-evals-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  DB_CONNECTION: pgsql
+  DB_HOST: 127.0.0.1
+  DB_PORT: 5432
+  DB_USERNAME: formula_lab
+  DB_PASSWORD: formula_lab
+  DB_DATABASE: formula_lab_test
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: formula_lab
+          POSTGRES_PASSWORD: formula_lab
+          POSTGRES_DB: formula_lab_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U formula_lab"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    defaults:
+      run:
+        working-directory: apps/api
+    env:
+      # Empty on forks and until the secret exists: the steps below test it, they never print it.
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: pdo_pgsql
+          coverage: none
+      - run: pnpm install --frozen-lockfile
+        working-directory: .
+      - run: composer install --no-interaction --prefer-dist
+      - run: cp .env.example .env && php artisan key:generate && php artisan migrate --force
+
+      - name: Live eval (the model is called)
+        if: env.ANTHROPIC_API_KEY != ''
+        shell: bash
+        run: php artisan assistant:eval --mode=live --record=live-transcripts.json | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Replay eval (NO live model is called)
+        if: env.ANTHROPIC_API_KEY == ''
+        shell: bash
+        run: |
+          echo "::warning title=Assistant eval did not run live::ANTHROPIC_API_KEY is not set, so this run replayed recorded transcripts. It says nothing about the model."
+          echo "### Replay only: no live model was exercised (ANTHROPIC_API_KEY is not set)" >> "$GITHUB_STEP_SUMMARY"
+          php artisan assistant:eval --mode=replay | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('apps/api/live-transcripts.json') != ''
+        with:
+          name: assistant-eval-live-transcripts
+          path: apps/api/live-transcripts.json

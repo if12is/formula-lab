@@ -9,7 +9,8 @@
     "typecheck": "pnpm -r --filter \"./packages/**\" typecheck",
     "lint": "eslint . && node scripts/check-i18n.mjs",
     "test:php": "cd apps/api && php artisan test",
-    "e2e": "playwright test --trace off"
+    "e2e": "playwright test --trace off",
+    "eval:assistant": "cd apps/api && php artisan assistant:eval"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",

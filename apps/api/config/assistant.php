@@ -129,4 +129,13 @@ return [
     | answers `missing: tier_profile` and the model says so. No profile is invented here.
     */
     'tier_profiles' => [],
+
+    /*
+    | The assistant eval set (P-09, plan/04-ai-haiku/evals.md): the 150 questions and the recorded transcripts replay mode scores. The pass
+    | thresholds (98 % overall, 100 % on the fabrication traps) are in the cases file header, taken from evals.md.
+    */
+    'evals' => [
+        'cases_path' => resource_path('assistant-evals/cases.json'),
+        'transcripts_path' => resource_path('assistant-evals/transcripts/reference.json'),
+    ],
 ];
