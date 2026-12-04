@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Validation\ValidationException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use RuntimeException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Tests\TestCase;
@@ -170,5 +171,27 @@ class ErrorReportingTest extends TestCase
         $this->get('/__boom')->assertStatus(500);
 
         Http::assertSent(fn (Request $request): bool => $request['exception'] === RuntimeException::class && $request['route'] === null);
+    }
+
+    /** @return array<string, array{string}> */
+    public static function refusedUrls(): array
+    {
+        return [
+            'private address' => ['https://10.0.0.5/hook'],
+            'cloud metadata' => ['http://169.254.169.254/latest/meta-data'],
+            'credentials in the url' => ['https://user:pass@errors.example.test/hook'],
+        ];
+    }
+
+    #[DataProvider('refusedUrls')]
+    public function test_the_webhook_refuses_a_private_or_metadata_url_and_sends_nothing(string $url): void
+    {
+        Http::fake();
+        $this->enableWebhook();
+        config(['monitoring.error_reporting.webhook.url' => $url]);
+
+        app(ErrorReporter::class)->report(new RuntimeException('x'));
+
+        Http::assertNothingSent();
     }
 }

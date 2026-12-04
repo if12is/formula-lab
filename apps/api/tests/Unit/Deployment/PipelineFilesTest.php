@@ -27,7 +27,7 @@ class PipelineFilesTest extends TestCase
         foreach (['js', 'php', 'build', 'e2e', 'migration-safety'] as $job) {
             $this->assertArrayHasKey($job, $ci['jobs']);
         }
-        foreach (['pnpm lint', 'pnpm typecheck', 'pnpm test', 'php artisan test', 'pnpm --filter @fl/api build', 'deploy:preflight', 'remote-deploy.test.sh'] as $command) {
+        foreach (['pnpm lint', 'pnpm typecheck', 'pnpm test', 'php artisan test', 'pnpm --filter @fl/api build', 'deploy:preflight', 'remote-deploy.test.sh', 'composer audit', 'pnpm audit --prod', 'CI_AUDIT_STRICT'] as $command) {
             $this->assertStringContainsString($command, $text);
         }
         $this->assertStringContainsString('postgres:16', $text);

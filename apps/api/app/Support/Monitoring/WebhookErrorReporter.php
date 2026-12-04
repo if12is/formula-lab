@@ -2,6 +2,7 @@
 
 namespace App\Support\Monitoring;
 
+use App\Support\Security\OutboundUrlGuard;
 use Illuminate\Support\Facades\Http;
 use Throwable;
 
@@ -18,6 +19,8 @@ final class WebhookErrorReporter implements ErrorReporter
         }
 
         try {
+            // U-06 (A10): a configured URL is still a server-side fetch; a private or metadata address is refused (swallowed like any delivery failure).
+            app(OutboundUrlGuard::class)->assert((string) $url, 'error_webhook');
             $request = Http::timeout((int) config('monitoring.error_reporting.webhook.timeout_seconds'))->acceptJson();
             $token = config('monitoring.error_reporting.webhook.token');
             if (filled($token)) {

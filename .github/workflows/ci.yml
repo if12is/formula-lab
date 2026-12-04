@@ -45,6 +45,9 @@ jobs:
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
+      # U-06: production dependencies must have no known advisory (dev tooling advisories are not gated here).
+      - name: pnpm audit (production dependencies)
+        run: pnpm audit --prod
       # V-05: the deploy script's step order and failure behaviour, against a stub docker.
       - run: bash scripts/deploy/remote-deploy.test.sh
 
@@ -77,6 +80,16 @@ jobs:
       - run: cp .env.example .env && php artisan key:generate
       - run: php artisan migrate --force
       - run: php artisan test
+      # U-06: always printed; fails the job only when the repository variable CI_AUDIT_STRICT is "true" (known advisories wait for the owner's composer update, HUMAN-TODO U-06).
+      - name: composer audit
+        env:
+          CI_AUDIT_STRICT: ${{ vars.CI_AUDIT_STRICT }}
+        run: |
+          if [ "$CI_AUDIT_STRICT" = "true" ]; then
+            composer audit
+          else
+            composer audit || echo "::warning::composer audit found advisories (not blocking; set CI_AUDIT_STRICT=true to enforce)"
+          fi
 
   # V-05: on a pull request, migrate the database to the BASE branch first, then ask `deploy:preflight` about what the PR adds.
   # A destructive migration without the approval marker (// deploy:destructive-approved <reason>) fails the PR, long before a deploy.

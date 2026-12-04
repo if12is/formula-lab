@@ -223,11 +223,6 @@ class SecurityArchitectureTest extends TestCase
         $this->assertGreaterThanOrEqual(3, $sanad);
     }
 
-    /** @var array<string, string> Files that call out without the guard yet, with the reason; an entry is removed when the file is fixed. */
-    private const UNGUARDED_OUTBOUND = [
-        'Support/Monitoring/WebhookErrorReporter.php' => 'V-04 file (error webhook); add OutboundUrlGuard::assert($url, "error_webhook") when V-04 is merged (security-review A10)',
-    ];
-
     public function test_every_outbound_http_call_goes_through_the_ssrf_guard(): void
     {
         $seen = 0;
@@ -238,9 +233,6 @@ class SecurityArchitectureTest extends TestCase
                 continue;
             }
             $seen++;
-            if (isset(self::UNGUARDED_OUTBOUND[$relative])) {
-                continue;
-            }
             $this->assertStringContainsString('OutboundUrlGuard', $source, "{$relative} calls an outbound URL without App\\Support\\Security\\OutboundUrlGuard.");
         }
 
