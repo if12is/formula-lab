@@ -32,6 +32,8 @@ const TONES = {
     // The data cleaning assistant (P-06): an error is a value that cannot be right; information is a check that could not run, never a violation.
     data_qa_severity: { error: 'danger', warning: 'warning', info: 'info' },
     data_qa_finding_status: { open: 'warning', accepted: 'success', rejected: 'neutral', resolved: 'neutral' },
+    // Desktop sync (V-07): an open conflict waits for a person, so it is a warning; it is never shown as resolved until someone decided.
+    sync_conflict_state: { open: 'warning', resolved: 'success' },
     price_list_sync_status: { draft: 'neutral', pending: 'info', applied: 'success', failed: 'danger', conflict: 'warning' },
 };
 

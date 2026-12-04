@@ -20,16 +20,16 @@ final class CreateFormulaVersionAction
     ) {}
 
     /**
-     * @param  list<array{trade_material_id: string, percent_ww?: string|int|null, is_qs?: bool, phase?: string|null, addition_temp_c?: string|null}>  $lines
-     *                                                                                                                                                         Order defines line_no (1-based); percent_ww is null only for a q.s. line.
+     * @param  list<array{id?: string, trade_material_id: string, percent_ww?: string|int|null, is_qs?: bool, phase?: string|null, addition_temp_c?: string|null}>  $lines
+     *                                                                                                                                                                      Order defines line_no (1-based); percent_ww is null only for a q.s. line. `id` (line) and `$id` (version) are given only by the desktop sync (V-07).
      *
      * @throws \InvalidArgumentException When a percentage is not a plain decimal string (floats are rejected).
      * @throws InvalidFormulaVersionException When a line names a material that does not exist (the encrypted column has no foreign key).
      * @throws QueryException When the database refuses a row (missing percentage, duplicate number).
      */
-    public function __invoke(Formula $formula, array $lines, int $number, ?FormulaVersion $parent, ?string $reason, ?User $user = null): FormulaVersion
+    public function __invoke(Formula $formula, array $lines, int $number, ?FormulaVersion $parent, ?string $reason, ?User $user = null, ?string $id = null): FormulaVersion
     {
-        return DB::transaction(function () use ($formula, $lines, $number, $parent, $reason, $user): FormulaVersion {
+        return DB::transaction(function () use ($formula, $lines, $number, $parent, $reason, $user, $id): FormulaVersion {
             // trade_material_id is encrypted at rest (U-02), so the database cannot hold a foreign key on it: the check lives here.
             $materialIds = array_values(array_unique(array_column($lines, 'trade_material_id')));
             $known = TradeMaterial::query()->whereKey($materialIds)->pluck('id')->all();
@@ -41,7 +41,7 @@ final class CreateFormulaVersionAction
 
             $lineModels = [];
             foreach (array_values($lines) as $index => $line) {
-                $lineModels[] = new FormulaLine([
+                $model = new FormulaLine([
                     'line_no' => $index + 1,
                     'trade_material_id' => $line['trade_material_id'],
                     'percent_ww' => $line['percent_ww'] ?? null,
@@ -49,9 +49,13 @@ final class CreateFormulaVersionAction
                     'phase' => $line['phase'] ?? null,
                     'addition_temp_c' => $line['addition_temp_c'] ?? null,
                 ]);
+                if (isset($line['id'])) {
+                    $model->setAttribute($model->getKeyName(), $line['id']);
+                }
+                $lineModels[] = $model;
             }
 
-            $version = $formula->versions()->create([
+            $version = $formula->versions()->make([
                 'version' => $number,
                 'hash' => ($this->computeHash)($lineModels),
                 'status' => FormulaStatus::Draft,
@@ -59,6 +63,10 @@ final class CreateFormulaVersionAction
                 'parent_version_id' => $parent?->getKey(),
                 'created_by' => $user?->getKey(),
             ]);
+            if ($id !== null) {
+                $version->setAttribute($version->getKeyName(), $id);
+            }
+            $version->save();
 
             $version->lines()->saveMany($lineModels);
 

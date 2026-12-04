@@ -60,7 +60,12 @@ export interface PushBatch {
 
 export interface PushItemResult {
   idempotency_key: string;
-  status: 'applied' | 'conflict' | 'rejected';
+  /** `duplicate`: the key was answered before; `original_status` says how, and nothing was applied again. */
+  status: 'applied' | 'duplicate' | 'conflict' | 'rejected';
+  original_status?: 'applied' | 'conflict' | 'rejected';
+  /** The server's id of the conflict this entry was parked in (conflict, or a duplicate of one). */
+  conflict_id?: number;
+  reason?: string;
   /** applied: the version token the record has on the server now. */
   server_version?: string;
   /** conflict: what the server holds now (null when it was deleted there). */
@@ -83,4 +88,44 @@ export interface ConflictRecord {
   detected_at: string;
   resolution: 'keep_server' | 'keep_local' | null;
   resolved_at: string | null;
+}
+
+/** One record of a pulled page: the row as it is on the server now with its version token, or a delete. */
+export interface PulledChange {
+  seq: number;
+  table: string;
+  record_id: string;
+  op: 'upsert' | 'delete';
+  row?: WireRow;
+  version?: string;
+}
+
+/** What a person decided on a conflict raised by this device's push; the entries are named by their idempotency keys. */
+export interface PulledResolution {
+  seq: number;
+  conflict_id: number;
+  decision: 'keep_server' | 'keep_local' | 'merge';
+  decided_at: string;
+  idempotency_keys: string[];
+}
+
+/** The body of GET /api/sync/pull. */
+export interface ChangesPage {
+  since: number;
+  cursor: number;
+  has_more: boolean;
+  schema_version: number;
+  changes: PulledChange[];
+  resolutions: PulledResolution[];
+}
+
+export interface ChangesReport {
+  cursor: number;
+  hasMore: boolean;
+  inserted: number;
+  updated: number;
+  unchanged: number;
+  deleted: number;
+  keptLocal: number;
+  conflicts: number;
 }

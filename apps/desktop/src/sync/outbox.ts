@@ -109,9 +109,43 @@ export function allEntries(db: Db): OutboxEntry[] {
   return (db.prepare('SELECT * FROM outbox ORDER BY seq').all() as Record<string, unknown>[]).map(rowOf);
 }
 
-/** Pending changes as a push batch (at most `limit`, oldest first); null when there is nothing to send. */
+/**
+ * The unit the server applies atomically: a formula with its versions and lines, or one price. A batch must never cut a unit in two (the
+ * server would see a version without its lines), so entries are batched by unit.
+ */
+function unitOf(db: Db, e: OutboxEntry): string {
+  const payload = e.payload;
+  if (e.table_name === 'formulas') {
+    return `formula:${e.record_id}`;
+  }
+  if (e.table_name === 'formula_versions' && payload !== null) {
+    return `formula:${String(payload.formula_id)}`;
+  }
+  if (e.table_name === 'formula_lines' && payload !== null) {
+    const version = String(payload.formula_version_id);
+    const parent = db.prepare('SELECT formula_id FROM formula_versions WHERE id = ?').get(version) as { formula_id: string } | undefined;
+    return `formula:${parent?.formula_id ?? version}`;
+  }
+  return `${e.table_name}:${e.record_id}`;
+}
+
+/**
+ * Pending changes as a push batch, oldest first, whole units only: it holds at most `limit` entries unless a single unit is larger than that
+ * (then that unit goes alone). Null when there is nothing to send.
+ */
 export function buildPushBatch(db: Db, limit = 100): PushBatch | null {
-  const entries = pendingEntries(db).slice(0, limit);
+  const units = new Map<string, OutboxEntry[]>();
+  for (const e of pendingEntries(db)) {
+    const key = unitOf(db, e);
+    units.set(key, [...(units.get(key) ?? []), e]);
+  }
+  const entries: OutboxEntry[] = [];
+  for (const unit of units.values()) {
+    if (entries.length > 0 && entries.length + unit.length > limit) {
+      break;
+    }
+    entries.push(...unit);
+  }
   if (entries.length === 0) {
     return null;
   }
@@ -135,7 +169,9 @@ export interface ApplyReport {
 export function applyPushResults(db: Db, results: readonly PushItemResult[], now: string): ApplyReport {
   const report: ApplyReport = { applied: 0, conflicts: 0, rejected: 0, unknown: 0 };
   transaction(db, () => {
-    for (const result of results) {
+    for (const answer of results) {
+      // a duplicate carries no news: it is the first answer again, so it is handled as that answer
+      const result: PushItemResult = answer.status === 'duplicate' ? { ...answer, status: answer.original_status ?? 'rejected' } : answer;
       const entry = db.prepare("SELECT * FROM outbox WHERE idempotency_key = ? AND status = 'pending'").get(result.idempotency_key) as Record<string, unknown> | undefined;
       if (entry === undefined) {
         report.unknown += 1; // already answered (a replay) or rewritten since it was sent
@@ -143,14 +179,14 @@ export function applyPushResults(db: Db, results: readonly PushItemResult[], now
       }
       const e = rowOf(entry);
       if (result.status === 'applied') {
-        if (result.server_version === undefined) {
+        if (result.server_version === undefined && e.op !== 'delete') {
           throw new OutboxError('applied_without_version', e.idempotency_key);
         }
         db.prepare("UPDATE outbox SET status = 'applied' WHERE seq = ?").run(e.seq);
         if (e.op === 'delete') {
           db.prepare('DELETE FROM sync_base WHERE table_name = ? AND record_id = ?').run(e.table_name, e.record_id);
         } else {
-          db.prepare('INSERT INTO sync_base (table_name, record_id, version) VALUES (?, ?, ?) ON CONFLICT (table_name, record_id) DO UPDATE SET version = excluded.version').run(e.table_name, e.record_id, result.server_version);
+          db.prepare('INSERT INTO sync_base (table_name, record_id, version) VALUES (?, ?, ?) ON CONFLICT (table_name, record_id) DO UPDATE SET version = excluded.version').run(e.table_name, e.record_id, result.server_version as string);
         }
         report.applied += 1;
       } else if (result.status === 'conflict') {

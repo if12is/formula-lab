@@ -213,7 +213,7 @@
 212,V-04,V,agent,,done,Monitoring (Uptime + logs + أخطاء) 
 213,V-05,V,agent,,partial,CI/CD للنشر مع migrations آمنة
 214,V-06,V,agent,,todo,قناة تحديث Electron (auto-update)
-215,V-07,V,agent,,todo,مزامنة تلقائية + يدوية (outbox + idempotency) وتعارضات بتتعرض للحل
+215,V-07,V,agent,,partial,مزامنة تلقائية + يدوية (outbox + idempotency) وتعارضات بتتعرض للحل
 216,W-01,W,agent,,partial,باقات: مجاني (حاسبات)، احترافي (تركيبات + فئات + مطابقة)، مصنع (إنتاج + lot + تعدد مستخدمين)
 217,W-02,W,human,,todo,Beta مع 10 مصانع من Phase A + onboarding بداتاهم
 218,W-03,W,agent,,done,قياس: تكلفة الكيلو قبل/بعد المُحسِّن، الهالك، وقت حساب الدفعة

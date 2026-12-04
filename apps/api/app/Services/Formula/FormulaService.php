@@ -14,6 +14,7 @@ use App\Exceptions\Domain\InvalidFormulaVersionException;
 use App\Exceptions\Domain\InvalidTaxSettingException;
 use App\Models\Formula;
 use App\Models\FormulaVersion;
+use App\Models\Tenant;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 
@@ -60,6 +61,16 @@ final class FormulaService
     public function setUnitCost(Formula $formula, string $unitCost, string $sourceId, Confidence $confidence): Formula
     {
         return ($this->updateUnitCost)($formula, $unitCost, $sourceId, $confidence);
+    }
+
+    /**
+     * Inserts only the identity row of a formula, for a given tenant (the desktop sync, V-07: the versions follow as their own entries).
+     *
+     * @param  array{id?: string, code: string, name: string, product_type: string, tier?: string|null}  $meta
+     */
+    public function createIdentity(Tenant $tenant, array $meta): Formula
+    {
+        return ($this->createFormula)($tenant, $meta);
     }
 
     /**

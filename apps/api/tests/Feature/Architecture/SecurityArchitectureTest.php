@@ -40,6 +40,7 @@ class SecurityArchitectureTest extends TestCase
     /** URI prefixes of state-changing routes that do not use the browser session, and why. */
     private const NO_CSRF_PREFIXES = [
         'api/sanad/v1/' => 'Sanad device API: bearer token, no cookie, no session',
+        'api/sync/' => 'desktop sync API (V-07): signed licence in the Authorization header, no cookie, no session',
         '__mock/' => 'mock Sanad, only registered in local and testing',
     ];
 

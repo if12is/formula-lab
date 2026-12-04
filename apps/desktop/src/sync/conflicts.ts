@@ -6,7 +6,7 @@
 import { transaction, type Db } from '../db/database';
 import { quote, tableOf, toSql, type WireRow } from '../db/mirror';
 import { deviceId, idempotencyKey, saveRecord } from './outbox';
-import type { ConflictRecord } from './types';
+import type { ConflictRecord, PulledResolution } from './types';
 import { recordVersion } from './version';
 
 const parse = (v: unknown): WireRow | null => (v === null ? null : (JSON.parse(v as string) as WireRow));
@@ -64,4 +64,36 @@ export function resolveConflict(db: Db, id: number, choice: 'keep_server' | 'kee
     }
     db.prepare('UPDATE conflicts SET resolution = ?, resolved_at = ? WHERE id = ?').run(choice, now, id);
   });
+}
+
+export interface SettleReport {
+  settled: number;
+  /** Decisions for conflicts that are no longer open here (already decided on this device, or not known to it). */
+  ignored: number;
+}
+
+/**
+ * The server's person decided a conflict this device raised (a pulled resolution). Only the bookkeeping is settled here: the decision's effect on
+ * the data arrives as ordinary pulled rows, which the pull applies before this runs. keep_server marks the entries `superseded`; keep_local and
+ * merge (the server applied them) mark them `applied`. The local conflict row closes as keep_server or keep_local (a merge is recorded as keep_local:
+ * the local table only knows two outcomes; the server holds the merged values).
+ */
+export function settleFromServer(db: Db, resolutions: readonly PulledResolution[], now: string): SettleReport {
+  const report: SettleReport = { settled: 0, ignored: 0 };
+  transaction(db, () => {
+    for (const resolution of resolutions) {
+      let touched = 0;
+      for (const key of resolution.idempotency_keys) {
+        const entry = db.prepare("SELECT seq FROM outbox WHERE idempotency_key = ? AND status = 'conflict'").get(key) as { seq: number } | undefined;
+        if (entry === undefined) {
+          continue;
+        }
+        db.prepare('UPDATE outbox SET status = ? WHERE seq = ?').run(resolution.decision === 'keep_server' ? 'superseded' : 'applied', entry.seq);
+        const closed = db.prepare('UPDATE conflicts SET resolution = ?, resolved_at = ? WHERE outbox_seq = ? AND resolution IS NULL').run(resolution.decision === 'keep_server' ? 'keep_server' : 'keep_local', now, entry.seq);
+        touched += Number(closed.changes);
+      }
+      report[touched > 0 ? 'settled' : 'ignored'] += 1;
+    }
+  });
+  return report;
 }

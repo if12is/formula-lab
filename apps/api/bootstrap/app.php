@@ -4,6 +4,7 @@ use App\Exceptions\Domain\SanadLinkException;
 use App\Http\Middleware\ApplyFieldVisibility;
 use App\Http\Middleware\AssignRequestId;
 use App\Http\Middleware\AuthenticateMockSanad;
+use App\Http\Middleware\AuthenticateSyncLicence;
 use App\Http\Middleware\AuthenticateSanadDevice;
 use App\Http\Middleware\EnforceLicensedPlan;
 use App\Http\Middleware\EnsureAssistantEnabled;
@@ -18,6 +19,8 @@ use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull;
+use Illuminate\Foundation\Http\Middleware\TrimStrings;
 use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
 use Illuminate\Http\Request;
 use Illuminate\Session\Middleware\StartSession;
@@ -46,10 +49,15 @@ return Application::configure(basePath: dirname(__DIR__))
         // U-06: security headers (CSP with a per-request nonce, nosniff, referrer policy, frame-ancestors) on every response.
         $middleware->append(SecurityHeaders::class);
 
+        // V-07: a sync payload is hashed (idempotency key, version token), so it must reach the service byte for byte: no trimming, no '' to null.
+        TrimStrings::skipWhen(fn (Request $request): bool => $request->is('api/sync/*'));
+        ConvertEmptyStringsToNull::skipWhen(fn (Request $request): bool => $request->is('api/sync/*'));
+
         $middleware->alias([
             'sanad.device' => AuthenticateSanadDevice::class,
             'idempotent' => EnsureIdempotency::class,
             'sanad.mock' => AuthenticateMockSanad::class,
+            'sync.licence' => AuthenticateSyncLicence::class,
             'assistant.enabled' => EnsureAssistantEnabled::class,
         ]);
 

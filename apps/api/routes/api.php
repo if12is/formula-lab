@@ -5,6 +5,8 @@ use App\Http\Controllers\Api\Assistant\AssistantConsentController;
 use App\Http\Controllers\Api\Assistant\AssistantController;
 use App\Http\Controllers\Api\Sanad\ChangesController;
 use App\Http\Controllers\Api\Sanad\OutboxController;
+use App\Http\Controllers\Api\Sync\SyncPullController;
+use App\Http\Controllers\Api\Sync\SyncPushController;
 use Illuminate\Support\Facades\Route;
 
 // Sanad-initiated link (contract sections 2 and 3). The `api` prefix comes from bootstrap/app.php.
@@ -29,4 +31,10 @@ Route::prefix('assistant')->name('assistant.')->middleware(['assistant.enabled',
     Route::get('consent', [AssistantConsentController::class, 'show'])->name('consent.show');
     Route::post('consent', [AssistantConsentController::class, 'grant'])->name('consent.grant');
     Route::delete('consent', [AssistantConsentController::class, 'revoke'])->name('consent.revoke');
+});
+
+// The desktop sync (V-07, plan/02-specs/desktop-offline.md): signed-licence authenticated (U-09), no session, no CSRF.
+Route::prefix('sync')->name('api.sync.')->middleware('sync.licence')->group(function () {
+    Route::post('push', SyncPushController::class)->name('push');
+    Route::get('pull', SyncPullController::class)->name('pull');
 });

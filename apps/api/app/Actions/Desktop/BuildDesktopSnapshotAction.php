@@ -4,8 +4,8 @@ namespace App\Actions\Desktop;
 
 use App\Exceptions\Domain\DesktopExportException;
 use App\Models\DatasetVersion;
-use App\Models\FormulaLine;
 use App\Support\Currencies;
+use App\Support\Desktop\MirrorRowReader;
 use App\Support\Desktop\MirrorSchema;
 use App\Support\Desktop\RecordVersion;
 use Illuminate\Support\Facades\DB;
@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\DB;
  * Builds the full offline snapshot of one tenant: the rows of every mirrored table (only the mirrored columns), each with its
  * version token, plus the facts the desktop needs to cost offline (dataset version, base currency, supported currencies).
  * Read-only. Formula lines are opened with the tenant key (U-02) so the desktop gets plaintext values: see the spec for why
- * and what that means for the file.
+ * and what that means for the file. The rows are read by MirrorRowReader, shared with the incremental pull.
  */
 final class BuildDesktopSnapshotAction
 {
@@ -29,11 +29,12 @@ final class BuildDesktopSnapshotAction
             throw DesktopExportException::unknownTenant($tenantId);
         }
 
+        $reader = new MirrorRowReader($schema);
         $tables = [];
         foreach ($schema->tableNames() as $table) {
             $tables[$table] = array_map(
                 fn (array $row): array => ['row' => $row, 'version' => RecordVersion::of($row)],
-                $this->rows($table, $tenantId, $schema),
+                $reader->rows($table, $tenantId),
             );
         }
 
@@ -50,59 +51,5 @@ final class BuildDesktopSnapshotAction
             ],
             'tables' => $tables,
         ];
-    }
-
-    /**
-     * @return list<array<string, string|int|bool|null>>
-     */
-    private function rows(string $table, string $tenantId, MirrorSchema $schema): array
-    {
-        if ($table === 'formula_lines') {
-            return $this->lineRows($tenantId, $schema);
-        }
-
-        $query = DB::table($table)->select($schema->columnNames($table))->orderBy('id');
-        match ($table) {
-            'tenants' => $query->where('id', $tenantId),
-            'formulas' => $query->where('tenant_id', $tenantId),
-            'formula_versions' => $query->whereIn('formula_id', DB::table('formulas')->where('tenant_id', $tenantId)->select('id')),
-            default => $query->where(fn ($scope) => $scope->whereNull('tenant_id')->orWhere('tenant_id', $tenantId)),
-        };
-
-        return $query->get()->map(fn (object $row): array => $this->typed($table, (array) $row, $schema))->all();
-    }
-
-    /** @return list<array<string, string|int|bool|null>> */
-    private function lineRows(string $tenantId, MirrorSchema $schema): array
-    {
-        $versionIds = DB::table('formula_versions')
-            ->whereIn('formula_id', DB::table('formulas')->where('tenant_id', $tenantId)->select('id'))
-            ->select('id');
-
-        return FormulaLine::query()->whereIn('formula_version_id', $versionIds)->orderBy('id')->get()
-            ->map(fn (FormulaLine $line): array => $this->typed('formula_lines', collect($schema->columnNames('formula_lines'))->mapWithKeys(fn (string $column): array => [$column => $line->{$column}])->all(), $schema))
-            ->all();
-    }
-
-    /**
-     * Wire types: booleans as booleans, integers as ints, everything else a string (decimals exactly as the database prints them).
-     *
-     * @param  array<string, mixed>  $row
-     * @return array<string, string|int|bool|null>
-     */
-    private function typed(string $table, array $row, MirrorSchema $schema): array
-    {
-        $out = [];
-        foreach ($schema->tables[$table]['columns'] as $column) {
-            $value = $row[$column['name']] ?? null;
-            $out[$column['name']] = match (true) {
-                $value === null => null,
-                $column['type'] === 'boolean' => (bool) $value,
-                $column['type'] === 'integer' => (int) $value,
-                default => (string) $value,
-            };
-        }
-
-        return $out;
     }
 }

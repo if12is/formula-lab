@@ -1,0 +1,5 @@
+{
+  "_comment": "Desktop auto-sync (V-07). Off by default. intervalSeconds is null because no interval has a basis yet (orchestration/HUMAN-TODO.md, V-07); a number is an OPERATING ASSUMPTION the owner sets, not a measured figure. Nothing here ever runs without network permission (see src/sync/auto-sync.ts).",
+  "autoSync": { "enabled": false, "intervalSeconds": null },
+  "pushBatchLimit": 100
+}

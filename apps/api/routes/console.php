@@ -33,3 +33,8 @@ Schedule::command('etl:cosing --scheduled')
 Schedule::command('etl:prices --scheduled')
     ->dailyAt((string) config('reference_data.schedule.prices.at'))
     ->withoutOverlapping();
+
+// V-07: the sync status line in the structured log. Only when an interval is configured (config sync.status_log_every_minutes, null = no basis, not scheduled).
+if (config('sync.status_log_every_minutes') !== null) {
+    Schedule::command('sync:status --log')->cron('*/'.max(1, (int) config('sync.status_log_every_minutes')).' * * * *')->withoutOverlapping();
+}

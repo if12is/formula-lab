@@ -71,7 +71,7 @@ return [
 
     'features' => [
         'calculators' => ['routes' => ['calculators.*']],
-        'formulas' => ['routes' => ['formulas.*', 'materials.*', 'families.*', 'templates.*', 'starting-points.*', 'packaging.*', 'exports.*']],
+        'formulas' => ['routes' => ['formulas.*', 'materials.*', 'families.*', 'templates.*', 'starting-points.*', 'packaging.*', 'exports.*', 'sync.*']],
         'costing' => ['routes' => ['shipments.*', 'shipping-documents.*', 'price-lists.*', 'price-ladder.*', 'settings.exchange-rates.*']],
         'tiers' => ['routes' => ['tiers.*']],
         'compliance' => ['routes' => ['compliance.*', 'eda.*', 'coa.*']],
@@ -87,5 +87,7 @@ return [
     'always_open' => [
         'home', 'coming-soon', 'terms.*', 'settings.theme', 'settings.nav-layout', 'settings.locale', 'settings.display-currency', 'settings.license.*',
         'landing.*', 'system.health', 'health.*', 'sources.*', 'substances.*', 'sanad.*', 'mock.sanad.*', 'dev.*',
+        // The desktop sync API authenticates by the signed licence itself and checks the `formulas` feature there (V-07).
+        'api.sync.*',
     ],
 ];

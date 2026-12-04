@@ -34,6 +34,7 @@ return [
     'measurements' => 'Performance measurements',
     'exports' => 'Export log',
     'system_health' => 'System health',
+    'sync_conflicts' => 'Sync conflicts',
     'reference_data' => 'Reference data',
     'license' => 'License',
     'terms' => 'Terms of use',

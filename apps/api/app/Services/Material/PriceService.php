@@ -19,10 +19,11 @@ final class PriceService
 
     /**
      * @param  array{amount: string, currency?: string|null, quoted_on: string, source_id: string, confidence: string}  $data
+     * @param  array{id?: string, tenant_id?: string|null, fx_rate?: string|null, fx_source?: string|null}  $overrides  Only the desktop sync (V-07) passes these.
      */
-    public function add(TradeMaterial $material, array $data, ?int $userId = null): Price
+    public function add(TradeMaterial $material, array $data, ?int $userId = null, array $overrides = []): Price
     {
-        return ($this->createPrice)($material, $data, $userId);
+        return ($this->createPrice)($material, $data, $userId, $overrides);
     }
 
     /**

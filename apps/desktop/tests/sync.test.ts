@@ -147,9 +147,14 @@ describe('D-08 outbox', () => {
     // the response never arrived: build the batch again from the unchanged outbox
     const retry = buildPushBatch(db)!;
     expect(retry.batch_key).toBe(batch.batch_key);
-    expect(server.push(retry)).toEqual(first);
+    const replay = server.push(retry);
+    expect(replay.results.map((r) => r.status)).toEqual(['duplicate', 'duplicate', 'duplicate']);
+    expect(replay.results.map((r) => r.original_status)).toEqual(['applied', 'applied', 'applied']);
+    expect(replay.results.map((r) => r.server_version)).toEqual(first.results.map((r) => r.server_version));
     expect(server.applyCount).toBe(applied);
-    applyPushResults(db, first.results, NOW);
+    // a lost response then a replay: the replay alone settles the outbox exactly as the first answer would have
+    expect(applyPushResults(db, replay.results, NOW)).toMatchObject({ applied: 3 });
+    expect(pendingEntries(db)).toHaveLength(0);
     // answering twice is harmless too
     expect(applyPushResults(db, first.results, NOW)).toMatchObject({ applied: 0, unknown: 3 });
   });

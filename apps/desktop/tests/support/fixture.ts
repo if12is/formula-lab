@@ -2,9 +2,9 @@
  * Test support: builds snapshots (what `desktop:export` writes) from plain rows, and a reference "server" that applies pushes
  * with the conflict and idempotency rules the real endpoint must follow. All data here is FICTIONAL test data.
  */
-import { MIRROR_TABLES, type WireRow } from '../../src/db/mirror';
+import { MIRROR_SCHEMA, MIRROR_TABLES, type WireRow } from '../../src/db/mirror';
 import { snapshotId } from '../../src/sync/snapshot-id';
-import { SNAPSHOT_FORMAT, SNAPSHOT_VERSION, type PushBatch, type PushResponse, type Snapshot } from '../../src/sync/types';
+import { SNAPSHOT_FORMAT, SNAPSHOT_VERSION, type ChangesPage, type PulledChange, type PulledResolution, type PushBatch, type PushResponse, type Snapshot } from '../../src/sync/types';
 import { recordVersion } from '../../src/sync/version';
 import type { Clock } from '../../src/offline/formulas';
 
@@ -82,6 +82,10 @@ export function testClock(start = 1000): Clock & { advance: () => void } {
  */
 export class ReferenceServer {
   rows = new Map<string, WireRow>();
+  /** The change feed: one pointer per write, like sync_changes on the real server. */
+  feed: { seq: number; table: string; id: string; op: 'upsert' | 'delete' }[] = [];
+  /** Decisions a person took on conflicts, delivered with the next pull. */
+  resolutions: PulledResolution[] = [];
   private answers = new Map<string, PushResponse['results'][number]>();
   applyCount = 0;
 
@@ -106,10 +110,31 @@ export class ReferenceServer {
   /** A change made on the server (another user/device). */
   edit(table: string, id: string, patch: Partial<WireRow>): void {
     this.rows.set(`${table}/${id}`, { ...(this.rows.get(`${table}/${id}`) as WireRow), ...patch } as WireRow);
+    this.note(table, id, 'upsert');
   }
 
   remove(table: string, id: string): void {
     this.rows.delete(`${table}/${id}`);
+    this.note(table, id, 'delete');
+  }
+
+  private note(table: string, id: string, op: 'upsert' | 'delete'): void {
+    this.feed.push({ seq: this.feed.length + 1, table, id, op });
+  }
+
+  /** GET /api/sync/pull?since= : the latest change per record after `since`, read as the row is now. */
+  pull(since: number, pageSize = 500): ChangesPage {
+    const after = this.feed.filter((f) => f.seq > since);
+    const page = after.slice(0, pageSize);
+    const latest = new Map<string, (typeof page)[number]>();
+    for (const f of page) {
+      latest.set(`${f.table}/${f.id}`, f);
+    }
+    const changes = [...latest.values()].map((f): PulledChange => {
+      const row = this.rows.get(`${f.table}/${f.id}`);
+      return row === undefined ? { seq: f.seq, table: f.table, record_id: f.id, op: 'delete' } : { seq: f.seq, table: f.table, record_id: f.id, op: 'upsert', row, version: recordVersion(row) };
+    }).sort((a, b) => a.seq - b.seq);
+    return { since, cursor: page.at(-1)?.seq ?? since, has_more: after.length > pageSize, schema_version: MIRROR_SCHEMA.schemaVersion, changes, resolutions: this.resolutions.splice(0) };
   }
 
   versionOf(table: string, id: string): string | null {
@@ -121,7 +146,7 @@ export class ReferenceServer {
     const results = batch.items.map((item) => {
       const replay = this.answers.get(item.idempotency_key);
       if (replay !== undefined) {
-        return replay;
+        return { ...replay, status: 'duplicate' as const, original_status: replay.status as 'applied' | 'conflict' | 'rejected' };
       }
       const key = `${item.table}/${item.record_id}`;
       const current = this.rows.get(key);
@@ -131,10 +156,12 @@ export class ReferenceServer {
         answer = { idempotency_key: item.idempotency_key, status: 'conflict', server_row: current ?? null, server_version: currentVersion ?? undefined, message: 'record changed on the server' };
       } else if (item.op === 'delete') {
         this.rows.delete(key);
+        this.note(item.table, item.record_id, 'delete');
         this.applyCount += 1;
         answer = { idempotency_key: item.idempotency_key, status: 'applied', server_version: 'deleted' };
       } else {
         this.rows.set(key, item.payload as WireRow);
+        this.note(item.table, item.record_id, 'upsert');
         this.applyCount += 1;
         answer = { idempotency_key: item.idempotency_key, status: 'applied', server_version: recordVersion(item.payload as WireRow) };
       }

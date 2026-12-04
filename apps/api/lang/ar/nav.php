@@ -34,6 +34,7 @@ return [
     'measurements' => 'قياسات الأداء',
     'exports' => 'سجل التصدير',
     'system_health' => 'صحة النظام',
+    'sync_conflicts' => 'تعارضات المزامنة',
     'reference_data' => 'بيانات مرجعية',
     'license' => 'الترخيص',
     'terms' => 'شروط الاستخدام',

@@ -35,6 +35,7 @@ require __DIR__.'/shipping-documents.php';
 require __DIR__.'/quality.php';
 require __DIR__.'/reference-data.php';
 require __DIR__.'/data-qa.php';
+require __DIR__.'/sync.php';
 require __DIR__.'/system.php';
 require __DIR__.'/landing.php';
 
