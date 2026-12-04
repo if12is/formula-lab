@@ -161,11 +161,11 @@ describe('coverage per family (hand-counted)', () => {
   const coverage = startingPointCoverage(dataJson as unknown as StartingPointsData, registry, templates);
   const of = (code: string) => coverage.find((c) => c.familyCode === code)!;
 
-  it('shampoo template roles: preservative has a sourced range, 8 others have none', () => {
+  it('shampoo template roles: 6 of 9 have a sourced range (HERA + CPDat + CosIng), water, fragrance and colorant do not', () => {
     // shampoo_basic lines: water, anionic, amphoteric, electrolyte, ph_adjuster, preservative, chelating_agent, fragrance, colorant = 9 roles
     expect(of('shampoo').roles).toHaveLength(9);
-    expect(of('shampoo').sourcedRoles).toEqual(['preservative']);
-    expect(of('shampoo').unsourcedRoles).toHaveLength(8);
+    expect([...of('shampoo').sourcedRoles].sort()).toEqual(['amphoteric_surfactant', 'anionic_surfactant', 'chelating_agent', 'electrolyte', 'ph_adjuster', 'preservative']);
+    expect([...of('shampoo').unsourcedRoles].sort()).toEqual(['colorant', 'fragrance', 'water']);
   });
 
   it('alcohol_disinfectant: alcohol_active and humectant sourced (WHO), water, fragrance and colorant not; one sourced formula', () => {
@@ -174,9 +174,9 @@ describe('coverage per family (hand-counted)', () => {
     expect(of('alcohol_disinfectant').hasSourcedFormula).toBe(true);
   });
 
-  it('detergent families have no sourced range at all, and a scope by group expands to its families', () => {
-    expect(of('dish_liquid').sourcedRoles).toEqual([]);
-    expect(of('dish_liquid').unsourcedRoles).toHaveLength(8);
+  it('dish_liquid has 5 of 8 roles sourced, and a scope by group expands to its families', () => {
+    expect([...of('dish_liquid').sourcedRoles].sort()).toEqual(['amphoteric_surfactant', 'anionic_surfactant', 'electrolyte', 'fragrance', 'ph_adjuster']);
+    expect(of('dish_liquid').unsourcedRoles).toHaveLength(3);
     const preservative = (dataJson as unknown as StartingPointsData).ranges.find((r) => r.id === 'cosing-annex-v-29-all')!;
     const scoped = familiesOfScope(preservative.scope, registry);
     expect(scoped).toContain('shampoo');

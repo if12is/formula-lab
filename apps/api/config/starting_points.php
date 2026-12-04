@@ -22,6 +22,17 @@ return [
         'L6_community' => 'community',
     ],
 
+    /*
+    | SP-2: ranges built from the E-06 usage ranges (EPA CPDat). The picks file only says which substance of which CPDat product category stands for
+    | which role of a family; every number comes from the usage_ranges table. A pick with fewer records than `min_records` is left out (a data-quality
+    | rule of the owner's to confirm, see HUMAN-TODO SP-2), and a bound of 0 or 100 % is read as "no informative bound" (it comes from "<x" and ">y" declarations).
+    */
+    'cpdat' => [
+        'picks_path' => base_path('../../packages/engine/data/starting-points/cpdat-picks.json'),
+        'source_id' => 'cpdat-chemexpo',
+        'min_records' => 15,
+    ],
+
     /* Roles of the formula editor's hint panel and of the assistant tool answer are capped so a page or a model never gets a wall of rows. */
     'assistant_row_limit' => 40,
 ];

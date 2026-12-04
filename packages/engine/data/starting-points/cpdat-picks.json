@@ -1,0 +1,602 @@
+{
+  "note": "Which substance of which CPDat product category stands for which role of a Formula Lab product family. This file is a choice of mapping only: every number is read from the usage_ranges table (etl:cpdat) by `php artisan starting-points:cpdat`.",
+  "picks": [
+    {
+      "families": [
+        "shampoo"
+      ],
+      "role": "anionic_surfactant",
+      "general": "Personal care",
+      "family": "hair styling and care",
+      "type": "shampoo",
+      "cas": "9004-82-4",
+      "context": "all"
+    },
+    {
+      "families": [
+        "shampoo"
+      ],
+      "role": "anionic_surfactant",
+      "general": "Personal care",
+      "family": "hair styling and care",
+      "type": "shampoo",
+      "cas": "151-21-3",
+      "context": "all"
+    },
+    {
+      "families": [
+        "shampoo"
+      ],
+      "role": "amphoteric_surfactant",
+      "general": "Personal care",
+      "family": "hair styling and care",
+      "type": "shampoo",
+      "cas": "61789-40-0",
+      "context": "all"
+    },
+    {
+      "families": [
+        "shampoo"
+      ],
+      "role": "electrolyte",
+      "general": "Personal care",
+      "family": "hair styling and care",
+      "type": "shampoo",
+      "cas": "7647-14-5",
+      "context": "all"
+    },
+    {
+      "families": [
+        "shampoo"
+      ],
+      "role": "ph_adjuster",
+      "general": "Personal care",
+      "family": "hair styling and care",
+      "type": "shampoo",
+      "cas": "77-92-9",
+      "context": "all"
+    },
+    {
+      "families": [
+        "shampoo"
+      ],
+      "role": "chelating_agent",
+      "general": "Personal care",
+      "family": "hair styling and care",
+      "type": "shampoo",
+      "cas": "64-02-8",
+      "context": "all"
+    },
+    {
+      "families": [
+        "hand_soap"
+      ],
+      "role": "anionic_surfactant",
+      "general": "Personal care",
+      "family": "body hygiene",
+      "type": "hand soap",
+      "cas": "68585-34-2",
+      "context": "all"
+    },
+    {
+      "families": [
+        "hand_soap"
+      ],
+      "role": "anionic_surfactant",
+      "general": "Personal care",
+      "family": "body hygiene",
+      "type": "hand soap",
+      "cas": "151-21-3",
+      "context": "all"
+    },
+    {
+      "families": [
+        "hand_soap"
+      ],
+      "role": "anionic_surfactant",
+      "general": "Personal care",
+      "family": "body hygiene",
+      "type": "hand soap",
+      "cas": "9004-82-4",
+      "context": "all"
+    },
+    {
+      "families": [
+        "hand_soap"
+      ],
+      "role": "amphoteric_surfactant",
+      "general": "Personal care",
+      "family": "body hygiene",
+      "type": "hand soap",
+      "cas": "61789-40-0",
+      "context": "all"
+    },
+    {
+      "families": [
+        "hand_soap"
+      ],
+      "role": "electrolyte",
+      "general": "Personal care",
+      "family": "body hygiene",
+      "type": "hand soap",
+      "cas": "7647-14-5",
+      "context": "all"
+    },
+    {
+      "families": [
+        "hand_soap"
+      ],
+      "role": "humectant",
+      "general": "Personal care",
+      "family": "body hygiene",
+      "type": "hand soap",
+      "cas": "56-81-5",
+      "context": "all"
+    },
+    {
+      "families": [
+        "hand_soap"
+      ],
+      "role": "ph_adjuster",
+      "general": "Personal care",
+      "family": "body hygiene",
+      "type": "hand soap",
+      "cas": "77-92-9",
+      "context": "all"
+    },
+    {
+      "families": [
+        "shower_gel"
+      ],
+      "role": "anionic_surfactant",
+      "general": "Personal care",
+      "family": "body hygiene",
+      "type": "body wash",
+      "cas": "68585-34-2",
+      "context": "all"
+    },
+    {
+      "families": [
+        "shower_gel"
+      ],
+      "role": "anionic_surfactant",
+      "general": "Personal care",
+      "family": "body hygiene",
+      "type": "body wash",
+      "cas": "9004-82-4",
+      "context": "all"
+    },
+    {
+      "families": [
+        "shower_gel"
+      ],
+      "role": "anionic_surfactant",
+      "general": "Personal care",
+      "family": "body hygiene",
+      "type": "body wash",
+      "cas": "151-21-3",
+      "context": "all"
+    },
+    {
+      "families": [
+        "shower_gel"
+      ],
+      "role": "amphoteric_surfactant",
+      "general": "Personal care",
+      "family": "body hygiene",
+      "type": "body wash",
+      "cas": "61789-40-0",
+      "context": "all"
+    },
+    {
+      "families": [
+        "shower_gel"
+      ],
+      "role": "electrolyte",
+      "general": "Personal care",
+      "family": "body hygiene",
+      "type": "body wash",
+      "cas": "7647-14-5",
+      "context": "all"
+    },
+    {
+      "families": [
+        "shower_gel"
+      ],
+      "role": "humectant",
+      "general": "Personal care",
+      "family": "body hygiene",
+      "type": "body wash",
+      "cas": "56-81-5",
+      "context": "all"
+    },
+    {
+      "families": [
+        "shower_gel"
+      ],
+      "role": "ph_adjuster",
+      "general": "Personal care",
+      "family": "body hygiene",
+      "type": "body wash",
+      "cas": "77-92-9",
+      "context": "all"
+    },
+    {
+      "families": [
+        "face_wash"
+      ],
+      "role": "humectant",
+      "general": "Personal care",
+      "family": "facial cleansing and moisturizing",
+      "type": "face wash",
+      "cas": "56-81-5",
+      "context": "all"
+    },
+    {
+      "families": [
+        "conditioner"
+      ],
+      "role": "cationic_conditioning_agent",
+      "general": "Personal care",
+      "family": "hair styling and care",
+      "type": "hair conditioner",
+      "cas": "17301-53-0",
+      "context": "all"
+    },
+    {
+      "families": [
+        "conditioner"
+      ],
+      "role": "cationic_conditioning_agent",
+      "general": "Personal care",
+      "family": "hair styling and care",
+      "type": "hair conditioner",
+      "cas": "81646-13-1",
+      "context": "all"
+    },
+    {
+      "families": [
+        "conditioner"
+      ],
+      "role": "cationic_conditioning_agent",
+      "general": "Personal care",
+      "family": "hair styling and care",
+      "type": "hair conditioner",
+      "cas": "112-02-7",
+      "context": "all"
+    },
+    {
+      "families": [
+        "conditioner"
+      ],
+      "role": "thickener",
+      "general": "Personal care",
+      "family": "hair styling and care",
+      "type": "hair conditioner",
+      "cas": "36653-82-4",
+      "context": "all"
+    },
+    {
+      "families": [
+        "conditioner"
+      ],
+      "role": "thickener",
+      "general": "Personal care",
+      "family": "hair styling and care",
+      "type": "hair conditioner",
+      "cas": "112-92-5",
+      "context": "all"
+    },
+    {
+      "families": [
+        "lotion"
+      ],
+      "role": "humectant",
+      "general": "Personal care",
+      "family": "general moisturizing",
+      "type": "hand/body lotion",
+      "cas": "56-81-5",
+      "context": "all"
+    },
+    {
+      "families": [
+        "lotion"
+      ],
+      "role": "emollient",
+      "general": "Personal care",
+      "family": "general moisturizing",
+      "type": "hand/body lotion",
+      "cas": "9006-65-9",
+      "context": "all"
+    },
+    {
+      "families": [
+        "lotion"
+      ],
+      "role": "emollient",
+      "general": "Personal care",
+      "family": "general moisturizing",
+      "type": "hand/body lotion",
+      "cas": "8042-47-5",
+      "context": "all"
+    },
+    {
+      "families": [
+        "lotion"
+      ],
+      "role": "emulsifier",
+      "general": "Personal care",
+      "family": "general moisturizing",
+      "type": "hand/body lotion",
+      "cas": "11099-07-3",
+      "context": "all"
+    },
+    {
+      "families": [
+        "lotion"
+      ],
+      "role": "thickener",
+      "general": "Personal care",
+      "family": "general moisturizing",
+      "type": "hand/body lotion",
+      "cas": "36653-82-4",
+      "context": "all"
+    },
+    {
+      "families": [
+        "lotion"
+      ],
+      "role": "preservative",
+      "general": "Personal care",
+      "family": "general moisturizing",
+      "type": "hand/body lotion",
+      "cas": "122-99-6",
+      "context": "all"
+    },
+    {
+      "families": [
+        "face_cream"
+      ],
+      "role": "humectant",
+      "general": "Personal care",
+      "family": "facial cleansing and moisturizing",
+      "type": "face cream/moisturizer",
+      "cas": "56-81-5",
+      "context": "all"
+    },
+    {
+      "families": [
+        "laundry_powder",
+        "laundry_liquid"
+      ],
+      "role": "anionic_surfactant",
+      "general": "Cleaning products and household care",
+      "family": "laundry and fabric treatment",
+      "type": "laundry detergent",
+      "cas": "68081-81-2",
+      "context": "all"
+    },
+    {
+      "families": [
+        "laundry_powder",
+        "laundry_liquid"
+      ],
+      "role": "anionic_surfactant",
+      "general": "Cleaning products and household care",
+      "family": "laundry and fabric treatment",
+      "type": "laundry detergent",
+      "cas": "68584-22-5",
+      "context": "all"
+    },
+    {
+      "families": [
+        "laundry_powder",
+        "laundry_liquid"
+      ],
+      "role": "nonionic_surfactant",
+      "general": "Cleaning products and household care",
+      "family": "laundry and fabric treatment",
+      "type": "laundry detergent",
+      "cas": "68131-39-5",
+      "context": "all"
+    },
+    {
+      "families": [
+        "laundry_powder"
+      ],
+      "role": "builder",
+      "general": "Cleaning products and household care",
+      "family": "laundry and fabric treatment",
+      "type": "laundry detergent",
+      "cas": "497-19-8",
+      "context": "all"
+    },
+    {
+      "families": [
+        "laundry_powder"
+      ],
+      "role": "builder",
+      "general": "Cleaning products and household care",
+      "family": "laundry and fabric treatment",
+      "type": "laundry detergent",
+      "cas": "1344-09-8",
+      "context": "all"
+    },
+    {
+      "families": [
+        "laundry_liquid"
+      ],
+      "role": "enzyme",
+      "general": "Cleaning products and household care",
+      "family": "laundry and fabric treatment",
+      "type": "laundry detergent",
+      "cas": "9014-01-1",
+      "context": "all"
+    },
+    {
+      "families": [
+        "dish_liquid"
+      ],
+      "role": "anionic_surfactant",
+      "general": "Cleaning products and household care",
+      "family": "dishwasher and dishes",
+      "type": "dish soap",
+      "cas": "151-21-3",
+      "context": "all"
+    },
+    {
+      "families": [
+        "dish_liquid"
+      ],
+      "role": "anionic_surfactant",
+      "general": "Cleaning products and household care",
+      "family": "dishwasher and dishes",
+      "type": "dish soap",
+      "cas": "68081-81-2",
+      "context": "all"
+    },
+    {
+      "families": [
+        "dish_liquid"
+      ],
+      "role": "anionic_surfactant",
+      "general": "Cleaning products and household care",
+      "family": "dishwasher and dishes",
+      "type": "dish soap",
+      "cas": "68585-47-7",
+      "context": "all"
+    },
+    {
+      "families": [
+        "dish_liquid"
+      ],
+      "role": "anionic_surfactant",
+      "general": "Cleaning products and household care",
+      "family": "dishwasher and dishes",
+      "type": "dish soap",
+      "cas": "68585-34-2",
+      "context": "all"
+    },
+    {
+      "families": [
+        "dish_liquid"
+      ],
+      "role": "electrolyte",
+      "general": "Cleaning products and household care",
+      "family": "dishwasher and dishes",
+      "type": "dish soap",
+      "cas": "7647-14-5",
+      "context": "all"
+    },
+    {
+      "families": [
+        "dish_liquid"
+      ],
+      "role": "ph_adjuster",
+      "general": "Cleaning products and household care",
+      "family": "dishwasher and dishes",
+      "type": "dish soap",
+      "cas": "77-92-9",
+      "context": "all"
+    },
+    {
+      "families": [
+        "fabric_softener"
+      ],
+      "role": "cationic_conditioning_agent",
+      "general": "Cleaning products and household care",
+      "family": "laundry and fabric treatment",
+      "type": "fabric softener",
+      "cas": "67846-68-8",
+      "context": "all"
+    },
+    {
+      "families": [
+        "fabric_softener"
+      ],
+      "role": "cationic_conditioning_agent",
+      "general": "Cleaning products and household care",
+      "family": "laundry and fabric treatment",
+      "type": "fabric softener",
+      "cas": "157905-74-3",
+      "context": "all"
+    },
+    {
+      "families": [
+        "glass_cleaner"
+      ],
+      "role": "solvent",
+      "general": "Cleaning products and household care",
+      "family": "general household cleaning",
+      "type": "glass cleaner",
+      "cas": "111-76-2",
+      "context": "all"
+    },
+    {
+      "families": [
+        "glass_cleaner"
+      ],
+      "role": "solvent",
+      "general": "Cleaning products and household care",
+      "family": "general household cleaning",
+      "type": "glass cleaner",
+      "cas": "67-63-0",
+      "context": "all"
+    },
+    {
+      "families": [
+        "glass_cleaner"
+      ],
+      "role": "solvent",
+      "general": "Cleaning products and household care",
+      "family": "general household cleaning",
+      "type": "glass cleaner",
+      "cas": "64-17-5",
+      "context": "all"
+    },
+    {
+      "families": [
+        "bathroom_cleaner"
+      ],
+      "role": "acid",
+      "general": "Cleaning products and household care",
+      "family": "bathroom",
+      "type": "bathroom cleaner",
+      "cas": "7647-01-0",
+      "context": "all"
+    },
+    {
+      "families": [
+        "bathroom_cleaner"
+      ],
+      "role": "acid",
+      "general": "Cleaning products and household care",
+      "family": "bathroom",
+      "type": "bathroom cleaner",
+      "cas": "77-92-9",
+      "context": "all"
+    },
+    {
+      "families": [
+        "bathroom_cleaner"
+      ],
+      "role": "acid",
+      "general": "Cleaning products and household care",
+      "family": "bathroom",
+      "type": "bathroom cleaner",
+      "cas": "79-14-1",
+      "context": "all"
+    },
+    {
+      "families": [
+        "bathroom_cleaner"
+      ],
+      "role": "anionic_surfactant",
+      "general": "Cleaning products and household care",
+      "family": "bathroom",
+      "type": "bathroom cleaner",
+      "cas": "25155-30-0",
+      "context": "all"
+    }
+  ]
+}

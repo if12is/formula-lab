@@ -38,6 +38,7 @@ final class StartingPointListService
             'urls' => [
                 'index' => route('starting-points.index', [], false),
                 'materials' => route('materials.search', [], false),
+                'usageRanges' => route('starting-points.usage-ranges', [], false),
             ],
         ];
     }

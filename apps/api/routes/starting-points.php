@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\StartingPoints\StartingPointController;
+use App\Http\Controllers\UsageRanges\UsageRangeController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -10,5 +11,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('starting-points')->name('starting-points.')->group(function (): void {
     Route::get('/', [StartingPointController::class, 'index'])->name('index');
+    // E-06: reported usage ranges read from EPA CPDat (read-only; the import runs from the command line).
+    Route::get('usage-ranges', [UsageRangeController::class, 'index'])->name('usage-ranges');
     Route::post('formulas/{startingFormula:code}/use', [StartingPointController::class, 'use'])->name('use');
 });

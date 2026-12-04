@@ -505,4 +505,8 @@ return [
         'qualified' => 'Qualified (read the text)',
         'not_stated' => 'Not stated',
     ],
+    'usage_range_level' => [
+        'family' => 'Product family (all its products)',
+        'type' => 'Product type',
+    ],
 ];

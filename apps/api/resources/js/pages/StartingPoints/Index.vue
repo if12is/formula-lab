@@ -76,7 +76,11 @@ function startFrom(formula) {
 <template>
     <Head :title="t('starting_points.title')" />
     <div class="kit-page is-full">
-        <PageHeader :title="t('starting_points.title')" :description="t('starting_points.description')" />
+        <PageHeader :title="t('starting_points.title')" :description="t('starting_points.description')">
+            <template #actions>
+                <Button variant="secondary" icon="ph:chart-bar" :href="urls.usageRanges" data-testid="open-usage-ranges">{{ t('usage_ranges.open') }}</Button>
+            </template>
+        </PageHeader>
 
         <Alert tone="warning" icon="ph:flask" class="mb-4" data-testid="suggestion-alert" :title="t('starting_points.suggestion_title')">{{ t('starting_points.suggestion_notice') }}</Alert>
 

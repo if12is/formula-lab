@@ -124,7 +124,7 @@ class StartingFormulaUseTest extends TestCase
             ->where('startingPoints.origin.code', 'fixture_dish')
             ->where('startingPoints.origin.status', 'suggestion')
             ->where('startingPoints.family.code', 'dish_liquid')
-            ->has('startingPoints.no_sourced_range', 8));
+            ->has('startingPoints.no_sourced_range', 3));
     }
 
     public function test_a_cosmetic_formula_s_editor_lists_the_sourced_preservative_ranges_with_their_sources(): void
@@ -134,9 +134,10 @@ class StartingFormulaUseTest extends TestCase
 
         $this->get(route('formulas.versions.edit', [$formula, 1]))->assertInertia(fn ($page) => $page
             ->where('startingPoints.origin', null)
-            ->where('startingPoints.roles.0.role', 'preservative')
-            ->has('startingPoints.roles.0.rows', 17)
-            ->where('startingPoints.roles.0.rows.0.source.title', fn (string $title) => str_contains($title, 'Annex V'))
-            ->has('startingPoints.no_sourced_range', 8));
+            ->has('startingPoints.roles', 6)
+            ->where('startingPoints.roles', fn ($roles) => collect($roles)->firstWhere('role', 'preservative') !== null
+                && count(collect($roles)->firstWhere('role', 'preservative')['rows']) >= 17
+                && collect(collect($roles)->firstWhere('role', 'preservative')['rows'])->contains(fn ($row) => str_contains($row['source']['title'], 'Annex V')))
+            ->has('startingPoints.no_sourced_range', 3));
     }
 }

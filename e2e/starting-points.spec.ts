@@ -42,8 +42,8 @@ test('coverage tab states which roles have no sourced range', async ({ page }) =
   await page.getByRole('tab', { name: /التغطية/ }).click();
   const coverage = page.getByTestId('coverage-table');
   await expect(coverage).toContainText('سائل أطباق');
-  await expect(coverage.getByRole('row', { name: /سائل أطباق/ })).toContainText('0 / 8');
-  await expect(coverage.getByRole('row', { name: /شامبو/ })).toContainText('1 / 9');
+  await expect(coverage.getByRole('row', { name: /سائل أطباق/ })).toContainText('5 / 8');
+  await expect(coverage.getByRole('row', { name: /شامبو/ })).toContainText('6 / 9');
 });
 
 test('a WHO volume-basis formula cannot be used as a starting draft', async ({ page }) => {

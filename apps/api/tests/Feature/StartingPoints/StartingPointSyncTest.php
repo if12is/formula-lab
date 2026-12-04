@@ -35,8 +35,9 @@ class StartingPointSyncTest extends TestCase
         $dish = ProductFamily::query()->where('code', 'dish_liquid')->sole();
 
         $this->assertSame(17, StartingPoint::query()->where('product_family_id', $shampoo->id)->where('role', 'preservative')->count());
-        $this->assertSame(0, StartingPoint::query()->where('product_family_id', $dish->id)->count(), 'detergents have no sourced range: nothing is filled in');
-        $this->assertSame(289, StartingPoint::query()->where('role', 'preservative')->count());
+        $this->assertSame(0, StartingPoint::query()->where('product_family_id', $dish->id)->where('role', 'preservative')->count(), 'no sourced preservative range for detergents: nothing is filled in');
+        $this->assertSame(11, StartingPoint::query()->where('product_family_id', $dish->id)->count());
+        $this->assertSame(290, StartingPoint::query()->where('role', 'preservative')->count());
     }
 
     public function test_phenoxyethanol_is_one_percent_from_cosing_annex_v_with_its_quote_locator_and_confidence(): void

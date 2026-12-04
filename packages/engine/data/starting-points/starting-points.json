@@ -1,6 +1,6 @@
 {
   "id": "starting-points",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "draft",
   "sources": [
     {
@@ -42,6 +42,182 @@
       "url": "https://www.oiml.org/en/files/pdf_r/r022-e75.pdf",
       "retrievedOn": "2026-11-21",
       "confidence": "L3_standard"
+    },
+    {
+      "id": "hera-aes-hh",
+      "title": "HERA Risk Assessment of Alcohol Ethoxysulphates (AES), human health",
+      "publisher": "HERA (A.I.S.E. and Cefic), Human and Environmental Risk Assessment on ingredients of household cleaning products",
+      "url": "https://www.heraproject.com/wp-content/uploads/2025/08/1-HH-04-HERA-AES-HH-web-wd.pdf",
+      "retrievedOn": "2026-12-04",
+      "confidence": "L5_reference"
+    },
+    {
+      "id": "hera-as",
+      "title": "HERA Risk Assessment of Alkyl Sulphates (AS), human health",
+      "publisher": "HERA (A.I.S.E. and Cefic), Human and Environmental Risk Assessment on ingredients of household cleaning products",
+      "url": "https://www.heraproject.com/wp-content/uploads/2025/08/3-HH-04-HERA-AS-HH-web-wd.pdf",
+      "retrievedOn": "2026-12-04",
+      "confidence": "L5_reference"
+    },
+    {
+      "id": "hera-las",
+      "title": "HERA Risk Assessment of Linear Alkylbenzene Sulphonate (LAS), revised April 2013",
+      "publisher": "HERA (A.I.S.E. and Cefic), Human and Environmental Risk Assessment on ingredients of household cleaning products",
+      "url": "https://www.heraproject.com/wp-content/uploads/2025/08/HERA-LAS-revised-April-2013-Final1.pdf",
+      "retrievedOn": "2026-12-04",
+      "confidence": "L5_reference"
+    },
+    {
+      "id": "hera-fas",
+      "title": "HERA Risk Assessment of Fatty Acid Salts, human health",
+      "publisher": "HERA (A.I.S.E. and Cefic), Human and Environmental Risk Assessment on ingredients of household cleaning products",
+      "url": "https://www.heraproject.com/wp-content/uploads/2025/08/5-HH-04-HERA-Fatty-acid-salts-HH-web-wd.pdf",
+      "retrievedOn": "2026-12-04",
+      "confidence": "L5_reference"
+    },
+    {
+      "id": "hera-ae",
+      "title": "HERA Risk Assessment of Alcohol Ethoxylates (AE), version 2.3, September 2009",
+      "publisher": "HERA (A.I.S.E. and Cefic), Human and Environmental Risk Assessment on ingredients of household cleaning products",
+      "url": "https://www.heraproject.com/wp-content/uploads/2025/08/34-F-09-HERA-AE-Report-Version-2-3-Sept-09.pdf",
+      "retrievedOn": "2026-12-04",
+      "confidence": "L5_reference"
+    },
+    {
+      "id": "hera-capb",
+      "title": "HERA Human Health Risk Assessment of Cocamidopropyl Betaine",
+      "publisher": "HERA (A.I.S.E. and Cefic), Human and Environmental Risk Assessment on ingredients of household cleaning products",
+      "url": "https://www.heraproject.com/wp-content/uploads/2025/08/45-HH-E101023F-D12F-6A30-DEB0770E9BF8E4D0.pdf",
+      "retrievedOn": "2026-12-04",
+      "confidence": "L5_reference"
+    },
+    {
+      "id": "hera-eq",
+      "title": "HERA Risk Assessment of Esterquats (EQ), human health",
+      "publisher": "HERA (A.I.S.E. and Cefic), Human and Environmental Risk Assessment on ingredients of household cleaning products",
+      "url": "https://www.heraproject.com/wp-content/uploads/2025/08/17-HH-HERA-EQ-HH-TM-finalDraft-24Nov-web.pdf",
+      "retrievedOn": "2026-12-04",
+      "confidence": "L5_reference"
+    },
+    {
+      "id": "hera-stpp",
+      "title": "HERA Risk Assessment of Sodium Tripolyphosphate (STPP)",
+      "publisher": "HERA (A.I.S.E. and Cefic), Human and Environmental Risk Assessment on ingredients of household cleaning products",
+      "url": "https://www.heraproject.com/wp-content/uploads/2025/08/13-F-04-HERA-STPP-full-web-wd.pdf",
+      "retrievedOn": "2026-12-04",
+      "confidence": "L5_reference"
+    },
+    {
+      "id": "hera-carbonate",
+      "title": "HERA Risk Assessment of Sodium Carbonate (revised version 2)",
+      "publisher": "HERA (A.I.S.E. and Cefic), Human and Environmental Risk Assessment on ingredients of household cleaning products",
+      "url": "https://www.heraproject.com/wp-content/uploads/2025/08/10-F-05_HERA_sodium_carbonate_revised_version2-.pdf",
+      "retrievedOn": "2026-12-04",
+      "confidence": "L5_reference"
+    },
+    {
+      "id": "hera-silicates",
+      "title": "HERA Risk Assessment of Soluble Silicates (final draft for public comment, February 2005)",
+      "publisher": "HERA (A.I.S.E. and Cefic), Human and Environmental Risk Assessment on ingredients of household cleaning products",
+      "url": "https://www.heraproject.com/wp-content/uploads/2025/08/14-F-05-RA-Risk-Assessment-of-Soluble-Silicates-final-draft.pdf",
+      "retrievedOn": "2026-12-04",
+      "confidence": "L5_reference"
+    },
+    {
+      "id": "hera-zeolite",
+      "title": "HERA Risk Assessment of Zeolite A",
+      "publisher": "HERA (A.I.S.E. and Cefic), Human and Environmental Risk Assessment on ingredients of household cleaning products",
+      "url": "https://www.heraproject.com/wp-content/uploads/2025/08/8-F-BE8D7CFF-A805-0020-23F16E4B786891E8.pdf",
+      "retrievedOn": "2026-12-04",
+      "confidence": "L5_reference"
+    },
+    {
+      "id": "hera-paama",
+      "title": "HERA Risk Assessment of Polycarboxylates (P-AA/MA copolymers), final v3, March 2014",
+      "publisher": "HERA (A.I.S.E. and Cefic), Human and Environmental Risk Assessment on ingredients of household cleaning products",
+      "url": "https://www.heraproject.com/wp-content/uploads/2025/08/HERA_P-AAMA_final_v3_03032014.pdf",
+      "retrievedOn": "2026-12-04",
+      "confidence": "L5_reference"
+    },
+    {
+      "id": "hera-sulphate",
+      "title": "HERA Human and Environmental Risk Assessment of Sodium Sulfate, version 2",
+      "publisher": "HERA (A.I.S.E. and Cefic), Human and Environmental Risk Assessment on ingredients of household cleaning products",
+      "url": "https://www.heraproject.com/wp-content/uploads/2025/08/39-F-06_Sodium_Sulfate_Human_and_Environmental_Risk_Assessment_V2.pdf",
+      "retrievedOn": "2026-12-04",
+      "confidence": "L5_reference"
+    },
+    {
+      "id": "hera-citric",
+      "title": "HERA Risk Assessment of Citric Acid and its salts (version 1, April 2005)",
+      "publisher": "HERA (A.I.S.E. and Cefic), Human and Environmental Risk Assessment on ingredients of household cleaning products",
+      "url": "https://www.heraproject.com/wp-content/uploads/2025/08/37-F-05-HERA_citricacid_version1_April05.pdf",
+      "retrievedOn": "2026-12-04",
+      "confidence": "L5_reference"
+    },
+    {
+      "id": "hera-phosphonates",
+      "title": "HERA Risk Assessment of Phosphonates",
+      "publisher": "HERA (A.I.S.E. and Cefic), Human and Environmental Risk Assessment on ingredients of household cleaning products",
+      "url": "https://www.heraproject.com/wp-content/uploads/2025/08/30-F-04-HERA-Phosphonates-Full-web-wd.pdf",
+      "retrievedOn": "2026-12-04",
+      "confidence": "L5_reference"
+    },
+    {
+      "id": "hera-ipa",
+      "title": "HERA Risk Assessment for Isopropanol (draft, 3 May 2005)",
+      "publisher": "HERA (A.I.S.E. and Cefic), Human and Environmental Risk Assessment on ingredients of household cleaning products",
+      "url": "https://www.heraproject.com/wp-content/uploads/2025/08/20-F-20-HH-05_IPA-Report_12May20051.pdf",
+      "retrievedOn": "2026-12-04",
+      "confidence": "L5_reference"
+    },
+    {
+      "id": "hera-pnb",
+      "title": "HERA Risk Assessment of Propylene Glycol n-Butyl Ether (PnB), October 2005",
+      "publisher": "HERA (A.I.S.E. and Cefic), Human and Environmental Risk Assessment on ingredients of household cleaning products",
+      "url": "https://www.heraproject.com/wp-content/uploads/2025/08/41-F-HERA_PnB_RA_Oct2005.pdf",
+      "retrievedOn": "2026-12-04",
+      "confidence": "L5_reference"
+    },
+    {
+      "id": "hera-degbe",
+      "title": "HERA Risk Assessment of Diethylene Glycol n-Butyl Ether (DEGBE), September 2005",
+      "publisher": "HERA (A.I.S.E. and Cefic), Human and Environmental Risk Assessment on ingredients of household cleaning products",
+      "url": "https://www.heraproject.com/wp-content/uploads/2025/08/40-F-DEGBE-Sept-2005.pdf",
+      "retrievedOn": "2026-12-04",
+      "confidence": "L5_reference"
+    },
+    {
+      "id": "hera-musks",
+      "title": "HERA Environmental Risk Assessment of the Polycyclic Musks AHTN and HHCB",
+      "publisher": "HERA (A.I.S.E. and Cefic), Human and Environmental Risk Assessment on ingredients of household cleaning products",
+      "url": "https://www.heraproject.com/wp-content/uploads/2025/08/29-E-04_pcm_HHCB_AHTN_HERA_Environmenta_DISCLed26.pdf",
+      "retrievedOn": "2026-12-04",
+      "confidence": "L5_reference"
+    },
+    {
+      "id": "hera-protease",
+      "title": "HERA Risk Assessment of Subtilisin (protease), final edition",
+      "publisher": "HERA (A.I.S.E. and Cefic), Human and Environmental Risk Assessment on ingredients of household cleaning products",
+      "url": "https://www.heraproject.com/wp-content/uploads/2025/08/22-F-07_PROTEASE_HERA_Final-Edition-unsecured-PDFA-1b.pdf",
+      "retrievedOn": "2026-12-04",
+      "confidence": "L5_reference"
+    },
+    {
+      "id": "hera-enzymes",
+      "title": "HERA Bridging document for amylase, cellulase and lipase (28 October 2005)",
+      "publisher": "HERA (A.I.S.E. and Cefic), Human and Environmental Risk Assessment on ingredients of household cleaning products",
+      "url": "https://www.heraproject.com/wp-content/uploads/2025/08/38-F-Hera_Bridging_document_28.10.05.pdf",
+      "retrievedOn": "2026-12-04",
+      "confidence": "L5_reference"
+    },
+    {
+      "id": "cpdat-chemexpo",
+      "title": "US EPA ChemExpo (CPDat) bulk composition download of 2026-12-04: reported amounts of substances in consumer products, min / median / max computed by etl:cpdat from \"reported\" records only",
+      "publisher": "US EPA, Chemical and Products Database (CPDat) via ChemExpo",
+      "url": "https://comptox.epa.gov/chemexpo/get_data/",
+      "retrievedOn": "2026-12-04",
+      "confidence": "L5_reference"
     }
   ],
   "ranges": [
@@ -1192,6 +1368,1914 @@
       "context": "all",
       "min": null,
       "max": null
+    },
+    {
+      "id": "hera-aes-laundry-powder",
+      "scope": {
+        "families": [
+          "laundry_powder"
+        ]
+      },
+      "role": "anionic_surfactant",
+      "materialClass": "Alcohol ethoxysulphates (AES)",
+      "context": "household",
+      "min": "0.1",
+      "typical": null,
+      "max": "0.8",
+      "sourceId": "hera-aes-hh",
+      "confidence": "L5_reference",
+      "locator": "Section 4.1.1 Product Types, PDF page 9",
+      "quote": "laundry powders (typical concentration range: 0.1 – 0.8%)",
+      "note": null,
+      "basis": "w/w"
+    },
+    {
+      "id": "hera-aes-laundry-liquid",
+      "scope": {
+        "families": [
+          "laundry_liquid"
+        ]
+      },
+      "role": "anionic_surfactant",
+      "materialClass": "Alcohol ethoxysulphates (AES)",
+      "context": "household",
+      "min": "1.5",
+      "typical": null,
+      "max": "18",
+      "sourceId": "hera-aes-hh",
+      "confidence": "L5_reference",
+      "locator": "Section 4.1.1 Product Types, PDF page 9",
+      "quote": "laundry liquids (typical concentration range: 1.5 – 18%)",
+      "note": null,
+      "basis": "w/w"
+    },
+    {
+      "id": "hera-aes-dish-liquid",
+      "scope": {
+        "families": [
+          "dish_liquid"
+        ]
+      },
+      "role": "anionic_surfactant",
+      "materialClass": "Alcohol ethoxysulphates (AES)",
+      "context": "household",
+      "min": "3",
+      "typical": null,
+      "max": "27",
+      "sourceId": "hera-aes-hh",
+      "confidence": "L5_reference",
+      "locator": "Section 4.1.1 Product Types, PDF page 9",
+      "quote": "dishwashing liquids (typical concentration range: 3 – 27%)",
+      "note": null,
+      "basis": "w/w"
+    },
+    {
+      "id": "hera-aes-hard-surface",
+      "scope": {
+        "families": [
+          "floor_cleaner",
+          "bathroom_cleaner"
+        ]
+      },
+      "role": "anionic_surfactant",
+      "materialClass": "Alcohol ethoxysulphates (AES)",
+      "context": "hard_surface",
+      "min": "0.3",
+      "typical": null,
+      "max": "3.1",
+      "sourceId": "hera-aes-hh",
+      "confidence": "L5_reference",
+      "locator": "Section 4.1.1 Product Types, PDF page 9",
+      "quote": "hard surface (typical concentration range: 0.3 – 3.1%)",
+      "note": null,
+      "basis": "w/w"
+    },
+    {
+      "id": "hera-aes-toilet",
+      "scope": {
+        "families": [
+          "bathroom_cleaner"
+        ]
+      },
+      "role": "anionic_surfactant",
+      "materialClass": "Alcohol ethoxysulphates (AES)",
+      "context": "toilet_cleaner",
+      "min": "3.5",
+      "typical": null,
+      "max": "6",
+      "sourceId": "hera-aes-hh",
+      "confidence": "L5_reference",
+      "locator": "Section 4.1.1 Product Types, PDF page 9",
+      "quote": "toilet cleaners (typical concentration range: 3.5 – 6%)",
+      "note": null,
+      "basis": "w/w"
+    },
+    {
+      "id": "hera-as-laundry-powder",
+      "scope": {
+        "families": [
+          "laundry_powder"
+        ]
+      },
+      "role": "anionic_surfactant",
+      "materialClass": "Alkyl sulphates (AS)",
+      "context": "household",
+      "min": null,
+      "typical": null,
+      "max": "10",
+      "sourceId": "hera-as",
+      "confidence": "L5_reference",
+      "locator": "Section 5.1.1 Product Types, PDF page 5",
+      "quote": "laundry powders and liquids (maximum concentration in regular and compact formulations 10%)",
+      "note": "The source gives one maximum for laundry powders and liquids together.",
+      "basis": "w/w"
+    },
+    {
+      "id": "hera-as-laundry-liquid",
+      "scope": {
+        "families": [
+          "laundry_liquid"
+        ]
+      },
+      "role": "anionic_surfactant",
+      "materialClass": "Alkyl sulphates (AS)",
+      "context": "household",
+      "min": null,
+      "typical": null,
+      "max": "10",
+      "sourceId": "hera-as",
+      "confidence": "L5_reference",
+      "locator": "Section 5.1.1 Product Types, PDF page 5",
+      "quote": "laundry powders and liquids (maximum concentration in regular and compact formulations 10%)",
+      "note": "The source gives one maximum for laundry powders and liquids together.",
+      "basis": "w/w"
+    },
+    {
+      "id": "hera-as-dish-liquid",
+      "scope": {
+        "families": [
+          "dish_liquid"
+        ]
+      },
+      "role": "anionic_surfactant",
+      "materialClass": "Alkyl sulphates (AS)",
+      "context": "household",
+      "min": null,
+      "typical": null,
+      "max": "16.5",
+      "sourceId": "hera-as",
+      "confidence": "L5_reference",
+      "locator": "Section 5.1.1 Product Types, PDF page 5",
+      "quote": "hand dishwashing liquids (maximum concentration 16.5%",
+      "note": null,
+      "basis": "w/w"
+    },
+    {
+      "id": "hera-as-hard-surface",
+      "scope": {
+        "families": [
+          "floor_cleaner",
+          "bathroom_cleaner"
+        ]
+      },
+      "role": "anionic_surfactant",
+      "materialClass": "Alkyl sulphates (AS)",
+      "context": "hard_surface",
+      "min": null,
+      "typical": null,
+      "max": "8",
+      "sourceId": "hera-as",
+      "confidence": "L5_reference",
+      "locator": "Section 5.1.1 Product Types, PDF page 5",
+      "quote": "hard surface and bathroom cleaners (maximum concentration: 8%)",
+      "note": null,
+      "basis": "w/w"
+    },
+    {
+      "id": "hera-las-laundry-powder",
+      "scope": {
+        "families": [
+          "laundry_powder"
+        ]
+      },
+      "role": "anionic_surfactant",
+      "materialClass": "Linear alkylbenzene sulphonate (LAS)",
+      "context": "household",
+      "min": null,
+      "typical": null,
+      "max": "22",
+      "sourceId": "hera-las",
+      "confidence": "L5_reference",
+      "locator": "Section on consumer exposure, pre-treatment of clothes, PDF page 39",
+      "quote": "Highest concentration of LAS in powder laundry detergents amounts to 22% (internal AISE data)",
+      "note": null,
+      "basis": "w/w"
+    },
+    {
+      "id": "hera-las-laundry-liquid",
+      "scope": {
+        "families": [
+          "laundry_liquid"
+        ]
+      },
+      "role": "anionic_surfactant",
+      "materialClass": "Linear alkylbenzene sulphonate (LAS)",
+      "context": "household",
+      "min": null,
+      "typical": null,
+      "max": "14",
+      "sourceId": "hera-las",
+      "confidence": "L5_reference",
+      "locator": "Section on consumer exposure, pre-treatment of clothes, PDF page 39",
+      "quote": "Highest concentration of LAS in liquid laundry detergents amounts to 14% (140 mg/ml) (internal AISE data)",
+      "note": null,
+      "basis": "w/w"
+    },
+    {
+      "id": "hera-fas-laundry-liquid",
+      "scope": {
+        "families": [
+          "laundry_liquid"
+        ]
+      },
+      "role": "anionic_surfactant",
+      "materialClass": "Fatty acid salts (soap)",
+      "context": "household",
+      "min": null,
+      "typical": null,
+      "max": "20",
+      "sourceId": "hera-fas",
+      "confidence": "L5_reference",
+      "locator": "Section on direct skin contact, hand-washed laundry, PDF page 9",
+      "quote": "The highest concentration of fatty acid salts in laundry detergents is 20% (for liquid detergent)",
+      "note": null,
+      "basis": "w/w"
+    },
+    {
+      "id": "hera-ae-regular",
+      "scope": {
+        "families": [
+          "laundry_powder",
+          "laundry_liquid"
+        ]
+      },
+      "role": "nonionic_surfactant",
+      "materialClass": "Alcohol ethoxylates (AE)",
+      "context": "regular",
+      "min": "0",
+      "typical": null,
+      "max": "15",
+      "sourceId": "hera-ae",
+      "confidence": "L5_reference",
+      "locator": "Table 5.1, PDF page 137",
+      "quote": "Regular laundry detergents 0.0 - 15.0% 0.0 - 13.5%",
+      "note": "The source also gives the typical content: 0.0 - 13.5%.",
+      "basis": "w/w"
+    },
+    {
+      "id": "hera-ae-compact",
+      "scope": {
+        "families": [
+          "laundry_powder",
+          "laundry_liquid"
+        ]
+      },
+      "role": "nonionic_surfactant",
+      "materialClass": "Alcohol ethoxylates (AE)",
+      "context": "compact",
+      "min": "0",
+      "typical": null,
+      "max": "24",
+      "sourceId": "hera-ae",
+      "confidence": "L5_reference",
+      "locator": "Table 5.1, PDF page 137",
+      "quote": "Compact laundry detergents 0.0 - 24.0% 0.0 - 24.0%",
+      "note": "The source also gives the typical content: 0.0 - 24.0%.",
+      "basis": "w/w"
+    },
+    {
+      "id": "hera-ae-surface",
+      "scope": {
+        "families": [
+          "floor_cleaner",
+          "glass_cleaner",
+          "bathroom_cleaner",
+          "degreaser"
+        ]
+      },
+      "role": "nonionic_surfactant",
+      "materialClass": "Alcohol ethoxylates (AE)",
+      "context": "surface_cleaner",
+      "min": "0",
+      "typical": null,
+      "max": "22",
+      "sourceId": "hera-ae",
+      "confidence": "L5_reference",
+      "locator": "Table 5.1, PDF page 137",
+      "quote": "Surface cleaners 0.0 - 22.0% 0.0 - 7.0%",
+      "note": "The source also gives the typical content: 0.0 - 7.0%.",
+      "basis": "w/w"
+    },
+    {
+      "id": "hera-ae-toilet",
+      "scope": {
+        "families": [
+          "bathroom_cleaner"
+        ]
+      },
+      "role": "nonionic_surfactant",
+      "materialClass": "Alcohol ethoxylates (AE)",
+      "context": "toilet_cleaner",
+      "min": "0",
+      "typical": null,
+      "max": "16",
+      "sourceId": "hera-ae",
+      "confidence": "L5_reference",
+      "locator": "Table 5.1, PDF page 137",
+      "quote": "Toilet cleaner 0.0 - 16% 0.0 - 16.0%",
+      "note": "The source also gives the typical content: 0.0 - 16.0%.",
+      "basis": "w/w"
+    },
+    {
+      "id": "hera-capb-dish-regular",
+      "scope": {
+        "families": [
+          "dish_liquid"
+        ]
+      },
+      "role": "amphoteric_surfactant",
+      "materialClass": "Cocamidopropyl betaine (as 100 % active)",
+      "context": "regular",
+      "min": "0",
+      "typical": null,
+      "max": "10",
+      "sourceId": "hera-capb",
+      "confidence": "L5_reference",
+      "locator": "Table 4, PDF page 12",
+      "quote": "Hand dishwashing Liquid (regular) 0 10 2-5",
+      "note": "The source gives the typical content as 2-5 %.",
+      "basis": "w/w"
+    },
+    {
+      "id": "hera-capb-dish-concentrate",
+      "scope": {
+        "families": [
+          "dish_liquid"
+        ]
+      },
+      "role": "amphoteric_surfactant",
+      "materialClass": "Cocamidopropyl betaine (as 100 % active)",
+      "context": "concentrate",
+      "min": "0",
+      "typical": null,
+      "max": "11",
+      "sourceId": "hera-capb",
+      "confidence": "L5_reference",
+      "locator": "Table 4, PDF page 12",
+      "quote": "Liquid (concentrate) 0 11 0.6-8",
+      "note": "The source gives the typical content as 0.6-8 %.",
+      "basis": "w/w"
+    },
+    {
+      "id": "hera-capb-personal-care",
+      "scope": {
+        "families": [
+          "shampoo",
+          "hand_soap",
+          "shower_gel",
+          "face_wash"
+        ]
+      },
+      "role": "amphoteric_surfactant",
+      "materialClass": "Cocamidopropyl betaine (active matter)",
+      "context": "all",
+      "min": "0.03",
+      "typical": null,
+      "max": "15",
+      "sourceId": "hera-capb",
+      "confidence": "L5_reference",
+      "locator": "Section 3 Substance information, use paragraph (Swiss product register 2004 and Hunter et al. 1998 as cited), PDF page 10",
+      "quote": "The reported concentrations of cocamidopropyl betaine in cleaning and personal care products range from 0.1 to 50% (0.03 to 15% active)",
+      "note": "Cleaning and personal care products together; the source states the active-matter range as 0.03 to 15 % and the as-supplied range as 0.1 to 50 %.",
+      "basis": "w/w"
+    },
+    {
+      "id": "hera-eq-regular",
+      "scope": {
+        "families": [
+          "fabric_softener"
+        ]
+      },
+      "role": "cationic_conditioning_agent",
+      "materialClass": "Esterquats (EQ)",
+      "context": "regular",
+      "min": "0",
+      "typical": null,
+      "max": "5.3",
+      "sourceId": "hera-eq",
+      "confidence": "L5_reference",
+      "locator": "Table 13, PDF page 7",
+      "quote": "Liquid Regular 0.0 – 5.3 % 3.5 – 5.1 %",
+      "note": "The source gives the typical content as 3.5 – 5.1 %.",
+      "basis": "w/w"
+    },
+    {
+      "id": "hera-eq-concentrate",
+      "scope": {
+        "families": [
+          "fabric_softener"
+        ]
+      },
+      "role": "cationic_conditioning_agent",
+      "materialClass": "Esterquats (EQ)",
+      "context": "concentrate",
+      "min": "6.8",
+      "typical": null,
+      "max": "23",
+      "sourceId": "hera-eq",
+      "confidence": "L5_reference",
+      "locator": "Table 13, PDF page 7",
+      "quote": "Liquid Concentrate 6.8 – 23% 11.2 – 23%",
+      "note": "The source gives the typical content as 11.2 – 23 %.",
+      "basis": "w/w"
+    },
+    {
+      "id": "hera-stpp-regular-powder",
+      "scope": {
+        "families": [
+          "laundry_powder"
+        ]
+      },
+      "role": "builder",
+      "materialClass": "Sodium tripolyphosphate (STPP)",
+      "context": "regular",
+      "min": "10",
+      "typical": null,
+      "max": "43",
+      "sourceId": "hera-stpp",
+      "confidence": "L5_reference",
+      "locator": "Section 5.1.1 Product Types, Table 8 (AISE 2000), PDF page 26",
+      "quote": "LAUNDRY REGULAR Powder 10 43 20-25",
+      "note": "The source gives the typical content as 20-25 %.",
+      "basis": "w/w"
+    },
+    {
+      "id": "hera-stpp-compact-powder",
+      "scope": {
+        "families": [
+          "laundry_powder"
+        ]
+      },
+      "role": "builder",
+      "materialClass": "Sodium tripolyphosphate (STPP)",
+      "context": "compact",
+      "min": "25",
+      "typical": null,
+      "max": "40",
+      "sourceId": "hera-stpp",
+      "confidence": "L5_reference",
+      "locator": "Section 5.1.1 Product Types, Table 8 (AISE 2000), PDF page 26",
+      "quote": "LAUNDRY COMPACT Powder 25 40 30-33",
+      "note": "The source gives the typical content as 30-33 %.",
+      "basis": "w/w"
+    },
+    {
+      "id": "hera-carbonate-laundry",
+      "scope": {
+        "families": [
+          "laundry_powder"
+        ]
+      },
+      "role": "builder",
+      "materialClass": "Sodium carbonate",
+      "context": "household",
+      "min": null,
+      "typical": null,
+      "max": "30",
+      "sourceId": "hera-carbonate",
+      "confidence": "L5_reference",
+      "locator": "Section on consumer exposure, hand washing, PDF page 14",
+      "quote": "The highest concentration of sodium carbonates in laundry detergents amounts to 30 %.",
+      "note": null,
+      "basis": "w/w"
+    },
+    {
+      "id": "hera-silicates-laundry-powder",
+      "scope": {
+        "families": [
+          "laundry_powder"
+        ]
+      },
+      "role": "builder",
+      "materialClass": "Soluble silicates",
+      "context": "regular",
+      "min": null,
+      "typical": null,
+      "max": "15",
+      "sourceId": "hera-silicates",
+      "confidence": "L5_reference",
+      "locator": "Section 4.1.1.2 Contact from pre-treatment of clothes, PDF page 32",
+      "quote": "The highest concentration of soluble silicates in powder laundry detergents (regular) and powder bleach (undiluted) is 15 %",
+      "note": null,
+      "basis": "w/w"
+    },
+    {
+      "id": "hera-zeolite-laundry",
+      "scope": {
+        "families": [
+          "laundry_powder"
+        ]
+      },
+      "role": "builder",
+      "materialClass": "Zeolite A (sodium aluminium silicate)",
+      "context": "household",
+      "min": null,
+      "typical": null,
+      "max": "34.2",
+      "sourceId": "hera-zeolite",
+      "confidence": "L5_reference",
+      "locator": "Section 5.1.3.7 Accidental or intentional overexposure, PDF page 25",
+      "quote": "As this product may contain up to 34.2 % of sodium aluminium silicates",
+      "note": null,
+      "basis": "w/w"
+    },
+    {
+      "id": "hera-paama-laundry-powder",
+      "scope": {
+        "families": [
+          "laundry_powder"
+        ]
+      },
+      "role": "builder",
+      "materialClass": "Polycarboxylate copolymer (P-AA/MA)",
+      "context": "household",
+      "min": null,
+      "typical": "3.0",
+      "max": null,
+      "sourceId": "hera-paama",
+      "confidence": "L5_reference",
+      "locator": "Section 3.3 Use Applications Summary, PDF page 7",
+      "quote": "A typical concentration of P-AA/MA in these products is approximately 3.0 %.",
+      "note": null,
+      "basis": "w/w"
+    },
+    {
+      "id": "hera-sulphate-laundry",
+      "scope": {
+        "families": [
+          "laundry_powder"
+        ]
+      },
+      "role": "filler",
+      "materialClass": "Sodium sulfate",
+      "context": "household",
+      "min": "0",
+      "typical": "20.8",
+      "max": "56.7",
+      "sourceId": "hera-sulphate",
+      "confidence": "L5_reference",
+      "locator": "Section 2 Substance information (SSPA 2003), PDF page 4",
+      "quote": "Sodium sulfate concentrations in household detergents used for textile laundering (powders and tablets) vary widely, ranging from 0 to 56.7 % with an average of 20.8%",
+      "note": "The typical value is the source's average, not a median.",
+      "basis": "w/w"
+    },
+    {
+      "id": "hera-citric-laundry",
+      "scope": {
+        "families": [
+          "laundry_liquid"
+        ]
+      },
+      "role": "ph_adjuster",
+      "materialClass": "Citric acid and trisodium citrate",
+      "context": "household",
+      "min": "0",
+      "typical": null,
+      "max": "10",
+      "sourceId": "hera-citric",
+      "confidence": "L5_reference",
+      "locator": "Section 1 Substance information, Table 1 (survey of 8 detergent manufacturers, 2002), PDF page 3",
+      "quote": "Laundry detergents 0-10%",
+      "note": null,
+      "basis": "w/w"
+    },
+    {
+      "id": "hera-citric-surface-ph",
+      "scope": {
+        "families": [
+          "floor_cleaner",
+          "glass_cleaner"
+        ]
+      },
+      "role": "ph_adjuster",
+      "materialClass": "Citric acid and trisodium citrate",
+      "context": "surface_cleaner",
+      "min": "0",
+      "typical": null,
+      "max": "30",
+      "sourceId": "hera-citric",
+      "confidence": "L5_reference",
+      "locator": "Section 1 Substance information, Table 1 (survey of 8 detergent manufacturers, 2002), PDF page 3",
+      "quote": "Surface Cleaners 0-30%",
+      "note": null,
+      "basis": "w/w"
+    },
+    {
+      "id": "hera-citric-surface-acid",
+      "scope": {
+        "families": [
+          "bathroom_cleaner"
+        ]
+      },
+      "role": "acid",
+      "materialClass": "Citric acid and trisodium citrate",
+      "context": "surface_cleaner",
+      "min": "0",
+      "typical": null,
+      "max": "30",
+      "sourceId": "hera-citric",
+      "confidence": "L5_reference",
+      "locator": "Section 1 Substance information, Table 1 (survey of 8 detergent manufacturers, 2002), PDF page 3",
+      "quote": "Surface Cleaners 0-30%",
+      "note": null,
+      "basis": "w/w"
+    },
+    {
+      "id": "hera-citric-toilet",
+      "scope": {
+        "families": [
+          "bathroom_cleaner"
+        ]
+      },
+      "role": "acid",
+      "materialClass": "Citric acid and trisodium citrate",
+      "context": "toilet_cleaner",
+      "min": "0",
+      "typical": null,
+      "max": "7",
+      "sourceId": "hera-citric",
+      "confidence": "L5_reference",
+      "locator": "Section 1 Substance information, Table 1 (survey of 8 detergent manufacturers, 2002), PDF page 3",
+      "quote": "Toilet Cleaners 0-7%",
+      "note": null,
+      "basis": "w/w"
+    },
+    {
+      "id": "hera-phosphonates-surface",
+      "scope": {
+        "families": [
+          "degreaser"
+        ]
+      },
+      "role": "chelating_agent",
+      "materialClass": "Phosphonates (HEDP, DTPMP, ATMP), as active acid",
+      "context": "surface_cleaner",
+      "min": "0.05",
+      "typical": null,
+      "max": "0.50",
+      "sourceId": "hera-phosphonates",
+      "confidence": "L5_reference",
+      "locator": "Section 5.1.1 Product types, Table 18, PDF page 36",
+      "quote": "Surface cleaners HEDP, DTPMP, 0.05-0.50 % 0.18-0.50 % ATMP",
+      "note": "The source gives the typical content as 0.18-0.50 %.",
+      "basis": "w/w"
+    },
+    {
+      "id": "hera-ipa-surface",
+      "scope": {
+        "families": [
+          "floor_cleaner",
+          "glass_cleaner",
+          "degreaser"
+        ]
+      },
+      "role": "solvent",
+      "materialClass": "Isopropanol",
+      "context": "surface_cleaner",
+      "min": "0",
+      "typical": null,
+      "max": "15",
+      "sourceId": "hera-ipa",
+      "confidence": "L5_reference",
+      "locator": "Section 2, Table 1 (AISE, unpublished data), PDF page 5",
+      "quote": "Surface cleaners 0.0 – 15.0 %",
+      "note": null,
+      "basis": "w/w"
+    },
+    {
+      "id": "hera-pnb-hard-surface",
+      "scope": {
+        "families": [
+          "floor_cleaner",
+          "degreaser"
+        ]
+      },
+      "role": "solvent",
+      "materialClass": "Propylene glycol n-butyl ether (PnB)",
+      "context": "hard_surface",
+      "min": "0",
+      "typical": null,
+      "max": "6.7",
+      "sourceId": "hera-pnb",
+      "confidence": "L5_reference",
+      "locator": "Section 2, use in household cleaning products, PDF page 5",
+      "quote": "Currently it is only used in hard surface cleaners at levels varying from 0 – 6.7%.",
+      "note": null,
+      "basis": "w/w"
+    },
+    {
+      "id": "hera-pnb-spray",
+      "scope": {
+        "families": [
+          "glass_cleaner"
+        ]
+      },
+      "role": "solvent",
+      "materialClass": "Propylene glycol n-butyl ether (PnB)",
+      "context": "spray",
+      "min": "0.5",
+      "typical": null,
+      "max": "4",
+      "sourceId": "hera-pnb",
+      "confidence": "L5_reference",
+      "locator": "Section 2, use in household cleaning products, PDF page 5",
+      "quote": "In spray cleaners and surface wipes, PnB is typically used at concentrations from 0.5 – 2.5% with a maximum of 4%.",
+      "note": "The source gives 0.5 – 2.5 % as the typical range; 0.5 is its lower end, not a minimum.",
+      "basis": "w/w"
+    },
+    {
+      "id": "hera-degbe-hard-surface",
+      "scope": {
+        "families": [
+          "floor_cleaner",
+          "glass_cleaner",
+          "degreaser"
+        ]
+      },
+      "role": "solvent",
+      "materialClass": "Diethylene glycol n-butyl ether (DEGBE)",
+      "context": "hard_surface",
+      "min": "0.01",
+      "typical": null,
+      "max": "6",
+      "sourceId": "hera-degbe",
+      "confidence": "L5_reference",
+      "locator": "Section 3 Substance information (AISE 2002 data), PDF page 6",
+      "quote": "The typical concentration of DEGBE in surface cleaning products now ranges from 0.01 to 4.8 percent, by weight.",
+      "note": "The source gives 0.01 to 4.8 % as the typical range and 6 % (by weight) as the maximum in hard surface cleaning products; 0.01 is the lower end of the typical range.",
+      "basis": "w/w"
+    },
+    {
+      "id": "hera-musks-fragrance",
+      "scope": {
+        "families": [
+          "dish_liquid",
+          "laundry_powder",
+          "laundry_liquid",
+          "floor_cleaner",
+          "glass_cleaner",
+          "bathroom_cleaner",
+          "degreaser",
+          "fabric_softener",
+          "laundry_fragrance",
+          "bar_soap"
+        ]
+      },
+      "role": "fragrance",
+      "materialClass": "Fragrance compound",
+      "context": "all",
+      "min": "0.2",
+      "typical": null,
+      "max": "1",
+      "sourceId": "hera-musks",
+      "confidence": "L5_reference",
+      "locator": "Substance information, use of polycyclic musks in fragrance compounds, PDF page 8",
+      "quote": "The concentration of fragrances in detergents and soap ranges from 0.2 to 1%.",
+      "note": "The statement is about detergents and soap in general.",
+      "basis": "w/w"
+    },
+    {
+      "id": "hera-protease-laundry-liquid",
+      "scope": {
+        "families": [
+          "laundry_liquid"
+        ]
+      },
+      "role": "enzyme",
+      "materialClass": "Subtilisin (protease)",
+      "context": "household",
+      "min": "0.007",
+      "typical": null,
+      "max": "0.1",
+      "sourceId": "hera-protease",
+      "confidence": "L5_reference",
+      "locator": "Section 1 Executive summary, PDF page 2",
+      "quote": "The Subtilisin concentrations in products typically range between 0.007 % and 0.1 %.",
+      "note": "The figure is the enzyme (protein) content, not the weight of the commercial enzyme preparation.",
+      "basis": "w/w"
+    },
+    {
+      "id": "hera-enzymes-laundry-liquid",
+      "scope": {
+        "families": [
+          "laundry_liquid"
+        ]
+      },
+      "role": "enzyme",
+      "materialClass": "Amylase, cellulase and lipase",
+      "context": "household",
+      "min": "0.002",
+      "typical": null,
+      "max": "0.09",
+      "sourceId": "hera-enzymes",
+      "confidence": "L5_reference",
+      "locator": "Section 1 Substance Characterisation and Usage (A.I.S.E. survey 2003), PDF page 2",
+      "quote": "the concentrations in products typically range between 0.002 and 0.09%.",
+      "note": "The figure is the enzyme (protein) content, not the weight of the commercial enzyme preparation.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-shampoo-anionic_surfactant-9004-82-4",
+      "scope": {
+        "families": [
+          "shampoo"
+        ]
+      },
+      "role": "anionic_surfactant",
+      "materialClass": "alpha-Sulfo-omega-(dodecyloxy)poly(oxy-1,2-ethanediyl) sodium salt (9004-82-4)",
+      "context": "all",
+      "min": null,
+      "typical": "7.5",
+      "max": "70",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Personal care > hair styling and care > shampoo, alpha-Sulfo-omega-(dodecyloxy)poly(oxy-1,2-ethanediyl) sodium salt 9004-82-4, import of 2026-12-04",
+      "quote": "143 reported records in 140 documents from 5 data sources: lowest 0 %, median 7.5 %, highest 70 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-shampoo-anionic_surfactant-151-21-3",
+      "scope": {
+        "families": [
+          "shampoo"
+        ]
+      },
+      "role": "anionic_surfactant",
+      "materialClass": "Sodium dodecyl sulfate (151-21-3)",
+      "context": "all",
+      "min": null,
+      "typical": "7.5",
+      "max": "10",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Personal care > hair styling and care > shampoo, Sodium dodecyl sulfate 151-21-3, import of 2026-12-04",
+      "quote": "115 reported records in 115 documents from 5 data sources: lowest 0 %, median 7.5 %, highest 10 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-shampoo-amphoteric_surfactant-61789-40-0",
+      "scope": {
+        "families": [
+          "shampoo"
+        ]
+      },
+      "role": "amphoteric_surfactant",
+      "materialClass": "Cocamidopropyl betaine (61789-40-0)",
+      "context": "all",
+      "min": null,
+      "typical": "3",
+      "max": "15",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Personal care > hair styling and care > shampoo, Cocamidopropyl betaine 61789-40-0, import of 2026-12-04",
+      "quote": "120 reported records in 116 documents from 5 data sources: lowest 0 %, median 3 %, highest 15 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-shampoo-electrolyte-7647-14-5",
+      "scope": {
+        "families": [
+          "shampoo"
+        ]
+      },
+      "role": "electrolyte",
+      "materialClass": "Sodium chloride (7647-14-5)",
+      "context": "all",
+      "min": null,
+      "typical": "3.3",
+      "max": "10",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Personal care > hair styling and care > shampoo, Sodium chloride 7647-14-5, import of 2026-12-04",
+      "quote": "22 reported records in 22 documents from 5 data sources: lowest 0 %, median 3.3 %, highest 10 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-shampoo-ph_adjuster-77-92-9",
+      "scope": {
+        "families": [
+          "shampoo"
+        ]
+      },
+      "role": "ph_adjuster",
+      "materialClass": "Citric acid (77-92-9)",
+      "context": "all",
+      "min": null,
+      "typical": "3",
+      "max": "10",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Personal care > hair styling and care > shampoo, Citric acid 77-92-9, import of 2026-12-04",
+      "quote": "35 reported records in 35 documents from 5 data sources: lowest 0 %, median 3 %, highest 10 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-shampoo-chelating_agent-64-02-8",
+      "scope": {
+        "families": [
+          "shampoo"
+        ]
+      },
+      "role": "chelating_agent",
+      "materialClass": "Ethylenediaminetetraacetic acid tetrasodium salt (64-02-8)",
+      "context": "all",
+      "min": null,
+      "typical": "5",
+      "max": "10",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Personal care > hair styling and care > shampoo, Ethylenediaminetetraacetic acid tetrasodium salt 64-02-8, import of 2026-12-04",
+      "quote": "18 reported records in 18 documents from 4 data sources: lowest 0 %, median 5 %, highest 10 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-hand_soap-anionic_surfactant-68585-34-2",
+      "scope": {
+        "families": [
+          "hand_soap"
+        ]
+      },
+      "role": "anionic_surfactant",
+      "materialClass": "Poly(oxy-1,2-ethanediyl), alpha-sulfo-omega-hydroxy-, C10-16-alkyl ethers, sodium salts (68585-34-2)",
+      "context": "all",
+      "min": null,
+      "typical": "5",
+      "max": "50",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Personal care > body hygiene > hand soap, Poly(oxy-1,2-ethanediyl), alpha-sulfo-omega-hydroxy-, C10-16-alkyl ethers, sodium salts 68585-34-2, import of 2026-12-04",
+      "quote": "173 reported records in 172 documents from 6 data sources: lowest 0 %, median 5 %, highest 50 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-hand_soap-anionic_surfactant-151-21-3",
+      "scope": {
+        "families": [
+          "hand_soap"
+        ]
+      },
+      "role": "anionic_surfactant",
+      "materialClass": "Sodium dodecyl sulfate (151-21-3)",
+      "context": "all",
+      "min": null,
+      "typical": "5",
+      "max": "30",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Personal care > body hygiene > hand soap, Sodium dodecyl sulfate 151-21-3, import of 2026-12-04",
+      "quote": "79 reported records in 79 documents from 5 data sources: lowest 0 %, median 5 %, highest 30 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-hand_soap-anionic_surfactant-9004-82-4",
+      "scope": {
+        "families": [
+          "hand_soap"
+        ]
+      },
+      "role": "anionic_surfactant",
+      "materialClass": "alpha-Sulfo-omega-(dodecyloxy)poly(oxy-1,2-ethanediyl) sodium salt (9004-82-4)",
+      "context": "all",
+      "min": null,
+      "typical": "5",
+      "max": "50",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Personal care > body hygiene > hand soap, alpha-Sulfo-omega-(dodecyloxy)poly(oxy-1,2-ethanediyl) sodium salt 9004-82-4, import of 2026-12-04",
+      "quote": "48 reported records in 46 documents from 6 data sources: lowest 0 %, median 5 %, highest 50 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-hand_soap-amphoteric_surfactant-61789-40-0",
+      "scope": {
+        "families": [
+          "hand_soap"
+        ]
+      },
+      "role": "amphoteric_surfactant",
+      "materialClass": "Cocamidopropyl betaine (61789-40-0)",
+      "context": "all",
+      "min": null,
+      "typical": "5",
+      "max": "10",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Personal care > body hygiene > hand soap, Cocamidopropyl betaine 61789-40-0, import of 2026-12-04",
+      "quote": "197 reported records in 193 documents from 8 data sources: lowest 0 %, median 5 %, highest 10 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-hand_soap-electrolyte-7647-14-5",
+      "scope": {
+        "families": [
+          "hand_soap"
+        ]
+      },
+      "role": "electrolyte",
+      "materialClass": "Sodium chloride (7647-14-5)",
+      "context": "all",
+      "min": null,
+      "typical": "5",
+      "max": "10",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Personal care > body hygiene > hand soap, Sodium chloride 7647-14-5, import of 2026-12-04",
+      "quote": "165 reported records in 165 documents from 6 data sources: lowest 0 %, median 5 %, highest 10 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-hand_soap-humectant-56-81-5",
+      "scope": {
+        "families": [
+          "hand_soap"
+        ]
+      },
+      "role": "humectant",
+      "materialClass": "Glycerol (56-81-5)",
+      "context": "all",
+      "min": null,
+      "typical": "5",
+      "max": "10",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Personal care > body hygiene > hand soap, Glycerol 56-81-5, import of 2026-12-04",
+      "quote": "173 reported records in 169 documents from 11 data sources: lowest 0 %, median 5 %, highest 10 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-hand_soap-ph_adjuster-77-92-9",
+      "scope": {
+        "families": [
+          "hand_soap"
+        ]
+      },
+      "role": "ph_adjuster",
+      "materialClass": "Citric acid (77-92-9)",
+      "context": "all",
+      "min": null,
+      "typical": "5",
+      "max": "10",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Personal care > body hygiene > hand soap, Citric acid 77-92-9, import of 2026-12-04",
+      "quote": "185 reported records in 185 documents from 4 data sources: lowest 0 %, median 5 %, highest 10 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-shower_gel-anionic_surfactant-68585-34-2",
+      "scope": {
+        "families": [
+          "shower_gel"
+        ]
+      },
+      "role": "anionic_surfactant",
+      "materialClass": "Poly(oxy-1,2-ethanediyl), alpha-sulfo-omega-hydroxy-, C10-16-alkyl ethers, sodium salts (68585-34-2)",
+      "context": "all",
+      "min": null,
+      "typical": "5",
+      "max": "50",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Personal care > body hygiene > body wash, Poly(oxy-1,2-ethanediyl), alpha-sulfo-omega-hydroxy-, C10-16-alkyl ethers, sodium salts 68585-34-2, import of 2026-12-04",
+      "quote": "77 reported records in 77 documents from 6 data sources: lowest 0 %, median 5 %, highest 50 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-shower_gel-anionic_surfactant-9004-82-4",
+      "scope": {
+        "families": [
+          "shower_gel"
+        ]
+      },
+      "role": "anionic_surfactant",
+      "materialClass": "alpha-Sulfo-omega-(dodecyloxy)poly(oxy-1,2-ethanediyl) sodium salt (9004-82-4)",
+      "context": "all",
+      "min": null,
+      "typical": "7.5",
+      "max": "55",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Personal care > body hygiene > body wash, alpha-Sulfo-omega-(dodecyloxy)poly(oxy-1,2-ethanediyl) sodium salt 9004-82-4, import of 2026-12-04",
+      "quote": "63 reported records in 57 documents from 6 data sources: lowest 0 %, median 7.5 %, highest 55 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-shower_gel-anionic_surfactant-151-21-3",
+      "scope": {
+        "families": [
+          "shower_gel"
+        ]
+      },
+      "role": "anionic_surfactant",
+      "materialClass": "Sodium dodecyl sulfate (151-21-3)",
+      "context": "all",
+      "min": null,
+      "typical": "5",
+      "max": "40",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Personal care > body hygiene > body wash, Sodium dodecyl sulfate 151-21-3, import of 2026-12-04",
+      "quote": "56 reported records in 54 documents from 5 data sources: lowest 0 %, median 5 %, highest 40 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-shower_gel-amphoteric_surfactant-61789-40-0",
+      "scope": {
+        "families": [
+          "shower_gel"
+        ]
+      },
+      "role": "amphoteric_surfactant",
+      "materialClass": "Cocamidopropyl betaine (61789-40-0)",
+      "context": "all",
+      "min": null,
+      "typical": "5",
+      "max": "15",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Personal care > body hygiene > body wash, Cocamidopropyl betaine 61789-40-0, import of 2026-12-04",
+      "quote": "143 reported records in 138 documents from 6 data sources: lowest 0 %, median 5 %, highest 15 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-shower_gel-electrolyte-7647-14-5",
+      "scope": {
+        "families": [
+          "shower_gel"
+        ]
+      },
+      "role": "electrolyte",
+      "materialClass": "Sodium chloride (7647-14-5)",
+      "context": "all",
+      "min": null,
+      "typical": "5",
+      "max": "10",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Personal care > body hygiene > body wash, Sodium chloride 7647-14-5, import of 2026-12-04",
+      "quote": "109 reported records in 109 documents from 5 data sources: lowest 0 %, median 5 %, highest 10 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-shower_gel-humectant-56-81-5",
+      "scope": {
+        "families": [
+          "shower_gel"
+        ]
+      },
+      "role": "humectant",
+      "materialClass": "Glycerol (56-81-5)",
+      "context": "all",
+      "min": null,
+      "typical": "5",
+      "max": "20",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Personal care > body hygiene > body wash, Glycerol 56-81-5, import of 2026-12-04",
+      "quote": "102 reported records in 98 documents from 6 data sources: lowest 0 %, median 5 %, highest 20 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-shower_gel-ph_adjuster-77-92-9",
+      "scope": {
+        "families": [
+          "shower_gel"
+        ]
+      },
+      "role": "ph_adjuster",
+      "materialClass": "Citric acid (77-92-9)",
+      "context": "all",
+      "min": null,
+      "typical": "5",
+      "max": "10",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Personal care > body hygiene > body wash, Citric acid 77-92-9, import of 2026-12-04",
+      "quote": "97 reported records in 97 documents from 3 data sources: lowest 0 %, median 5 %, highest 10 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-face_wash-humectant-56-81-5",
+      "scope": {
+        "families": [
+          "face_wash"
+        ]
+      },
+      "role": "humectant",
+      "materialClass": "Glycerol (56-81-5)",
+      "context": "all",
+      "min": null,
+      "typical": "5",
+      "max": "50",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Personal care > facial cleansing and moisturizing > face wash, Glycerol 56-81-5, import of 2026-12-04",
+      "quote": "33 reported records in 32 documents from 4 data sources: lowest 0 %, median 5 %, highest 50 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-conditioner-cationic_conditioning_agent-17301-53-0",
+      "scope": {
+        "families": [
+          "conditioner"
+        ]
+      },
+      "role": "cationic_conditioning_agent",
+      "materialClass": "Docosyltrimethylammonium chloride (17301-53-0)",
+      "context": "all",
+      "min": null,
+      "typical": "3",
+      "max": "10",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Personal care > hair styling and care > hair conditioner, Docosyltrimethylammonium chloride 17301-53-0, import of 2026-12-04",
+      "quote": "32 reported records in 32 documents from 3 data sources: lowest 0 %, median 3 %, highest 10 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-conditioner-cationic_conditioning_agent-81646-13-1",
+      "scope": {
+        "families": [
+          "conditioner"
+        ]
+      },
+      "role": "cationic_conditioning_agent",
+      "materialClass": "Behentrimonium methosulfate (81646-13-1)",
+      "context": "all",
+      "min": null,
+      "typical": "3",
+      "max": "10",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Personal care > hair styling and care > hair conditioner, Behentrimonium methosulfate 81646-13-1, import of 2026-12-04",
+      "quote": "23 reported records in 23 documents from 4 data sources: lowest 0 %, median 3 %, highest 10 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-conditioner-cationic_conditioning_agent-112-02-7",
+      "scope": {
+        "families": [
+          "conditioner"
+        ]
+      },
+      "role": "cationic_conditioning_agent",
+      "materialClass": "Hexadecyl trimethyl ammonium chloride (112-02-7)",
+      "context": "all",
+      "min": null,
+      "typical": "5",
+      "max": "29",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Personal care > hair styling and care > hair conditioner, Hexadecyl trimethyl ammonium chloride 112-02-7, import of 2026-12-04",
+      "quote": "17 reported records in 15 documents from 4 data sources: lowest 0 %, median 5 %, highest 29 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-conditioner-thickener-36653-82-4",
+      "scope": {
+        "families": [
+          "conditioner"
+        ]
+      },
+      "role": "thickener",
+      "materialClass": "1-Hexadecanol (36653-82-4)",
+      "context": "all",
+      "min": null,
+      "typical": "5",
+      "max": "10",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Personal care > hair styling and care > hair conditioner, 1-Hexadecanol 36653-82-4, import of 2026-12-04",
+      "quote": "17 reported records in 17 documents from 3 data sources: lowest 0 %, median 5 %, highest 10 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-conditioner-thickener-112-92-5",
+      "scope": {
+        "families": [
+          "conditioner"
+        ]
+      },
+      "role": "thickener",
+      "materialClass": "1-Octadecanol (112-92-5)",
+      "context": "all",
+      "min": null,
+      "typical": "5",
+      "max": "30",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Personal care > hair styling and care > hair conditioner, 1-Octadecanol 112-92-5, import of 2026-12-04",
+      "quote": "16 reported records in 16 documents from 3 data sources: lowest 0 %, median 5 %, highest 30 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-lotion-humectant-56-81-5",
+      "scope": {
+        "families": [
+          "lotion"
+        ]
+      },
+      "role": "humectant",
+      "materialClass": "Glycerol (56-81-5)",
+      "context": "all",
+      "min": null,
+      "typical": "5",
+      "max": null,
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Personal care > general moisturizing > hand/body lotion, Glycerol 56-81-5, import of 2026-12-04",
+      "quote": "134 reported records in 133 documents from 7 data sources: lowest 0 %, median 5 %, highest 100 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-lotion-emollient-9006-65-9",
+      "scope": {
+        "families": [
+          "lotion"
+        ]
+      },
+      "role": "emollient",
+      "materialClass": "Dimethicone (9006-65-9)",
+      "context": "all",
+      "min": null,
+      "typical": "5",
+      "max": "10",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Personal care > general moisturizing > hand/body lotion, Dimethicone 9006-65-9, import of 2026-12-04",
+      "quote": "63 reported records in 63 documents from 4 data sources: lowest 0 %, median 5 %, highest 10 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-lotion-emollient-8042-47-5",
+      "scope": {
+        "families": [
+          "lotion"
+        ]
+      },
+      "role": "emollient",
+      "materialClass": "White mineral oil, petroleum (8042-47-5)",
+      "context": "all",
+      "min": null,
+      "typical": "5",
+      "max": null,
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Personal care > general moisturizing > hand/body lotion, White mineral oil, petroleum 8042-47-5, import of 2026-12-04",
+      "quote": "55 reported records in 55 documents from 5 data sources: lowest 0 %, median 5 %, highest 100 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-lotion-emulsifier-11099-07-3",
+      "scope": {
+        "families": [
+          "lotion"
+        ]
+      },
+      "role": "emulsifier",
+      "materialClass": "Glyceryl stearate (11099-07-3)",
+      "context": "all",
+      "min": null,
+      "typical": "5",
+      "max": null,
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Personal care > general moisturizing > hand/body lotion, Glyceryl stearate 11099-07-3, import of 2026-12-04",
+      "quote": "62 reported records in 60 documents from 3 data sources: lowest 0 %, median 5 %, highest 100 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-lotion-thickener-36653-82-4",
+      "scope": {
+        "families": [
+          "lotion"
+        ]
+      },
+      "role": "thickener",
+      "materialClass": "1-Hexadecanol (36653-82-4)",
+      "context": "all",
+      "min": null,
+      "typical": "5",
+      "max": "10",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Personal care > general moisturizing > hand/body lotion, 1-Hexadecanol 36653-82-4, import of 2026-12-04",
+      "quote": "68 reported records in 68 documents from 5 data sources: lowest 0 %, median 5 %, highest 10 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-lotion-preservative-122-99-6",
+      "scope": {
+        "families": [
+          "lotion"
+        ]
+      },
+      "role": "preservative",
+      "materialClass": "2-Phenoxyethanol (122-99-6)",
+      "context": "all",
+      "min": null,
+      "typical": "5",
+      "max": "10",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Personal care > general moisturizing > hand/body lotion, 2-Phenoxyethanol 122-99-6, import of 2026-12-04",
+      "quote": "37 reported records in 37 documents from 3 data sources: lowest 0 %, median 5 %, highest 10 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-face_cream-humectant-56-81-5",
+      "scope": {
+        "families": [
+          "face_cream"
+        ]
+      },
+      "role": "humectant",
+      "materialClass": "Glycerol (56-81-5)",
+      "context": "all",
+      "min": null,
+      "typical": "3.75",
+      "max": "10",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Personal care > facial cleansing and moisturizing > face cream/moisturizer, Glycerol 56-81-5, import of 2026-12-04",
+      "quote": "24 reported records in 24 documents from 5 data sources: lowest 0 %, median 3.75 %, highest 10 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-laundry_powder_laundry_liquid-anionic_surfactant-68081-81-2",
+      "scope": {
+        "families": [
+          "laundry_powder",
+          "laundry_liquid"
+        ]
+      },
+      "role": "anionic_surfactant",
+      "materialClass": "Benzenesulfonic acid, mono-C10-16-alkyl derivs., sodium salts (68081-81-2)",
+      "context": "all",
+      "min": "1",
+      "typical": "3",
+      "max": "30",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Cleaning products and household care > laundry and fabric treatment > laundry detergent, Benzenesulfonic acid, mono-C10-16-alkyl derivs., sodium salts 68081-81-2, import of 2026-12-04",
+      "quote": "230 reported records in 222 documents from 4 data sources: lowest 1 %, median 3 %, highest 30 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-laundry_powder_laundry_liquid-anionic_surfactant-68584-22-5",
+      "scope": {
+        "families": [
+          "laundry_powder",
+          "laundry_liquid"
+        ]
+      },
+      "role": "anionic_surfactant",
+      "materialClass": "(C10-C16) Alkylbenzenesulfonic acid (68584-22-5)",
+      "context": "all",
+      "min": null,
+      "typical": "3",
+      "max": "30",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Cleaning products and household care > laundry and fabric treatment > laundry detergent, (C10-C16) Alkylbenzenesulfonic acid 68584-22-5, import of 2026-12-04",
+      "quote": "79 reported records in 58 documents from 5 data sources: lowest 0 %, median 3 %, highest 30 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-laundry_powder_laundry_liquid-nonionic_surfactant-68131-39-5",
+      "scope": {
+        "families": [
+          "laundry_powder",
+          "laundry_liquid"
+        ]
+      },
+      "role": "nonionic_surfactant",
+      "materialClass": "Alcohols, C12-15, ethoxylated (68131-39-5)",
+      "context": "all",
+      "min": null,
+      "typical": "17.5",
+      "max": "70",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Cleaning products and household care > laundry and fabric treatment > laundry detergent, Alcohols, C12-15, ethoxylated 68131-39-5, import of 2026-12-04",
+      "quote": "284 reported records in 191 documents from 4 data sources: lowest 0 %, median 17.5 %, highest 70 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-laundry_powder-builder-497-19-8",
+      "scope": {
+        "families": [
+          "laundry_powder"
+        ]
+      },
+      "role": "builder",
+      "materialClass": "Carbonic acid sodium salt (1:2) (497-19-8)",
+      "context": "all",
+      "min": null,
+      "typical": "3",
+      "max": null,
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Cleaning products and household care > laundry and fabric treatment > laundry detergent, Carbonic acid sodium salt (1:2) 497-19-8, import of 2026-12-04",
+      "quote": "335 reported records in 252 documents from 8 data sources: lowest 0 %, median 3 %, highest 100 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-laundry_powder-builder-1344-09-8",
+      "scope": {
+        "families": [
+          "laundry_powder"
+        ]
+      },
+      "role": "builder",
+      "materialClass": "Sodium silicate (1344-09-8)",
+      "context": "all",
+      "min": null,
+      "typical": "3",
+      "max": null,
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Cleaning products and household care > laundry and fabric treatment > laundry detergent, Sodium silicate 1344-09-8, import of 2026-12-04",
+      "quote": "45 reported records in 34 documents from 6 data sources: lowest 0 %, median 3 %, highest 100 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-laundry_liquid-enzyme-9014-01-1",
+      "scope": {
+        "families": [
+          "laundry_liquid"
+        ]
+      },
+      "role": "enzyme",
+      "materialClass": "Subtilisin (9014-01-1)",
+      "context": "all",
+      "min": null,
+      "typical": "0.55",
+      "max": "50",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Cleaning products and household care > laundry and fabric treatment > laundry detergent, Subtilisin 9014-01-1, import of 2026-12-04",
+      "quote": "77 reported records in 70 documents from 8 data sources: lowest 0 %, median 0.55 %, highest 50 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-dish_liquid-anionic_surfactant-151-21-3",
+      "scope": {
+        "families": [
+          "dish_liquid"
+        ]
+      },
+      "role": "anionic_surfactant",
+      "materialClass": "Sodium dodecyl sulfate (151-21-3)",
+      "context": "all",
+      "min": null,
+      "typical": "3",
+      "max": "50",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Cleaning products and household care > dishwasher and dishes > dish soap, Sodium dodecyl sulfate 151-21-3, import of 2026-12-04",
+      "quote": "48 reported records in 48 documents from 8 data sources: lowest 0 %, median 3 %, highest 50 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-dish_liquid-anionic_surfactant-68081-81-2",
+      "scope": {
+        "families": [
+          "dish_liquid"
+        ]
+      },
+      "role": "anionic_surfactant",
+      "materialClass": "Benzenesulfonic acid, mono-C10-16-alkyl derivs., sodium salts (68081-81-2)",
+      "context": "all",
+      "min": "0.5",
+      "typical": "5",
+      "max": "30",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Cleaning products and household care > dishwasher and dishes > dish soap, Benzenesulfonic acid, mono-C10-16-alkyl derivs., sodium salts 68081-81-2, import of 2026-12-04",
+      "quote": "34 reported records in 34 documents from 2 data sources: lowest 0.5 %, median 5 %, highest 30 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-dish_liquid-anionic_surfactant-68585-47-7",
+      "scope": {
+        "families": [
+          "dish_liquid"
+        ]
+      },
+      "role": "anionic_surfactant",
+      "materialClass": "Sulfuric acid, mono-C10-16-alkyl esters, sodium salts (68585-47-7)",
+      "context": "all",
+      "min": null,
+      "typical": "7.5",
+      "max": "20",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Cleaning products and household care > dishwasher and dishes > dish soap, Sulfuric acid, mono-C10-16-alkyl esters, sodium salts 68585-47-7, import of 2026-12-04",
+      "quote": "34 reported records in 34 documents from 4 data sources: lowest 0 %, median 7.5 %, highest 20 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-dish_liquid-anionic_surfactant-68585-34-2",
+      "scope": {
+        "families": [
+          "dish_liquid"
+        ]
+      },
+      "role": "anionic_surfactant",
+      "materialClass": "Poly(oxy-1,2-ethanediyl), alpha-sulfo-omega-hydroxy-, C10-16-alkyl ethers, sodium salts (68585-34-2)",
+      "context": "all",
+      "min": null,
+      "typical": "5",
+      "max": "50",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Cleaning products and household care > dishwasher and dishes > dish soap, Poly(oxy-1,2-ethanediyl), alpha-sulfo-omega-hydroxy-, C10-16-alkyl ethers, sodium salts 68585-34-2, import of 2026-12-04",
+      "quote": "28 reported records in 28 documents from 3 data sources: lowest 0 %, median 5 %, highest 50 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-dish_liquid-electrolyte-7647-14-5",
+      "scope": {
+        "families": [
+          "dish_liquid"
+        ]
+      },
+      "role": "electrolyte",
+      "materialClass": "Sodium chloride (7647-14-5)",
+      "context": "all",
+      "min": null,
+      "typical": "5",
+      "max": "10",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Cleaning products and household care > dishwasher and dishes > dish soap, Sodium chloride 7647-14-5, import of 2026-12-04",
+      "quote": "26 reported records in 26 documents from 3 data sources: lowest 0 %, median 5 %, highest 10 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-dish_liquid-ph_adjuster-77-92-9",
+      "scope": {
+        "families": [
+          "dish_liquid"
+        ]
+      },
+      "role": "ph_adjuster",
+      "materialClass": "Citric acid (77-92-9)",
+      "context": "all",
+      "min": null,
+      "typical": "5",
+      "max": "10",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Cleaning products and household care > dishwasher and dishes > dish soap, Citric acid 77-92-9, import of 2026-12-04",
+      "quote": "28 reported records in 28 documents from 3 data sources: lowest 0 %, median 5 %, highest 10 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-fabric_softener-cationic_conditioning_agent-67846-68-8",
+      "scope": {
+        "families": [
+          "fabric_softener"
+        ]
+      },
+      "role": "cationic_conditioning_agent",
+      "materialClass": "Dimethylbis(2-((1-oxooctadecyl)oxy)ethyl)ammonium chloride (67846-68-8)",
+      "context": "all",
+      "min": "1",
+      "typical": "7.5",
+      "max": "30",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Cleaning products and household care > laundry and fabric treatment > fabric softener, Dimethylbis(2-((1-oxooctadecyl)oxy)ethyl)ammonium chloride 67846-68-8, import of 2026-12-04",
+      "quote": "25 reported records in 15 documents from 1 data sources: lowest 1 %, median 7.5 %, highest 30 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-fabric_softener-cationic_conditioning_agent-157905-74-3",
+      "scope": {
+        "families": [
+          "fabric_softener"
+        ]
+      },
+      "role": "cationic_conditioning_agent",
+      "materialClass": "Ethanaminium, 2-hydroxy-N,N-bis(2-hydroxyethyl)-N-methyl-, esters with C16-18 and C18-unsatd. fatty acids, Me sulfates (salts) (157905-74-3)",
+      "context": "all",
+      "min": "1",
+      "typical": "5",
+      "max": "30",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Cleaning products and household care > laundry and fabric treatment > fabric softener, Ethanaminium, 2-hydroxy-N,N-bis(2-hydroxyethyl)-N-methyl-, esters with C16-18 and C18-unsatd. fatty acids, Me sulfates (salts) 157905-74-3, import of 2026-12-04",
+      "quote": "17 reported records in 17 documents from 2 data sources: lowest 1 %, median 5 %, highest 30 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-glass_cleaner-solvent-111-76-2",
+      "scope": {
+        "families": [
+          "glass_cleaner"
+        ]
+      },
+      "role": "solvent",
+      "materialClass": "2-Butoxyethanol (111-76-2)",
+      "context": "all",
+      "min": null,
+      "typical": "2.5",
+      "max": "30",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Cleaning products and household care > general household cleaning > glass cleaner, 2-Butoxyethanol 111-76-2, import of 2026-12-04",
+      "quote": "115 reported records in 111 documents from 5 data sources: lowest 0 %, median 2.5 %, highest 30 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-glass_cleaner-solvent-67-63-0",
+      "scope": {
+        "families": [
+          "glass_cleaner"
+        ]
+      },
+      "role": "solvent",
+      "materialClass": "Isopropanol (67-63-0)",
+      "context": "all",
+      "min": null,
+      "typical": "4.5",
+      "max": null,
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Cleaning products and household care > general household cleaning > glass cleaner, Isopropanol 67-63-0, import of 2026-12-04",
+      "quote": "79 reported records in 75 documents from 5 data sources: lowest 0 %, median 4.5 %, highest 100 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-glass_cleaner-solvent-64-17-5",
+      "scope": {
+        "families": [
+          "glass_cleaner"
+        ]
+      },
+      "role": "solvent",
+      "materialClass": "Ethanol (64-17-5)",
+      "context": "all",
+      "min": null,
+      "typical": "3",
+      "max": "30",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Cleaning products and household care > general household cleaning > glass cleaner, Ethanol 64-17-5, import of 2026-12-04",
+      "quote": "45 reported records in 36 documents from 9 data sources: lowest 0 %, median 3 %, highest 30 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-bathroom_cleaner-acid-7647-01-0",
+      "scope": {
+        "families": [
+          "bathroom_cleaner"
+        ]
+      },
+      "role": "acid",
+      "materialClass": "Hydrochloric acid (7647-01-0)",
+      "context": "all",
+      "min": null,
+      "typical": "7.5",
+      "max": null,
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Cleaning products and household care > bathroom > bathroom cleaner, Hydrochloric acid 7647-01-0, import of 2026-12-04",
+      "quote": "69 reported records in 67 documents from 10 data sources: lowest 0 %, median 7.5 %, highest 100 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-bathroom_cleaner-acid-77-92-9",
+      "scope": {
+        "families": [
+          "bathroom_cleaner"
+        ]
+      },
+      "role": "acid",
+      "materialClass": "Citric acid (77-92-9)",
+      "context": "all",
+      "min": null,
+      "typical": "3",
+      "max": "60",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Cleaning products and household care > bathroom > bathroom cleaner, Citric acid 77-92-9, import of 2026-12-04",
+      "quote": "60 reported records in 56 documents from 11 data sources: lowest 0 %, median 3 %, highest 60 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-bathroom_cleaner-acid-79-14-1",
+      "scope": {
+        "families": [
+          "bathroom_cleaner"
+        ]
+      },
+      "role": "acid",
+      "materialClass": "Glycolic acid (79-14-1)",
+      "context": "all",
+      "min": null,
+      "typical": "3",
+      "max": "30",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Cleaning products and household care > bathroom > bathroom cleaner, Glycolic acid 79-14-1, import of 2026-12-04",
+      "quote": "34 reported records in 32 documents from 9 data sources: lowest 0 %, median 3 %, highest 30 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-bathroom_cleaner-anionic_surfactant-25155-30-0",
+      "scope": {
+        "families": [
+          "bathroom_cleaner"
+        ]
+      },
+      "role": "anionic_surfactant",
+      "materialClass": "Sodium dodecylbenzenesulfonate (25155-30-0)",
+      "context": "all",
+      "min": "1",
+      "typical": "22.5",
+      "max": "70",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Cleaning products and household care > bathroom > bathroom cleaner, Sodium dodecylbenzenesulfonate 25155-30-0, import of 2026-12-04",
+      "quote": "48 reported records in 48 documents from 6 data sources: lowest 1 %, median 22.5 %, highest 70 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
     }
   ],
   "formulas": [

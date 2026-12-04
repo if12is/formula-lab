@@ -129,6 +129,8 @@ return [
         'did_entries' => 'DID list entries typed in by etl:did; every row carries its source URL, parameter pages, retrieval date, version, confidence and review flag; a vanished row is marked removed, never deleted; the history is in reference_imports',
         'ifra_categories' => 'IFRA product categories read from the IFRA guidance by etl:ifra, with source, retrieval date and confidence',
         'ifra_product_types' => 'product types the IFRA guidance places in each category, read by etl:ifra, with source, retrieval date and confidence',
+        'usage_ranges' => 'reported usage ranges (min / median / max percent per substance and product category) computed by etl:cpdat from the EPA CPDat download; every row carries its source URL, retrieval date, record kind and confidence; a vanished row is marked removed, never deleted; the history is in usage_range_imports',
+        'usage_range_imports' => 'record of each etl:cpdat run: source URL, retrieval date, raw-file SHA-256, row counts with the reason for every exclusion, and group counts; written only by the importer',
         'sanad_refs' => 'Sanad integration cache',
         'sanad_products_cache' => 'Sanad integration cache',
         'sanad_suppliers_cache' => 'Sanad integration cache',

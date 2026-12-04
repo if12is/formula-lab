@@ -72,7 +72,7 @@
 71,E-03,E,agent,,todo,استيراد frame formulations (فئات المنتج × الفئة الوظيفية × max %)
 72,E-04,E,agent,E-02,todo,"PubChem لـ ~300 مادة أساسية (MW, CAS, formula)"
 73,E-05,E,agent,,partial,DID-list 2023 Part A (سمية/تحلل) لمكونات المنظفات
-74,E-06,E,agent,,todo,CPDat: فلترة فئات المنظفات والتجميل، حساب min/median/max لكل مادة × فئة (reported فقط)
+74,E-06,E,agent,,done,CPDat: فلترة فئات المنظفات والتجميل، حساب min/median/max لكل مادة × فئة (reported فقط)
 75,E-07,E,agent,,done,IFRA 51st: حدود حسب الفئة
 76,E-08,E,agent,E-02,todo,soapformulator (ODbL) كـ L6 مع مقارنة آلية بنطاقات Codex وتعليم التعارض
 77,E-09,E,agent,,todo,Open Beauty Facts: المنتجات المتاحة في مصر + ترتيب INCI
@@ -104,21 +104,21 @@
 103,M-02,M,agent,,done,تصنيف وظيفي: humectant، emollient، occlusive، emulsifier، thickener، preservative، active، fragrance
 104,M-03,M,agent,F-08,done,Required HLB لطور الزيت + مزج المستحلبات (للأنظمة غير الأيونية بس)
 105,M-04,M,agent,E-03,todo,قيود frame formulation حسب نوع المنتج (كريم، لوشن، جل، زبدة)
-106,M-05,M,agent,N-03,todo,حدود الحوافظ (CosIng Annex V) وأي active مقيد (Annex III)
+106,M-05,M,agent,N-03,partial,حدود الحوافظ (CosIng Annex V) وأي active مقيد (Annex III)
 107,M-06,M,agent,,done,Templates: كريم وش، لوشن جسم، بودي بتر، جل مرطب، كريم يد، مرطب شعر
 108,M-07,M,agent,O-01,done,بروتوكول ثبات (طرد مركزي، دورات حرارة، 4 أسابيع 40°C) يتسجل في حلقة المعمل
 109,M-08,M,agent,M-03,done,ثقة L1–L7 لقيم rHLB مع فلتر، والحساب النهائي يرفض L7؛ مسارات منفصلة: غير أيوني (HLB)، كاتيوني (نطاق TDS)، سطحي (مادة فعالة)، مخصص
 110,M-09,M,agent,,done,presets أنواع المنتجات (لوشن، كريم، كريم وش، واقي شمس، بلسم، ماسك، كريم/رغوة تنظيف) كـ profiles بمصادر
 111,N-01,N,agent,,done,"Rules DSL (JSON): field, operator, limit, unit, scope (product type), source"
 112,N-02,N,human,A-09,todo,ترجمة ES 1562 و ES 4900 لقواعد (بعد شراء النصوص)
-113,N-03,N,agent,E-01,todo,قواعد CosIng Annex II/III/V/VI + قاعدة مجموع النسب ≤ 1
+113,N-03,N,agent,E-01,done,قواعد CosIng Annex II/III/V/VI + قاعدة مجموع النسب ≤ 1
 114,N-04,N,agent,E-07,done,قواعد IFRA: نسبة العطر × حد شهادة IFRA للعطر حسب الفئة
 115,N-05,N,agent,,done,UNKNOWN لما الداتا ناقصة (مش PASS)
 116,N-06,N,agent,,done,مولّد قائمة INCI مرتبة تنازليًا (و<1% بأي ترتيب) + تحذيرات Annex III الإلزامية
 117,N-07,N,agent,N-02,partial,مولّد بطاقة منظفات حسب ES 6910 (عربي)
 118,N-08,N,agent,,done,مساعد ملف إخطار EDA (checklist + المستندات)
 119,N-09,N,agent,,partial,قاعدة الميثانول ممنوع في العطور والمعطرات الكحولية (FAIL تلقائي)
-120,N-10,N,agent,E-13,todo,قواعد IFRA لكل فئة منتج جديدة (4، 5A، 5B، 10A، 10B، 12)
+120,N-10,N,agent,E-13,done,قواعد IFRA لكل فئة منتج جديدة (4، 5A، 5B، 10A، 10B، 12)
 121,N-11,N,human,,todo,قاعدة ES 2295 (كمية المنتج في العبوات): الحد الأدنى للتعبئة بعد شراء النص
 122,N-12,N,agent,,done,تنبيه المطهرات: منتج بادعاء تطهير ⇒ مسار EDA منفصل (دليل تراخيص المستحضرات المطهرة 2026)
 123,O-01,O,agent,,done,"Lab trial: التركيبة + الدفعة + القياسات (pH, density, viscosity, cloud point, foam, stability 4 أسابيع)"

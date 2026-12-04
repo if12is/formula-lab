@@ -81,6 +81,14 @@ return [
         'leave_on_face' => 'Leave-on face products',
         'other' => 'Other products (as the source words it)',
         'body_lotion' => 'Body lotion and similar (as the source words it)',
+        'household' => 'Household detergents (as the source words it)',
+        'hard_surface' => 'Hard-surface cleaners (as the source words it)',
+        'toilet_cleaner' => 'Toilet cleaners (as the source words it)',
+        'surface_cleaner' => 'Surface cleaners (as the source words it)',
+        'regular' => 'Regular formulations',
+        'compact' => 'Compact formulations',
+        'concentrate' => 'Concentrates',
+        'spray' => 'Spray cleaners and wipes',
     ],
     'range' => [
         'up_to' => 'up to',
@@ -199,5 +207,15 @@ return [
         'role_unmapped' => 'This role has no material. It stays missing and is not counted as zero.',
         'mapping_role_unknown' => 'A role you chose a material for is not a role of the formula.',
         'not_importable' => 'This formula is not a weight-percent formula that can be imported.',
+    ],
+    'cpdat' => [
+        'no_import' => 'No usage ranges are imported yet. Run php artisan etl:cpdat first.',
+        'built' => 'CPDat starting ranges: :ranges built, :skipped left out.',
+        'skipped' => 'left out :pick (:reason)',
+        'written' => 'Written to :path',
+        'reasons' => [
+            'not_in_usage_ranges' => 'the substance is not in the usage ranges for that category',
+            'too_few_records' => 'fewer records than the configured minimum',
+        ],
     ],
 ];

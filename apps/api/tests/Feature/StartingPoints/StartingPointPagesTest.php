@@ -59,7 +59,7 @@ class StartingPointPagesTest extends TestCase
     public function test_filtering_by_basis_confidence_and_search_in_the_sources_words(): void
     {
         $this->get(route('starting-points.index', ['basis' => 'vv']))->assertInertia(fn (Assert $page) => $page->where('list.meta.total', 3));
-        $this->get(route('starting-points.index', ['confidence' => 'L5_reference']))->assertInertia(fn (Assert $page) => $page->where('list.meta.total', 4));
+        $this->get(route('starting-points.index', ['confidence' => 'L5_reference']))->assertInertia(fn (Assert $page) => $page->where('list.meta.total', 126));
         $this->get(route('starting-points.index', ['search' => 'phenoxyethanol', 'family' => ProductFamily::query()->where('code', 'shampoo')->value('id')]))->assertInertia(fn (Assert $page) => $page
             ->where('list.meta.total', 1)->where('list.rows.0.max', '1'));
     }
@@ -80,10 +80,10 @@ class StartingPointPagesTest extends TestCase
         $this->get(route('starting-points.index'))->assertInertia(function (Assert $page) {
             $coverage = collect($page->toArray()['props']['coverage'])->keyBy('code');
 
-            // shampoo_basic has 9 roles; only the preservative has a sourced range.
-            $this->assertSame([9, 1], [$coverage['shampoo']['roles'], $coverage['shampoo']['sourced']]);
-            $this->assertCount(8, $coverage['shampoo']['unsourced_roles']);
-            $this->assertSame([8, 0], [$coverage['dish_liquid']['roles'], $coverage['dish_liquid']['sourced']]);
+            // shampoo_basic has 9 roles; water, fragrance and colorant have no sourced range, the other 6 do (SP-2: HERA, CPDat, CosIng).
+            $this->assertSame([9, 6], [$coverage['shampoo']['roles'], $coverage['shampoo']['sourced']]);
+            $this->assertEqualsCanonicalizing(['water', 'fragrance', 'colorant'], $coverage['shampoo']['unsourced_roles']);
+            $this->assertSame([8, 5], [$coverage['dish_liquid']['roles'], $coverage['dish_liquid']['sourced']]);
             $this->assertSame(['alcohol_active', 'humectant'], $coverage['alcohol_disinfectant']['sourced_roles']);
             $this->assertTrue($coverage['alcohol_disinfectant']['has_formula']);
             $this->assertFalse($coverage['shampoo']['has_formula']);

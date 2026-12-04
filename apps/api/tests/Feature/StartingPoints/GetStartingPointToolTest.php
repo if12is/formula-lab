@@ -48,9 +48,9 @@ class GetStartingPointToolTest extends TestCase
         $answer = $this->tool(['productFamily' => 'dish_liquid']);
 
         $this->assertFalse($answer['ok']);
-        $this->assertSame([], $answer['data']['roles']);
-        $this->assertCount(8, $answer['missing']);
-        $this->assertSame(['property' => 'role:anionic_surfactant', 'reason' => 'starting_points.no_sourced_range'], $answer['missing'][1]);
+        $this->assertSame(['amphoteric_surfactant', 'anionic_surfactant', 'electrolyte', 'fragrance', 'ph_adjuster'], collect($answer['data']['roles'])->pluck('role')->sort()->values()->all());
+        $this->assertSame(['role:colorant', 'role:preservative', 'role:water'], collect($answer['missing'])->pluck('property')->sort()->values()->all());
+        $this->assertSame('starting_points.no_sourced_range', $answer['missing'][0]['reason']);
     }
 
     public function test_a_partly_covered_family_returns_its_ranges_and_names_the_roles_without_one(): void
@@ -58,8 +58,8 @@ class GetStartingPointToolTest extends TestCase
         $answer = $this->tool(['productFamily' => 'shampoo']);
 
         $this->assertFalse($answer['ok']);
-        $this->assertSame(['preservative'], array_column($answer['data']['roles'], 'role'));
-        $this->assertCount(8, $answer['missing']);
+        $this->assertSame(['amphoteric_surfactant', 'anionic_surfactant', 'chelating_agent', 'electrolyte', 'ph_adjuster', 'preservative'], collect($answer['data']['roles'])->pluck('role')->sort()->values()->all());
+        $this->assertSame(['role:colorant', 'role:fragrance', 'role:water'], collect($answer['missing'])->pluck('property')->sort()->values()->all());
         $this->assertLessThanOrEqual(40, count($answer['data']['roles'][0]['ranges']));
     }
 

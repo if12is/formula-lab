@@ -34,8 +34,8 @@ class StartingPointsRegisterTest extends TestCase
         $this->assertStringContainsString('https://api.tech.ec.europa.eu/cosing20/1.0/api/annexes/V/export-csv', $register);
         $this->assertStringContainsString('2026-12-04', $register);
         $this->assertStringContainsString('Glycerol 1.45% (v/v)', $register);
-        $this->assertStringContainsString('| سائل أطباق (`dish_liquid`) | 0 / 8 |', $register);
-        $this->assertStringContainsString('| شامبو (`shampoo`) | 1 / 9 |', $register);
+        $this->assertStringContainsString('| سائل أطباق (`dish_liquid`) | 5 / 8 |', $register);
+        $this->assertStringContainsString('| شامبو (`shampoo`) | 6 / 9 |', $register);
         $this->assertStringNotContainsString('L7', $register);
     }
 }
