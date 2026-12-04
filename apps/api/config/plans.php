@@ -86,6 +86,6 @@ return [
 
     'always_open' => [
         'home', 'coming-soon', 'terms.*', 'settings.theme', 'settings.nav-layout', 'settings.locale', 'settings.display-currency', 'settings.license.*',
-        'system.health', 'health.*', 'sources.*', 'substances.*', 'sanad.*', 'mock.sanad.*', 'dev.*',
+        'landing.*', 'system.health', 'health.*', 'sources.*', 'substances.*', 'sanad.*', 'mock.sanad.*', 'dev.*',
     ],
 ];

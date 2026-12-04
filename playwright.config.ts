@@ -47,7 +47,8 @@ export default defineConfig({
       cwd: 'apps/api',
       url: `http://127.0.0.1:${E2E_GATE_PORT}/up`,
       reuseExistingServer: false,
-      env: { ...e2eServerEnv(), TERMS_GATE_ENFORCED: 'true' },
+      // LANDING_WHATSAPP is a TEST-FIXTURE (W-05): an obviously fake number, so the landing page's configured call-to-action can be exercised; the product ships none.
+      env: { ...e2eServerEnv(), TERMS_GATE_ENFORCED: 'true', LANDING_WHATSAPP: '201000000000' },
       timeout: 180_000,
     },
     {
