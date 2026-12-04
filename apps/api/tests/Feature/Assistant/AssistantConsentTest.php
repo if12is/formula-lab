@@ -176,6 +176,7 @@ class AssistantConsentTest extends TestCase
             'data_quality_findings' => ['formula_composition', 'formula_cost'],
             'extract_formulation_intent' => [],
             'extract_shipping_document' => ['supplier_document'],
+            'get_starting_point' => [],
         ];
 
         $declared = [];

@@ -15,6 +15,7 @@ Route::put('/settings/display-currency', [SettingsController::class, 'displayCur
 
 require __DIR__.'/formulation.php';
 require __DIR__.'/families.php';
+require __DIR__.'/starting-points.php';
 require __DIR__.'/packaging.php';
 require __DIR__.'/costing.php';
 require __DIR__.'/landed.php';
@@ -32,10 +33,9 @@ require __DIR__.'/exports.php';
 require __DIR__.'/coa.php';
 require __DIR__.'/shipping-documents.php';
 require __DIR__.'/quality.php';
-require __DIR__.'/data-qa.php';
 require __DIR__.'/reference-data.php';
+require __DIR__.'/data-qa.php';
 require __DIR__.'/system.php';
-require __DIR__.'/starting-points.php';
 
 // Sidebar destinations that are not built yet. A section leaves this list when it gets its own route.
 Route::get('/{section}', ComingSoonController::class)

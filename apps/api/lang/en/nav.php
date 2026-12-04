@@ -11,6 +11,7 @@ return [
     'formulas' => 'Formulas',
     'families' => 'Product families',
     'templates' => 'Formula templates',
+    'starting_points' => 'Sourced starting points',
     'materials' => 'Materials',
     'shipments' => 'Shipments',
     'shipments_intake' => 'Material intake',
@@ -33,8 +34,8 @@ return [
     'measurements' => 'Performance measurements',
     'exports' => 'Export log',
     'system_health' => 'System health',
-    'license' => 'License',
     'reference_data' => 'Reference data',
+    'license' => 'License',
     'terms' => 'Terms of use',
     'lab_protocols' => 'Test protocols',
     'user' => [
@@ -43,5 +44,4 @@ return [
         'profile' => 'Profile',
     ],
     'main_navigation' => 'Main navigation',
-    'starting_points' => 'Sourced starting points',
 ];

@@ -11,6 +11,7 @@ return [
     'formulas' => 'التركيبات',
     'families' => 'عائلات المنتجات',
     'templates' => 'قوالب التركيبات',
+    'starting_points' => 'نقاط البداية بمصادرها',
     'shipments' => 'الشحنات',
     'shipments_intake' => 'استلام الخامات',
     'materials' => 'الخامات',
@@ -33,8 +34,8 @@ return [
     'measurements' => 'قياسات الأداء',
     'exports' => 'سجل التصدير',
     'system_health' => 'صحة النظام',
-    'license' => 'الترخيص',
     'reference_data' => 'بيانات مرجعية',
+    'license' => 'الترخيص',
     'terms' => 'شروط الاستخدام',
     'lab_protocols' => 'بروتوكولات الاختبار',
     'user' => [
@@ -43,5 +44,4 @@ return [
         'profile' => 'الملف الشخصي',
     ],
     'main_navigation' => 'القائمة الرئيسية',
-    'starting_points' => 'نقاط البداية بمصادرها',
 ];
