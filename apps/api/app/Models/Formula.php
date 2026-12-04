@@ -19,7 +19,7 @@ class Formula extends Model
     /** @use HasFactory<FormulaFactory> */
     use Auditable, HasFactory, HasUuids;
 
-    protected $fillable = ['tenant_id', 'code', 'name', 'product_type', 'product_family_id', 'formula_template_id', 'tier', 'ifra_category', 'claims', 'tax_mode', 'tax_rate_pct', 'sanad_product_uuid', 'unit_cost', 'unit_cost_source_id', 'unit_cost_confidence'];
+    protected $fillable = ['tenant_id', 'code', 'name', 'product_type', 'product_family_id', 'formula_template_id', 'starting_formula_id', 'tier', 'ifra_category', 'claims', 'tax_mode', 'tax_rate_pct', 'sanad_product_uuid', 'unit_cost', 'unit_cost_source_id', 'unit_cost_confidence'];
 
     /** @return array<string, string> */
     protected function casts(): array

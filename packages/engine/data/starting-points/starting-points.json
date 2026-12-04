@@ -1,0 +1,1287 @@
+{
+  "id": "starting-points",
+  "version": "0.1.0",
+  "status": "draft",
+  "sources": [
+    {
+      "id": "cosing-annex-v",
+      "title": "CosIng (European Commission), Annex V of Regulation (EC) No 1223/2009: list of preservatives allowed in cosmetic products (export-csv, last update 13/11/2026)",
+      "publisher": "European Commission, CosIng",
+      "url": "https://api.tech.ec.europa.eu/cosing20/1.0/api/annexes/V/export-csv",
+      "retrievedOn": "2026-12-04",
+      "confidence": "L4_regulatory_db"
+    },
+    {
+      "id": "cosing-annex-iii",
+      "title": "CosIng (European Commission), Annex III of Regulation (EC) No 1223/2009: substances restricted in cosmetic products (export-csv, last update 13/11/2026)",
+      "publisher": "European Commission, CosIng",
+      "url": "https://api.tech.ec.europa.eu/cosing20/1.0/api/annexes/III/export-csv",
+      "retrievedOn": "2026-12-04",
+      "confidence": "L4_regulatory_db"
+    },
+    {
+      "id": "cosing-annex-vi",
+      "title": "CosIng (European Commission), Annex VI of Regulation (EC) No 1223/2009: UV filters allowed in cosmetic products (export-csv, last update 13/11/2026)",
+      "publisher": "European Commission, CosIng",
+      "url": "https://api.tech.ec.europa.eu/cosing20/1.0/api/annexes/VI/export-csv",
+      "retrievedOn": "2026-12-04",
+      "confidence": "L4_regulatory_db"
+    },
+    {
+      "id": "who-handrub-guide",
+      "title": "Guide to Local Production: WHO-recommended Handrub Formulations (revised April 2010)",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/docs/default-source/documents/guidelines/guide-to-local-production.pdf?sfvrsn=357b4129_4",
+      "retrievedOn": "2026-12-04",
+      "confidence": "L5_reference"
+    },
+    {
+      "id": "oiml-r22",
+      "title": "OIML R 22 (1975), International alcoholometric tables (used by the engine to convert % v/v to % w/w at 20 C)",
+      "publisher": "OIML",
+      "url": "https://www.oiml.org/en/files/pdf_r/r022-e75.pdf",
+      "retrievedOn": "2026-11-21",
+      "confidence": "L3_standard"
+    }
+  ],
+  "ranges": [
+    {
+      "id": "cosing-annex-v-4-all",
+      "scope": {
+        "groups": [
+          "personal_care",
+          "skincare"
+        ]
+      },
+      "role": "preservative",
+      "materialClass": "SORBIC ACID / CALCIUM SORBATE / SODIUM SORBATE / POTASSIUM SORBATE",
+      "context": "all",
+      "max": "0.6",
+      "sourceId": "cosing-annex-v",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex V, reference number 4",
+      "quote": "0.6% (acid)",
+      "note": null,
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-v-13-all",
+      "scope": {
+        "groups": [
+          "personal_care",
+          "skincare"
+        ]
+      },
+      "role": "preservative",
+      "materialClass": "Dehydroacetic acid / SODIUM DEHYDROACETATE",
+      "context": "all",
+      "max": "0.6",
+      "sourceId": "cosing-annex-v",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex V, reference number 13",
+      "quote": "0.6% (as acid)",
+      "note": "Not to be used in aerosol dispensers (sprays)",
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-v-29-all",
+      "scope": {
+        "groups": [
+          "personal_care",
+          "skincare"
+        ]
+      },
+      "role": "preservative",
+      "materialClass": "PHENOXYETHANOL",
+      "context": "all",
+      "max": "1.0",
+      "sourceId": "cosing-annex-v",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex V, reference number 29",
+      "quote": "1.0%",
+      "note": null,
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-v-34-all",
+      "scope": {
+        "groups": [
+          "personal_care",
+          "skincare"
+        ]
+      },
+      "role": "preservative",
+      "materialClass": "BENZYL ALCOHOL",
+      "context": "all",
+      "max": "1.0",
+      "sourceId": "cosing-annex-v",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex V, reference number 34",
+      "quote": "1.0%",
+      "note": null,
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-v-33-all",
+      "scope": {
+        "groups": [
+          "personal_care",
+          "skincare"
+        ]
+      },
+      "role": "preservative",
+      "materialClass": "DMDM HYDANTOIN",
+      "context": "all",
+      "max": "0.6",
+      "sourceId": "cosing-annex-v",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex V, reference number 33",
+      "quote": "0.6%",
+      "note": null,
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-v-27-all",
+      "scope": {
+        "groups": [
+          "personal_care",
+          "skincare"
+        ]
+      },
+      "role": "preservative",
+      "materialClass": "IMIDAZOLIDINYL UREA",
+      "context": "all",
+      "max": "0.6",
+      "sourceId": "cosing-annex-v",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex V, reference number 27",
+      "quote": "0.6%",
+      "note": null,
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-v-46-all",
+      "scope": {
+        "groups": [
+          "personal_care",
+          "skincare"
+        ]
+      },
+      "role": "preservative",
+      "materialClass": "DIAZOLIDINYL UREA",
+      "context": "all",
+      "max": "0.5",
+      "sourceId": "cosing-annex-v",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex V, reference number 46",
+      "quote": "0.5%",
+      "note": null,
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-v-51-all",
+      "scope": {
+        "groups": [
+          "personal_care",
+          "skincare"
+        ]
+      },
+      "role": "preservative",
+      "materialClass": "SODIUM HYDROXYMETHYLGLYCINATE",
+      "context": "all",
+      "max": "0.5",
+      "sourceId": "cosing-annex-v",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex V, reference number 51",
+      "quote": "0.5%",
+      "note": "Not to be used if the maximum theoretical concentration of releasable formaldehyde, irrespective of the source, if the mixture as placed on the market is ≥ 0,1 % w/w",
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-v-50-all",
+      "scope": {
+        "groups": [
+          "personal_care",
+          "skincare"
+        ]
+      },
+      "role": "preservative",
+      "materialClass": "CHLORPHENESIN",
+      "context": "all",
+      "max": "0.3",
+      "sourceId": "cosing-annex-v",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex V, reference number 50",
+      "quote": "0.3%",
+      "note": null,
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-v-2-all",
+      "scope": {
+        "groups": [
+          "personal_care",
+          "skincare"
+        ]
+      },
+      "role": "preservative",
+      "materialClass": "PROPIONIC ACID / AMMONIUM PROPIONATE / CALCIUM PROPIONATE / MAGNESIUM PROPIONATE / POTASSIUM PROPIONATE / SODIUM PROPION",
+      "context": "all",
+      "max": "2",
+      "sourceId": "cosing-annex-v",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex V, reference number 2",
+      "quote": "2% (acid)",
+      "note": null,
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-v-11-all",
+      "scope": {
+        "groups": [
+          "personal_care",
+          "skincare"
+        ]
+      },
+      "role": "preservative",
+      "materialClass": "CHLOROBUTANOL",
+      "context": "all",
+      "max": "0.5",
+      "sourceId": "cosing-annex-v",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex V, reference number 11",
+      "quote": "0.5%",
+      "note": "Not to be used in aerosol dispensers (sprays)",
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-v-1-rinse_off",
+      "scope": {
+        "groups": [
+          "personal_care",
+          "skincare"
+        ]
+      },
+      "role": "preservative",
+      "materialClass": "Benzoic acid / Sodium benzoate",
+      "context": "rinse_off",
+      "max": "2.5",
+      "sourceId": "cosing-annex-v",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex V, reference number 1",
+      "quote": "a) 2.5% (acid) b) 1.7% (acid) c) 0.5% (acid)",
+      "note": "Rinse-off products, except oral care products (as acid).",
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-v-1-leave_on",
+      "scope": {
+        "groups": [
+          "personal_care",
+          "skincare"
+        ]
+      },
+      "role": "preservative",
+      "materialClass": "Benzoic acid / Sodium benzoate",
+      "context": "leave_on",
+      "max": "0.5",
+      "sourceId": "cosing-annex-v",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex V, reference number 1",
+      "quote": "a) 2.5% (acid) b) 1.7% (acid) c) 0.5% (acid)",
+      "note": "Leave-on products (as acid).",
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-v-12-all",
+      "scope": {
+        "groups": [
+          "personal_care",
+          "skincare"
+        ]
+      },
+      "role": "preservative",
+      "materialClass": "Methylparaben / Ethylparaben and their salts",
+      "context": "all",
+      "max": "0.4",
+      "sourceId": "cosing-annex-v",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex V, reference number 12",
+      "quote": "0,4% (as acid) for single ester 0,8% (as acid) for mixtures of esters",
+      "note": "0.4% (as acid) for a single ester; 0.8% (as acid) for mixtures of esters.",
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-v-12a-all",
+      "scope": {
+        "groups": [
+          "personal_care",
+          "skincare"
+        ]
+      },
+      "role": "preservative",
+      "materialClass": "Propylparaben / Butylparaben and their salts",
+      "context": "all",
+      "max": "0.14",
+      "sourceId": "cosing-annex-v",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex V, reference number 12 a",
+      "quote": "- 0,14% (as acid) for the sum of the individual concentrations - 0,8% (as acid) for mixtures of substances mentioned in entry 12 and 12a, here the sum of the individual concentrations of butyl and propylparaben and their salts does not exceed 0,14%",
+      "note": "0.14% (as acid) for the sum of propyl and butyl esters; 0.8% for mixtures of all parabens.",
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-v-39-rinse_off",
+      "scope": {
+        "groups": [
+          "personal_care",
+          "skincare"
+        ]
+      },
+      "role": "preservative",
+      "materialClass": "Methylchloroisothiazolinone and Methylisothiazolinone (3:1)",
+      "context": "rinse_off",
+      "max": "0.0015",
+      "sourceId": "cosing-annex-v",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex V, reference number 39",
+      "quote": "0.0015% (of a mixture in the ratio 3:1 of 5-Chloro-2-methyl-isothiazol-3(2H)-one and 2-Methylisothiazol-3(2H)-one",
+      "note": "Rinse-off products only, as a 3:1 mixture.",
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-v-57-rinse_off",
+      "scope": {
+        "groups": [
+          "personal_care",
+          "skincare"
+        ]
+      },
+      "role": "preservative",
+      "materialClass": "Methylisothiazolinone",
+      "context": "rinse_off",
+      "max": "0.0015",
+      "sourceId": "cosing-annex-v",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex V, reference number 57",
+      "quote": "0,0015 % Rinse-off products",
+      "note": "Rinse-off products only.",
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-iii-286-rinse_off_hair",
+      "scope": {
+        "families": [
+          "conditioner",
+          "hair_moisturiser"
+        ]
+      },
+      "role": "cationic_conditioning_agent",
+      "materialClass": "Cetrimonium chloride / Steartrimonium chloride (individual or sum)",
+      "context": "rinse_off_hair",
+      "max": "2.5",
+      "sourceId": "cosing-annex-iii",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex III, reference number 286",
+      "quote": "(a) 2,5% for the individual concentrarions or the sum of the individual concentrations of cetrimonium chloride and streartrimonium chloride (b) 1,0% for the individual concentrarions or the sum of the individual concentrations of cetrimonium chloride and streartrimonium chloride (c) 0,5% for the individual concentrarions or the sum of the individual concentrations of cetrimonium chloride and streartrimonium chloride",
+      "note": "Rinse-off hair products. Applies to the substance used for purposes other than preservation.",
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-iii-286-leave_on_hair",
+      "scope": {
+        "families": [
+          "conditioner",
+          "hair_moisturiser"
+        ]
+      },
+      "role": "cationic_conditioning_agent",
+      "materialClass": "Cetrimonium chloride / Steartrimonium chloride (individual or sum)",
+      "context": "leave_on_hair",
+      "max": "1.0",
+      "sourceId": "cosing-annex-iii",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex III, reference number 286",
+      "quote": "(a) 2,5% for the individual concentrarions or the sum of the individual concentrations of cetrimonium chloride and streartrimonium chloride (b) 1,0% for the individual concentrarions or the sum of the individual concentrations of cetrimonium chloride and streartrimonium chloride (c) 0,5% for the individual concentrarions or the sum of the individual concentrations of cetrimonium chloride and streartrimonium chloride",
+      "note": "Leave-on hair products. Applies to the substance used for purposes other than preservation.",
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-iii-286-leave_on_face",
+      "scope": {
+        "families": [
+          "conditioner",
+          "hair_moisturiser"
+        ]
+      },
+      "role": "cationic_conditioning_agent",
+      "materialClass": "Cetrimonium chloride / Steartrimonium chloride (individual or sum)",
+      "context": "leave_on_face",
+      "max": "0.5",
+      "sourceId": "cosing-annex-iii",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex III, reference number 286",
+      "quote": "(a) 2,5% for the individual concentrarions or the sum of the individual concentrations of cetrimonium chloride and streartrimonium chloride (b) 1,0% for the individual concentrarions or the sum of the individual concentrations of cetrimonium chloride and streartrimonium chloride (c) 0,5% for the individual concentrarions or the sum of the individual concentrations of cetrimonium chloride and streartrimonium chloride",
+      "note": "Leave-on face products. Applies to the substance used for purposes other than preservation.",
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-iii-287-rinse_off_hair",
+      "scope": {
+        "families": [
+          "conditioner",
+          "hair_moisturiser"
+        ]
+      },
+      "role": "cationic_conditioning_agent",
+      "materialClass": "Behentrimonium chloride (individual or sum with C16/C18)",
+      "context": "rinse_off_hair",
+      "max": "5.0",
+      "sourceId": "cosing-annex-iii",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex III, reference number 287",
+      "quote": "(a) 5,0% for the individual concentration of behentrimonium chloride or the sum of the individual concentrations of cetrimonium chloride, steartrimonium chloride and behentrimonium chloride, while at the same time respecting the relevant maximum concentration for the sum of cetrimonium chloride and streartrimonium chloride set out in entry 286. (b) 3,0% for the individual concentration of behentrimonium chloride or the sum of the individual concentrations of cetrimonium chloride, steartrimonium chloride and behentrimonium chloride, while at the same time respecting the relevant maximum concentration for the sum of cetrimonium chloride and streartrimonium chloride set out in entry 286. (c) 3,0% for the individual concentration of behentrimonium chloride or the sum of the individual concentrations of cetrimonium chloride, steartrimonium chloride and behentrimonium chloride, while at the same time respecting the relevant maximum concentration for the sum of cetrimonium chloride and streartrimonium chloride set out in entry 286.",
+      "note": "Rinse-off hair products. Applies to the substance used for purposes other than preservation.",
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-iii-287-leave_on_hair",
+      "scope": {
+        "families": [
+          "conditioner",
+          "hair_moisturiser"
+        ]
+      },
+      "role": "cationic_conditioning_agent",
+      "materialClass": "Behentrimonium chloride (individual or sum with C16/C18)",
+      "context": "leave_on_hair",
+      "max": "3.0",
+      "sourceId": "cosing-annex-iii",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex III, reference number 287",
+      "quote": "(a) 5,0% for the individual concentration of behentrimonium chloride or the sum of the individual concentrations of cetrimonium chloride, steartrimonium chloride and behentrimonium chloride, while at the same time respecting the relevant maximum concentration for the sum of cetrimonium chloride and streartrimonium chloride set out in entry 286. (b) 3,0% for the individual concentration of behentrimonium chloride or the sum of the individual concentrations of cetrimonium chloride, steartrimonium chloride and behentrimonium chloride, while at the same time respecting the relevant maximum concentration for the sum of cetrimonium chloride and streartrimonium chloride set out in entry 286. (c) 3,0% for the individual concentration of behentrimonium chloride or the sum of the individual concentrations of cetrimonium chloride, steartrimonium chloride and behentrimonium chloride, while at the same time respecting the relevant maximum concentration for the sum of cetrimonium chloride and streartrimonium chloride set out in entry 286.",
+      "note": "Leave-on hair products. Applies to the substance used for purposes other than preservation.",
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-iii-287-leave_on_face",
+      "scope": {
+        "families": [
+          "conditioner",
+          "hair_moisturiser"
+        ]
+      },
+      "role": "cationic_conditioning_agent",
+      "materialClass": "Behentrimonium chloride (individual or sum with C16/C18)",
+      "context": "leave_on_face",
+      "max": "3.0",
+      "sourceId": "cosing-annex-iii",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex III, reference number 287",
+      "quote": "(a) 5,0% for the individual concentration of behentrimonium chloride or the sum of the individual concentrations of cetrimonium chloride, steartrimonium chloride and behentrimonium chloride, while at the same time respecting the relevant maximum concentration for the sum of cetrimonium chloride and streartrimonium chloride set out in entry 286. (b) 3,0% for the individual concentration of behentrimonium chloride or the sum of the individual concentrations of cetrimonium chloride, steartrimonium chloride and behentrimonium chloride, while at the same time respecting the relevant maximum concentration for the sum of cetrimonium chloride and streartrimonium chloride set out in entry 286. (c) 3,0% for the individual concentration of behentrimonium chloride or the sum of the individual concentrations of cetrimonium chloride, steartrimonium chloride and behentrimonium chloride, while at the same time respecting the relevant maximum concentration for the sum of cetrimonium chloride and streartrimonium chloride set out in entry 286.",
+      "note": "Leave-on face products. Applies to the substance used for purposes other than preservation.",
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-iii-98-rinse_off_hair",
+      "scope": {
+        "groups": [
+          "skincare"
+        ]
+      },
+      "role": "skin_active",
+      "materialClass": "Salicylic acid",
+      "context": "rinse_off_hair",
+      "max": "3.0",
+      "sourceId": "cosing-annex-iii",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex III, reference number 98",
+      "quote": "(a) 3.0% (b) 2.0% (c) 0.5%",
+      "note": "(a) Rinse-off hair products. Not to be used in preparations for children under 3 years of age (source wording).",
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-iii-98-other",
+      "scope": {
+        "groups": [
+          "skincare"
+        ]
+      },
+      "role": "skin_active",
+      "materialClass": "Salicylic acid",
+      "context": "other",
+      "max": "2.0",
+      "sourceId": "cosing-annex-iii",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex III, reference number 98",
+      "quote": "(a) 3.0% (b) 2.0% (c) 0.5%",
+      "note": "(b) Other products except body lotion, eye shadow, mascara, eyeliner, lipstick, roll-on deodorant. Not to be used in preparations for children under 3 years of age (source wording).",
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-iii-98-body_lotion",
+      "scope": {
+        "groups": [
+          "skincare"
+        ]
+      },
+      "role": "skin_active",
+      "materialClass": "Salicylic acid",
+      "context": "body_lotion",
+      "max": "0.5",
+      "sourceId": "cosing-annex-iii",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex III, reference number 98",
+      "quote": "(a) 3.0% (b) 2.0% (c) 0.5%",
+      "note": "(c) Body lotion, eye shadow, mascara, eyeliner, lipstick, roll-on deodorant. Not to be used in preparations for children under 3 years of age (source wording).",
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-iii-376-body_lotion",
+      "scope": {
+        "groups": [
+          "skincare"
+        ]
+      },
+      "role": "skin_active",
+      "materialClass": "Retinol / Retinyl acetate / Retinyl palmitate",
+      "context": "body_lotion",
+      "max": "0.05",
+      "sourceId": "cosing-annex-iii",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex III, reference number 376",
+      "quote": "(a) 0,05 % Retinol Equivalent (RE) (b) 0,3 % RE",
+      "note": "(a) Body lotion (as Retinol Equivalent)",
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-iii-376-other",
+      "scope": {
+        "groups": [
+          "skincare"
+        ]
+      },
+      "role": "skin_active",
+      "materialClass": "Retinol / Retinyl acetate / Retinyl palmitate",
+      "context": "other",
+      "max": "0.3",
+      "sourceId": "cosing-annex-iii",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex III, reference number 376",
+      "quote": "(a) 0,05 % Retinol Equivalent (RE) (b) 0,3 % RE",
+      "note": "(b) Other leave-on and rinse-off products (as Retinol Equivalent)",
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-vi-2-all",
+      "scope": {
+        "families": [
+          "sunscreen"
+        ]
+      },
+      "role": "skin_active",
+      "materialClass": "Camphor benzalkonium methosulfate",
+      "context": "all",
+      "max": "6",
+      "sourceId": "cosing-annex-vi",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex VI, reference number 2",
+      "quote": "6%",
+      "note": "UV filter (the registry has no UV-filter role; shown under the skin_active role).",
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-vi-3-all",
+      "scope": {
+        "families": [
+          "sunscreen"
+        ]
+      },
+      "role": "skin_active",
+      "materialClass": "HOMOSALATE",
+      "context": "all",
+      "max": "7.34",
+      "sourceId": "cosing-annex-vi",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex VI, reference number 3",
+      "quote": "7,34 %",
+      "note": "UV filter (the registry has no UV-filter role; shown under the skin_active role). Product type (source wording): Face products with the exception of propellent spray products. Other conditions (source wording): From 1 January 2025 cosmetic products containing that substance and not complying with the conditions shall not be placed on the Union market. From 1 July 2025 cosmetic products containing that substance and not complyin",
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-vi-6-all",
+      "scope": {
+        "families": [
+          "sunscreen"
+        ]
+      },
+      "role": "skin_active",
+      "materialClass": "PHENYLBENZIMIDAZOLE SULFONIC ACID",
+      "context": "all",
+      "max": "8",
+      "sourceId": "cosing-annex-vi",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex VI, reference number 6",
+      "quote": "8%(as acid)",
+      "note": "UV filter (the registry has no UV-filter role; shown under the skin_active role).",
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-vi-7-all",
+      "scope": {
+        "families": [
+          "sunscreen"
+        ]
+      },
+      "role": "skin_active",
+      "materialClass": "TEREPHTHALYLIDENE DICAMPHOR SULFONIC ACID",
+      "context": "all",
+      "max": "10",
+      "sourceId": "cosing-annex-vi",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex VI, reference number 7",
+      "quote": "10%(as acid)",
+      "note": "UV filter (the registry has no UV-filter role; shown under the skin_active role).",
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-vi-8-all",
+      "scope": {
+        "families": [
+          "sunscreen"
+        ]
+      },
+      "role": "skin_active",
+      "materialClass": "Butyl Methoxydibenzoylmethane",
+      "context": "all",
+      "max": "5",
+      "sourceId": "cosing-annex-vi",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex VI, reference number 8",
+      "quote": "5%",
+      "note": "UV filter (the registry has no UV-filter role; shown under the skin_active role).",
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-vi-9-all",
+      "scope": {
+        "families": [
+          "sunscreen"
+        ]
+      },
+      "role": "skin_active",
+      "materialClass": "BENZYLIDENE CAMPHOR SULFONIC ACID",
+      "context": "all",
+      "max": "6",
+      "sourceId": "cosing-annex-vi",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex VI, reference number 9",
+      "quote": "6%(as acid)",
+      "note": "UV filter (the registry has no UV-filter role; shown under the skin_active role).",
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-vi-11-all",
+      "scope": {
+        "families": [
+          "sunscreen"
+        ]
+      },
+      "role": "skin_active",
+      "materialClass": "POLYACRYLAMIDOMETHYL BENZYLIDENE CAMPHOR",
+      "context": "all",
+      "max": "6",
+      "sourceId": "cosing-annex-vi",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex VI, reference number 11",
+      "quote": "6%",
+      "note": "UV filter (the registry has no UV-filter role; shown under the skin_active role).",
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-vi-12-all",
+      "scope": {
+        "families": [
+          "sunscreen"
+        ]
+      },
+      "role": "skin_active",
+      "materialClass": "ETHYLHEXYL METHOXYCINNAMATE",
+      "context": "all",
+      "max": "10",
+      "sourceId": "cosing-annex-vi",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex VI, reference number 12",
+      "quote": "10%",
+      "note": "UV filter (the registry has no UV-filter role; shown under the skin_active role).",
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-vi-13-all",
+      "scope": {
+        "families": [
+          "sunscreen"
+        ]
+      },
+      "role": "skin_active",
+      "materialClass": "PEG-25 PABA",
+      "context": "all",
+      "max": "10",
+      "sourceId": "cosing-annex-vi",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex VI, reference number 13",
+      "quote": "10%",
+      "note": "UV filter (the registry has no UV-filter role; shown under the skin_active role).",
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-vi-14-all",
+      "scope": {
+        "families": [
+          "sunscreen"
+        ]
+      },
+      "role": "skin_active",
+      "materialClass": "Isoamyl p-Methoxycinnamate",
+      "context": "all",
+      "max": "10",
+      "sourceId": "cosing-annex-vi",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex VI, reference number 14",
+      "quote": "10%",
+      "note": "UV filter (the registry has no UV-filter role; shown under the skin_active role).",
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-vi-15-all",
+      "scope": {
+        "families": [
+          "sunscreen"
+        ]
+      },
+      "role": "skin_active",
+      "materialClass": "Ethylhexyl Triazone",
+      "context": "all",
+      "max": "5",
+      "sourceId": "cosing-annex-vi",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex VI, reference number 15",
+      "quote": "5%",
+      "note": "UV filter (the registry has no UV-filter role; shown under the skin_active role).",
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-vi-16-all",
+      "scope": {
+        "families": [
+          "sunscreen"
+        ]
+      },
+      "role": "skin_active",
+      "materialClass": "DROMETRIZOLE TRISILOXANE",
+      "context": "all",
+      "max": "15",
+      "sourceId": "cosing-annex-vi",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex VI, reference number 16",
+      "quote": "15%",
+      "note": "UV filter (the registry has no UV-filter role; shown under the skin_active role).",
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-vi-17-all",
+      "scope": {
+        "families": [
+          "sunscreen"
+        ]
+      },
+      "role": "skin_active",
+      "materialClass": "DIETHYLHEXYL BUTAMIDO TRIAZONE",
+      "context": "all",
+      "max": "10",
+      "sourceId": "cosing-annex-vi",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex VI, reference number 17",
+      "quote": "10%",
+      "note": "UV filter (the registry has no UV-filter role; shown under the skin_active role).",
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-vi-20-all",
+      "scope": {
+        "families": [
+          "sunscreen"
+        ]
+      },
+      "role": "skin_active",
+      "materialClass": "ETHYLHEXYL SALICYLATE",
+      "context": "all",
+      "max": "5",
+      "sourceId": "cosing-annex-vi",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex VI, reference number 20",
+      "quote": "5%",
+      "note": "UV filter (the registry has no UV-filter role; shown under the skin_active role).",
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-vi-21-all",
+      "scope": {
+        "families": [
+          "sunscreen"
+        ]
+      },
+      "role": "skin_active",
+      "materialClass": "ETHYLHEXYL DIMETHYL PABA",
+      "context": "all",
+      "max": "8",
+      "sourceId": "cosing-annex-vi",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex VI, reference number 21",
+      "quote": "8%",
+      "note": "UV filter (the registry has no UV-filter role; shown under the skin_active role).",
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-vi-22-all",
+      "scope": {
+        "families": [
+          "sunscreen"
+        ]
+      },
+      "role": "skin_active",
+      "materialClass": "Benzophenone-4; Benzophenone-5",
+      "context": "all",
+      "max": "5",
+      "sourceId": "cosing-annex-vi",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex VI, reference number 22",
+      "quote": "5%(as acid)",
+      "note": "UV filter (the registry has no UV-filter role; shown under the skin_active role).",
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-vi-23-all",
+      "scope": {
+        "families": [
+          "sunscreen"
+        ]
+      },
+      "role": "skin_active",
+      "materialClass": "METHYLENE BIS-BENZOTRIAZOLYL TETRAMETHYLBUTYLPHENOL",
+      "context": "all",
+      "max": "10",
+      "sourceId": "cosing-annex-vi",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex VI, reference number 23",
+      "quote": "10%",
+      "note": "UV filter (the registry has no UV-filter role; shown under the skin_active role).",
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-vi-24-all",
+      "scope": {
+        "families": [
+          "sunscreen"
+        ]
+      },
+      "role": "skin_active",
+      "materialClass": "DISODIUM PHENYL DIBENZIMIDAZOLE TETRASULFONATE",
+      "context": "all",
+      "max": "10",
+      "sourceId": "cosing-annex-vi",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex VI, reference number 24",
+      "quote": "10%(as acid)",
+      "note": "UV filter (the registry has no UV-filter role; shown under the skin_active role).",
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-vi-25-all",
+      "scope": {
+        "families": [
+          "sunscreen"
+        ]
+      },
+      "role": "skin_active",
+      "materialClass": "BIS-ETHYLHEXYLOXYPHENOL METHOXYPHENYL TRIAZINE",
+      "context": "all",
+      "max": "10",
+      "sourceId": "cosing-annex-vi",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex VI, reference number 25",
+      "quote": "10%",
+      "note": "UV filter (the registry has no UV-filter role; shown under the skin_active role).",
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-vi-26-all",
+      "scope": {
+        "families": [
+          "sunscreen"
+        ]
+      },
+      "role": "skin_active",
+      "materialClass": "Polysilicone-15",
+      "context": "all",
+      "max": "10",
+      "sourceId": "cosing-annex-vi",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex VI, reference number 26",
+      "quote": "10%",
+      "note": "UV filter (the registry has no UV-filter role; shown under the skin_active role).",
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-vi-28-all",
+      "scope": {
+        "families": [
+          "sunscreen"
+        ]
+      },
+      "role": "skin_active",
+      "materialClass": "DIETHYLAMINO HYDROXYBENZOYL HEXYL BENZOATE",
+      "context": "all",
+      "max": "10",
+      "sourceId": "cosing-annex-vi",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex VI, reference number 28",
+      "quote": "10%",
+      "note": "UV filter (the registry has no UV-filter role; shown under the skin_active role). Other conditions (source wording): Di-n-hexyl phthalate (DnHexP) as an unavoidable trace impurity in DHHB must not exceed 10 ppm.",
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-vi-29-all",
+      "scope": {
+        "families": [
+          "sunscreen"
+        ]
+      },
+      "role": "skin_active",
+      "materialClass": "TRIS-BIPHENYL TRIAZINE / TRIS-BIPHENYL TRIAZINE (NANO)",
+      "context": "all",
+      "max": "10",
+      "sourceId": "cosing-annex-vi",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex VI, reference number 29",
+      "quote": "10%",
+      "note": "UV filter (the registry has no UV-filter role; shown under the skin_active role). Other conditions (source wording): Not to be used in sprays. Only nanomaterials having the folloing characteristics are allowed: - Median primary particle size >80 nm; - Purity ≥ 98%; - Uncoated",
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-vi-31-all",
+      "scope": {
+        "families": [
+          "sunscreen"
+        ]
+      },
+      "role": "skin_active",
+      "materialClass": "PHENYLENE BIS-DIPHENYLTRIAZINE",
+      "context": "all",
+      "max": "5",
+      "sourceId": "cosing-annex-vi",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex VI, reference number 31",
+      "quote": "5%",
+      "note": "UV filter (the registry has no UV-filter role; shown under the skin_active role). Other conditions (source wording): Not to be used in applications that may lead to exposure of the end user's lungs by inhalation.",
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "cosing-annex-vi-32-all",
+      "scope": {
+        "families": [
+          "sunscreen"
+        ]
+      },
+      "role": "skin_active",
+      "materialClass": "Methoxypropylamino Cyclohexenylidene Ethoxyethylcyanoacetate",
+      "context": "all",
+      "max": "3",
+      "sourceId": "cosing-annex-vi",
+      "confidence": "L4_regulatory_db",
+      "locator": "Annex VI, reference number 32",
+      "quote": "3%",
+      "note": "UV filter (the registry has no UV-filter role; shown under the skin_active role). Other conditions (source wording): - Not to be used in applications that may lead to exposure of the end-user’s lungs by inhalation - Do not use with nitrosating agents - Maximum nitrosamine content: 50 μg/kg - Keep in nitrite-free containers",
+      "basis": "w/w",
+      "min": null,
+      "typical": null
+    },
+    {
+      "id": "who-handrub-ethanol-vv",
+      "scope": {
+        "families": [
+          "alcohol_disinfectant"
+        ]
+      },
+      "role": "alcohol_active",
+      "materialClass": "Ethanol",
+      "basis": "v/v",
+      "min": "75",
+      "typical": "80",
+      "max": "85",
+      "sourceId": "who-handrub-guide",
+      "confidence": "L5_reference",
+      "locator": "Part A, Formulation 1 final concentrations (p.4) and quality-control note on the accepted limits (target 80%, limits 75%-85%)",
+      "quote": "Ethanol 80% (v/v)... The accepted limits should be fixed to ± 5% of the target concentration (75%–85% for ethanol).",
+      "note": "Volume basis: the WHO guide gives volume percent at the stated final concentration.",
+      "context": "all"
+    },
+    {
+      "id": "who-handrub-ethanol-ww",
+      "scope": {
+        "families": [
+          "alcohol_disinfectant"
+        ]
+      },
+      "role": "alcohol_active",
+      "materialClass": "Ethanol",
+      "basis": "w/w",
+      "min": "67.82",
+      "typical": "73.48",
+      "max": "79.40",
+      "sourceId": "who-handrub-guide",
+      "confidence": "L5_reference",
+      "locator": "WHO % v/v (see who-handrub-ethanol-vv) converted by the engine with OIML R 22 at 20 C",
+      "quote": "75%, 80%, 85% v/v ethanol",
+      "note": "Derived, not stated by WHO: the engine converts % v/v to % w/w with OIML R 22 (binary ethanol and water at 20 C). The small glycerol and hydrogen peroxide additions are ignored.",
+      "derivedFrom": {
+        "rangeId": "who-handrub-ethanol-vv",
+        "via": "oiml_r22_ww_from_vv",
+        "decimals": 2
+      },
+      "context": "all"
+    },
+    {
+      "id": "who-handrub-ipa-vv",
+      "scope": {
+        "families": [
+          "alcohol_disinfectant"
+        ]
+      },
+      "role": "alcohol_active",
+      "materialClass": "Isopropyl alcohol",
+      "basis": "v/v",
+      "typical": "75",
+      "sourceId": "who-handrub-guide",
+      "confidence": "L5_reference",
+      "locator": "Part A, Formulation 2 final concentrations (p.4)",
+      "quote": "Isopropyl alcohol 75% (v/v)",
+      "note": "Volume basis. The guide states no range for isopropyl alcohol.",
+      "context": "all",
+      "min": null,
+      "max": null
+    },
+    {
+      "id": "who-handrub-glycerol-vv",
+      "scope": {
+        "families": [
+          "alcohol_disinfectant"
+        ]
+      },
+      "role": "humectant",
+      "materialClass": "Glycerol",
+      "basis": "v/v",
+      "typical": "1.45",
+      "sourceId": "who-handrub-guide",
+      "confidence": "L5_reference",
+      "locator": "Part A, final concentrations (p.4); Part B, glycerol and other humectants or emollients",
+      "quote": "Glycerol 1.45% (v/v)",
+      "note": "Volume basis. The guide says other humectants or emollients may be used and that lowering the glycerol percentage may be considered to reduce stickiness; it states no range.",
+      "context": "all",
+      "min": null,
+      "max": null
+    }
+  ],
+  "formulas": [
+    {
+      "code": "who_handrub_formulation_1",
+      "familyCode": "alcohol_disinfectant",
+      "name": {
+        "ar": "تركيبة WHO لمطهر اليدين رقم 1 (إيثانول)",
+        "en": "WHO handrub formulation 1 (ethanol)"
+      },
+      "basis": "v/v",
+      "importable": false,
+      "notImportableReason": "volume_basis",
+      "lines": [
+        {
+          "role": "alcohol_active",
+          "materialClass": "Ethanol",
+          "percent": "80",
+          "qs": false
+        },
+        {
+          "role": "humectant",
+          "materialClass": "Glycerol",
+          "percent": "1.45",
+          "qs": false
+        },
+        {
+          "role": "water",
+          "materialClass": "Water (sterile distilled or boiled and cooled)",
+          "percent": null,
+          "qs": true
+        }
+      ],
+      "extraLines": [
+        {
+          "name": "Hydrogen peroxide",
+          "percent": "0.125",
+          "basis": "v/v",
+          "note": "The registry has no role for it; the WHO guide uses it to inactivate contaminating bacterial spores in the solution."
+        }
+      ],
+      "sourceId": "who-handrub-guide",
+      "confidence": "L5_reference",
+      "locator": "Part A, Formulation 1 final concentrations (p.4) and method for 10-litre preparations",
+      "quote": "Final concentrations: Ethanol 80% (v/v), Glycerol 1.45% (v/v), Hydrogen peroxide 0.125% (v/v)",
+      "note": "Quantities are volume percent of the final product: they are not additive (alcohol and water contract on mixing) so this is not a %w/w formula and cannot be imported into the editor without densities. Pharmacopoeial-grade reagents; perfumes and dyes are not recommended by WHO."
+    },
+    {
+      "code": "who_handrub_formulation_2",
+      "familyCode": "alcohol_disinfectant",
+      "name": {
+        "ar": "تركيبة WHO لمطهر اليدين رقم 2 (أيزوبروبانول)",
+        "en": "WHO handrub formulation 2 (isopropyl alcohol)"
+      },
+      "basis": "v/v",
+      "importable": false,
+      "notImportableReason": "volume_basis",
+      "lines": [
+        {
+          "role": "alcohol_active",
+          "materialClass": "Isopropyl alcohol",
+          "percent": "75",
+          "qs": false
+        },
+        {
+          "role": "humectant",
+          "materialClass": "Glycerol",
+          "percent": "1.45",
+          "qs": false
+        },
+        {
+          "role": "water",
+          "materialClass": "Water (sterile distilled or boiled and cooled)",
+          "percent": null,
+          "qs": true
+        }
+      ],
+      "extraLines": [
+        {
+          "name": "Hydrogen peroxide",
+          "percent": "0.125",
+          "basis": "v/v",
+          "note": "The registry has no role for it; the WHO guide uses it to inactivate contaminating bacterial spores in the solution."
+        }
+      ],
+      "sourceId": "who-handrub-guide",
+      "confidence": "L5_reference",
+      "locator": "Part A, Formulation 2 final concentrations (p.4) and method for 10-litre preparations",
+      "quote": "Final concentrations: Isopropyl alcohol 75% (v/v), Glycerol 1.45% (v/v), Hydrogen peroxide 0.125% (v/v)",
+      "note": "Quantities are volume percent of the final product: they are not additive (alcohol and water contract on mixing) so this is not a %w/w formula and cannot be imported into the editor without densities. Pharmacopoeial-grade reagents; perfumes and dyes are not recommended by WHO."
+    }
+  ]
+}

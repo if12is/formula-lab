@@ -33,6 +33,7 @@ return [
         'publish-decision' => 'scripts/publish-decision.ts',
         'validate-families' => 'scripts/validate-families.ts',
         'check-template' => 'scripts/check-template.ts',
+        'starting-points' => 'scripts/starting-points.ts',
         'production' => 'scripts/production.ts',
         'check-packaging-compat' => 'scripts/check-packaging-compat.ts',
         'packaging-bom-cost' => 'scripts/packaging-bom-cost.ts',

@@ -21,6 +21,7 @@ class DatabaseSeeder extends Seeder
         $this->call(TaxRegimeSeeder::class);
         $this->call(LabProtocolSeeder::class);
         $this->call(ProductFamilySeeder::class);
+        $this->call(StartingPointSeeder::class);
 
         User::factory()->create([
             'name' => 'Test User',

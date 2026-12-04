@@ -22,6 +22,7 @@ export const navigation = [
             { id: 'shipments-intake', href: '/shipments/intake', icon: 'ph:package', labelKey: 'nav.shipments_intake', parentId: 'shipments', requires: 'cost' },
             { id: 'families', href: '/families', icon: 'ph:tree-structure', labelKey: 'nav.families' },
             { id: 'templates', href: '/templates', icon: 'ph:files', labelKey: 'nav.templates' },
+            { id: 'starting-points', href: '/starting-points', icon: 'ph:ruler', labelKey: 'nav.starting_points' },
             { id: 'packaging', href: '/packaging', icon: 'ph:package', labelKey: 'nav.packaging' },
             { id: 'calculators', href: '/calculators', icon: 'ph:calculator', labelKey: 'nav.calculators' },
             { id: 'tiers', href: '/tiers', icon: 'ph:stack', labelKey: 'nav.tiers', requires: 'cost' },

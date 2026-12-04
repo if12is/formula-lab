@@ -13,6 +13,10 @@ final class EngineReasonText
             return __('families.reasons.'.substr($head, strlen('families.')));
         }
 
+        if (str_starts_with($head, 'starting_points.')) {
+            return __('starting_points.reasons.'.substr($head, strlen('starting_points.')));
+        }
+
         $key = "engine.{$head}";
         $text = __($key);
 

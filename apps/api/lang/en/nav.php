@@ -42,4 +42,5 @@ return [
         'profile' => 'Profile',
     ],
     'main_navigation' => 'Main navigation',
+    'starting_points' => 'Sourced starting points',
 ];

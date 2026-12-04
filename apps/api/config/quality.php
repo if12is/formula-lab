@@ -101,6 +101,8 @@ return [
     ],
 
     'outside' => [
+        'starting_points' => 'sourced suggestions loaded from a versioned data file (packages/engine/data/starting-points); every row carries its source, quote and confidence',
+        'starting_formulas' => 'sourced suggestions loaded from a versioned data file (packages/engine/data/starting-points); never approved or verified here',
         'users' => 'accounts, not quality evidence (RBAC and login are U-01)',
         'password_reset_tokens' => 'framework',
         'sessions' => 'framework',

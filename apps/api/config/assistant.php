@@ -11,6 +11,7 @@ use App\Services\Assistant\Tools\ExtractFormulationIntentTool;
 use App\Services\Assistant\Tools\ExtractShippingDocumentTool;
 use App\Services\Assistant\Tools\FragranceBlendTool;
 use App\Services\Assistant\Tools\GetMaterialTool;
+use App\Services\Assistant\Tools\GetStartingPointTool;
 use App\Services\Assistant\Tools\LandedCostTool;
 use App\Services\Assistant\Tools\OptimizeTierTool;
 use App\Services\Assistant\Tools\PackagingBomTool;
@@ -111,6 +112,7 @@ return [
         DataQualityFindingsTool::class,
         ExtractFormulationIntentTool::class,
         ExtractShippingDocumentTool::class,
+        GetStartingPointTool::class,
     ],
 
     /*

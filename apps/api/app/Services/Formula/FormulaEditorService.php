@@ -15,6 +15,7 @@ use App\Models\TradeMaterial;
 use App\Models\User;
 use App\Services\Compliance\ComplianceEditorService;
 use App\Services\Material\MaterialOptionService;
+use App\Services\StartingPoints\StartingRangeService;
 use App\Services\Tax\TaxRegimeService;
 use Illuminate\Support\Facades\DB;
 
@@ -29,6 +30,7 @@ final class FormulaEditorService
         private ComplianceEditorService $complianceEditorService,
         private TaxRegimeService $taxRegimeService,
         private FormulaWorkflowService $formulaWorkflowService,
+        private StartingRangeService $startingRangeService,
     ) {}
 
     /**
@@ -82,6 +84,8 @@ final class FormulaEditorService
             'tax' => $this->taxRegimeService->editorProps($formula),
             // The approval workflow: status, signatures, the lab results it needs and the trials of this version.
             'workflow' => $this->formulaWorkflowService->panel($version),
+            // The sourced ranges of the product's family (SP-1): hints with their sources, never limits.
+            'startingPoints' => $this->startingRangeService->forFormula($formula),
         ];
     }
 

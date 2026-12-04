@@ -645,5 +645,94 @@
    ],
    "additionalProperties": false
   }
+ },
+ {
+  "name": "get_starting_point",
+  "description": "Quote the sourced starting points of a product family: the permissible range per functional role (minimum, typical, maximum, in % w/w or % v/v exactly as the source states) and any full starting formula a published source gives, each with its source, where in the source, the source's own words, retrieval date and confidence (L1 best to L6). These are suggestions from published sources, not limits and not approved formulas. A role the sources do not cover is reported in missing as no_sourced_range: say there is none yet and never fill it in, estimate it or compute it. Repeat only the numbers in the answer and always name the source and the confidence next to them.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "productFamily": {
+     "type": "string",
+     "enum": [
+      "dish_liquid",
+      "laundry_powder",
+      "laundry_liquid",
+      "floor_cleaner",
+      "glass_cleaner",
+      "bathroom_cleaner",
+      "degreaser",
+      "fabric_softener",
+      "laundry_fragrance",
+      "shampoo",
+      "conditioner",
+      "hand_soap",
+      "shower_gel",
+      "bar_soap",
+      "face_wash",
+      "alcohol_disinfectant",
+      "quat_disinfectant",
+      "room_spray",
+      "aerosol_air_freshener",
+      "reed_diffuser",
+      "candle_wax_melt",
+      "gel_air_freshener",
+      "car_air_freshener",
+      "fabric_air_freshener",
+      "lotion",
+      "cream",
+      "face_cream",
+      "body_butter",
+      "moisturising_gel",
+      "hand_cream",
+      "hair_moisturiser",
+      "sunscreen",
+      "mask",
+      "cleansing_cream",
+      "cleansing_foam"
+     ],
+     "description": "The product family code."
+    },
+    "role": {
+     "type": "string",
+     "enum": [
+      "water",
+      "anionic_surfactant",
+      "nonionic_surfactant",
+      "amphoteric_surfactant",
+      "cationic_conditioning_agent",
+      "electrolyte",
+      "thickener",
+      "humectant",
+      "ph_adjuster",
+      "acid",
+      "alkali",
+      "preservative",
+      "chelating_agent",
+      "solvent",
+      "builder",
+      "filler",
+      "enzyme",
+      "fatty_oil",
+      "fragrance",
+      "colorant",
+      "alcohol_active",
+      "quaternary_active",
+      "propellant",
+      "gelling_agent",
+      "wax",
+      "emollient",
+      "occlusive",
+      "emulsifier",
+      "skin_active"
+     ],
+     "description": "Only this functional role (a template line role), when the person asked about one."
+    }
+   },
+   "required": [
+    "productFamily"
+   ],
+   "additionalProperties": false
+  }
  }
 ]

@@ -42,4 +42,5 @@ return [
         'profile' => 'الملف الشخصي',
     ],
     'main_navigation' => 'القائمة الرئيسية',
+    'starting_points' => 'نقاط البداية بمصادرها',
 ];

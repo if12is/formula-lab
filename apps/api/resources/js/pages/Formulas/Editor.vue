@@ -20,6 +20,7 @@ import CompliancePanel from '../../components/compliance/CompliancePanel.vue';
 import TaxPanel from '../../components/pricing/TaxPanel.vue';
 import PhasePanel from '../../components/formulas/PhasePanel.vue';
 import WorkflowPanel from '../../components/formulas/WorkflowPanel.vue';
+import StartingRangesPanel from '../../components/startingpoints/StartingRangesPanel.vue';
 import ConfidenceBadge from '../../components/materials/ConfidenceBadge.vue';
 import MaterialFormModal from '../../components/materials/MaterialFormModal.vue';
 import Num from '../../components/Num.vue';
@@ -41,6 +42,8 @@ const props = defineProps({
     tax: { type: Object, default: null },
     /** The approval workflow of this version (status, signatures, lab coverage, trials); an existing formula only. */
     workflow: { type: Object, default: null },
+    /** The sourced ranges of the product's family and where the formula started from, when it did (SP-1); an existing formula with a family only. */
+    startingPoints: { type: Object, default: null },
     datasetVersion: { type: String, required: true },
     tierOptions: { type: Array, required: true },
     /** The process phases a line can be in (water, oil, cool-down). */
@@ -256,6 +259,7 @@ const percentValid = (line) => line.percent === '' || isDecimalString(line.perce
         </Alert>
 
         <WorkflowPanel v-if="workflow" :workflow="workflow" class="mb-4" />
+        <StartingRangesPanel v-if="startingPoints" :starting-points="startingPoints" class="mb-4" />
 
         <form class="flex flex-col gap-4" novalidate @submit.prevent="submit">
             <Card v-if="creating" :title="t('formulas.editor.identity')">

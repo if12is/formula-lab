@@ -34,6 +34,7 @@ require __DIR__.'/shipping-documents.php';
 require __DIR__.'/quality.php';
 require __DIR__.'/data-qa.php';
 require __DIR__.'/system.php';
+require __DIR__.'/starting-points.php';
 
 // Sidebar destinations that are not built yet. A section leaves this list when it gets its own route.
 Route::get('/{section}', ComingSoonController::class)

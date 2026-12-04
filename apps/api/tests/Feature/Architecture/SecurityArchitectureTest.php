@@ -4,6 +4,7 @@ namespace Tests\Feature\Architecture;
 
 use App\Http\Middleware\SecurityHeaders;
 use App\Models\DecisionOverride;
+use App\Models\StartingPoint;
 use App\Models\User;
 use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Contracts\Routing\Registrar;
@@ -32,6 +33,8 @@ class SecurityArchitectureTest extends TestCase
         User::class => ['role'],
         // The role the signer held, copied into an append-only audit row: it grants nothing.
         DecisionOverride::class => ['role'],
+        // SP-1: the functional role of an ingredient (e.g. preservative), loaded from the sourced data file by the sync action: no request reaches it.
+        StartingPoint::class => ['role'],
     ];
 
     /** URI prefixes of state-changing routes that do not use the browser session, and why. */
