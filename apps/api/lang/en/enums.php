@@ -453,6 +453,7 @@ return [
         'etl:ifra' => 'IFRA import',
         'etl:codex' => 'Codex import',
         'etl:did' => 'DID list import',
+        'etl:frame-formulations' => 'UK frame formulations import',
         'etl:prices' => 'Price sync (Sanad)',
     ],
     'etl_run_status' => [
@@ -469,12 +470,18 @@ return [
         'md' => 'Markdown',
         'json' => 'JSON',
     ],
+    'frame_limit_kind' => [
+        'max' => 'A maximum',
+        'balance' => 'Balance (to 100)',
+        'unreadable' => 'Not a number (as printed)',
+    ],
     'reference_view' => [
         'cosing' => 'CosIng annexes',
         'ifra' => 'IFRA standards',
         'categories' => 'IFRA categories',
         'codex' => 'Codex oils',
         'did' => 'DID list',
+        'frame' => 'UK frame formulations',
         'quality' => 'Import quality',
         'runs' => 'Run history',
         'licences' => 'Licences',
@@ -489,6 +496,7 @@ return [
         'ifra_categories' => 'IFRA categories and product types',
         'codex_oils' => 'Codex CXS 210/211 oil ranges',
         'did_list' => 'DID list 2023 Part A',
+        'frame_formulations' => 'UK frame formulations (max % by product category)',
     ],
     'cosing_annex' => [
         'II' => 'Annex II: prohibited',

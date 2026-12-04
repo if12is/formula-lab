@@ -7,6 +7,7 @@ use App\Enums\ReferenceData\ReferenceDataset;
 use App\Models\CodexOilValue;
 use App\Models\CosingEntry;
 use App\Models\DidEntry;
+use App\Models\FrameFormulationLimit;
 use App\Models\IfraCategory;
 use App\Models\IfraStandard;
 use App\Models\IfraStandardLimit;
@@ -66,6 +67,7 @@ final class BuildImportQualityAction
             $dataset === ReferenceDataset::IfraStandards => $this->ifraNulls(),
             $dataset === ReferenceDataset::IfraCategories => $this->countNulls(IfraCategory::query()->whereNull('removed_at'), ['description']),
             $dataset === ReferenceDataset::CodexOils => $this->countNulls(CodexOilValue::query()->whereNull('removed_at'), ['min_value', 'max_value', 'unit', 'condition_note']),
+            $dataset === ReferenceDataset::FrameFormulations => $this->frameNulls(),
             default => $this->didNulls(),
         };
     }
@@ -86,6 +88,25 @@ final class BuildImportQualityAction
         }
 
         return [$nulls, $total];
+    }
+
+    /**
+     * A "to 100" row (the balance of the formula) has no maximum by design, so it is not counted as an empty maximum; a cell that is neither a number
+     * nor "to 100" is.
+     *
+     * @return array{0: list<array{field: string, null: int, total: int}>, 1: int}
+     */
+    private function frameNulls(): array
+    {
+        $current = FrameFormulationLimit::query()->whereNull('removed_at');
+        $total = (clone $current)->count();
+        $withMaximum = (clone $current)->where('limit_kind', '!=', 'balance');
+
+        return [[
+            ['field' => 'max_percent', 'null' => (clone $withMaximum)->whereNull('max_percent')->count(), 'total' => (clone $withMaximum)->count()],
+            ['field' => 'basis', 'null' => (clone $current)->whereNull('basis')->count(), 'total' => $total],
+            ['field' => 'examples', 'null' => (clone $current)->whereNull('examples')->count(), 'total' => $total],
+        ], $total];
     }
 
     /** @return array{0: list<array{field: string, null: int, total: int}>, 1: int} */
@@ -168,7 +189,7 @@ final class BuildImportQualityAction
             }
         }
 
-        if (in_array($dataset, [ReferenceDataset::CodexOils, ReferenceDataset::DidList], true)) {
+        if (in_array($dataset, [ReferenceDataset::CodexOils, ReferenceDataset::DidList, ReferenceDataset::FrameFormulations], true)) {
             $conflicts = [...$conflicts, ...$this->valueChanges($import)];
         }
 
@@ -181,7 +202,7 @@ final class BuildImportQualityAction
         $changes = [];
 
         foreach (($import->report['changed']['listed'] ?? []) as $item) {
-            $moved = array_intersect_key($item['changes'] ?? [], array_flip(['min_value', 'max_value', 'parameters']));
+            $moved = array_intersect_key($item['changes'] ?? [], array_flip(['min_value', 'max_value', 'max_percent', 'parameters']));
 
             foreach ($moved as $field => $change) {
                 $changes[] = ['kind' => 'value_changed', 'label' => $item['label'], 'detail' => "{$field}: ".($change['old'] ?? 'null').' -> '.($change['new'] ?? 'null')];

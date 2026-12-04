@@ -6,11 +6,13 @@ use App\Enums\Etl\EtlJob;
 use App\Enums\Etl\EtlRunStatus;
 use App\Enums\Etl\EtlTrigger;
 use App\Enums\ReferenceData\CodexStandard;
+use App\Enums\ReferenceData\FrameLimitKind;
 use App\Enums\ReferenceData\ReferenceDataset;
 use App\Enums\ReferenceData\ReviewStatus;
 use App\Models\CodexOilValue;
 use App\Models\DidEntry;
 use App\Models\EtlRun;
+use App\Models\FrameFormulationLimit;
 use App\Models\ReferenceImport;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
@@ -89,6 +91,27 @@ class ReferenceDataExtensionsDemoSeeder extends Seeder
             'parameters' => ['param_one' => ['label' => 'Synthetic parameter one', 'value' => '3', 'raw' => '3', 'unit' => 'synthetic unit', 'page' => 'p. 2']],
             'first_import_id' => $didImport->id, 'last_import_id' => $didImport->id,
         ]);
+
+        $frameImport = ReferenceImport::factory()->create([
+            'dataset' => ReferenceDataset::FrameFormulations, 'document_version' => self::VERSION, 'file_name' => 'synthetic-frame-demo.html', 'rows_read' => 4, 'rows_new' => 4,
+            'gaps' => ['formulations_listed' => 3, 'formulations_read' => 2, 'balance_rows' => 1, 'unreadable_value' => ['SYN-91.1 Synthetic odd class: "3,"'], 'basis_not_stated' => ['SYN-91.2'], 'coverage_by_category' => ['91|Synthetic category A|2|2', '92|Synthetic category B|1|0']],
+            'quality' => $quality(4, 4, 0, 0, [], [['field' => 'max_percent', 'null' => 2, 'total' => 4]]),
+        ]);
+        $frame = [
+            ['91.1', 'Synthetic formulation one', 'Synthetic alpha class', FrameLimitKind::Max, '2.5', '2.5', 'w/w'],
+            ['91.1', 'Synthetic formulation one', 'Synthetic water', FrameLimitKind::Balance, null, 'to 100', 'w/w'],
+            ['91.1', 'Synthetic formulation one', 'Synthetic odd class', FrameLimitKind::Unreadable, null, '3,', 'w/w'],
+            ['91.2', 'Synthetic formulation two', 'Synthetic gamma class', FrameLimitKind::Max, '0.5', '0.5', null],
+        ];
+
+        foreach ($frame as $position => [$code, $name, $ingredient, $kind, $max, $raw, $basis]) {
+            FrameFormulationLimit::factory()->create([
+                'category_code' => '91', 'category_name' => 'Synthetic category A', 'formulation_code' => $code, 'formulation_name' => $name, 'position' => $position + 1,
+                'ingredient' => $ingredient, 'limit_kind' => $kind, 'max_percent' => $max, 'max_raw' => $raw, 'basis' => $basis,
+                'max_header' => $basis === null ? 'Maximum concentration' : 'Maximum concentration (% w/w)', 'document_version' => self::VERSION,
+                'first_import_id' => $frameImport->id, 'last_import_id' => $frameImport->id,
+            ]);
+        }
 
         $runs = [
             [EtlJob::Cosing, EtlTrigger::Schedule, EtlRunStatus::Succeeded, '2026-12-01 03:30:00', ['datasets' => [['dataset' => 'cosing_annex_iii', 'rows_read' => 381, 'rows_new' => 0, 'rows_changed' => 2, 'rows_removed' => 1]]], null],

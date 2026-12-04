@@ -2,7 +2,7 @@
 /**
  * Reference data (E-01, E-02, E-05, E-07, E-11, E-12, E-13, V-03): a read-only browser of what the import commands read from the publishers: the CosIng
  * annexes (II to VI), the IFRA standards with their limit per product category (51st Amendment), the IFRA categories with the product types placed in
- * them, the Codex oil ranges and the DID list (both typed in from the source with a review flag), the quality report of every import, the run history of
+ * them, the Codex oil ranges and the DID list (both typed in from the source with a review flag), the UK frame formulations (E-03), the quality report of every import, the run history of
  * the scheduled imports and the licence register.
  * Each data tab says where its rows came from (document version, the day it was read, the file's SHA-256, its confidence) and carries the licence
  * and attribution note. Nothing is typed in here: imports run from the command line, and a value the source does not state is a dash.
@@ -16,6 +16,8 @@ import ListFilters from '../../components/list/ListFilters.vue';
 import CodexTable from '../../components/referencedata/CodexTable.vue';
 import CosingEntryDrawer from '../../components/referencedata/CosingEntryDrawer.vue';
 import DidTable from '../../components/referencedata/DidTable.vue';
+import FrameCoverage from '../../components/referencedata/FrameCoverage.vue';
+import FrameTable from '../../components/referencedata/FrameTable.vue';
 import EtlRunsTable from '../../components/referencedata/EtlRunsTable.vue';
 import ImportQualityTable from '../../components/referencedata/ImportQualityTable.vue';
 import LicenceRegisterTable from '../../components/referencedata/LicenceRegisterTable.vue';
@@ -31,6 +33,7 @@ const props = defineProps({
     list: { type: Object, required: true },
     categories: { type: Array, required: true },
     tableCategories: { type: Array, required: true },
+    coverage: { type: Object, default: null },
     sources: { type: Array, required: true },
     licence: { type: Object, default: null },
     schedule: { type: Array, default: () => [] },
@@ -112,6 +115,8 @@ function open(row) {
                             </DataTable>
                         </Card>
 
+                        <FrameCoverage v-if="view === 'frame' && coverage" :coverage="coverage" />
+
                         <ListFilters :query="query" />
 
                         <template v-if="view === 'cosing'">
@@ -187,6 +192,7 @@ function open(row) {
 
                         <CodexTable v-else-if="view === 'codex'" :list="list" :query="query" :import-command="importCommand" />
                         <DidTable v-else-if="view === 'did'" :list="list" :query="query" :import-command="importCommand" />
+                        <FrameTable v-else-if="view === 'frame'" :list="list" :query="query" :import-command="importCommand" />
                         <ImportQualityTable v-else-if="view === 'quality'" :list="list" :query="query" :import-command="importCommand" />
                         <EtlRunsTable v-else-if="view === 'runs'" :list="list" :query="query" :schedule="schedule" :import-command="importCommand" />
                         <LicenceRegisterTable v-else-if="view === 'licences'" :list="list" :query="query" :import-command="importCommand" />

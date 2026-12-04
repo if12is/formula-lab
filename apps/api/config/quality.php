@@ -126,6 +126,7 @@ return [
         'ifra_standards' => 'regulatory reference data read from the IFRA standards overview by etl:ifra; every row carries its source, retrieval date, amendment and confidence',
         'ifra_standard_limits' => 'limits of the IFRA standards per product category, rewritten with their standard by etl:ifra; the history is in reference_imports',
         'codex_oil_values' => 'ranges typed in from Codex CXS 210/211 by etl:codex; every row carries its source URL, page, retrieval date, version, confidence and review flag; a vanished row is marked removed, never deleted; the history is in reference_imports',
+        'frame_formulation_limits' => 'UK frame-formulation limits read by etl:frame-formulations; every row carries its source page URL, retrieval date, the maximum as printed, the basis as the column header states it and confidence; a vanished row is marked removed, never deleted; the history is in reference_imports',
         'did_entries' => 'DID list entries typed in by etl:did; every row carries its source URL, parameter pages, retrieval date, version, confidence and review flag; a vanished row is marked removed, never deleted; the history is in reference_imports',
         'ifra_categories' => 'IFRA product categories read from the IFRA guidance by etl:ifra, with source, retrieval date and confidence',
         'ifra_product_types' => 'product types the IFRA guidance places in each category, read by etl:ifra, with source, retrieval date and confidence',

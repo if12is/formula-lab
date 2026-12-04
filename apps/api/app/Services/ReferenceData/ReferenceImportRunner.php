@@ -30,16 +30,18 @@ final class ReferenceImportRunner
      * @param  string  $expectedStart  A regular expression the downloaded bytes must start with (so an error page is never imported).
      * @param  callable(string, StoredSourceFile, string): callable(): ReferenceImport  $prepare  Receives the file path, the stored file and the source
      *                                                                                            address; parses (may throw) and returns the writer.
+     * @param  (callable(string): void)|null  $fetch  Writes the source file to the given path when there is no local file, for a source that is more than one
+     *                                                download (the frame formulation pages); the plain single-URL download when null.
      *
      * @throws ReferenceDataFormatException
      */
-    public function run(ReferenceDataset $dataset, string $url, string $name, string $expectedStart, ?string $localFile, bool $force, bool $dryRun, callable $prepare): ReferenceImportResult
+    public function run(ReferenceDataset $dataset, string $url, string $name, string $expectedStart, ?string $localFile, bool $force, bool $dryRun, callable $prepare, ?callable $fetch = null): ReferenceImportResult
     {
         $temporary = null;
 
         if ($localFile === null) {
             $temporary = (string) tempnam(sys_get_temp_dir(), 'refdata');
-            $this->download->__invoke($url, $temporary, $expectedStart);
+            $fetch === null ? $this->download->__invoke($url, $temporary, $expectedStart) : $fetch($temporary);
             $path = $temporary;
         } else {
             $path = $localFile;

@@ -47,6 +47,22 @@ return [
     ],
 
     /*
+    | E-03: the UK frame formulations (OPSS, Submit Cosmetic Product Notification service). The pages listed here are public (no sign-in). The
+    | importer reads only the product categories named in `categories` (the ones our product families fall under); the others stay listed in the
+    | index (coverage) and are not fetched. A category is the number before the dot in the formulation number (1 = Skin care, 2 = Skin cleansing,
+    | 8 = Perfumes, 10 = Hair and scalp care, as the index page names them).
+    */
+    'frame_formulations' => [
+        'base_url' => 'https://search.cosmetic-product-notifications.service.gov.uk',
+        'index_path' => '/frame_formulations',
+        'terms_url' => 'https://search.cosmetic-product-notifications.service.gov.uk/help/terms-and-conditions',
+        'categories' => ['1', '2', '8', '10'],
+        // Pause between page requests, so a read is polite to a public service.
+        'delay_ms' => 300,
+        'publisher' => 'UK Office for Product Safety and Standards (OPSS), Cosmetic Product Notification service',
+    ],
+
+    /*
     | Licence and attribution, as READ from the publishers' own pages on the retrieval date (E-12). Anything not read is `null`
     | and listed in orchestration/HUMAN-TODO.md; no licence is assumed from memory.
     */
@@ -104,6 +120,19 @@ return [
             'ships_data' => false,
             'ships_note' => 'No value is imported yet. Once imported the entries live in the install\'s database.',
         ],
+        'frame_formulations' => [
+            'licence' => null,
+            'statement' => 'Terms and conditions of the Cosmetic product notifications service, section "Our material on the Service": "Most of our material on the Service is subject to Crown copyright protection and is published under the Open Government Licence (OGL). Some of our material is exempt from the OGL – please check the list of exemptions." and then "An exception to this is that you may not reproduce any of the data the Service contains without first obtaining our permission." Page footer: "© Crown copyright". The frame formulation pages are data of the Service, so the OGL is NOT confirmed for them: permission from OPSS is the open question.',
+            'attribution' => 'Source: UK Office for Product Safety and Standards, Submit Cosmetic Product Notification service, frame formulations (Crown copyright).',
+            'verified' => false,
+            'source' => 'UK frame formulations (OPSS)',
+            'publisher' => 'UK Office for Product Safety and Standards (OPSS)',
+            'url' => 'https://search.cosmetic-product-notifications.service.gov.uk/frame_formulations',
+            'confidence' => Confidence::L4RegulatoryDb->value,
+            'share_alike' => null,
+            'ships_data' => false,
+            'ships_note' => 'Kept in the install\'s own database (frame_formulation_limits) only: not in the engine data package, not in any seed or export, and the raw pages are not committed. Permission from OPSS is needed before any redistribution (HUMAN-TODO E-03).',
+        ],
     ],
 
     /*
@@ -120,6 +149,7 @@ return [
         'ifra_categories' => 'ifra',
         'codex_oils' => 'codex',
         'did_list' => 'did',
+        'frame_formulations' => 'frame_formulations',
     ],
 
     /*

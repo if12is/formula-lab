@@ -453,6 +453,7 @@ return [
         'etl:ifra' => 'استيراد IFRA',
         'etl:codex' => 'استيراد Codex',
         'etl:did' => 'استيراد قايمة DID',
+        'etl:frame-formulations' => 'استيراد frame formulations البريطانية',
         'etl:prices' => 'مزامنة الأسعار (سند)',
     ],
     'etl_run_status' => [
@@ -469,12 +470,18 @@ return [
         'md' => 'Markdown',
         'json' => 'JSON',
     ],
+    'frame_limit_kind' => [
+        'max' => 'حد أقصى',
+        'balance' => 'الباقي (حتى 100)',
+        'unreadable' => 'مش رقم (زي ما هو مكتوب)',
+    ],
     'reference_view' => [
         'cosing' => 'ملاحق CosIng',
         'ifra' => 'معايير IFRA',
         'categories' => 'فئات IFRA',
         'codex' => 'زيوت Codex',
         'did' => 'قايمة DID',
+        'frame' => 'frame formulations البريطانية',
         'quality' => 'جودة الاستيراد',
         'runs' => 'سجل التشغيل',
         'licences' => 'التراخيص',
@@ -489,6 +496,7 @@ return [
         'ifra_categories' => 'فئات IFRA وأنواع المنتجات',
         'codex_oils' => 'نطاقات زيوت Codex CXS 210/211',
         'did_list' => 'قايمة DID 2023 الجزء A',
+        'frame_formulations' => 'frame formulations البريطانية (أقصى % حسب فئة المنتج)',
     ],
     'cosing_annex' => [
         'II' => 'الملحق II: ممنوع',
