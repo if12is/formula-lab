@@ -439,4 +439,33 @@ return [
         'backup' => 'آخر نسخة احتياطية',
         'sanad_sync' => 'آخر مزامنة مع سند',
     ],
+    'reference_view' => [
+        'cosing' => 'ملاحق CosIng',
+        'ifra' => 'معايير IFRA',
+        'categories' => 'فئات IFRA',
+    ],
+    'reference_dataset' => [
+        'cosing_annex_ii' => 'CosIng الملحق II (مواد ممنوعة)',
+        'cosing_annex_iii' => 'CosIng الملحق III (مواد مقيّدة)',
+        'cosing_annex_iv' => 'CosIng الملحق IV (ملوّنات)',
+        'cosing_annex_v' => 'CosIng الملحق V (مواد حافظة)',
+        'cosing_annex_vi' => 'CosIng الملحق VI (فلاتر UV)',
+        'ifra_standards' => 'معايير IFRA (الحدود حسب الفئة)',
+        'ifra_categories' => 'فئات IFRA وأنواع المنتجات',
+    ],
+    'cosing_annex' => [
+        'II' => 'الملحق II: ممنوع',
+        'III' => 'الملحق III: مقيّد',
+        'IV' => 'الملحق IV: ملوّنات',
+        'V' => 'الملحق V: حوافظ',
+        'VI' => 'الملحق VI: فلاتر UV',
+    ],
+    'ifra_limit_kind' => [
+        'limit' => 'حد أقصى',
+        'no_restriction' => 'بدون قيد',
+        'see_notebox' => 'راجع مربع الملاحظات في المعيار',
+        'prohibited' => 'ممنوع',
+        'qualified' => 'بشرط (اقرا النص)',
+        'not_stated' => 'غير مذكور',
+    ],
 ];

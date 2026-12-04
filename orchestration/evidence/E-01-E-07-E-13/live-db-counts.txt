@@ -1,0 +1,7 @@
+{"annex":"II","n":1758,"numeric_limit":0,"with_cas":1758}
+{"annex":"III","n":381,"numeric_limit":72,"with_cas":381}
+{"annex":"IV","n":154,"numeric_limit":0,"with_cas":154}
+{"annex":"V","n":58,"numeric_limit":30,"with_cas":58}
+{"annex":"VI","n":34,"numeric_limit":19,"with_cas":34}
+{"standards":263,"limits":4734,"numeric_limits":2899,"not_stated":1548,"cats":18,"ptypes":103}
+/home/user/formula-lab/apps/api/storage/app/private

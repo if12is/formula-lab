@@ -1,0 +1,17 @@
+SYNTHETIC TEST FIXTURE: invented text shaped like the IFRA guidance, not the real document
+Table 12: IFRA categories and subcategories arranged alphabetically by product type. ............... 56
+Table 12: IFRA categories and subcategories arranged alphabetically by product type.
+Product Type IFRA Category
+Synthetic body cream Category 5A
+Synthetic candle of all types (including
+encased) Category 12
+Synthetic face cream
+with a second wrapped line
+Category 5B
+Guidance for the use of the IFRA Standards
+Page 2 of 3
+Product Type IFRA Category
+Synthetic lip product Category 1
+Synthetic soap Category 9
+6.7QRA categorization of a new product type
+Synthetic text after the table. Category 4

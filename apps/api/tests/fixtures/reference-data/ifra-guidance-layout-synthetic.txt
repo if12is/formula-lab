@@ -1,0 +1,19 @@
+SYNTHETIC TEST FIXTURE: invented text shaped like the IFRA guidance, not the real document
+
+Table 11: List of IFRA categories and subcategories with corresponding product ......................... 43
+Table 12: IFRA categories and subcategories arranged alphabetically by product type. ............... 56
+
+Table 11: List of IFRA categories and subcategories with corresponding product
+           IFRA Category                     IFRA Category rationale                IFRA
+          Product Type                             Comments
+ Category 1                             Synthetic wording for the lip group
+ Synthetic lip product                                                                    YES                              Category 1
+ Category 5                             Synthetic wording for the palm group
+ Synthetic body cream                                                                      NO                               Category 5A
+ Category 9                             Synthetic wording for the rinse-off group
+ Synthetic soap                                                                            NO                               Category 9
+ Category 12                            Synthetic wording for the non-skin group
+ Synthetic candle                                                                          NO                               Category 12
+
+Table 12: IFRA categories and subcategories arranged alphabetically by product type.
+  Product Type                                                                IFRA Category

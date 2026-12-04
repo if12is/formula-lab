@@ -1,0 +1,14 @@
+<?php
+
+use App\Http\Controllers\ReferenceData\ReferenceDataController;
+use Illuminate\Support\Facades\Route;
+
+/*
+| E-01 / E-07 / E-13: read-only browser of the regulatory reference data the etl:cosing and etl:ifra commands import. The tab is the `view`
+| (cosing, ifra, categories), bound to App\Enums\ReferenceData\ReferenceView. Loaded from routes/web.php, so it shares the web middleware group.
+*/
+
+Route::prefix('reference-data')->name('reference-data.')->group(function (): void {
+    Route::get('/', [ReferenceDataController::class, 'index'])->name('index');
+    Route::get('{view}', [ReferenceDataController::class, 'show'])->name('show');
+});

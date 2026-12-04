@@ -439,4 +439,33 @@ return [
         'backup' => 'Last backup',
         'sanad_sync' => 'Last Sanad sync',
     ],
+    'reference_view' => [
+        'cosing' => 'CosIng annexes',
+        'ifra' => 'IFRA standards',
+        'categories' => 'IFRA categories',
+    ],
+    'reference_dataset' => [
+        'cosing_annex_ii' => 'CosIng Annex II (prohibited substances)',
+        'cosing_annex_iii' => 'CosIng Annex III (restricted substances)',
+        'cosing_annex_iv' => 'CosIng Annex IV (colourants)',
+        'cosing_annex_v' => 'CosIng Annex V (preservatives)',
+        'cosing_annex_vi' => 'CosIng Annex VI (UV filters)',
+        'ifra_standards' => 'IFRA standards (limits by category)',
+        'ifra_categories' => 'IFRA categories and product types',
+    ],
+    'cosing_annex' => [
+        'II' => 'Annex II: prohibited',
+        'III' => 'Annex III: restricted',
+        'IV' => 'Annex IV: colourants',
+        'V' => 'Annex V: preservatives',
+        'VI' => 'Annex VI: UV filters',
+    ],
+    'ifra_limit_kind' => [
+        'limit' => 'Limit',
+        'no_restriction' => 'No restriction',
+        'see_notebox' => 'See the standard\'s note box',
+        'prohibited' => 'Prohibited',
+        'qualified' => 'Qualified (read the text)',
+        'not_stated' => 'Not stated',
+    ],
 ];

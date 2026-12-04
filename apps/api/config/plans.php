@@ -76,7 +76,7 @@ return [
         'tiers' => ['routes' => ['tiers.*']],
         'compliance' => ['routes' => ['compliance.*', 'eda.*', 'coa.*']],
         'lab' => ['routes' => ['lab.*']],
-        'data_quality' => ['routes' => ['data-quality.*', 'data-qa.*', 'measurements.*']],
+        'data_quality' => ['routes' => ['data-quality.*', 'data-qa.*', 'measurements.*', 'reference-data.*']],
         'assistant' => ['routes' => ['assistant.*']],
         'lot_trace' => ['routes' => ['production.trace', 'production.batches.*', 'production.batch-costs.*', 'production.deviations.*']],
         'production' => ['routes' => ['production.*']],

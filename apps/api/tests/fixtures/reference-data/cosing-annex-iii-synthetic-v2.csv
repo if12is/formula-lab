@@ -1,0 +1,15 @@
+"SYNTHETIC TEST FIXTURE: invented rows, not real CosIng data"
+"File creation date: 01/01/2030"
+"ANNEX III","Last update: 03/03/2030"
+"LIST OF SUBSTANCES WHICH COSMETIC PRODUCTS MUST NOT CONTAIN EXCEPT SUBJECT TO THE RESTRICTIONS LAID DOWN"
+"Substance identification",Restrictions
+"Reference Number","Chemical name / INN","Name of Common Ingredients Glossary","CAS Number","EC Number","Product Type, body parts","Maximum concentration in ready for use preparation",Other,"Wording of conditions of use and warnings",Regulation,"Other Directives/Regulations","SCCS opinions","Chemical/IUPAC Name","Identified INGREDIENTS or substances e.g.",CMR,"Update Date"
+1,"Synthetic alpha test substance","SYNTHETIC ALPHA",50-00-0,200-001-8,"Rinse-off products",0.5%,,"Avoid contact with eyes.","(EC) SYNTHETIC",,,,,,01/03/2029
+2,"Synthetic beta test substance","SYNTHETIC BETA","7732-18-5 / 1863-63-4",-,"(a) Hair products
+
+(b) Nail products","(a) 2%
+(b) 4%",,"Line one of the conditions
+Line two of the conditions","(EC) SYNTHETIC",,"Opinion A,Opinion B",,,,15/04/2029
+4,"Synthetic delta test substance","SYNTHETIC DELTA",7732-18-4,,"Leave-on","0,3 %",,,,,,,,,
+4,"Synthetic delta twin with the same reference number",,56-81-5,,,"1,2 %",,,,,,,,,20/12/2029
+5,"Synthetic epsilon test substance","SYNTHETIC EPSILON",64-17-5,200-578-6,"Leave-on","1 %",,,,,,,,,01/06/2030

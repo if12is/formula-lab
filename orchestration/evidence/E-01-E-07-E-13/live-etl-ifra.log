@@ -1,0 +1,6 @@
+IFRA standards (limits by category) (51st Amendment): read 263, new 263, changed 0, removed 0, unchanged 0. File SHA-256 0580e1e71cd9...
+Report written to reference-data/reports/ifra_standards/2026-12-04-0580e1e7.md
+IFRA categories and product types (51st Amendment guidance): read 121, new 121, changed 0, removed 0, unchanged 0. File SHA-256 7b99b85a9449...
+Report written to reference-data/reports/ifra_categories/2026-12-04-7b99b85a.md
+Wrote 18 IFRA categories to ../../packages/engine/data/ifra-categories.json
+exit=0

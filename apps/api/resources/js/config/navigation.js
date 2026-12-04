@@ -40,6 +40,7 @@ export const navigation = [
             { id: 'data-quality', href: '/data-quality', icon: 'ph:chart-pie-slice', labelKey: 'nav.data_quality' },
             { id: 'measurements', href: '/measurements', icon: 'ph:ruler', labelKey: 'nav.measurements' },
             { id: 'data-qa', href: '/data-qa', icon: 'ph:broom', labelKey: 'nav.data_qa', requires: 'percentage' },
+            { id: 'reference-data', href: '/reference-data', icon: 'ph:books', labelKey: 'nav.reference_data' },
         ],
     },
     {

@@ -1,0 +1,245 @@
+{
+    "id": "ifra-categories",
+    "source": {
+        "publisher": "IFRA (International Fragrance Association)",
+        "document": "IFRA 51st Amendment: Guidance for the use of IFRA Standards (Table 11 and Table 12)",
+        "url": "https://d3t14p1xronwr0.cloudfront.net/docs/Standards-Documentation/ifra-51st-amendment-guidance-for-the-use-of-ifra-standards.pdf",
+        "retrievedAt": "2026-12-04",
+        "documentVersion": "51st Amendment guidance",
+        "fileSha256": "7b99b85a9449a889d45ea1126918366bad101d2d3afb3ecd6f6c10aa436d96b6",
+        "confidence": "L4_regulatory_db",
+        "attribution": "Source: IFRA Standards, 51st Amendment (International Fragrance Association), Copyright IFRA.",
+        "licenceVerified": false
+    },
+    "categories": [
+        {
+            "code": "1",
+            "group": "1",
+            "description": "Leave on products generally applied to lips",
+            "productTypes": [
+                "Children’s toys",
+                "Lip Products of all types (solid and liquid lipsticks, balms, clear or colored, etc.)"
+            ]
+        },
+        {
+            "code": "2",
+            "group": "2",
+            "description": "Leave on products generally applied to axillae",
+            "productTypes": [
+                "Body sprays (including body mist)",
+                "Deodorant and antiperspirant products of all types including any product with intended or reasonably foreseeable use on the axillae or labelled as such (spray, stick, roll-on, under-arm, deo-cologne, etc.)"
+            ]
+        },
+        {
+            "code": "3",
+            "group": "3",
+            "description": "Products generally applied to the face using fingertips",
+            "productTypes": [
+                "Body and face paint (for children and adults)",
+                "Eye products of all types (eye shadow, mascara, eyeliner, eye make-up, eye masks, eye pillows, etc.) including eye care and moisturizer",
+                "Facial make up and foundation",
+                "Facial masks for face and around the eyes",
+                "Make-up remover for face and eyes",
+                "Nose pore strips",
+                "Wipes or refreshing tissues for face, neck, hands, body"
+            ]
+        },
+        {
+            "code": "4",
+            "group": "4",
+            "description": "Fragrancing products generally applied to neck, face and wrists",
+            "productTypes": [
+                "Fragranced bracelets",
+                "Hydroalcoholic and non-hydroalcoholic fine fragrance of all types (Eau de Toilette, Parfum, Cologne, solid perfume, fragrancing cream, aftershaves of all types, etc.), aftershaves of all types (except creams and balms)",
+                "Ingredients of perfume kits and fragrance mixtures for cosmetic kits",
+                "Scent pads, foil packs",
+                "Scent strips for hydroalcoholic products"
+            ]
+        },
+        {
+            "code": "5A",
+            "group": "5",
+            "description": "Leave on products applied to the face and body using the hands (palms)",
+            "productTypes": [
+                "All powders and talc (excluding baby powders and talc)",
+                "Body creams, oils, lotions of all types",
+                "Foot care products (creams and powders)",
+                "Insect repellent (intended to be applied to the skin)"
+            ]
+        },
+        {
+            "code": "5B",
+            "group": "5",
+            "description": "Leave on products applied to the face and body using the hands (palms)",
+            "productTypes": [
+                "Facial moisturizers and creams (including care products for beard and mustache)",
+                "Facial toner"
+            ]
+        },
+        {
+            "code": "5C",
+            "group": "5",
+            "description": "Leave on products applied to the face and body using the hands (palms)",
+            "productTypes": [
+                "Hand cream",
+                "Hand sanitizers",
+                "Nail care products including cuticle creams, nail lacquer remover, etc."
+            ]
+        },
+        {
+            "code": "5D",
+            "group": "5",
+            "description": "Leave on products applied to the face and body using the hands (palms)",
+            "productTypes": [
+                "Baby cream/lotion, baby oil, baby powders and talc"
+            ]
+        },
+        {
+            "code": "6",
+            "group": "6",
+            "description": "Products with lip and oral exposure",
+            "productTypes": [
+                "Mouthwash, including breath sprays",
+                "Toothpaste",
+                "Toothpowder, strips, mouthwash tablets"
+            ]
+        },
+        {
+            "code": "7A",
+            "group": "7",
+            "description": "Products applied to hair with hand contact",
+            "productTypes": [
+                "Hair permanent or other hair chemical treatments (rinse-off) (e.g., relaxers), including rinse-off hair dyes"
+            ]
+        },
+        {
+            "code": "7B",
+            "group": "7",
+            "description": "Products applied to hair with hand contact",
+            "productTypes": [
+                "Hair deodorizer, hair perfume",
+                "Hair permanent or other hair chemical treatments (leave-on) (e.g., relaxers), including leave-on hair dyes",
+                "Hair sprays of all types (pumps, aerosol sprays, etc.)",
+                "Hair styling aids non sprays (mousse, gels, leave- on conditioners)",
+                "Shampoo - Dry (waterless shampoo)"
+            ]
+        },
+        {
+            "code": "8",
+            "group": "8",
+            "description": "Products with significant anogenital exposure",
+            "productTypes": [
+                "Baby wipes",
+                "Intimate deodorant spray",
+                "Intimate wipes",
+                "Tampons",
+                "Toilet paper (wet)"
+            ]
+        },
+        {
+            "code": "9",
+            "group": "9",
+            "description": "Rinse off products with body and hand exposure",
+            "productTypes": [
+                "All depilatories (including facial) and waxes for mechanical hair removal",
+                "Baby wash, bath, shampoo",
+                "Bar soap",
+                "Bath gels, foams, mousses, salts, oils and other products added to bathwater (such as bath bombs)",
+                "Body washes and shower gels of all types",
+                "Cleanser for face (rinse-off)",
+                "Conditioner (rinse-off)",
+                "Foot care products (feet are placed in a bath for soaking)",
+                "Liquid soap",
+                "Shampoo of all types",
+                "Shampoos for pets",
+                "Shaving creams of all types (stick, gels, foams, etc.)"
+            ]
+        },
+        {
+            "code": "10A",
+            "group": "10",
+            "description": "Household care products with mostly hand contact",
+            "productTypes": [
+                "Dry cleaning kits (involving manual application on the textile)",
+                "Fabric softeners of all types excluding fabric softener sheets",
+                "Floor wax",
+                "Fragranced oil for lamp ring, reed diffusers, pot-pourri, liquid refills for air fresheners (non-cartridge systems), etc.",
+                "Hand dishwashing detergent (including concentrates)",
+                "Hand wash laundry detergent (including concentrates)",
+                "Hard surface cleaners of all types (bathroom and kitchen cleansers, furniture polish, etc.)",
+                "Household cleaning products, other types including fabric cleaners, soft surface cleaners, carpet cleaners, furniture polishes sprays and wipes, leather cleaning wipes, stain removers, fabric enhancing sprays, treatment products for textiles (e.g., starch sprays, fabric treated with fragrances after wash, deodorizers for textiles or fabrics)",
+                "Ironing water (Odorized distilled water)",
+                "Laundry pre-treatment of all types (e.g., paste, sprays, sticks)",
+                "Machine laundry detergents with skin contact (e.g., liquids, powders) including concentrates",
+                "Toilet seat wipes"
+            ]
+        },
+        {
+            "code": "10B",
+            "group": "10",
+            "description": "Household care products with mostly hand contact",
+            "productTypes": [
+                "Aerosol/spray insecticides",
+                "Air freshener sprays, manual, including aerosol and pump",
+                "Animal sprays – sprays applied to animals of all types"
+            ]
+        },
+        {
+            "code": "11A",
+            "group": "11",
+            "description": "Products with intended skin contact but minimal transfer of fragrance to skin from inert substrate",
+            "productTypes": [
+                "Baby diapers",
+                "Feminine hygiene conventional pads, liners, interlabial pads",
+                "Incontinence pant, pad",
+                "Toilet paper (dry)"
+            ]
+        },
+        {
+            "code": "11B",
+            "group": "11",
+            "description": "Products with intended skin contact but minimal transfer of fragrance to skin from inert substrate",
+            "productTypes": [
+                "Facial masks (paper/protective) e.g., surgical masks not used as medical device",
+                "Facial tissues (dry tissues)",
+                "Fertilizers, solid (pellet or powder)",
+                "Napkins",
+                "Paper towels",
+                "Pillow spray",
+                "Scented socks, gloves",
+                "Tights with moisturizers",
+                "Wheat bags"
+            ]
+        },
+        {
+            "code": "12",
+            "group": "12",
+            "description": "Products not intended for direct skin contact, minimal or insignificant transfer to skin",
+            "productTypes": [
+                "Air delivery systems",
+                "Automated air fresheners and fragrancing of all types (concentrated aerosol with metered doses (range 0.05-0.5mL/spray), plug-ins, closed systems, solid substrate, membrane delivery, electrical, powders, fragrancing sachets, incense, liquid refills (cartridge), air freshening crystals)",
+                "Candles of all types (including encased)",
+                "Cat litter",
+                "Cell phone cases",
+                "Deodorizers/maskers not intended for skin contact (e.g., fabric drying machine deodorizers, carpet powders)",
+                "Dishwash detergent and deodorizers – for machine wash",
+                "Dry cleaning kits (placed in the dryer)",
+                "Dryer sheets and fabric softener sheets",
+                "Fuels",
+                "Insecticides (e.g., mosquito coil, paper, electrical, for clothing) excluding aerosols/sprays",
+                "Joss sticks or incense sticks",
+                "Laundry detergents for machine wash with minimal skin contact (e.g. Liquid tabs, pods)",
+                "Olfactive board games",
+                "Paints",
+                "Plastic articles (excluding toys)",
+                "Rim blocks (Toilet)",
+                "Scent beads",
+                "Scent delivery system (using dry air technology)",
+                "Scent pack",
+                "Scratch and sniff",
+                "Shoe polishes",
+                "Toilet gel"
+            ]
+        }
+    ]
+}

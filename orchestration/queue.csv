@@ -67,19 +67,19 @@
 66,I-06,I,agent,,done,حساسية: نسبة التكلفة المرتبطة بالدولار + أثر تغيير سعر أي صنف
 67,I-07,I,agent,,done,مقارنة SKU: نفس التركيبة بأحجام عبوات مختلفة (تكلفة اللتر في كل حجم)
 68,I-08,I,agent,,done,تقرير تكلفة قابل للتدقيق (كل رقم ⇒ فاتورة أو مدخل)
-69,E-01,E,agent,,todo,ETL لـ CosIng Annexes II–VI من الـ CSV API (أسبوعيًا)
+69,E-01,E,agent,,done,ETL لـ CosIng Annexes II–VI من الـ CSV API (أسبوعيًا)
 70,E-02,E,agent,,todo,"استخراج جداول Codex CXS 210/211 (SAP range, density, iodine, fatty acids) — يدوي + مراجعة"
 71,E-03,E,agent,,todo,استيراد frame formulations (فئات المنتج × الفئة الوظيفية × max %)
 72,E-04,E,agent,E-02,todo,"PubChem لـ ~300 مادة أساسية (MW, CAS, formula)"
 73,E-05,E,agent,,todo,DID-list 2023 Part A (سمية/تحلل) لمكونات المنظفات
 74,E-06,E,agent,,todo,CPDat: فلترة فئات المنظفات والتجميل، حساب min/median/max لكل مادة × فئة (reported فقط)
-75,E-07,E,agent,,todo,IFRA 51st: حدود حسب الفئة
+75,E-07,E,agent,,done,IFRA 51st: حدود حسب الفئة
 76,E-08,E,agent,E-02,todo,soapformulator (ODbL) كـ L6 مع مقارنة آلية بنطاقات Codex وتعليم التعارض
 77,E-09,E,agent,,todo,Open Beauty Facts: المنتجات المتاحة في مصر + ترتيب INCI
 78,E-10,E,agent,,todo,UN Comtrade: متوسط سعر استيراد مصر لـ HS 3402xx و 1513/1511 (زيوت) بالدولار/كجم
 79,E-11,E,agent,,todo,تقرير جودة الداتا بعد كل استيراد (نواقص، تعارضات، تغيّرات)
 80,E-12,E,agent,,todo,الحفاظ على شروط الرخص (ODbL attribution + share-alike للداتابيز المشتقة)
-81,E-13,E,agent,,todo,تصنيفات IFRA الـ 12 وربط كل عائلة منتج بفئتها (4 عطور، 5A/5B مرطبات، 9 rinse-off، 10A منظفات وريد ديفيوزر، 10B رشاشات، 12 شموع)
+81,E-13,E,agent,,partial,تصنيفات IFRA الـ 12 وربط كل عائلة منتج بفئتها (4 عطور، 5A/5B مرطبات، 9 rinse-off، 10A منظفات وريد ديفيوزر، 10B رشاشات، 12 شموع)
 82,E-14,E,agent,,todo,جدول بنود الجمارك HS للخامات والفوارغ الأساسية (نسبة الجمارك من التعريفة الرسمية)
 83,K-01,K,agent,,done,Product family registry: اسم، جهة رقابية (EOS/EDA)، فئة IFRA، حسابات مطلوبة، خواص مقاسة، نظام ضريبي
 84,K-02,K,agent,,partial,منظفات: أطباق، مسحوق، سائل غسيل، أرضيات، زجاج، حمامات، مزيل دهون

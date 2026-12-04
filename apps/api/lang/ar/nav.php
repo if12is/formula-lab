@@ -34,6 +34,7 @@ return [
     'exports' => 'سجل التصدير',
     'system_health' => 'صحة النظام',
     'license' => 'الترخيص',
+    'reference_data' => 'بيانات مرجعية',
     'terms' => 'شروط الاستخدام',
     'lab_protocols' => 'بروتوكولات الاختبار',
     'user' => [

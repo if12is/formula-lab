@@ -1,0 +1,519 @@
+{
+  "id": "ifra-family-map",
+  "version": "0.1.0",
+  "status": "draft",
+  "purpose": "Which IFRA product category each product family falls under, decided from the product types the IFRA 51st Amendment guidance (Table 12) lists. A family the guidance does not name stays unmapped (null), never guessed. basis: named = the family is the guidance product type; inferred = the family is assumed to fall under a named generic entry (review); unmapped = the guidance does not settle it.",
+  "source": {
+    "document": "ifra-categories.json (IFRA 51st Amendment guidance, Table 12)",
+    "confidence": "L4_regulatory_db",
+    "review": "pending: a regulatory reviewer must confirm every inferred row"
+  },
+  "mappings": [
+    {
+      "familyCode": "dish_liquid",
+      "ifraCategory": "10A",
+      "basis": "named",
+      "guidanceProductTypes": [
+        {
+          "category": "10A",
+          "productType": "Hand dishwashing detergent (including concentrates)"
+        }
+      ],
+      "otherCandidates": [],
+      "familyFileCategory": "10A",
+      "agreesWithFamilyFile": true,
+      "note": ""
+    },
+    {
+      "familyCode": "laundry_powder",
+      "ifraCategory": "10A",
+      "basis": "inferred",
+      "guidanceProductTypes": [
+        {
+          "category": "10A",
+          "productType": "Machine laundry detergents with skin contact (e.g., liquids, powders) including concentrates"
+        }
+      ],
+      "otherCandidates": [
+        "12"
+      ],
+      "familyFileCategory": "10A",
+      "agreesWithFamilyFile": true,
+      "note": "The guidance puts machine detergents with minimal skin contact (pods, tabs) in category 12; powders are named only under the skin-contact entry."
+    },
+    {
+      "familyCode": "laundry_liquid",
+      "ifraCategory": "10A",
+      "basis": "inferred",
+      "guidanceProductTypes": [
+        {
+          "category": "10A",
+          "productType": "Machine laundry detergents with skin contact (e.g., liquids, powders) including concentrates"
+        }
+      ],
+      "otherCandidates": [
+        "12"
+      ],
+      "familyFileCategory": "10A",
+      "agreesWithFamilyFile": true,
+      "note": "Same as laundry_powder: liquid tabs and pods are category 12 in the guidance."
+    },
+    {
+      "familyCode": "floor_cleaner",
+      "ifraCategory": "10A",
+      "basis": "inferred",
+      "guidanceProductTypes": [
+        {
+          "category": "10A",
+          "productType": "Hard surface cleaners of all types (bathroom and kitchen cleansers, furniture polish, etc.)"
+        }
+      ],
+      "otherCandidates": [],
+      "familyFileCategory": "10A",
+      "agreesWithFamilyFile": true,
+      "note": "Floor cleaner assumed to be a hard surface cleaner (the entry says \"of all types\"); floor wax is a separate 10A entry."
+    },
+    {
+      "familyCode": "glass_cleaner",
+      "ifraCategory": "10A",
+      "basis": "inferred",
+      "guidanceProductTypes": [
+        {
+          "category": "10A",
+          "productType": "Hard surface cleaners of all types (bathroom and kitchen cleansers, furniture polish, etc.)"
+        }
+      ],
+      "otherCandidates": [
+        "10B"
+      ],
+      "familyFileCategory": "10B",
+      "agreesWithFamilyFile": false,
+      "note": "Assumed a hard surface cleaner. A spray glass cleaner could be argued as 10B; the guidance names only insecticide, air freshener and animal sprays under 10B."
+    },
+    {
+      "familyCode": "bathroom_cleaner",
+      "ifraCategory": "10A",
+      "basis": "named",
+      "guidanceProductTypes": [
+        {
+          "category": "10A",
+          "productType": "Hard surface cleaners of all types (bathroom and kitchen cleansers, furniture polish, etc.)"
+        }
+      ],
+      "otherCandidates": [],
+      "familyFileCategory": "10A",
+      "agreesWithFamilyFile": true,
+      "note": ""
+    },
+    {
+      "familyCode": "degreaser",
+      "ifraCategory": "10A",
+      "basis": "inferred",
+      "guidanceProductTypes": [
+        {
+          "category": "10A",
+          "productType": "Hard surface cleaners of all types (bathroom and kitchen cleansers, furniture polish, etc.)"
+        }
+      ],
+      "otherCandidates": [],
+      "familyFileCategory": "10A",
+      "agreesWithFamilyFile": true,
+      "note": "Kitchen degreaser assumed to be a hard surface cleaner."
+    },
+    {
+      "familyCode": "fabric_softener",
+      "ifraCategory": "10A",
+      "basis": "named",
+      "guidanceProductTypes": [
+        {
+          "category": "10A",
+          "productType": "Fabric softeners of all types excluding fabric softener sheets"
+        }
+      ],
+      "otherCandidates": [],
+      "familyFileCategory": "10A",
+      "agreesWithFamilyFile": true,
+      "note": "Fabric softener sheets are category 12 and are not this family."
+    },
+    {
+      "familyCode": "laundry_fragrance",
+      "ifraCategory": null,
+      "basis": "unmapped",
+      "guidanceProductTypes": [],
+      "otherCandidates": [
+        "10A",
+        "12"
+      ],
+      "familyFileCategory": "10A",
+      "agreesWithFamilyFile": false,
+      "note": "A laundry booster is not named in the guidance; it could fall under textile treatment products (10A) or a dryer or deodorizer entry (12)."
+    },
+    {
+      "familyCode": "shampoo",
+      "ifraCategory": "9",
+      "basis": "named",
+      "guidanceProductTypes": [
+        {
+          "category": "9",
+          "productType": "Shampoo of all types"
+        }
+      ],
+      "otherCandidates": [],
+      "familyFileCategory": "9",
+      "agreesWithFamilyFile": true,
+      "note": "Dry (waterless) shampoo is 7B and is not this family."
+    },
+    {
+      "familyCode": "conditioner",
+      "ifraCategory": "9",
+      "basis": "named",
+      "guidanceProductTypes": [
+        {
+          "category": "9",
+          "productType": "Conditioner (rinse-off)"
+        }
+      ],
+      "otherCandidates": [],
+      "familyFileCategory": "9",
+      "agreesWithFamilyFile": true,
+      "note": "Leave-on conditioners are 7B."
+    },
+    {
+      "familyCode": "hand_soap",
+      "ifraCategory": "9",
+      "basis": "named",
+      "guidanceProductTypes": [
+        {
+          "category": "9",
+          "productType": "Liquid soap"
+        }
+      ],
+      "otherCandidates": [],
+      "familyFileCategory": "9",
+      "agreesWithFamilyFile": true,
+      "note": ""
+    },
+    {
+      "familyCode": "shower_gel",
+      "ifraCategory": "9",
+      "basis": "named",
+      "guidanceProductTypes": [
+        {
+          "category": "9",
+          "productType": "Body washes and shower gels of all types"
+        }
+      ],
+      "otherCandidates": [],
+      "familyFileCategory": "9",
+      "agreesWithFamilyFile": true,
+      "note": ""
+    },
+    {
+      "familyCode": "bar_soap",
+      "ifraCategory": "9",
+      "basis": "named",
+      "guidanceProductTypes": [
+        {
+          "category": "9",
+          "productType": "Bar soap"
+        }
+      ],
+      "otherCandidates": [],
+      "familyFileCategory": "9",
+      "agreesWithFamilyFile": true,
+      "note": ""
+    },
+    {
+      "familyCode": "face_wash",
+      "ifraCategory": "9",
+      "basis": "named",
+      "guidanceProductTypes": [
+        {
+          "category": "9",
+          "productType": "Cleanser for face (rinse-off)"
+        }
+      ],
+      "otherCandidates": [],
+      "familyFileCategory": "9",
+      "agreesWithFamilyFile": true,
+      "note": ""
+    },
+    {
+      "familyCode": "alcohol_disinfectant",
+      "ifraCategory": null,
+      "basis": "unmapped",
+      "guidanceProductTypes": [],
+      "otherCandidates": [
+        "5C",
+        "10A"
+      ],
+      "familyFileCategory": null,
+      "agreesWithFamilyFile": true,
+      "note": "Depends on use: hand sanitizers are 5C, surface disinfectants fall under hard surface cleaners (10A). The family does not say which."
+    },
+    {
+      "familyCode": "quat_disinfectant",
+      "ifraCategory": null,
+      "basis": "unmapped",
+      "guidanceProductTypes": [],
+      "otherCandidates": [
+        "10A"
+      ],
+      "familyFileCategory": null,
+      "agreesWithFamilyFile": true,
+      "note": "Surface use would be hard surface cleaners (10A); the family does not say which use it covers."
+    },
+    {
+      "familyCode": "room_spray",
+      "ifraCategory": "10B",
+      "basis": "named",
+      "guidanceProductTypes": [
+        {
+          "category": "10B",
+          "productType": "Air freshener sprays, manual, including aerosol and pump"
+        }
+      ],
+      "otherCandidates": [],
+      "familyFileCategory": "10B",
+      "agreesWithFamilyFile": true,
+      "note": "Pillow spray is 11B and is not this family."
+    },
+    {
+      "familyCode": "aerosol_air_freshener",
+      "ifraCategory": "10B",
+      "basis": "named",
+      "guidanceProductTypes": [
+        {
+          "category": "10B",
+          "productType": "Air freshener sprays, manual, including aerosol and pump"
+        }
+      ],
+      "otherCandidates": [],
+      "familyFileCategory": "10B",
+      "agreesWithFamilyFile": true,
+      "note": "The entry includes aerosol and pump."
+    },
+    {
+      "familyCode": "reed_diffuser",
+      "ifraCategory": "10A",
+      "basis": "named",
+      "guidanceProductTypes": [
+        {
+          "category": "10A",
+          "productType": "Fragranced oil for lamp ring, reed diffusers, pot-pourri, liquid refills for air fresheners (non-cartridge systems), etc."
+        }
+      ],
+      "otherCandidates": [],
+      "familyFileCategory": "10A",
+      "agreesWithFamilyFile": true,
+      "note": ""
+    },
+    {
+      "familyCode": "candle_wax_melt",
+      "ifraCategory": "12",
+      "basis": "inferred",
+      "guidanceProductTypes": [
+        {
+          "category": "12",
+          "productType": "Candles of all types (including encased)"
+        }
+      ],
+      "otherCandidates": [],
+      "familyFileCategory": "12",
+      "agreesWithFamilyFile": true,
+      "note": "Candles are named; wax melts are not named and are assumed to follow the automated air freshener entries, also 12."
+    },
+    {
+      "familyCode": "gel_air_freshener",
+      "ifraCategory": null,
+      "basis": "unmapped",
+      "guidanceProductTypes": [],
+      "otherCandidates": [],
+      "familyFileCategory": null,
+      "agreesWithFamilyFile": true,
+      "note": "Not named in the guidance."
+    },
+    {
+      "familyCode": "car_air_freshener",
+      "ifraCategory": null,
+      "basis": "unmapped",
+      "guidanceProductTypes": [],
+      "otherCandidates": [],
+      "familyFileCategory": null,
+      "agreesWithFamilyFile": true,
+      "note": "Not named in the guidance."
+    },
+    {
+      "familyCode": "fabric_air_freshener",
+      "ifraCategory": "10A",
+      "basis": "inferred",
+      "guidanceProductTypes": [
+        {
+          "category": "10A",
+          "productType": "Household cleaning products, other types including fabric cleaners, soft surface cleaners, carpet cleaners, furniture polishes sprays and wipes, leather cleaning wipes, stain removers, fabric enhancing sprays, treatment products for textiles (e.g., starch sprays, fabric treated with fragrances after wash, deodorizers for textiles or fabrics)"
+        }
+      ],
+      "otherCandidates": [
+        "11B"
+      ],
+      "familyFileCategory": "10B",
+      "agreesWithFamilyFile": false,
+      "note": "Fabric enhancing sprays are listed under 10A \"other types\". Pillow spray is a separate 11B entry."
+    },
+    {
+      "familyCode": "lotion",
+      "ifraCategory": "5A",
+      "basis": "named",
+      "guidanceProductTypes": [
+        {
+          "category": "5A",
+          "productType": "Body creams, oils, lotions of all types"
+        }
+      ],
+      "otherCandidates": [],
+      "familyFileCategory": "5A",
+      "agreesWithFamilyFile": true,
+      "note": ""
+    },
+    {
+      "familyCode": "cream",
+      "ifraCategory": null,
+      "basis": "unmapped",
+      "guidanceProductTypes": [],
+      "otherCandidates": [
+        "5A",
+        "5B",
+        "5C"
+      ],
+      "familyFileCategory": null,
+      "agreesWithFamilyFile": true,
+      "note": "A generic cream is body (5A), facial (5B) or hand (5C) in the guidance."
+    },
+    {
+      "familyCode": "face_cream",
+      "ifraCategory": "5B",
+      "basis": "named",
+      "guidanceProductTypes": [
+        {
+          "category": "5B",
+          "productType": "Facial moisturizers and creams (including care products for beard and mustache)"
+        }
+      ],
+      "otherCandidates": [],
+      "familyFileCategory": "5B",
+      "agreesWithFamilyFile": true,
+      "note": ""
+    },
+    {
+      "familyCode": "body_butter",
+      "ifraCategory": "5A",
+      "basis": "inferred",
+      "guidanceProductTypes": [
+        {
+          "category": "5A",
+          "productType": "Body creams, oils, lotions of all types"
+        }
+      ],
+      "otherCandidates": [],
+      "familyFileCategory": "5A",
+      "agreesWithFamilyFile": true,
+      "note": "Body butter assumed to be a body cream."
+    },
+    {
+      "familyCode": "moisturising_gel",
+      "ifraCategory": null,
+      "basis": "unmapped",
+      "guidanceProductTypes": [],
+      "otherCandidates": [
+        "5A",
+        "5B"
+      ],
+      "familyFileCategory": null,
+      "agreesWithFamilyFile": true,
+      "note": "Body or facial use not stated."
+    },
+    {
+      "familyCode": "hand_cream",
+      "ifraCategory": "5C",
+      "basis": "named",
+      "guidanceProductTypes": [
+        {
+          "category": "5C",
+          "productType": "Hand cream"
+        }
+      ],
+      "otherCandidates": [],
+      "familyFileCategory": null,
+      "agreesWithFamilyFile": false,
+      "note": ""
+    },
+    {
+      "familyCode": "hair_moisturiser",
+      "ifraCategory": "7B",
+      "basis": "inferred",
+      "guidanceProductTypes": [
+        {
+          "category": "7B",
+          "productType": "Hair styling aids non sprays (mousse, gels, leave- on conditioners)"
+        }
+      ],
+      "otherCandidates": [],
+      "familyFileCategory": null,
+      "agreesWithFamilyFile": false,
+      "note": "Assumed a leave-on conditioner (named under hair styling aids)."
+    },
+    {
+      "familyCode": "sunscreen",
+      "ifraCategory": null,
+      "basis": "unmapped",
+      "guidanceProductTypes": [],
+      "otherCandidates": [],
+      "familyFileCategory": null,
+      "agreesWithFamilyFile": true,
+      "note": "Not named in the guidance."
+    },
+    {
+      "familyCode": "mask",
+      "ifraCategory": "3",
+      "basis": "inferred",
+      "guidanceProductTypes": [
+        {
+          "category": "3",
+          "productType": "Facial masks for face and around the eyes"
+        }
+      ],
+      "otherCandidates": [],
+      "familyFileCategory": null,
+      "agreesWithFamilyFile": false,
+      "note": "Paper and protective masks are 11B and are not this family."
+    },
+    {
+      "familyCode": "cleansing_cream",
+      "ifraCategory": null,
+      "basis": "unmapped",
+      "guidanceProductTypes": [],
+      "otherCandidates": [
+        "3",
+        "9"
+      ],
+      "familyFileCategory": null,
+      "agreesWithFamilyFile": true,
+      "note": "Make-up remover is 3, rinse-off face cleanser is 9; the family does not say which."
+    },
+    {
+      "familyCode": "cleansing_foam",
+      "ifraCategory": "9",
+      "basis": "inferred",
+      "guidanceProductTypes": [
+        {
+          "category": "9",
+          "productType": "Cleanser for face (rinse-off)"
+        }
+      ],
+      "otherCandidates": [],
+      "familyFileCategory": null,
+      "agreesWithFamilyFile": false,
+      "note": "Assumed rinse-off."
+    }
+  ]
+}

@@ -34,6 +34,7 @@ return [
     'exports' => 'Export log',
     'system_health' => 'System health',
     'license' => 'License',
+    'reference_data' => 'Reference data',
     'terms' => 'Terms of use',
     'lab_protocols' => 'Test protocols',
     'user' => [
