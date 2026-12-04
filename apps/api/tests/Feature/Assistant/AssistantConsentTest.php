@@ -175,6 +175,7 @@ class AssistantConsentTest extends TestCase
             'emulsion_phases' => ['formula_composition'],
             'data_quality_findings' => ['formula_composition', 'formula_cost'],
             'extract_formulation_intent' => [],
+            'extract_shipping_document' => ['supplier_document'],
         ];
 
         $declared = [];
@@ -399,7 +400,7 @@ class AssistantConsentTest extends TestCase
             ->where('assistant.enabled', true)
             ->where('assistant.consentUrl', '/api/assistant/consent')
             ->where('assistant.categories.0.value', 'formula_composition')
-            ->has('assistant.categories', 3));
+            ->has('assistant.categories', 4));
 
         config(['assistant.enabled' => false]);
         $this->get('/')->assertInertia(fn ($page) => $page->where('assistant.enabled', false));

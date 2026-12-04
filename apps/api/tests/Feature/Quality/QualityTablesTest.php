@@ -26,6 +26,8 @@ use App\Models\LabMeasurement;
 use App\Models\PerformanceMeasurement;
 use App\Models\ProductionBatchCheck;
 use App\Models\ProductionBatchCostSnapshot;
+use App\Models\ShippingDocumentEvent;
+use App\Models\ShippingDocumentExtraction;
 use App\Models\TermsAcceptance;
 use App\Models\TestedValueMark;
 use Illuminate\Database\Eloquent\Model;
@@ -56,6 +58,8 @@ class QualityTablesTest extends TestCase
         'data_quality_runs' => DataQualityRun::class,
         'data_quality_uses' => DataQualityUse::class,
         'dataset_versions' => DatasetVersion::class,
+        'shipping_document_events' => ShippingDocumentEvent::class,
+        'shipping_document_extractions' => ShippingDocumentExtraction::class,
         'decision_overrides' => DecisionOverride::class,
         'export_logs' => ExportLog::class,
         'formula_cost_approvals' => FormulaCostApproval::class,

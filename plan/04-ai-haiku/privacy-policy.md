@@ -9,6 +9,7 @@
 | `formula_composition` (مكونات التركيبة ونسبها) | لما المساعد يحسب أو يراجع أو يقترح تركيبة | `calculate_formula`, `optimize_tier`, `check_compliance` |
 | `formula_cost` (تكلفة التركيبة وأسعار خاماتها) | لما المساعد يحسب تكلفة | `calculate_formula`, `optimize_tier` |
 | `supplier_certificate` (شهادات تحليل الموردين) | رفع COA للقراءة، أو لما المساعد يقرا مسودة مقروءة | `POST /coa` (`CoaExtractionService::extract`), `extract_coa` |
+| `supplier_document` (فواتير الموردين وبوالص الشحن) | رفع فاتورة أو بوليصة شحن للقراءة (فيها أسعار وكميات ومصاريف شحن)، أو لما المساعد يقرا مسودة مقروءة | `POST /shipping-documents` (`ShippingDocumentService::extract`، سطح الإفصاح `shipping_document_upload`), `extract_shipping_document` |
 
 الأداة بتعلن فئاتها بنفسها (`AssistantTool::dataCategories()`)، وأي أداة جديدة بتعلن فئات بيانات المالك لازم تتحط فيها. أدوات `get_material` و`convert_units` و`explain_result` ما بتبعتش بيانات مالك (مرجع عام أو نتيجة أداة اتسمح بيها قبل كده)، فمش متبوّبة.
 

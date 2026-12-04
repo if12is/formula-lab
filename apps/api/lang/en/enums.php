@@ -323,6 +323,7 @@ return [
         'formula_composition' => 'Formula ingredients and percentages',
         'formula_cost' => 'Formula cost and material prices',
         'supplier_certificate' => 'Supplier certificates of analysis (COA)',
+        'supplier_document' => 'Supplier invoices and bills of lading',
     ],
     'assistant_consent_event_type' => [
         'granted' => 'Granted',

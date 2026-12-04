@@ -17,4 +17,7 @@ enum AssistantDataCategory: string
 
     /** A supplier's certificate of analysis (the file itself or the values read from it). */
     case SupplierCertificate = 'supplier_certificate';
+
+    /** A supplier's commercial invoice or bill of lading (the file itself or the figures read from it): prices, quantities and shipping charges (P-12). */
+    case SupplierDocument = 'supplier_document';
 }

@@ -32,6 +32,12 @@ final class ToolContext
         return null;
     }
 
+    /** @return list<array{id: string, name: string, result: array<string, mixed>}> Every answer of the turn with the tool call it belongs to, in order (the chips read from here). */
+    public function entries(): array
+    {
+        return $this->results;
+    }
+
     /** @return list<array<string, mixed>> Every answer of the turn, in order. */
     public function results(): array
     {

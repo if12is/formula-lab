@@ -7,6 +7,8 @@
  *   tool result -> a text reply that says whether the tool was refused (it holds no digit, so the number guard has nothing to reject)
  *   a question holding P07-E2E (P-07) -> extract_formulation_intent, then optimize_tier, then a reply whose only figure is the cost the tool returned;
  *                           holding P07-ASK -> extract_formulation_intent with only what that question states, then a reply that asks for what is missing
+ *   a question holding S08-CHIPS <uuid> (S-08) -> calculate_formula for that saved version, then a reply with no figure in it (the numbers reach the person as chips)
+ *   a forced report_shipping_document call (P-12) -> the invented invoice of apps/api/tests/fixtures/shipping/sample-invoice.pdf, every value with its quote
  *   GET /__requests (all bodies so far), DELETE /__requests (forget them)
  */
 import { createServer } from 'node:http';
@@ -52,10 +54,47 @@ function formulation(body, results) {
     : 'ماقدرتش أوصل لتركيبة بالمدخلات دي.');
 }
 
+// P-12: what a model would read from the TEST-FIXTURE invoice (invented data); each quote is a line of its text layer, as printed.
+const field = (value, quote, confidence = 'high') => ({ value, quote, page: 1, readingConfidence: confidence });
+const INVOICE_ROW = (name, qty, price) => `${name.padEnd(29)}${qty.padEnd(9)}kg     ${price}`;
+const INVOICE_LINE = (name, qty, price) => ({
+  material: field(name, INVOICE_ROW(name, qty, price)), quantity: field(qty, INVOICE_ROW(name, qty, price)), unit: field('kg', INVOICE_ROW(name, qty, price)),
+  unitPrice: field(price, INVOICE_ROW(name, qty, price)), packages: field(null, null),
+});
+const INVOICE_CHARGE = (type, amount, row) => ({ type: field(type, row), amount: field(amount, row), currency: field('USD', row) });
+const SHIPPING_INVOICE = {
+  documentKind: 'commercial_invoice',
+  header: {
+    reference: field('INV-2026-0457', 'Invoice No: INV-2026-0457'), supplierName: field('Delta Chemicals Co', 'Seller: Delta Chemicals Co'),
+    shipmentDate: field('2026-11-15', 'Date: 2026-11-15'), currency: field('USD', 'Currency: USD'),
+  },
+  lines: [INVOICE_LINE('Glycerin USP', '2000', '1.15'), INVOICE_LINE('SLES 70', '1000', '0.98')],
+  charges: [
+    INVOICE_CHARGE('freight', '450.00', 'Freight                      USD 450.00'),
+    INVOICE_CHARGE('insurance', '60.00', 'Insurance                    USD 60.00'),
+  ],
+};
+
+function chips(body, results) {
+  const question = typed(body);
+  const match = /S08-CHIPS\s+([0-9a-f-]{36})/.exec(question);
+  if (match === null) {
+    return null;
+  }
+  if (results.length === 0) {
+    return toolUse('toolu_s08_calc', 'calculate_formula', { formulaVersionId: match[1] });
+  }
+
+  return text('حسبتها بالمحرك، الأرقام قدامك في الشرائح تحت.');
+}
+
 function answer(body) {
+  if (body.tool_choice?.name === 'report_shipping_document') {
+    return toolUse('toolu_ship_doc', 'report_shipping_document', SHIPPING_INVOICE);
+  }
   const last = body.messages?.at(-1);
   const results = Array.isArray(last?.content) ? last.content.filter((block) => block.type === 'tool_result') : [];
-  const scripted = formulation(body, results);
+  const scripted = chips(body, results) ?? formulation(body, results);
   if (scripted !== null) {
     return scripted;
   }

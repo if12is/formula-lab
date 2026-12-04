@@ -16,6 +16,12 @@ use App\Support\Assistant\ToolContext;
  */
 final class ExecuteAssistantToolAction
 {
+    public const STATUS_OK = 'ok';
+
+    public const STATUS_MISSING = 'missing';
+
+    public const STATUS_ERROR = 'error';
+
     public function __construct(
         private readonly AssistantToolRegistry $tools,
         private readonly NumberGuard $guard,
@@ -25,7 +31,7 @@ final class ExecuteAssistantToolAction
     /**
      * @param  array<string, mixed>  $input
      * @param  array<string, true>  $userNumbers  Canonical numbers the user wrote.
-     * @return array{content: string, is_error: bool}
+     * @return array{content: string, is_error: bool, status: string} `status`: ok (the tool answered), missing (it answered that something is missing), error (refused or failed).
      */
     public function __invoke(string $toolUseId, string $name, array $input, array $userNumbers, ToolContext $context): array
     {
@@ -43,18 +49,18 @@ final class ExecuteAssistantToolAction
                 $userNumbers + $this->guard->collect($context->results(), $identifierKeys),
             );
             if ($unsupported !== []) {
-                return ['content' => __('assistant.tool_input_unsupported', ['numbers' => implode(', ', $unsupported)], 'ar'), 'is_error' => true];
+                return ['content' => __('assistant.tool_input_unsupported', ['numbers' => implode(', ', $unsupported)], 'ar'), 'is_error' => true, 'status' => self::STATUS_ERROR];
             }
 
             $result = $tool($input, $context);
         } catch (BusinessRuleViolationException $exception) {
-            return ['content' => __('assistant.tool_failed', ['reason' => $exception->getMessage()], 'ar'), 'is_error' => true];
+            return ['content' => __('assistant.tool_failed', ['reason' => $exception->getMessage()], 'ar'), 'is_error' => true, 'status' => self::STATUS_ERROR];
         }
 
         $context->record($toolUseId, $name, $result);
         $this->consent->disclosed($context->consentKey, $name, $categories);
 
-        return ['content' => (string) json_encode($result, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRESERVE_ZERO_FRACTION), 'is_error' => false];
+        return ['content' => (string) json_encode($result, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRESERVE_ZERO_FRACTION), 'is_error' => false, 'status' => ($result['ok'] ?? true) === false ? self::STATUS_MISSING : self::STATUS_OK];
     }
 
     /**

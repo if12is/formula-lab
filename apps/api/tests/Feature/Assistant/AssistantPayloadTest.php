@@ -88,12 +88,12 @@ class AssistantPayloadTest extends TestCase
         $payload = $this->chatPayload();
 
         $tools = $payload['tools'];
-        $this->assertCount(14, $tools);
+        $this->assertCount(15, $tools);
         foreach (array_slice($tools, 0, -1) as $tool) {
             $this->assertArrayNotHasKey('cache_control', $tool, $tool['name']);
         }
-        $this->assertSame('extract_formulation_intent', $tools[13]['name']);
-        $this->assertSame(['type' => 'ephemeral'], $tools[13]['cache_control']);
+        $this->assertSame('extract_shipping_document', $tools[14]['name']);
+        $this->assertSame(['type' => 'ephemeral'], $tools[14]['cache_control']);
         $this->assertStringNotContainsString('cache_control', (string) json_encode($payload['messages']));
     }
 

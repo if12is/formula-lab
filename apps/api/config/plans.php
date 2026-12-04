@@ -48,7 +48,7 @@ return [
     'features' => [
         'calculators' => ['routes' => ['calculators.*']],
         'formulas' => ['routes' => ['formulas.*', 'materials.*', 'families.*', 'templates.*', 'packaging.*', 'exports.*']],
-        'costing' => ['routes' => ['shipments.*', 'price-lists.*', 'price-ladder.*', 'settings.exchange-rates.*']],
+        'costing' => ['routes' => ['shipments.*', 'shipping-documents.*', 'price-lists.*', 'price-ladder.*', 'settings.exchange-rates.*']],
         'tiers' => ['routes' => ['tiers.*']],
         'compliance' => ['routes' => ['compliance.*', 'eda.*', 'coa.*']],
         'lab' => ['routes' => ['lab.*']],

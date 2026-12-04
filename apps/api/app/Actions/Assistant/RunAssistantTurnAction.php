@@ -7,6 +7,7 @@ use App\Exceptions\Domain\AssistantException;
 use App\Integrations\Anthropic\MessageResponse;
 use App\Integrations\Anthropic\MessagesClient;
 use App\Services\Assistant\AssistantConsentService;
+use App\Support\Assistant\AssistantChipBuilder;
 use App\Support\Assistant\AssistantPayload;
 use App\Support\Assistant\AssistantPrompt;
 use App\Support\Assistant\AssistantToolRegistry;
@@ -28,6 +29,7 @@ final class RunAssistantTurnAction
         private readonly NumberGuard $guard,
         private readonly ExecuteAssistantToolAction $executeTool,
         private readonly AssistantConsentService $consent,
+        private readonly AssistantChipBuilder $chips,
     ) {}
 
     /**
@@ -47,6 +49,7 @@ final class RunAssistantTurnAction
         $userNumbers = $this->guard->collect($userTexts);
         $context = new ToolContext($consentKey, $userTexts);
         $toolsUsed = [];
+        $calls = [];
         $toolRounds = 0;
         $maxRounds = (int) config('assistant.max_tool_rounds');
         $maxRetries = (int) config('assistant.guard.max_retries');
@@ -64,7 +67,7 @@ final class RunAssistantTurnAction
                     throw AssistantException::toolRoundsExceeded($maxRounds);
                 }
                 $messages[] = $response->assistantMessage();
-                $messages[] = ['role' => 'user', 'content' => $this->runTools($response, $userNumbers, $context, $usage, $toolsUsed)];
+                $messages[] = ['role' => 'user', 'content' => $this->runTools($response, $userNumbers, $context, $usage, $toolsUsed, $calls)];
 
                 continue;
             }
@@ -72,11 +75,12 @@ final class RunAssistantTurnAction
             $reply = $response->text();
             $violations = $reply === '' ? [] : $this->guard->violations($reply, $userNumbers + $this->guard->collect($context->results(), $identifierKeys));
             if ($reply !== '' && $violations === []) {
-                return new AssistantReply($reply, AssistantRequestStatus::Answered, $toolsUsed, $this->proposals($context));
+                return new AssistantReply($reply, AssistantRequestStatus::Answered, $toolsUsed, $this->proposals($context), $this->chips->build($context), $calls);
             }
 
             if ($reply === '' || $usage->guardRetries >= $maxRetries) {
-                return new AssistantReply(__('assistant.fallback_message', [], AssistantPrompt::LOCALE), AssistantRequestStatus::Fallback, $toolsUsed);
+                // The model's wording was refused, but the figures the tools returned are still the engine's: the chips stay.
+                return new AssistantReply(__('assistant.fallback_message', [], AssistantPrompt::LOCALE), AssistantRequestStatus::Fallback, $toolsUsed, [], $this->chips->build($context), $calls);
             }
 
             $usage->guardRetries++;
@@ -133,15 +137,17 @@ final class RunAssistantTurnAction
     /**
      * @param  array<string, true>  $userNumbers
      * @param  list<string>  $toolsUsed
+     * @param  list<array{name: string, status: string}>  $calls
      * @return list<array<string, mixed>>
      */
-    private function runTools(MessageResponse $response, array $userNumbers, ToolContext $context, TurnUsage $usage, array &$toolsUsed): array
+    private function runTools(MessageResponse $response, array $userNumbers, ToolContext $context, TurnUsage $usage, array &$toolsUsed, array &$calls): array
     {
         $blocks = [];
         foreach ($response->toolUses() as $use) {
             $usage->toolCalls++;
             $toolsUsed[] = $use['name'];
             $outcome = ($this->executeTool)($use['id'], $use['name'], $use['input'], $userNumbers, $context);
+            $calls[] = ['name' => $use['name'], 'status' => $outcome['status']];
             $blocks[] = ['type' => 'tool_result', 'tool_use_id' => $use['id'], 'content' => $outcome['content'], ...($outcome['is_error'] ? ['is_error' => true] : [])];
         }
 

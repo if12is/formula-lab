@@ -5,8 +5,8 @@ namespace App\Support\Coa;
 use App\Enums\Coa\CoaFieldIssue;
 use App\Enums\Coa\CoaReadingConfidence;
 use App\Exceptions\Domain\EngineException;
-use App\Support\Assistant\NumberGuard;
 use App\Support\DecimalCompare;
+use App\Support\Documents\PrintedNumberReader;
 use App\Support\Engine\EngineRunner;
 use App\Support\PropertyRegistry;
 
@@ -21,10 +21,8 @@ use App\Support\PropertyRegistry;
  */
 final class CoaFieldChecker
 {
-    private const NUMBER_ONLY = '/^\s*(-?)(\d+(?:[.,]\d+)*)\s*$/u';
-
     public function __construct(
-        private readonly NumberGuard $guard,
+        private readonly PrintedNumberReader $numbersPrinted,
         private readonly EngineRunner $engine,
     ) {}
 
@@ -105,43 +103,12 @@ final class CoaFieldChecker
      */
     private function number(?string $printed, CoaDocumentText $document, array &$issues): ?string
     {
-        if ($printed === null) {
-            return null;
+        $read = $this->numbersPrinted->read($printed, $document);
+        if ($read['problem'] !== null) {
+            $issues[] = ($read['problem'] === PrintedNumberReader::NOT_IN_DOCUMENT ? CoaFieldIssue::ValueNotInDocument : CoaFieldIssue::NotNumeric)->value;
         }
 
-        if (preg_match(self::NUMBER_ONLY, $this->guard->normalize($printed), $match) !== 1) {
-            $issues[] = CoaFieldIssue::NotNumeric->value;
-
-            return null;
-        }
-
-        $candidates = $this->guard->candidatesOf($match[2]);
-        // "1,234" is a thousands mark or a decimal comma: two readings are no reading.
-        if (count($candidates) !== 1) {
-            $issues[] = CoaFieldIssue::NotNumeric->value;
-
-            return null;
-        }
-
-        if ($document->checked() && ! $document->hasNumber($candidates[0])) {
-            $issues[] = CoaFieldIssue::ValueNotInDocument->value;
-
-            return null;
-        }
-
-        return $match[1].$this->asPrinted($match[2], $candidates[0]);
-    }
-
-    /** The token with its separators read the one way the canonical number says, and its trailing zeros kept ("1,2610" -> "1.2610"): the figure's precision is the certificate's. */
-    private function asPrinted(string $token, string $canonical): string
-    {
-        foreach ([str_replace(',', '', $token), str_replace(',', '.', $token)] as $plain) {
-            if ($this->guard->candidatesOf($plain) === [$canonical]) {
-                return $plain;
-            }
-        }
-
-        return $canonical;
+        return $read['value'];
     }
 
     /**

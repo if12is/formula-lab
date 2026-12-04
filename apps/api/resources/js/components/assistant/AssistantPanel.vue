@@ -7,6 +7,7 @@
 import { computed, nextTick, ref, watch } from 'vue';
 import { usePage } from '@inertiajs/vue3';
 import { Alert, Badge, Button, Drawer, EmptyState, Textarea } from '@kit';
+import AssistantChip from './AssistantChip.vue';
 import AssistantConsentPrompt from './AssistantConsentPrompt.vue';
 import AssistantDraftProposal from './AssistantDraftProposal.vue';
 import { useI18n } from '../../composables/useI18n';
@@ -20,6 +21,9 @@ const question = ref('');
 const sending = ref(false);
 const error = ref(null);
 const scroller = ref(null);
+
+const CALL_TONES = { ok: 'success', missing: 'warning', error: 'danger' };
+const CALL_ICONS = { ok: 'ph:check-circle', missing: 'ph:warning', error: 'ph:x-circle' };
 
 const settings = computed(() => page.props.assistant ?? {});
 const tooLong = computed(() => question.value.length > settings.value.maxMessageChars);
@@ -44,7 +48,7 @@ async function send() {
 
     try {
         const response = await window.axios.post(settings.value.askUrl, { question: asked, history }, { headers: { Accept: 'application/json' } });
-        messages.value.push({ role: 'assistant', text: response.data.reply, tools: response.data.tools ?? [], proposals: response.data.proposals ?? [], status: response.data.status });
+        messages.value.push({ role: 'assistant', text: response.data.reply, calls: response.data.calls ?? [], chips: response.data.chips ?? [], proposals: response.data.proposals ?? [], status: response.data.status });
     } catch (failure) {
         error.value = failure.response?.data?.message ?? t('assistant_ui.chat.failed');
     } finally {
@@ -82,9 +86,17 @@ function onKeydown(event) {
                 >
                     <span class="type-caption text-ink-3">{{ message.role === 'user' ? t('assistant_ui.chat.you') : t('assistant_ui.chat.assistant') }}</span>
                     <p class="type-body whitespace-pre-wrap text-ink" dir="auto">{{ message.text }}</p>
-                    <div v-if="message.tools?.length" class="flex flex-wrap gap-1">
-                        <Badge v-for="tool in [...new Set(message.tools)]" :key="tool" size="sm" tone="neutral"><bdi dir="ltr">{{ tool }}</bdi></Badge>
-                    </div>
+                    <ul v-if="message.calls?.length" class="flex flex-wrap gap-1" :aria-label="t('assistant_ui.calls.title')" data-testid="assistant-calls">
+                        <li v-for="(call, callIndex) in message.calls" :key="callIndex">
+                            <Badge size="sm" :tone="CALL_TONES[call.status] ?? 'neutral'" :icon="CALL_ICONS[call.status]" :title="`${t(`assistant_ui.calls.${call.status}`)} · ${call.name}`" :data-testid="`assistant-call-${call.name}`" :data-status="call.status">{{ t(`assistant_ui.tools.${call.name}`) }}</Badge>
+                        </li>
+                    </ul>
+                    <section v-if="message.chips?.length" class="flex flex-col gap-1" data-testid="assistant-chips">
+                        <h3 class="type-caption text-ink-3" :title="t('assistant_ui.chips.description')">{{ t('assistant_ui.chips.title') }}</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <AssistantChip v-for="(chip, chipIndex) in message.chips" :key="chipIndex" :chip="chip" />
+                        </div>
+                    </section>
                     <AssistantDraftProposal v-for="proposal in message.proposals ?? []" :key="proposal.formulaId + proposal.tier" :proposal="proposal" />
                     <Alert v-if="message.status === 'fallback'" tone="warning" icon="ph:warning">{{ t('assistant_ui.chat.fallback') }}</Alert>
                 </div>

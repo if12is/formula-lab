@@ -323,6 +323,7 @@ return [
         'formula_composition' => 'مكونات التركيبة ونسبها',
         'formula_cost' => 'تكلفة التركيبة وأسعار خاماتها',
         'supplier_certificate' => 'شهادات تحليل الموردين (COA)',
+        'supplier_document' => 'فواتير الموردين وبوالص الشحن',
     ],
     'assistant_consent_event_type' => [
         'granted' => 'موافقة',

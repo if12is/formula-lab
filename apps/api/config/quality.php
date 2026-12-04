@@ -61,6 +61,8 @@ return [
         'performance_measurements',
         'production_batch_checks',
         'production_batch_cost_snapshots',
+        'shipping_document_events',
+        'shipping_document_extractions',
         'terms_acceptances',
         'tested_value_marks',
     ],
