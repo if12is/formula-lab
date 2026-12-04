@@ -3,6 +3,7 @@
 namespace App\Services\Assistant\Tools;
 
 use App\Enums\Assistant\AssistantDataCategory;
+use App\Enums\Landed\PriceBasis;
 use App\Models\FormulaLine;
 use App\Models\FormulaVersion;
 use App\Models\TradeMaterial;
@@ -10,6 +11,7 @@ use App\Services\Costing\CostReportEngineService;
 use App\Support\Assistant\AssistantTool;
 use App\Support\Assistant\Concerns\BuildsToolAnswers;
 use App\Support\Assistant\ToolContext;
+use Illuminate\Validation\Rule;
 
 /** The material cost of a saved formula version, or of a what-if list of lines, by the engine's own cost report (the formula editor's figure). */
 final class CalculateFormulaTool implements AssistantTool
@@ -25,7 +27,7 @@ final class CalculateFormulaTool implements AssistantTool
 
     public function description(): string
     {
-        return 'Deterministic engine: the material cost per kg of a saved formula version (formulaVersionId) or of a what-if list of lines (materialId and percentWW as decimal strings). Returns each line cost with the price quote used (source, confidence, date), the total, and whatever is missing (a material with no usable price is reported, never costed as zero). Give either formulaVersionId or lines.';
+        return 'Deterministic engine: the material cost per kg of a saved formula version (formulaVersionId) or of a what-if list of lines (materialId and percentWW as decimal strings). Returns each line cost with the price quote used (source, confidence, date), the total, and whatever is missing (a material with no usable price is reported, never costed as zero). Give either formulaVersionId or lines. priceBasis chooses which price each material is costed with: quote (the stored price quote, the default and the figure the formula editor shows), delivered (the delivered cost of its complete shipments, landed cost) or purchases (the actual weighted-average purchase price from Sanad). On delivered or purchases a material with no usable figure is reported in missing, never costed with its quote and never as zero. The answer states which priceBasis was used.';
     }
 
     public function inputSchema(): array
@@ -44,6 +46,7 @@ final class CalculateFormulaTool implements AssistantTool
                         'additionalProperties' => false,
                     ],
                 ],
+                'priceBasis' => ['type' => 'string', 'enum' => PriceBasis::values(), 'description' => 'Which price the materials are costed with. Leave out for the stored price quote.'],
             ],
             'additionalProperties' => false,
         ];
@@ -62,7 +65,9 @@ final class CalculateFormulaTool implements AssistantTool
             'lines.*' => ['array:materialId,percentWW'],
             'lines.*.materialId' => ['required', 'uuid'],
             'lines.*.percentWW' => ['required', 'string', 'regex:/^\d+(\.\d+)?$/'],
+            'priceBasis' => ['nullable', Rule::enum(PriceBasis::class)],
         ]);
+        $basis = PriceBasis::tryFrom((string) ($valid['priceBasis'] ?? '')) ?? PriceBasis::Quote;
         $versionId = $valid['formulaVersionId'] ?? null;
         $lines = $valid['lines'] ?? null;
 
@@ -75,7 +80,7 @@ final class CalculateFormulaTool implements AssistantTool
             if ($version === null) {
                 return $this->missing([['property' => 'formulaVersion', 'reason' => 'formula_version.not_found']]);
             }
-            $run = $this->costReport->run($version);
+            $run = $this->costReport->run($version, $basis);
         } else {
             $materials = TradeMaterial::query()->with('substance')->whereIn('id', array_column($lines, 'materialId'))->get()->keyBy('id');
             $unknown = array_values(array_diff(array_column($lines, 'materialId'), $materials->keys()->all()));
@@ -87,7 +92,7 @@ final class CalculateFormulaTool implements AssistantTool
                 $model->setRelation('tradeMaterial', $materials[$line['materialId']]);
 
                 return $model;
-            }, $lines));
+            }, $lines), $basis);
         }
 
         $report = $run['report'];
@@ -106,6 +111,7 @@ final class CalculateFormulaTool implements AssistantTool
                     'confidence' => $quote['confidence'],
                 ]];
             }, (array) ($report['lines'] ?? [])),
+            'priceBasis' => $basis->value,
             'total' => $report['total'] ?? null,
             'engineVersion' => $report['engineVersion'] ?? null,
         ];

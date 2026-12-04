@@ -16,6 +16,7 @@ use App\Support\Assistant\AssistantSessionKey;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response as InertiaResponse;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -34,6 +35,8 @@ class CoaExtractionController extends Controller
     {
         return Inertia::render('Coa/Index', [
             'list' => $this->listService->list($request, route('materials.search', [], false)),
+            // S-11: the intake page sends the person here with the material of a received lot already chosen.
+            'uploadPreset' => $this->uploadPreset($request),
             'upload' => [
                 'url' => route('coa.store', [], false),
                 'materialSearchUrl' => route('materials.search', [], false),
@@ -41,6 +44,18 @@ class CoaExtractionController extends Controller
                 'maxMb' => round((int) config('coa.file.max_kb') / 1024, 1),
             ],
         ]);
+    }
+
+    /** @return array{trade_material_id: string, label: string}|null */
+    private function uploadPreset(Request $request): ?array
+    {
+        $id = (string) $request->query('trade_material_id', '');
+        if (! $request->boolean('upload') || ! Str::isUuid($id)) {
+            return null;
+        }
+        $material = TradeMaterial::query()->find($id);
+
+        return $material === null ? null : ['trade_material_id' => (string) $material->getKey(), 'label' => $material->trade_name];
     }
 
     public function store(StoreCoaDocumentRequest $request): RedirectResponse

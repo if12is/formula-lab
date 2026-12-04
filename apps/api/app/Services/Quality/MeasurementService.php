@@ -3,6 +3,7 @@
 namespace App\Services\Quality;
 
 use App\Actions\Quality\RecordMeasurementAction;
+use App\Enums\Landed\PriceBasis;
 use App\Enums\Production\BatchLineKind;
 use App\Enums\Quality\MeasurementKind;
 use App\Enums\Quality\MeasurementSource;
@@ -36,22 +37,22 @@ final class MeasurementService
      *
      * @param  array<string, mixed>  $answer  The optimizer's answer the version was made from (its own cost per kg is kept as context).
      */
-    public function recordOptimizerComparison(Formula $formula, ?FormulaVersion $baseline, FormulaVersion $version, array $answer, ?User $user): void
+    public function recordOptimizerComparison(Formula $formula, ?FormulaVersion $baseline, FormulaVersion $version, array $answer, ?User $user, PriceBasis $basis = PriceBasis::Quote): void
     {
         $subject = ['formula_id' => $formula->getKey(), 'formula_version_id' => $version->getKey()];
-        $before = $baseline === null ? null : $this->costReports->run($baseline)['report'];
-        $after = $this->costReports->run($version)['report'];
+        $before = $baseline === null ? null : $this->costReports->run($baseline, $basis)['report'];
+        $after = $this->costReports->run($version, $basis)['report'];
         $optimizer = ['optimizer_cost_per_kg' => $answer['costPerKg'] ?? null, 'optimizer_input_hash' => $answer['inputHash'] ?? null, 'engine_version' => $after['engineVersion']];
 
         ($this->record)((string) $formula->tenant_id, MeasurementKind::OptimizerCostBefore, $subject, $this->total($before), $before === null ? 'measurements.no_baseline_version' : $this->firstReason($before), MeasurementSource::CostReport, $before['outputHash'] ?? null, [
-            'basis' => 'quote',
+            'basis' => $basis->value,
             'baseline_version_id' => $baseline?->getKey(),
             'baseline_version' => $baseline?->version,
             'input_hash' => $before['inputHash'] ?? null,
             'engine_version' => $after['engineVersion'],
         ], $user?->getKey());
         ($this->record)((string) $formula->tenant_id, MeasurementKind::OptimizerCostAfter, $subject, $this->total($after), $this->firstReason($after), MeasurementSource::CostReport, $after['outputHash'], [
-            'basis' => 'quote',
+            'basis' => $basis->value,
             'version' => $version->version,
             'input_hash' => $after['inputHash'],
             ...$optimizer,

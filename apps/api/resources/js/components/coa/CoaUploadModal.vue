@@ -13,6 +13,8 @@ import { useI18n } from '../../composables/useI18n';
 
 const props = defineProps({
     upload: { type: Object, required: true },
+    /** A material chosen in advance ({ trade_material_id, label }), e.g. from the intake page of a received lot. */
+    preset: { type: Object, default: null },
 });
 
 const open = defineModel('open', { type: Boolean, default: false });
@@ -22,13 +24,14 @@ const consent = useAssistantConsent();
 const CERTIFICATE = 'supplier_certificate';
 
 const files = ref([]);
-const form = useForm({ trade_material_id: null, file: null });
+const form = useForm({ trade_material_id: props.preset?.trade_material_id ?? null, file: null });
 
 watch(open, (isOpen) => {
     if (isOpen) {
         form.reset();
         form.clearErrors();
         files.value = [];
+        form.trade_material_id = props.preset?.trade_material_id ?? null;
     }
 });
 
@@ -47,6 +50,7 @@ function submit() {
                 label-key="coa.upload.material"
                 hint-key="coa.upload.material_hint"
                 :search-url="upload.materialSearchUrl"
+                :selected-label="preset?.label ?? ''"
                 :error="form.errors.trade_material_id"
                 required
             />

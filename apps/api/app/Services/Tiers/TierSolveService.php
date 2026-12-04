@@ -2,6 +2,7 @@
 
 namespace App\Services\Tiers;
 
+use App\Enums\Landed\PriceBasis;
 use App\Enums\ProductTier;
 use App\Models\Formula;
 use App\Models\Source;
@@ -29,7 +30,7 @@ final class TierSolveService
     ) {}
 
     /**
-     * @param  array{qs_material_id?: string|null, scenario_pct?: string|null, reverse?: array<string, string|null>, target?: array{per: string, value: string}}  $input
+     * @param  array{qs_material_id?: string|null, price_basis?: string|null, scenario_pct?: string|null, reverse?: array<string, string|null>, target?: array{per: string, value: string}}  $input
      * @return array<string, mixed>
      */
     public function solve(Formula $formula, ProductTier $tier, array $input): array
@@ -41,7 +42,7 @@ final class TierSolveService
      * The same solve for a product type that may have no product yet (the assistant, P-07): without a product there is no tax, so a reverse
      * price walk reports the VAT as missing instead of assuming one.
      *
-     * @param  array{qs_material_id?: string|null, scenario_pct?: string|null, reverse?: array<string, string|null>, target?: array{per: string, value: string}}  $input
+     * @param  array{qs_material_id?: string|null, price_basis?: string|null, scenario_pct?: string|null, reverse?: array<string, string|null>, target?: array{per: string, value: string}}  $input
      * @return array<string, mixed>
      */
     public function solveFor(string $productType, ProductTier $tier, ?Formula $formula, array $input): array
@@ -55,15 +56,15 @@ final class TierSolveService
             $answer = $this->engine->run('tier-solve', [...$run['request'], 'scenarios' => $scenarios]);
         }
 
-        return $this->present($answer, $run['names'], $run['record']?->source);
+        return [...$this->present($answer, $run['names'], $run['record']?->source), 'price_basis' => $run['basis']->value];
     }
 
     /**
      * One optimizer run on the saved profile and the offered materials: what was sent, what came back and the profile record it read.
      * Shared by the screen's solve and by saving the answer as a draft version (J-09), so both start from exactly the same inputs.
      *
-     * @param  array{qs_material_id?: string|null, reverse?: array<string, string|null>, target?: array{per: string, value: string}}  $input
-     * @return array{request: array<string, mixed>, answer: array<string, mixed>, record: TierProfile|null, names: array<string, string>}
+     * @param  array{qs_material_id?: string|null, price_basis?: string|null, reverse?: array<string, string|null>, target?: array{per: string, value: string}}  $input
+     * @return array{request: array<string, mixed>, answer: array<string, mixed>, record: TierProfile|null, names: array<string, string>, basis: PriceBasis}
      */
     public function run(Formula $formula, ProductTier $tier, array $input): array
     {
@@ -74,12 +75,14 @@ final class TierSolveService
      * `target` is a retail price the person asked for in words (the assistant): it replaces the saved profile's target for this run only and cites
      * the shared "unverified entry" source, because it is typed, not documented. The saved profile is never changed.
      *
-     * @param  array{qs_material_id?: string|null, reverse?: array<string, string|null>, target?: array{per: string, value: string}}  $input
-     * @return array{request: array<string, mixed>, answer: array<string, mixed>, record: TierProfile|null, names: array<string, string>}
+     * @param  array{qs_material_id?: string|null, price_basis?: string|null, reverse?: array<string, string|null>, target?: array{per: string, value: string}}  $input
+     * @return array{request: array<string, mixed>, answer: array<string, mixed>, record: TierProfile|null, names: array<string, string>, basis: PriceBasis}
      */
     public function runFor(string $productType, ProductTier $tier, ?Formula $formula, array $input): array
     {
-        $offered = $this->offeredMaterials->offered();
+        // F-13: the materials are priced with the stored quotes unless the caller names another basis (the delivered cost, or the actual purchases).
+        $basis = PriceBasis::tryFrom((string) ($input['price_basis'] ?? '')) ?? PriceBasis::from((string) config('landed.default_price_basis'));
+        $offered = $this->offeredMaterials->offered($basis);
         $record = $this->profiles->find($productType, $tier);
         $profile = ['productType' => $productType, 'tier' => $tier->value, ...($record?->profile ?? $this->profiles->body([]))];
         $overrides = [];
@@ -100,7 +103,7 @@ final class TierSolveService
             'tax' => $hasTarget && $formula !== null ? $this->tax->engineTax($formula) : null,
         ], fn (mixed $part): bool => $part !== null);
 
-        return ['request' => $request, 'answer' => $this->engine->run('tier-solve', $request), 'record' => $record, 'names' => $offered['names']];
+        return ['request' => $request, 'answer' => $this->engine->run('tier-solve', $request), 'record' => $record, 'names' => $offered['names'], 'basis' => $basis];
     }
 
     /**

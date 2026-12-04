@@ -20,11 +20,12 @@ const props = defineProps({
     confidenceOptions: { type: Array, required: true },
     sourceKindOptions: { type: Array, required: true },
     formUrls: { type: Object, required: true },
+    prefill: { type: Object, default: null },
 });
 
 const { t } = useI18n();
 const query = useListQuery(props.list.schema);
-const formOpen = ref(false);
+const formOpen = ref(props.prefill !== null);
 
 const columns = computed(() => [
     { key: 'reference', label: t('landed.columns.reference'), sortable: true },
@@ -44,6 +45,8 @@ const filtered = computed(() => query.activeCount.value > 0);
     <div class="kit-page is-full">
         <PageHeader :title="t('landed.title')" :description="t('landed.description')">
             <template #actions>
+                <Link :href="path('shipments.intake.index')" class="type-body text-primary underline-offset-2 hover:underline" data-testid="intake-link">{{ t('landed.intake.title') }}</Link>
+                <Link :href="path('shipping-documents.index')" class="type-body text-primary underline-offset-2 hover:underline" data-testid="ship-docs-link">{{ t('ship_docs.title') }}</Link>
                 <Link :href="path('settings.exchange-rates.index')" class="type-body text-primary underline-offset-2 hover:underline">{{ t('nav.exchange_rates') }}</Link>
                 <Button icon="ph:plus" data-testid="shipment-new" @click="formOpen = true">{{ t('landed.new') }}</Button>
             </template>
@@ -105,6 +108,7 @@ const filtered = computed(() => query.activeCount.value > 0);
         <ShipmentFormModal
             v-model:open="formOpen"
             :shipment="null"
+            :prefill="prefill"
             :currency-options="currencyOptions"
             :vat-options="vatOptions"
             :confidence-options="confidenceOptions"

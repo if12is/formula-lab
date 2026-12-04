@@ -2,6 +2,7 @@
 
 namespace App\Services\Tiers;
 
+use App\Enums\Landed\PriceBasis;
 use App\Enums\ProductTier;
 use App\Enums\SourceKind;
 use App\Models\Formula;
@@ -28,6 +29,8 @@ final class TierPageService
             ],
             'tier' => $tier->value,
             'tierOptions' => ProductTier::options(),
+            'priceBasisOptions' => PriceBasis::options(),
+            'defaultPriceBasis' => (string) config('landed.default_price_basis'),
             'profile' => $formula === null ? null : $this->profiles->form($formula->product_type, $tier),
             'sourceKindOptions' => SourceKind::selectableOptions(),
             'urls' => [

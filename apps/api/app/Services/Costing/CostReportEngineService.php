@@ -3,17 +3,13 @@
 namespace App\Services\Costing;
 
 use App\Enums\Landed\PriceBasis;
-use App\Enums\SourceKind;
 use App\Models\DatasetVersion;
 use App\Models\FormulaLine;
 use App\Models\FormulaVersion;
 use App\Models\TradeMaterial;
-use App\Services\Landed\DeliveredCostService;
 use App\Services\Material\MaterialOptionService;
-use App\Services\Purchase\PurchasePriceService;
 use App\Support\DecimalNormalizer;
 use App\Support\Engine\EngineRunner;
-use Illuminate\Support\Collection;
 
 /**
  * The bridge between a formula version and the engine's cost report (the same `calculate` the formula editor shows). It only
@@ -25,8 +21,7 @@ final class CostReportEngineService
     public function __construct(
         private readonly EngineRunner $engine,
         private readonly MaterialOptionService $materialOptions,
-        private readonly DeliveredCostService $deliveredCosts,
-        private readonly PurchasePriceService $purchasePrices,
+        private readonly PriceBasisQuoteService $basisQuotes,
     ) {}
 
     /**
@@ -61,19 +56,7 @@ final class CostReportEngineService
         $lines = collect($lines);
         $materials = $lines->mapWithKeys(fn (FormulaLine $line): array => [$line->trade_material_id => $line->tradeMaterial])->all();
         $options = $this->materialOptions->forMaterials(collect($materials));
-        if ($basis === PriceBasis::Delivered) {
-            $delivered = $this->deliveredCosts->quotesFor(array_map('strval', array_keys($materials)));
-            foreach ($options as $materialId => $option) {
-                $options[$materialId]['prices'] = $delivered[$materialId] ?? [];
-            }
-        }
-
-        if ($basis === PriceBasis::Purchases) {
-            $purchased = $this->purchaseQuotes(collect($materials), $from, $to);
-            foreach ($options as $materialId => $option) {
-                $options[$materialId]['prices'] = $purchased[$materialId] ?? [];
-            }
-        }
+        $options = $this->basisQuotes->apply(collect($materials), $options, $basis, $from, $to);
 
         $quotes = [];
         $candidates = [];
@@ -117,39 +100,5 @@ final class CostReportEngineService
         ]);
 
         return ['report' => $report, 'materials' => $materials, 'quotes' => $quotes];
-    }
-
-    /**
-     * G-06: each material's actual weighted-average purchase price (the engine's report) as one synthetic quote. A material whose price
-     * is missing (no purchases, a unit without a declared conversion, not linked) gets no quote, so the report names the gap and never
-     * falls back to a stored quote.
-     *
-     * @param  Collection<int|string, TradeMaterial>  $materials
-     * @return array<string, list<array<string, mixed>>>
-     */
-    private function purchaseQuotes(Collection $materials, ?string $from, ?string $to): array
-    {
-        $quotes = [];
-        foreach ($this->purchasePrices->reports($materials, $from, $to) as $materialId => $report) {
-            $price = $report['price'] ?? null;
-            if (($report['ok'] ?? false) !== true || $price === null) {
-                continue;
-            }
-            $source = $this->purchasePrices->source($materials->get($materialId)?->tenant_id);
-            $quotes[(string) $materialId][] = [
-                'id' => 'purchase:'.$materialId,
-                'amount' => DecimalNormalizer::normalize($price['value']),
-                'currency' => 'EGP',
-                'per_unit' => 'kg',
-                'quoted_on' => $price['validFrom'],
-                'source_id' => $price['sourceId'],
-                'source_title' => SourceKind::SanadPurchases->label().' · '.$source->title,
-                'confidence' => $price['confidence'],
-                'fx' => null,
-                'basis' => PriceBasis::Purchases->value,
-            ];
-        }
-
-        return $quotes;
     }
 }

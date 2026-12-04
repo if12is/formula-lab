@@ -10,6 +10,7 @@ use App\Http\Requests\Landed\StoreShipmentRequest;
 use App\Http\Requests\Landed\UpdateShipmentRequest;
 use App\Models\Shipment;
 use App\Models\TradeMaterial;
+use App\Services\Landed\IntakeDetailService;
 use App\Services\Landed\MaterialShipmentsService;
 use App\Services\Landed\ShipmentCostService;
 use App\Services\Landed\ShipmentDetailService;
@@ -19,6 +20,7 @@ use App\Support\Currencies;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response as InertiaResponse;
 
@@ -31,12 +33,15 @@ class ShipmentController extends Controller
         private ShipmentCostService $costService,
         private ShipmentService $shipmentService,
         private MaterialShipmentsService $materialShipments,
+        private IntakeDetailService $intake,
     ) {}
 
     public function index(Request $request): InertiaResponse
     {
         return Inertia::render('Landed/Shipments/Index', [
             'list' => $this->listService->list($request),
+            // S-11: `?purchase=<uuid>` opens the new-shipment form already linked to that Sanad purchase.
+            'prefill' => Str::isUuid((string) $request->query('purchase')) ? $this->intake->shipmentPrefill((string) $request->query('purchase')) : null,
             ...$this->formLookups(),
         ]);
     }

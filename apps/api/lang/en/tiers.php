@@ -23,6 +23,7 @@ return [
         'bounds.*.max' => 'material maximum',
         'source_id' => 'source',
         'qs_material_id' => 'q.s. material',
+        'price_basis' => 'Price basis',
         'scenario_pct' => 'price change',
         'reverse.factory_margin_pct' => 'factory margin',
         'reverse.distribution_cost_per_unit' => 'distribution cost',
@@ -85,6 +86,8 @@ return [
         'description' => 'The optimizer uses the dated prices of the active materials. A material with no usable price or no recorded active matter is left out and the result says so.',
         'qs_material' => 'Balancing material (q.s.)',
         'qs_hint' => 'The material that completes the formula to 100 %, usually water.',
+        'price_basis' => 'Price basis',
+        'price_basis_hint' => 'Stored price quotes by default. The delivered cost or the actual purchase average is used only where a complete figure exists: a material without one is left out and named, never replaced by its stored quote.',
         'scenario_pct' => 'Price change of each material in the answer',
         'scenario_hint' => 'A sensitivity scenario: the formula is solved again with each material price raised (or lowered with a minus sign) by this percent.',
         'reverse_title' => 'From the target price to a cost limit',
@@ -94,6 +97,7 @@ return [
         'save_first' => 'Save the changes first: the calculation uses the saved profile.',
     ],
     'result' => [
+        'price_basis' => 'Price basis of this result: {basis}',
         'title' => 'Optimizer result',
         'status' => [
             'optimal' => 'Optimal solution',

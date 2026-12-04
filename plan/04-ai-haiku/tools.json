@@ -19,7 +19,7 @@
  },
  {
   "name": "calculate_formula",
-  "description": "Deterministic engine: the material cost per kg of a saved formula version (formulaVersionId) or of a what-if list of lines (materialId and percentWW as decimal strings). Returns each line cost with the price quote used (source, confidence, date), the total, and whatever is missing (a material with no usable price is reported, never costed as zero). Give either formulaVersionId or lines.",
+  "description": "Deterministic engine: the material cost per kg of a saved formula version (formulaVersionId) or of a what-if list of lines (materialId and percentWW as decimal strings). Returns each line cost with the price quote used (source, confidence, date), the total, and whatever is missing (a material with no usable price is reported, never costed as zero). Give either formulaVersionId or lines. priceBasis chooses which price each material is costed with: quote (the stored price quote, the default and the figure the formula editor shows), delivered (the delivered cost of its complete shipments, landed cost) or purchases (the actual weighted-average purchase price from Sanad). On delivered or purchases a material with no usable figure is reported in missing, never costed with its quote and never as zero. The answer states which priceBasis was used.",
   "input_schema": {
    "type": "object",
    "properties": {
@@ -46,6 +46,15 @@
       ],
       "additionalProperties": false
      }
+    },
+    "priceBasis": {
+     "type": "string",
+     "enum": [
+      "quote",
+      "delivered",
+      "purchases"
+     ],
+     "description": "Which price the materials are costed with. Leave out for the stored price quote."
     }
    },
    "additionalProperties": false
@@ -617,6 +626,23 @@
      "additionalProperties": false
     }
    },
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "extract_shipping_document",
+  "description": "Report the draft shipment read from an uploaded supplier invoice or bill of lading, by extractionId. The figures are an UNCONFIRMED reading (L7), each with the document line it was quoted from: a person must confirm every row on the review screen before a shipment exists, and only then can landed_cost compute the delivered cost. Never present a draft figure as data, never add, convert or compute with it. missing lists what the document did not give or what the checks emptied.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "extractionId": {
+     "type": "string",
+     "description": "The id of the uploaded and read shipping document."
+    }
+   },
+   "required": [
+    "extractionId"
+   ],
    "additionalProperties": false
   }
  }

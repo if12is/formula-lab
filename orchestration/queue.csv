@@ -38,7 +38,7 @@
 37,F-10,F,agent,F-01,done,Explain trace: كل رقم ناتج معاه شجرة حسابه ومصادر مدخلاته
 38,F-11,F,agent,A-08,todo,200+ golden test (حالات حقيقية من Phase A محسوبة يدويًا وموقعة من الكيميائي)
 39,F-12,F,agent,F-10,partial,تقرير دفعة PDF موقّع بـ hash (التركيبة + نسخة الداتا + نسخة المحرك)
-40,F-13,F,agent,G-07,todo,ربط المحرك بتكلفة landed بدل سعر المورد الخام
+40,F-13,F,agent,G-07,done,ربط المحرك بتكلفة landed بدل سعر المورد الخام
 41,F-14,F,agent,F-01,done,مكوّن موازنة معلن (q.s.) واحد للتركيبة يمتص الفرق لـ 100% بدل 'كمّل لأي سطر'، ويتسجل في التاريخ
 42,F-15,F,agent,C-03,done,حاسبة النسبة من وزن المادة وحجم التشغيلة بوحدات صريحة (جم/كجم/مل بكثافة)
 43,G-01,G,agent,,done,"قراءة كود Sanad (routes/api.php، docs/05-api-contract.md، Models: Product, ProductUnit, Uom, ProductBatch, Supplier, Purchase, PurchaseItem, StockMovement, WholesaleTier, Sale) وكتابة خريطة: إيه موجود وإيه ناقص"
@@ -184,7 +184,7 @@
 183,S-08,S,agent,P-07,todo,شات Haiku جانبي بيعرض الـ tool calls والأرقام كـ chips من المحرك
 184,S-09,S,agent,,todo,Electron + SQLite أوفلاين + مزامنة
 185,S-10,S,agent,,todo,Capacitor أندرويد (عرض وأوامر إنتاج وورقة وزن)
-186,S-11,S,agent,G-07,todo,شاشة landed cost فوق مشتريات Sanad + شاشة COA للاستلام (المشتريات نفسها بتتعمل في Sanad)
+186,S-11,S,agent,G-07,partial,شاشة landed cost فوق مشتريات Sanad + شاشة COA للاستلام (المشتريات نفسها بتتعمل في Sanad)
 187,S-12,S,agent,H-03,done,محرر BOM التغليف لكل SKU مع صورة العبوة
 188,S-13,S,agent,I-05,done,شاشة سلّم السعر (من التكلفة للرف والعكس) + حساسية الدولار
 189,S-14,S,agent,L-02,done,حاسبة عطور ومعطرات (تركيز، كحول OIML، حد IFRA)

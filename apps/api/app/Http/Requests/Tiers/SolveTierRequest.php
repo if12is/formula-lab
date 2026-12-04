@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Tiers;
 
+use App\Enums\Landed\PriceBasis;
 use App\Enums\ProductTier;
 use App\Http\Requests\Concerns\DecimalRules;
 use App\Http\Requests\Concerns\TranslatesValidationMessages;
@@ -28,6 +29,7 @@ class SolveTierRequest extends FormRequest
             'formula_id' => ['required', 'uuid', Rule::exists('formulas', 'id')],
             'tier' => ['required', Rule::enum(ProductTier::class)],
             'qs_material_id' => ['nullable', 'uuid', Rule::exists('trade_materials', 'id')],
+            'price_basis' => ['nullable', Rule::enum(PriceBasis::class)],
             'scenario_pct' => ['nullable', 'string', 'regex:/^-?\d{1,6}(\.\d{1,6})?$/'],
             'reverse' => ['nullable', 'array'],
             'reverse.margin_basis' => ['nullable', Rule::in(['markup_on_cost', 'margin_on_price'])],

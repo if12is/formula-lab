@@ -18,6 +18,8 @@ import SourceSelect from '../materials/SourceSelect.vue';
 
 const props = defineProps({
     shipment: { type: Object, default: null },
+    /** Values a NEW shipment starts with (opened from a Sanad purchase); ignored when a shipment is edited. */
+    prefill: { type: Object, default: null },
     currencyOptions: { type: Array, required: true },
     vatOptions: { type: Array, required: true },
     confidenceOptions: { type: Array, required: true },
@@ -29,22 +31,23 @@ const open = defineModel('open', { type: Boolean, default: false });
 const { t } = useI18n();
 const editing = computed(() => props.shipment !== null);
 
+const seed = () => props.shipment ?? props.prefill;
 const initial = () => ({
-    reference: props.shipment?.reference ?? '',
-    supplier_name: props.shipment?.supplier_name ?? '',
-    supplier_ref: props.shipment?.supplier_ref ?? '',
-    sanad_purchase_uuid: props.shipment?.sanad_purchase_uuid ?? '',
-    shipment_date: props.shipment?.shipment_date ?? null,
-    currency: props.shipment?.currency ?? 'EGP',
-    fx_mode: props.shipment?.fx_mode ?? 'table',
-    fx_rate: props.shipment?.fx_rate ?? '',
-    fx_rate_date: props.shipment?.fx_rate_date ?? null,
-    fx_source_id: props.shipment?.fx_source_id ?? null,
-    fx_confidence: props.shipment?.fx_confidence ?? undefined,
-    source_id: props.shipment?.source_id ?? null,
-    vat_setting: props.shipment?.vat_setting ?? '',
-    vat_recoverable: props.shipment === null || props.shipment.vat_recoverable === null ? '' : props.shipment.vat_recoverable ? '1' : '0',
-    note: props.shipment?.note ?? '',
+    reference: seed()?.reference ?? '',
+    supplier_name: seed()?.supplier_name ?? '',
+    supplier_ref: seed()?.supplier_ref ?? '',
+    sanad_purchase_uuid: seed()?.sanad_purchase_uuid ?? '',
+    shipment_date: seed()?.shipment_date ?? null,
+    currency: seed()?.currency ?? 'EGP',
+    fx_mode: seed()?.fx_mode ?? 'table',
+    fx_rate: seed()?.fx_rate ?? '',
+    fx_rate_date: seed()?.fx_rate_date ?? null,
+    fx_source_id: seed()?.fx_source_id ?? null,
+    fx_confidence: seed()?.fx_confidence ?? undefined,
+    source_id: seed()?.source_id ?? null,
+    vat_setting: seed()?.vat_setting ?? '',
+    vat_recoverable: seed()?.vat_recoverable === undefined || seed().vat_recoverable === null ? '' : seed().vat_recoverable ? '1' : '0',
+    note: seed()?.note ?? '',
 });
 
 const form = useForm(initial());

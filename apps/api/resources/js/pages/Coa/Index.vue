@@ -16,12 +16,13 @@ import { useListQuery } from '../../composables/useListQuery';
 const props = defineProps({
     list: { type: Object, required: true },
     upload: { type: Object, required: true },
+    uploadPreset: { type: Object, default: null },
 });
 
 const { t } = useI18n();
 const { when } = useDateTime();
 const query = useListQuery(props.list.schema);
-const uploading = ref(false);
+const uploading = ref(props.uploadPreset !== null);
 
 const columns = computed(() => [
     { key: 'when', label: t('coa.columns.when'), sortable: true },
@@ -95,6 +96,6 @@ const filtered = computed(() => query.activeCount.value > 0);
             />
         </div>
 
-        <CoaUploadModal v-model:open="uploading" :upload="upload" />
+        <CoaUploadModal v-model:open="uploading" :upload="upload" :preset="uploadPreset" />
     </div>
 </template>

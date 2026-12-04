@@ -7,7 +7,7 @@
  */
 import { computed, reactive, ref } from 'vue';
 import { Head, router, useForm } from '@inertiajs/vue3';
-import { Alert, Badge, Button, Card, EmptyState, FormField, IconButton, PageHeader, SegmentedControl, Switch } from '@kit';
+import { Alert, Badge, Button, Card, EmptyState, FormField, IconButton, PageHeader, SegmentedControl, Select, Switch } from '@kit';
 import DecimalField from '../../components/form/DecimalField.vue';
 import EntitySelect from '../../components/form/EntitySelect.vue';
 import EngineMissing from '../../components/explain/EngineMissing.vue';
@@ -27,6 +27,8 @@ const props = defineProps({
     product: { type: Object, default: null },
     tier: { type: String, required: true },
     tierOptions: { type: Array, required: true },
+    priceBasisOptions: { type: Array, required: true },
+    defaultPriceBasis: { type: String, default: 'quote' },
     profile: { type: Object, default: null },
     sourceKindOptions: { type: Array, required: true },
     urls: { type: Object, required: true },
@@ -52,11 +54,12 @@ const sourceLabel = ref(props.profile?.source?.label ?? '');
 const addKey = ref(0);
 
 const rates = reactive(blankRates());
-const extra = reactive({ pack_fill_kg: '', non_formula_cost_per_unit: '', scenario_pct: '10', qs_material_id: null });
+const extra = reactive({ pack_fill_kg: '', non_formula_cost_per_unit: '', scenario_pct: '10', qs_material_id: null, price_basis: props.defaultPriceBasis });
 const qsLabel = ref('');
 const state = reactive({ busy: false, failed: false, errors: {}, result: null });
 const draft = reactive({ busy: false, failed: false, error: null, saved: null });
 
+const priceBasisLabel = (value) => props.priceBasisOptions.find((option) => option.value === value)?.label ?? value;
 const productLabel = computed(() => (props.product ? `${props.product.code} · ${props.product.name}` : ''));
 const tierChoices = computed(() => props.tierOptions);
 const perOptions = computed(() => ['kg', 'pack'].map((value) => ({ value, label: t(`tiers.profile.per.${value}`) })));
@@ -96,6 +99,7 @@ async function solve() {
             formula_id: props.product.id,
             tier: props.tier,
             qs_material_id: extra.qs_material_id,
+            price_basis: extra.price_basis,
             scenario_pct: extra.scenario_pct,
             reverse: { ...ratesPayload(rates), pack_fill_kg: extra.pack_fill_kg, non_formula_cost_per_unit: extra.non_formula_cost_per_unit },
         });
@@ -121,7 +125,7 @@ async function saveDraft() {
     draft.error = null;
 
     try {
-        const outcome = await postJson(props.urls.saveVersion, { formula_id: props.product.id, tier: props.tier, qs_material_id: extra.qs_material_id });
+        const outcome = await postJson(props.urls.saveVersion, { formula_id: props.product.id, tier: props.tier, qs_material_id: extra.qs_material_id, price_basis: extra.price_basis });
 
         if (outcome.ok) {
             draft.saved = outcome.data;
@@ -217,6 +221,9 @@ const propertyText = (property) => t(`tiers.excluded.${property}`);
                 <Card :title="t('tiers.solve.title')" :description="t('tiers.solve.description')" data-testid="tier-solve">
                     <div class="flex flex-col gap-5">
                         <EntitySelect v-model="extra.qs_material_id" label-key="tiers.solve.qs_material" hint-key="tiers.solve.qs_hint" :search-url="urls.materials" :selected-label="qsLabel" :error="state.errors.qs_material_id" data-testid="qs-material" @select="(option) => { qsLabel = option.label; }" />
+                        <FormField :label="t('tiers.solve.price_basis')" :hint="t('tiers.solve.price_basis_hint')" :error="state.errors.price_basis">
+                            <Select v-model="extra.price_basis" :options="priceBasisOptions" data-testid="tier-price-basis" />
+                        </FormField>
                         <DecimalField v-model="extra.scenario_pct" label-key="tiers.solve.scenario_pct" hint-key="tiers.solve.scenario_hint" suffix="%" :error="state.errors.scenario_pct" />
 
                         <template v-if="hasTarget">
@@ -350,6 +357,7 @@ const propertyText = (property) => t(`tiers.excluded.${property}`);
                                 <li v-for="(text, index) in warningLines" :key="index">{{ text }}</li>
                             </ul>
                             <EngineWarnings :warnings="warningTexts" />
+                            <p v-if="state.result.price_basis" class="text-label text-ink-3" data-testid="result-price-basis">{{ t('tiers.result.price_basis', { basis: priceBasisLabel(state.result.price_basis) }) }}</p>
                             <p class="break-all text-label text-ink-3"><bdi dir="ltr">{{ state.result.engine.solver }} · {{ state.result.engine.output_hash }}</bdi></p>
                         </div>
                     </Card>

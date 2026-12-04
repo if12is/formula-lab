@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Landed\LandedIntakeController;
 use App\Http\Controllers\Landed\ShipmentChargeController;
 use App\Http\Controllers\Landed\ShipmentController;
 use App\Http\Controllers\Landed\ShipmentLineController;
@@ -13,6 +14,9 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('shipments')->name('shipments.')->group(function (): void {
     Route::get('/', [ShipmentController::class, 'index'])->name('index');
     Route::post('/', [ShipmentController::class, 'store'])->name('store');
+    // S-11: the landed cost and the certificates of analysis of the Sanad purchases at intake (the purchase itself stays in Sanad).
+    Route::get('intake', [LandedIntakeController::class, 'index'])->name('intake.index');
+    Route::get('intake/{purchase}', [LandedIntakeController::class, 'show'])->whereUuid('purchase')->name('intake.show');
     Route::get('material/{material}', [ShipmentController::class, 'forMaterial'])->whereUuid('material')->name('material');
     Route::prefix('{shipment}')->whereUuid('shipment')->group(function (): void {
         Route::get('/', [ShipmentController::class, 'show'])->name('show');
