@@ -46,8 +46,8 @@ class ListQueryTest extends TestCase
     {
         parent::setUp();
 
-        TradeMaterial::factory()->create(['trade_name' => 'Alpha Base', 'grade' => '70', 'function' => 'Surfactant', 'status' => TradeMaterialStatus::Active]);
-        TradeMaterial::factory()->create(['trade_name' => 'Beta Base', 'grade' => '28', 'function' => 'Solvent', 'status' => TradeMaterialStatus::Draft]);
+        TradeMaterial::factory()->for(Substance::factory()->state(['name_en' => 'Substance Aaaa']))->create(['trade_name' => 'Alpha Base', 'grade' => '70', 'function' => 'Surfactant', 'status' => TradeMaterialStatus::Active]);
+        TradeMaterial::factory()->for(Substance::factory()->state(['name_en' => 'Substance Bbbb']))->create(['trade_name' => 'Beta Base', 'grade' => '28', 'function' => 'Solvent', 'status' => TradeMaterialStatus::Draft]);
         TradeMaterial::factory()->mixture()->create(['trade_name' => 'Gamma Blend', 'grade' => null, 'function' => 'Fragrance', 'status' => TradeMaterialStatus::Draft]);
     }
 
