@@ -454,6 +454,7 @@ return [
         'etl:codex' => 'استيراد Codex',
         'etl:did' => 'استيراد قايمة DID',
         'etl:frame-formulations' => 'استيراد frame formulations البريطانية',
+        'etl:obf' => 'استيراد Open Beauty Facts',
         'etl:prices' => 'مزامنة الأسعار (سند)',
     ],
     'etl_run_status' => [
@@ -482,6 +483,7 @@ return [
         'codex' => 'زيوت Codex',
         'did' => 'قايمة DID',
         'frame' => 'frame formulations البريطانية',
+        'obf' => 'Open Beauty Facts',
         'quality' => 'جودة الاستيراد',
         'runs' => 'سجل التشغيل',
         'licences' => 'التراخيص',
@@ -497,6 +499,7 @@ return [
         'codex_oils' => 'نطاقات زيوت Codex CXS 210/211',
         'did_list' => 'قايمة DID 2023 الجزء A',
         'frame_formulations' => 'frame formulations البريطانية (أقصى % حسب فئة المنتج)',
+        'obf_products' => 'منتجات Open Beauty Facts المباعة في مصر (تحليل سوق)',
     ],
     'cosing_annex' => [
         'II' => 'الملحق II: ممنوع',

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ReferenceData\LicenceRegisterExportController;
+use App\Http\Controllers\ReferenceData\ObfIngredientOptionsController;
 use App\Http\Controllers\ReferenceData\ReferenceDataController;
 use Illuminate\Support\Facades\Route;
 
@@ -12,5 +13,6 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('reference-data')->name('reference-data.')->group(function (): void {
     Route::get('/', [ReferenceDataController::class, 'index'])->name('index');
     Route::get('licences/export/{format}', LicenceRegisterExportController::class)->name('licences.export');
+    Route::get('obf/ingredients', ObfIngredientOptionsController::class)->name('obf.ingredients');
     Route::get('{view}', [ReferenceDataController::class, 'show'])->name('show');
 });

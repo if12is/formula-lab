@@ -454,6 +454,7 @@ return [
         'etl:codex' => 'Codex import',
         'etl:did' => 'DID list import',
         'etl:frame-formulations' => 'UK frame formulations import',
+        'etl:obf' => 'Open Beauty Facts import',
         'etl:prices' => 'Price sync (Sanad)',
     ],
     'etl_run_status' => [
@@ -482,6 +483,7 @@ return [
         'codex' => 'Codex oils',
         'did' => 'DID list',
         'frame' => 'UK frame formulations',
+        'obf' => 'Open Beauty Facts',
         'quality' => 'Import quality',
         'runs' => 'Run history',
         'licences' => 'Licences',
@@ -497,6 +499,7 @@ return [
         'codex_oils' => 'Codex CXS 210/211 oil ranges',
         'did_list' => 'DID list 2023 Part A',
         'frame_formulations' => 'UK frame formulations (max % by product category)',
+        'obf_products' => 'Open Beauty Facts products sold in Egypt (market analysis)',
     ],
     'cosing_annex' => [
         'II' => 'Annex II: prohibited',

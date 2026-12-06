@@ -1,0 +1,3 @@
+{"code":"SYN-0001","product_name":"SYNTHETIC shampoo one","brands":"Synthetic Brand A, Synthetic Other","categories_tags":["en:synthetic-hair","en:synthetic-shampoos"],"countries_tags":["en:egypt","en:france"],"ingredients_text":"Glycerin, Aqua, Sodium synthetic sulfate","ingredients":[{"id":"en:glycerin","text":"Glycerin","rank":1},{"id":"en:aqua","text":"Aqua","rank":2},{"id":"en:sodium-synthetic-sulfate","text":"Sodium synthetic sulfate","rank":3}],"last_modified_t":1700172800}
+{"code":"SYN-0003","countries_tags":["en:egypt"]}
+{"code":"SYN-0005","product_name":"SYNTHETIC perfume five","brands":"Synthetic Brand A","categories_tags":["en:synthetic-fragrances"],"countries_tags":["en:egypt"],"ingredients_tags":["en:alcohol-denat","en:parfum"]}

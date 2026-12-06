@@ -1,0 +1,7 @@
+{"code":"SYN-0001","product_name":"SYNTHETIC shampoo one","brands":"Synthetic Brand A, Synthetic Other","categories_tags":["en:synthetic-hair","en:synthetic-shampoos"],"countries_tags":["en:egypt","en:france"],"ingredients_text":"Aqua, Sodium synthetic sulfate, Glycerin","ingredients":[{"id":"en:glycerin","text":"Glycerin","rank":3},{"id":"en:aqua","text":"Aqua","rank":1},{"id":"en:sodium-synthetic-sulfate","text":"Sodium synthetic sulfate","rank":2}],"last_modified_t":1700000000}
+{"code":"SYN-0002","product_name":"SYNTHETIC lotion two","brands":"Synthetic Brand B","categories_tags":["en:synthetic-skin"],"countries_tags":["en:egypt"],"ingredients_text":"Aqua, Glycerin","ingredients_tags":["en:aqua","en:glycerin"],"last_modified_t":1700086400}
+{"code":"SYN-0003","countries_tags":["en:egypt"]}
+{"code":"SYN-0004","product_name":"SYNTHETIC elsewhere","brands":"Synthetic Brand C","countries_tags":["en:france"],"ingredients_tags":["en:aqua"]}
+this line is not json
+{"code":"SYN-0001","product_name":"SYNTHETIC duplicate of one","countries_tags":["en:egypt"]}
+{"product_name":"SYNTHETIC without a barcode","countries_tags":["en:egypt"]}

@@ -63,6 +63,18 @@ return [
     ],
 
     /*
+    | E-09: Open Beauty Facts, the products sold in Egypt. One bulk dump file (JSON Lines, gzip) is downloaded, never the API product by product, so
+    | their rate limits and terms on automated queries are not touched; the downloader identifies itself with the generic `http.user_agent` above and
+    | sends nothing about the install. The dump is filtered to the products whose `countries_tags` list `country_tag`.
+    */
+    'obf' => [
+        'dump_url' => 'https://static.openbeautyfacts.org/data/openbeautyfacts-products.jsonl.gz',
+        'product_url' => 'https://world.openbeautyfacts.org/product/{code}',
+        'country_tag' => 'en:egypt',
+        'publisher' => 'Open Beauty Facts contributors',
+    ],
+
+    /*
     | Licence and attribution, as READ from the publishers' own pages on the retrieval date (E-12). Anything not read is `null`
     | and listed in orchestration/HUMAN-TODO.md; no licence is assumed from memory.
     */
@@ -133,6 +145,22 @@ return [
             'ships_data' => false,
             'ships_note' => 'Kept in the install\'s own database (frame_formulation_limits) only: not in the engine data package, not in any seed or export, and the raw pages are not committed. Permission from OPSS is needed before any redistribution (HUMAN-TODO E-03).',
         ],
+        'open_beauty_facts' => [
+            'licence' => 'ODbL 1.0 (database) and DbCL 1.0 (contents)',
+            'statement' => 'Licence taken from the project plan (plan/00-research/02-interim-data-sources.md): the Open Beauty Facts database is under the Open Database Licence (ODbL) and its individual contents under the Database Contents Licence (DbCL). The licence pages on openbeautyfacts.org were NOT opened: world.openbeautyfacts.org and static.openbeautyfacts.org answered 403 (CONNECT refused by the environment proxy) on 2026-12-06. Product photos are separate (CC BY-SA) and are never imported.',
+            'attribution' => 'Contains information from Open Beauty Facts (world.openbeautyfacts.org), made available under the Open Database Licence (ODbL); individual contents under the Database Contents Licence (DbCL).',
+            'verified' => false,
+            'source' => 'Open Beauty Facts product dump (countries = Egypt)',
+            'publisher' => 'Open Beauty Facts contributors',
+            'url' => 'https://world.openbeautyfacts.org',
+            // L6: crowd-sourced and unaudited. A market-analysis dataset, never a compliance source.
+            'confidence' => Confidence::L6Community->value,
+            'share_alike' => true,
+            // The data does not ship today (kept in the install's database only). Whether it may ever ship is the owner's decision (null = undecided).
+            'ships_data' => false,
+            'ships_decision' => null,
+            'ships_note' => 'Kept in the install\'s own database (obf_products, obf_product_ingredients) as a separate market-analysis dataset: not in the engine data package, not in any seed or export, never joined to the material, usage or compliance data. Share-alike (ODbL) would apply to any database derived from it; whether it may ever ship is the owner\'s decision, still open (HUMAN-TODO E-09).',
+        ],
     ],
 
     /*
@@ -150,10 +178,11 @@ return [
         'codex_oils' => 'codex',
         'did_list' => 'did',
         'frame_formulations' => 'frame_formulations',
+        'obf_products' => 'open_beauty_facts',
     ],
 
     /*
-    | Sources the plan names but that have no importer yet (E-08, E-09). Listed so the obligations are known before the first byte is imported.
+    | Sources the plan names but that have no importer yet (E-08). Listed so the obligations are known before the first byte is imported.
     | The licence is the one the plan's research note records; its text has NOT been read from the publisher (verified = false).
     */
     'planned_licences' => [
@@ -167,20 +196,6 @@ return [
             'share_alike' => true,
             'ships_data' => false,
             'ships_note' => 'Not imported. Share-alike would apply to any database derived from it, so it must stay out of shipped data unless the owner accepts that (HUMAN-TODO E-12).',
-            'statement' => 'Licence taken from the project plan; the publisher\'s licence page was not opened.',
-            'confidence' => Confidence::L6Community->value,
-            'verified' => false,
-        ],
-        'open_beauty_facts' => [
-            'task' => 'E-09',
-            'source' => 'Open Beauty Facts product dump',
-            'publisher' => 'Open Beauty Facts contributors',
-            'url' => 'https://world.openbeautyfacts.org',
-            'licence' => 'ODbL',
-            'attribution' => 'Attribution to Open Beauty Facts is required (ODbL), as the plan records it (plan/00-research/02-interim-data-sources.md).',
-            'share_alike' => true,
-            'ships_data' => false,
-            'ships_note' => 'Not imported. Kept as a separate dataset (E-09) so share-alike never reaches the formula or cost tables.',
             'statement' => 'Licence taken from the project plan; the publisher\'s licence page was not opened.',
             'confidence' => Confidence::L6Community->value,
             'verified' => false,

@@ -11,6 +11,7 @@ use App\Models\FrameFormulationLimit;
 use App\Models\IfraCategory;
 use App\Models\IfraStandard;
 use App\Models\IfraStandardLimit;
+use App\Models\ObfProduct;
 use App\Models\ReferenceImport;
 use App\Support\Clock\Clock;
 use Illuminate\Database\Eloquent\Builder;
@@ -68,6 +69,7 @@ final class BuildImportQualityAction
             $dataset === ReferenceDataset::IfraCategories => $this->countNulls(IfraCategory::query()->whereNull('removed_at'), ['description']),
             $dataset === ReferenceDataset::CodexOils => $this->countNulls(CodexOilValue::query()->whereNull('removed_at'), ['min_value', 'max_value', 'unit', 'condition_note']),
             $dataset === ReferenceDataset::FrameFormulations => $this->frameNulls(),
+            $dataset === ReferenceDataset::ObfProducts => $this->obfNulls(),
             default => $this->didNulls(),
         };
     }
@@ -107,6 +109,20 @@ final class BuildImportQualityAction
             ['field' => 'basis', 'null' => (clone $current)->whereNull('basis')->count(), 'total' => $total],
             ['field' => 'examples', 'null' => (clone $current)->whereNull('examples')->count(), 'total' => $total],
         ], $total];
+    }
+
+    /**
+     * E-09: the market-analysis dataset has no conflicts to find (it is never compared with the regulatory data); its gaps are the products that do not
+     * say their name, brand, category or ingredients.
+     *
+     * @return array{0: list<array{field: string, null: int, total: int}>, 1: int}
+     */
+    private function obfNulls(): array
+    {
+        [$nulls, $total] = $this->countNulls(ObfProduct::query()->whereNull('removed_at'), ['name', 'brand', 'category', 'ingredients_text']);
+        $nulls[] = ['field' => 'ingredients', 'null' => ObfProduct::query()->whereNull('removed_at')->where('ingredient_count', 0)->count(), 'total' => $total];
+
+        return [$nulls, $total];
     }
 
     /** @return array{0: list<array{field: string, null: int, total: int}>, 1: int} */

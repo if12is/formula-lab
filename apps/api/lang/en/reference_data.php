@@ -192,6 +192,23 @@ return [
         'no_parameters' => 'No parameter',
     ],
 
+    'obf' => [
+        'title' => 'Open Beauty Facts: products sold in Egypt',
+        'search_placeholder' => 'Search by product, brand, barcode or ingredient',
+        'notice_title' => 'Market analysis only, not a compliance source',
+        'notice' => 'Products that the Open Beauty Facts community lists as sold in Egypt, with their ingredients in the order printed on the pack (position 1 is the first ingredient, the largest share by labelling rule). It is crowd-sourced and unaudited (confidence L6): use it to see what the market sells and how products are built, never to decide that an ingredient or a level is allowed. It is kept apart from the materials, the usage ranges and every compliance table, and it is not shipped with the product: the licence is share-alike (ODbL).',
+        'blocked_title' => 'Nothing imported yet',
+        'blocked' => 'The Open Beauty Facts hosts (world.openbeautyfacts.org, static.openbeautyfacts.org) were not reachable from the server on 2026-12-06, so no product was typed from memory. Run the import command below on a server that can reach them.',
+        'filters' => ['brand' => 'Brand', 'category' => 'Category', 'ingredient' => 'Ingredient', 'position' => 'Ingredient position', 'status' => 'Status'],
+        'position' => ['1' => 'First on the pack', '3' => 'Within the first 3', '5' => 'Within the first 5', '10' => 'Within the first 10'],
+        'position_hint' => 'The position filter applies to the ingredient you choose.',
+        'sorts' => ['name' => 'Product', 'brand' => 'Brand', 'ingredients' => 'Number of ingredients', 'modified' => 'Changed at the source', 'retrieved' => 'Day read'],
+        'columns' => ['code' => 'Barcode', 'name' => 'Product', 'brand' => 'Brand', 'category' => 'Category', 'ingredients' => 'Ingredients in pack order', 'source' => 'Source', 'confidence' => 'Confidence'],
+        'no_ingredients' => 'No ingredient list',
+        'more' => '+{count}',
+        'source_link' => 'Product page',
+    ],
+
     'frame' => [
         'title' => 'UK frame formulations',
         'search_placeholder' => 'Search by ingredient or formulation',

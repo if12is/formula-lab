@@ -55,12 +55,22 @@ class LicenceRegisterTest extends TestCase
     {
         $entries = collect(app(LicenceRegisterService::class)->entries())->keyBy('key');
 
-        foreach (['soapformulator', 'open_beauty_facts'] as $key) {
-            $this->assertSame('ODbL', $entries[$key]['licence']);
-            $this->assertTrue($entries[$key]['share_alike']);
-            $this->assertFalse($entries[$key]['ships_data']);
-            $this->assertSame('planned', $entries[$key]['status']);
-        }
+        $this->assertSame('ODbL', $entries['soapformulator']['licence']);
+        $this->assertTrue($entries['soapformulator']['share_alike']);
+        $this->assertFalse($entries['soapformulator']['ships_data']);
+        $this->assertSame('planned', $entries['soapformulator']['status']);
+
+        // E-09: Open Beauty Facts has an importer now; its register entry is the dataset's own, keyed by the dataset value.
+        $obf = $entries['obf_products'];
+        $this->assertStringContainsString('ODbL', $obf['licence']);
+        $this->assertStringContainsString('DbCL', $obf['licence']);
+        $this->assertTrue($obf['share_alike']);
+        $this->assertFalse($obf['ships_data']);
+        $this->assertNull(config('reference_data.licences.open_beauty_facts.ships_decision'), 'whether it may ever ship is the owner\'s decision');
+        $this->assertFalse($obf['verified']);
+        $this->assertSame('L6_community', $obf['confidence']);
+        $this->assertSame('not_imported', $obf['status']);
+        $this->assertFalse($entries->has('open_beauty_facts'));
     }
 
     public function test_the_codex_dataset_is_confidence_l3_and_the_regulatory_ones_l4(): void
@@ -86,11 +96,11 @@ class LicenceRegisterTest extends TestCase
         $total = count(ReferenceDataset::cases()) + count(config('reference_data.planned_licences'));
 
         $show([])->assertInertia(fn (Assert $page) => $page->component('ReferenceData/Index')->where('view', 'licences')->has('list.rows', $total)->where('list.meta.total', $total)->where('licence', null));
-        $show(['status' => 'planned'])->assertInertia(fn (Assert $page) => $page->has('list.rows', 2));
+        $show(['status' => 'planned'])->assertInertia(fn (Assert $page) => $page->has('list.rows', 1));
         $show(['share_alike' => 'yes'])->assertInertia(fn (Assert $page) => $page->has('list.rows', 2));
-        $show(['share_alike' => 'unknown'])->assertInertia(fn (Assert $page) => $page->has('list.rows', count(ReferenceDataset::cases())));
+        $show(['share_alike' => 'unknown'])->assertInertia(fn (Assert $page) => $page->has('list.rows', count(ReferenceDataset::cases()) - 1));
         $show(['ships' => 'yes'])->assertInertia(fn (Assert $page) => $page->has('list.rows', 2)->where('list.rows.0.ships_data', true));
-        $show(['search' => 'open beauty'])->assertInertia(fn (Assert $page) => $page->has('list.rows', 1)->where('list.rows.0.key', 'open_beauty_facts'));
+        $show(['search' => 'open beauty'])->assertInertia(fn (Assert $page) => $page->has('list.rows', 1)->where('list.rows.0.key', 'obf_products')->where('list.rows.0.status', 'not_imported'));
         $show(['verified' => 'yes'])->assertInertia(fn (Assert $page) => $page->has('list.rows', 0));
         $show(['per' => 10, 'page' => 2])->assertInertia(fn (Assert $page) => $page->has('list.rows', $total - 10));
         $show(['sort' => 'status', 'dir' => 'desc'])->assertInertia(fn (Assert $page) => $page->where('list.rows.0.status', 'planned'));
@@ -101,15 +111,16 @@ class LicenceRegisterTest extends TestCase
         $csv = $this->get(route('reference-data.licences.export', ['format' => 'csv']));
         $csv->assertOk()->assertHeader('Content-Disposition', 'attachment; filename="licence-register.csv"');
         $this->assertStringStartsWith("\xEF\xBB\xBFkey,source,dataset,publisher,url,licence,share_alike,ships_data", $csv->getContent());
-        $this->assertSame(count(ReferenceDataset::cases()) + 2 + 1, count(array_filter(explode("\n", trim($csv->getContent())))));
-        $this->assertStringContainsString('Open Beauty Facts product dump', $csv->getContent());
+        $this->assertSame(count(ReferenceDataset::cases()) + 1 + 1, count(array_filter(explode("\n", trim($csv->getContent())))));
+        $this->assertStringContainsString('Open Beauty Facts products sold in Egypt', $csv->getContent());
+        $this->assertStringContainsString('DbCL', $csv->getContent());
 
         $markdown = $this->get(route('reference-data.licences.export', ['format' => 'md']))->assertOk()->getContent();
         $this->assertStringContainsString('# Licence register of the reference data', $markdown);
         $this->assertStringContainsString('Share-alike: Yes', $markdown);
 
         $json = $this->get(route('reference-data.licences.export', ['format' => 'json']))->assertOk()->json();
-        $this->assertCount(count(ReferenceDataset::cases()) + 2, $json);
+        $this->assertCount(count(ReferenceDataset::cases()) + 1, $json);
         $this->assertContains('codex_oils', array_column($json, 'dataset'));
 
         $this->get('/reference-data/licences/export/xml')->assertNotFound();

@@ -10,6 +10,7 @@ use App\Models\EtlRun;
 use App\Models\FrameFormulationLimit;
 use App\Models\IfraProductType;
 use App\Models\IfraStandard;
+use App\Models\ObfProduct;
 use App\Models\ReferenceImport;
 use Illuminate\Http\Request;
 
@@ -24,6 +25,7 @@ final class ReferenceDataPageService
         private DidListService $did,
         private FrameFormulationListService $frame,
         private FrameFormulationCoverageService $frameCoverage,
+        private ObfListService $obf,
         private ImportQualityListService $quality,
         private EtlRunListService $runs,
         private LicenceRegisterService $licences,
@@ -48,6 +50,7 @@ final class ReferenceDataPageService
                 ReferenceView::Codex => $this->codex->list($request),
                 ReferenceView::Did => $this->did->list($request),
                 ReferenceView::Frame => $this->frame->list($request),
+                ReferenceView::Obf => $this->obf->list($request),
                 ReferenceView::Quality => $this->quality->list($request),
                 ReferenceView::Runs => $this->runs->list($request),
                 ReferenceView::Licences => $this->licences->list($request),
@@ -65,6 +68,7 @@ final class ReferenceDataPageService
                 ReferenceView::Codex => 'php artisan etl:codex --file=codex.csv',
                 ReferenceView::Did => 'php artisan etl:did --file=did.csv',
                 ReferenceView::Frame => 'php artisan etl:frame-formulations',
+                ReferenceView::Obf => 'php artisan etl:obf',
                 ReferenceView::Quality => 'php artisan etl:cosing',
                 ReferenceView::Runs => 'php artisan etl:cosing',
                 ReferenceView::Licences => 'php artisan reference:licences',
@@ -81,6 +85,7 @@ final class ReferenceDataPageService
             ReferenceView::Codex => CodexOilValue::query()->whereNull('removed_at')->count(),
             ReferenceView::Did => DidEntry::query()->whereNull('removed_at')->count(),
             ReferenceView::Frame => FrameFormulationLimit::query()->whereNull('removed_at')->count(),
+            ReferenceView::Obf => ObfProduct::query()->whereNull('removed_at')->count(),
             ReferenceView::Quality => ReferenceImport::query()->count(),
             ReferenceView::Runs => EtlRun::query()->count(),
             ReferenceView::Licences => count($this->licences->entries()),
