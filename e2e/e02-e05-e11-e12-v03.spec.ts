@@ -117,7 +117,7 @@ test('licences: every dataset and the planned ODbL sources are listed; unread li
   }
   const csv = await page.request.get('/reference-data/licences/export/csv');
   expect(csv.status()).toBe(200);
-  expect(await csv.text()).toContain('open_beauty_facts');
+  expect(await csv.text()).toContain('obf_products');
   const download = page.waitForEvent('download');
   await page.getByTestId('export-csv').click();
   expect((await download).suggestedFilename()).toBe('licence-register.csv');
