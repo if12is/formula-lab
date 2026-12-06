@@ -10,6 +10,8 @@
     "lint": "eslint . && node scripts/check-i18n.mjs",
     "test:php": "cd apps/api && php artisan test",
     "e2e": "playwright test --trace off",
+    "test:crosscheck": "pnpm --filter @fl/engine exec vitest run --root ../../tests/excel-crosscheck",
+    "crosscheck:generate": "node tests/excel-crosscheck/src/generate.ts",
     "eval:assistant": "cd apps/api && php artisan assistant:eval"
   },
   "devDependencies": {

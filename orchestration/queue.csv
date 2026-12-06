@@ -193,7 +193,7 @@
 192,S-17,S,agent,,done,معاينة قبل الطباعة + watermark + hash النسخة على المطبوع
 193,T-01,T,agent,,done,Golden tests (من F-11) + توسيعها مع كل منتج جديد
 194,T-02,T,agent,,done,Property-based tests للمحرك (scaling لا يغير النسب، Σ=100 دايمًا…)
-195,T-03,T,agent,,todo,Cross-check: نفس الحسابات في Excel مستقل يحضّره الكيميائي ومقارنة آلية
+195,T-03,T,agent,,partial,Cross-check: نفس الحسابات في Excel مستقل يحضّره الكيميائي ومقارنة آلية
 196,T-04,T,agent,,partial,Determinism test: نفس المدخلات على ويب/Electron/Node ⇒ نفس الـ hash
 197,T-05,T,agent,,done,Playwright e2e للرحلات الأساسية (تركيبة ⇒ فئة ⇒ مطابقة ⇒ دفعة ⇒ PDF)
 198,T-06,T,agent,,partial,AI evals (J-09) في CI
