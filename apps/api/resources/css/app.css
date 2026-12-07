@@ -6,3 +6,31 @@
 @source '../**/*.blade.php';
 @source '../**/*.js';
 @source '../**/*.vue';
+
+/*
+ * S-10: thumb-sized controls on touch screens (the Android shell and any phone). The kit sizes controls for a mouse (28-40px) and only raises a few
+ * of them under a coarse pointer, so every control a finger can hit gets a 44 x 44 CSS px floor here, in one place. Skip links stay out of it.
+ * Desktop (fine pointer) is untouched.
+ */
+@media (pointer: coarse) {
+    :where(button, [role='button'], [role='tab'], [role='menuitem'], [role='combobox'], summary, select, input:not([type='checkbox'], [type='radio'], [type='hidden'], [type='range'])) {
+        min-height: 2.75rem;
+    }
+
+    :where(button, [role='button'], [role='tab']) {
+        min-width: 2.75rem;
+    }
+
+    /* Links that stand alone (not running text in a paragraph or heading) and kit buttons rendered as links are tapped like buttons. */
+    :where(a[href]):not(:where(p, h1, h2, h3, h4) a, a[href^='#']) {
+        display: inline-flex;
+        align-items: center;
+    }
+
+    /* Higher specificity than the kit's own `min-h-6` on its link variant; it sets no display, so a link the kit hides stays hidden. */
+    a[href]:not(:where(p, h1, h2, h3, h4) a, [href^='#']),
+    a[href][class*='inline-flex']:not([href^='#']) {
+        min-height: 2.75rem;
+        min-width: 2.75rem;
+    }
+}

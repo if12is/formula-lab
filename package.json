@@ -5,8 +5,8 @@
   "packageManager": "pnpm@10.28.0",
   "engines": { "node": ">=22" },
   "scripts": {
-    "test": "pnpm -r --filter \"./packages/**\" --filter \"./apps/desktop\" test",
-    "typecheck": "pnpm -r --filter \"./packages/**\" --filter \"./apps/desktop\" typecheck",
+    "test": "pnpm -r --filter \"./packages/**\" --filter \"./apps/desktop\" --filter \"./apps/mobile\" test",
+    "typecheck": "pnpm -r --filter \"./packages/**\" --filter \"./apps/desktop\" --filter \"./apps/mobile\" typecheck",
     "lint": "eslint . && node scripts/check-i18n.mjs",
     "test:php": "cd apps/api && php artisan test",
     "e2e": "playwright test --trace off",

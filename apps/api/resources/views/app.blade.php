@@ -13,7 +13,7 @@
       data-reading="standard">
     <head>
         <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
         <title inertia>{{ config('app.name', 'Formula Lab') }}</title>
         {{-- Paint the "system" preference before the first frame; light and dark are already on <html>. --}}
         <script nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}">

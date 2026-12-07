@@ -1,0 +1,7 @@
+{
+  "offline.title": "Cannot reach the server",
+  "offline.body": "This app opens the same Formula Lab system from the server and needs a connection. Check the network and try again. Nothing is stored on the phone.",
+  "offline.retry": "Try again",
+  "offline.server": "Server",
+  "offline.checking": "Trying"
+}

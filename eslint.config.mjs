@@ -4,7 +4,7 @@ export default tseslint.config(
   {
     ignores: [
       '**/node_modules/**', '**/dist/**', '**/coverage/**', 'apps/api/**',
-      'playwright-report/**', 'test-results/**', 'apps/mobile/**',
+      'playwright-report/**', 'test-results/**', 'apps/mobile/android/**', 'apps/mobile/www/**',
     ],
   },
   ...tseslint.configs.recommended,

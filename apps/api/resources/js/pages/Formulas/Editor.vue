@@ -334,7 +334,7 @@ const percentValid = (line) => line.percent === '' || isDecimalString(line.perce
                                 </template>
                                 <span v-else>{{ t('formulas.lines.no_price') }}</span>
                                 <Badge v-if="draft.materials[line.material_id]?.status === 'draft'" tone="warning" size="sm">{{ t('formulas.lines.draft_material') }}</Badge>
-                                <a :href="path('materials.show', { material: line.material_id, tab: 'prices' })" target="_blank" rel="noopener" class="text-primary-ink underline underline-offset-2">{{ t('formulas.lines.add_price') }}</a>
+                                <a :href="path('materials.show', { material: line.material_id, tab: 'prices' })" target="_blank" rel="noopener" class="text-primary-ink underline underline-offset-2 [@media(pointer:coarse)]:inline-flex [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:items-center">{{ t('formulas.lines.add_price') }}</a>
                             </p>
                             <FieldError v-if="lineError(line, index)" as="p" size="sm">{{ lineError(line, index) }}</FieldError>
                             <Badge v-if="line.is_qs" tone="info" size="sm" class="self-start">{{ t('formulas.qs_badge') }}</Badge>

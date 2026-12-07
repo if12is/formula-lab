@@ -1,1 +1,23 @@
-{ "name": "@fl/mobile", "version": "0.0.0", "private": true }
+{
+  "name": "@fl/mobile",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Formula Lab Android shell (S-10): Capacitor WebView over the SAME web app. No business logic and no costing on the device.",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json",
+    "build:www": "node scripts/build-www.mjs",
+    "sync": "node scripts/build-www.mjs && cap sync android",
+    "android:add": "node scripts/build-www.mjs && cap add android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.6.11",
+    "@capacitor/cli": "^7.6.11",
+    "@capacitor/core": "^7.6.11"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "vitest": "^3.0.0"
+  }
+}
