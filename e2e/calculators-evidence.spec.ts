@@ -1,4 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
+import { test } from './support/session';
 import { fillFragranceCase, fillNeutralizationCase, fillSoapCase } from './support/calculators';
 import { expectRtlAndFits, result, seedFormulationDemo, setTheme, settle } from './support/kit';
 

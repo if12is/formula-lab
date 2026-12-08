@@ -1,6 +1,7 @@
 import { execSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
-import { expect, test, type Locator, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
+import { test } from './support/session';
 import { expectNoHorizontalScroll, pickRecord, setTheme, settle, stamp } from './support/kit';
 import { signInAsQualityManager } from './support/sign-in';
 

@@ -1,4 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
+import { test } from './support/session';
 import { CONFIDENCE_TDS, DEMO_SOURCE, expectNoHorizontalScroll, fillSourced, pickOption, pickRecord, result, setTheme, settle } from './support/kit';
 import { seedLabDemo } from './support/lab';
 

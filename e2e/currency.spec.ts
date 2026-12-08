@@ -1,4 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
+import { test } from './support/session';
 import { expectNoHorizontalScroll, expectRtlAndFits, fillDate, pickOption, pickRecord, resetExchangeRates, seedFormulationDemo, setDisplayCurrency, setTheme, settle, stamp } from './support/kit';
 
 /**

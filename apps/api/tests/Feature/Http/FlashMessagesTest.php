@@ -35,4 +35,21 @@ class FlashMessagesTest extends TestCase
         $this->get('/')->assertInertia(fn (Assert $page) => $page->where('flash.success', __('settings.theme_saved')));
         $this->get('/')->assertInertia(fn (Assert $page) => $page->where('flash.success', null));
     }
+
+    public function test_every_delivery_of_the_same_message_is_a_different_flash_so_the_toast_shows_again(): void
+    {
+        $ids = [];
+        foreach ([1, 2] as $ignored) {
+            $response = $this->withSession(['success' => 'Component added'])->get('/');
+            $response->assertInertia(fn (Assert $page) => $page->where('flash.success', 'Component added')->whereType('flash.id', 'string'));
+            $ids[] = $response->viewData('page')['props']['flash']['id'];
+        }
+
+        $this->assertNotSame($ids[0], $ids[1]);
+    }
+
+    public function test_nothing_flashed_has_no_flash_id(): void
+    {
+        $this->get('/')->assertInertia(fn (Assert $page) => $page->where('flash.id', null));
+    }
 }

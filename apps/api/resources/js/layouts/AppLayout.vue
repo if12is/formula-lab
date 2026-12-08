@@ -49,13 +49,14 @@ const crumbs = computed(() => {
     ];
 });
 
-// Server flash messages ({ success, error, warning }) arrive already translated; each one becomes a kit toast.
+// Server flash messages ({ success, error, warning }) arrive already translated; each one becomes a kit toast. Every delivery carries a new `flash.id` (the same
+// message twice in a row is still a change), and the toast id is the message itself: a message that is already on screen is refreshed in place, not stacked.
 watch(
     () => page.props.flash,
     (flash) => {
         for (const type of ['success', 'error', 'warning']) {
             if (flash?.[type]) {
-                toast[type](flash[type]);
+                toast[type](flash[type], { id: `${type}:${flash[type]}` });
             }
         }
     },

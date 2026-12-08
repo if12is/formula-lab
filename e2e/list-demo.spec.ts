@@ -1,5 +1,6 @@
 import { execSync } from 'node:child_process';
-import { expect, test } from '@playwright/test';
+import { expect } from '@playwright/test';
+import { test } from './support/session';
 
 // The playground exists only in local/testing. Rows are deterministic: "E2E Material 01..24"
 // (every 3rd active, every 5th a mixture, 10 per page), seeded by ListDemoSeeder.

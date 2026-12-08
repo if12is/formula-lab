@@ -1,4 +1,5 @@
-import { expect, test } from '@playwright/test';
+import { expect } from '@playwright/test';
+import { test } from './support/session';
 import { fillFragranceCase, fillNeutralizationCase, fillSoapCase } from './support/calculators';
 import {
   CONFIDENCE_COA,

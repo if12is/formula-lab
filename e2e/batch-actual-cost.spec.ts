@@ -1,5 +1,6 @@
 import { execSync } from 'node:child_process';
-import { expect, test, type Locator } from '@playwright/test';
+import { expect, type Locator } from '@playwright/test';
+import { test } from './support/session';
 import { expectNoHorizontalScroll, setTheme, settle, stamp } from './support/kit';
 import { signInAs } from './support/sign-in';
 

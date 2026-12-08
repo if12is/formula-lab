@@ -1,5 +1,6 @@
 import { execSync } from 'node:child_process';
-import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
+import { expect, type APIRequestContext, type Page } from '@playwright/test';
+import { test } from './support/session';
 import { withdrawAssistantConsent } from './support/sign-in';
 import { E2E_PROVIDER_PORT } from './support/e2e-env';
 import { expectNoHorizontalScroll, setTheme, settle } from './support/kit';

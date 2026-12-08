@@ -1,4 +1,5 @@
-import { expect, test } from '@playwright/test';
+import { expect } from '@playwright/test';
+import { test } from './support/session';
 import { fillFragranceCase } from './support/calculators';
 import { fillRoomSprayCase, fillPerfumeCostCase, seedFragranceDemo } from './support/fragrance';
 import { CONFIDENCE_COA, CONFIDENCE_TDS, DEMO_COA, DEMO_SOURCE, fillDate, pickOption, pickRecord, result } from './support/kit';

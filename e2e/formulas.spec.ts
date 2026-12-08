@@ -1,4 +1,5 @@
-import { expect, test } from '@playwright/test';
+import { expect } from '@playwright/test';
+import { test } from './support/session';
 import { expectNoHorizontalScroll, pickRecord, seedFormulationDemo, settle, stamp } from './support/kit';
 
 test.describe.configure({ mode: 'serial' });

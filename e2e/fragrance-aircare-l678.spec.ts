@@ -1,4 +1,5 @@
-import { expect, test } from '@playwright/test';
+import { expect } from '@playwright/test';
+import { test } from './support/session';
 import { fillAerosolCase, fillCandleCase, fillGelCase, openMode } from './support/aircare';
 import { CONFIDENCE_TDS, DEMO_SOURCE, fillSourced, pickOption, result } from './support/kit';
 

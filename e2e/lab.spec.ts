@@ -1,4 +1,5 @@
-import { expect, test } from '@playwright/test';
+import { expect } from '@playwright/test';
+import { test } from './support/session';
 import { expectNoHorizontalScroll, settle, stamp } from './support/kit';
 import { createDraftFormula, recordMeasurement, seedLabDemo, signMove } from './support/lab';
 

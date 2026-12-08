@@ -1,4 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
+import { test } from './support/session';
 import { E2E_LICENSE_PORT } from './support/e2e-env';
 import { E2E_LICENSE_PATH, installLicenseText, signedLicenseText, type E2eLicenseClaims } from './support/e2e-license';
 import { expectNoHorizontalScroll, setTheme, settle } from './support/kit';

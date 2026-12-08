@@ -39,7 +39,7 @@ class SyncConflictDemoSeeder extends Seeder
 
     public function run(SyncPushService $push, FormulaService $formulas, SyncStateReader $state, SyncConflictResolveService $resolve): void
     {
-        $tenant = (new EnsureDefaultTenantAction)();
+        $tenant = app(EnsureDefaultTenantAction::class)();
         $actor = new SyncActor($tenant->getKey(), self::DEVICE);
 
         if (! Formula::query()->where('tenant_id', $tenant->getKey())->where('code', 'SYNC-DEMO-DUP')->exists()) {

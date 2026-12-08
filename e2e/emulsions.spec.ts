@@ -1,4 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
+import { test } from './support/session';
 import { CONFIDENCE_REFERENCE, DEMO_SOURCE, fillSourced, pickOption, pickRecord, result, seedFormulationDemo, settle, stamp } from './support/kit';
 
 /**

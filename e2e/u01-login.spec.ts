@@ -1,4 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
+import { test } from './support/session';
 import { E2E_OWNER_EMAIL, E2E_OWNER_PASSWORD } from './support/e2e-env';
 import { expectNoHorizontalScroll, pickOption, setTheme, settle, stamp } from './support/kit';
 

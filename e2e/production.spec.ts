@@ -1,4 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
+import { test } from './support/session';
 import { expectNoHorizontalScroll, pickOption, pickRecord, setTheme, settle, stamp } from './support/kit';
 import { createDraftFormula } from './support/lab';
 import { signInAsOperator, signInAsQualityManager } from './support/sign-in';

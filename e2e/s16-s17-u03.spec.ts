@@ -1,5 +1,6 @@
 import { execSync } from 'node:child_process';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
+import { test } from './support/session';
 import { E2E_GATE_PORT } from './support/e2e-env';
 import { expectNoHorizontalScroll, setTheme, settle } from './support/kit';
 import { signInAs, signInAsQualityManager } from './support/sign-in';

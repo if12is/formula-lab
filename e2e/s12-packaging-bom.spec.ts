@@ -1,6 +1,7 @@
 import { execSync } from 'node:child_process';
 import { deflateSync } from 'node:zlib';
-import { expect, test } from '@playwright/test';
+import { expect } from '@playwright/test';
+import { test } from './support/session';
 import { CONFIDENCE_TDS, DEMO_SOURCE, expectRtlAndFits, pickOption, pickRecord, seedFormulationDemo, setTheme, settle, stamp } from './support/kit';
 
 /**

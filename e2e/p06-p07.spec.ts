@@ -1,5 +1,6 @@
 import { execSync } from 'node:child_process';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
+import { test } from './support/session';
 import { withdrawAssistantConsent } from './support/sign-in';
 import { expectNoHorizontalScroll, setTheme, settle } from './support/kit';
 

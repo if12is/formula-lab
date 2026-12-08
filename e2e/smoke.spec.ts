@@ -1,4 +1,5 @@
-import { expect, test } from '@playwright/test';
+import { expect } from '@playwright/test';
+import { test } from './support/session';
 
 test.describe('app shell', () => {
   test('dashboard renders in Arabic RTL with brand and sidebar navigation', async ({ page }) => {

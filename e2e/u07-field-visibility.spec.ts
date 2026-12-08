@@ -1,4 +1,5 @@
-import { expect, test, type BrowserContext, type Page } from '@playwright/test';
+import { expect, type BrowserContext, type Page } from '@playwright/test';
+import { test } from './support/session';
 import { expectNoHorizontalScroll, setTheme, settle, stamp } from './support/kit';
 import { signInAs } from './support/sign-in';
 

@@ -1,5 +1,6 @@
 import { execSync } from 'node:child_process';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
+import { test } from './support/session';
 import { CONFIDENCE_REFERENCE, DEMO_SOURCE, expectRtlAndFits, fillSourced, pickOption, pickRecord, seedFormulationDemo, setTheme, settle, stamp } from './support/kit';
 
 /**

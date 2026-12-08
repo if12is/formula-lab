@@ -10,6 +10,7 @@ use App\Support\Translations;
 use App\Support\UiPreferences;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Middleware;
 
@@ -63,11 +64,7 @@ class HandleInertiaRequests extends Middleware
                     ->all(),
             ],
             // Flashed messages are translated where they are flashed; the layout shows them as toasts.
-            'flash' => [
-                'success' => fn () => $request->session()->get('success'),
-                'error' => fn () => $request->session()->get('error'),
-                'warning' => fn () => $request->session()->get('warning'),
-            ],
+            'flash' => fn (): array => $this->flashProps($request),
             // The known material properties (key, label key, units): selectors and labels read this one list.
             'propertyRegistry' => fn (): array => PropertyRegistry::options(),
             'theme' => ['preference' => UiPreferences::theme($request), 'navLayout' => UiPreferences::navLayout($request)],
@@ -84,6 +81,20 @@ class HandleInertiaRequests extends Middleware
             // The whole dictionary travels once per locale; later visits leave it out.
             'translations' => Inertia::once(fn (): array => Translations::for($locale))->as("translations.{$locale}"),
         ];
+    }
+
+    /**
+     * The messages flashed for this response, with an `id` that is new every time there is one. Inertia keeps the previous props object when a new response
+     * carries equal props, so the same message twice in a row ("component added", then "component added") would not change `flash` and the layout would
+     * show no toast the second time; the id makes every delivery a change.
+     *
+     * @return array{success: ?string, error: ?string, warning: ?string, id: ?string}
+     */
+    private function flashProps(Request $request): array
+    {
+        $flash = ['success' => $request->session()->get('success'), 'error' => $request->session()->get('error'), 'warning' => $request->session()->get('warning')];
+
+        return [...$flash, 'id' => array_filter($flash) === [] ? null : (string) Str::uuid()];
     }
 
     /**

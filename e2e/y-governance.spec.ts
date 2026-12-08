@@ -1,5 +1,6 @@
 import { execSync } from 'node:child_process';
-import { expect, test } from '@playwright/test';
+import { expect } from '@playwright/test';
+import { test } from './support/session';
 import { expectNoHorizontalScroll, setTheme, settle, stamp } from './support/kit';
 import { E2E_PASSWORD, signInAs, signInAsQualityManager } from './support/sign-in';
 

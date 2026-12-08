@@ -110,7 +110,9 @@ class CompositionEncryptionTest extends TestCase
         $version = $this->version();
         $line = $version->lines->first();
         $stored = DB::table('formula_lines')->where('id', $line->id)->value('percent_ww');
-        $flipped = substr($stored, 0, -2).(str_ends_with($stored, 'A') ? 'B' : 'A').substr($stored, -1);
+        // A character in the middle of the payload: a flip in the last characters can land in base64 padding bits and decode to the same bytes (the test then failed at random).
+        $middle = intdiv(strlen($stored), 2);
+        $flipped = substr($stored, 0, $middle).($stored[$middle] === 'A' ? 'B' : 'A').substr($stored, $middle + 1);
         DB::table('formula_lines')->where('id', $line->id)->update(['percent_ww' => $flipped]);
 
         $this->assertThrowsException(CompositionCryptoException::class, fn () => $line->fresh()->percent_ww, __('exceptions.crypto_decrypt_failed', ['column' => 'formula_lines.percent_ww']));

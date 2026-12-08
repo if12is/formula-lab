@@ -1,4 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
+import { test } from './support/session';
 import { E2E_PASSWORD, signInAs } from './support/sign-in';
 import { expectNoHorizontalScroll, setTheme, settle, stamp } from './support/kit';
 import { totpCode } from './support/totp';
