@@ -61,6 +61,8 @@ final class TierProfileService
                 'max' => $bound['max'] ?? '',
                 'required' => in_array($bound['materialId'], $required, true),
             ])->values()->all(),
+            'verification' => $record?->verification->value,
+            'function_bounds' => collect($constraints['functionBounds'] ?? [])->map(fn (array $bound): array => ['function' => $bound['function'], 'min' => $bound['min'] ?? null, 'max' => $bound['max'] ?? null])->values()->all(),
             'source' => $record?->source === null ? null : ['value' => $record->source->getKey(), 'label' => $record->source->title],
         ];
     }
@@ -70,22 +72,29 @@ final class TierProfileService
      */
     public function save(string $productType, ProductTier $tier, array $data): TierProfile
     {
-        return DB::transaction(fn (): TierProfile => ($this->saveProfile)(
-            ($this->ensureDefaultTenant)()->getKey(),
-            $productType,
-            $tier,
-            $this->body($data),
-            $data['source_id'] ?? null,
-        ));
+        return DB::transaction(function () use ($productType, $tier, $data): TierProfile {
+            // The function bounds (J-02) have no field on the form and are cited under the profile's one source: they stay only while that source stays.
+            $existing = $this->find($productType, $tier);
+            $keepsSource = $existing !== null && $existing->source_id === ($data['source_id'] ?? null);
+
+            return ($this->saveProfile)(
+                ($this->ensureDefaultTenant)()->getKey(),
+                $productType,
+                $tier,
+                $this->body($data, $keepsSource ? ($existing->profile['constraints']['functionBounds'] ?? []) : []),
+                $data['source_id'] ?? null,
+            );
+        });
     }
 
     /**
      * The profile body the optimizer validates, from the form: an empty field is null (no constraint), never 0.
      *
      * @param  array<string, mixed>  $data
+     * @param  list<array<string, mixed>>  $functionBounds  Bounds already on the saved profile, kept as they are.
      * @return array<string, mixed>
      */
-    public function body(array $data): array
+    public function body(array $data, array $functionBounds = []): array
     {
         $number = fn (mixed $value): ?string => ($value === null || $value === '') ? null : DecimalNormalizer::normalize((string) $value);
         $bounds = collect($data['bounds'] ?? []);
@@ -95,7 +104,7 @@ final class TierProfileService
             'constraints' => [
                 'totalActiveMinPct' => $number($data['total_active_min_pct'] ?? null),
                 'totalActiveMaxPct' => $number($data['total_active_max_pct'] ?? null),
-                'functionBounds' => [],
+                'functionBounds' => $functionBounds,
                 'requiredMaterials' => $bounds->filter(fn (array $bound): bool => (bool) ($bound['required'] ?? false))->pluck('material_id')->values()->all(),
                 'forbiddenMaterials' => array_values(array_unique($data['forbidden'] ?? [])),
                 'maxCostEGPperKg' => $number($data['max_cost_egp_per_kg'] ?? null),

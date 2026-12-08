@@ -1,0 +1,418 @@
+{
+  "id": "tier-profiles",
+  "version": "0.1.0",
+  "status": "draft",
+  "review": "self_reviewed",
+  "note": "J-02. Tier profiles of the 5 MVP products (dish_liquid, hand_soap, shampoo, floor_cleaner, bar_soap: the examples of plan A-07) for economy, mid and premium. Reviewed by Claude only (owner decision 2026-12-07: self_reviewed, not a chemist signature). Every figure here was read from an opened source; every other field is null on purpose and listed in `gaps` and in orchestration/HUMAN-TODO.md.",
+  "source": {
+    "id": "hera-musks",
+    "kind": "reference",
+    "title": "J-02 tier profiles (self-reviewed): HERA Environmental Risk Assessment of the Polycyclic Musks AHTN and HHCB",
+    "url": "https://www.heraproject.com/wp-content/uploads/2025/08/29-E-04_pcm_HHCB_AHTN_HERA_Environmenta_DISCLed26.pdf",
+    "retrievedOn": "2026-12-04",
+    "confidence": "L5_reference",
+    "locator": "Substance information, use of polycyclic musks in fragrance compounds, PDF page 8",
+    "quote": "The concentration of fragrances in detergents and soap ranges from 0.2 to 1%."
+  },
+  "tierRule": "No split of one range between economy, mid and premium is made: the opened sources give one reported range per substance or use (not a range per tier, and not a total per function), so any tier cut would be an invented number. A sourced bound therefore applies to all three tiers of a product until a source for the split is read.",
+  "gaps": {
+    "totalActiveMinPct": "Egyptian standard minimum (ES 1562 and others) is paid and not available; owner deferred EOS standards (decision 2026-12-07 item 6).",
+    "totalActiveMaxPct": "No source opened.",
+    "maxCostEGPperKg": "A commercial decision of the owner, not a sourced figure.",
+    "targetRetailPrice": "A commercial decision of the owner, not a sourced figure.",
+    "functionBounds": "CPDat and HERA ranges are per substance or per use, not per function total, so they cannot bound a function; only the HERA statement on the fragrance concentration in detergents and soap is a function-level range (floor_cleaner, dish_liquid, bar_soap). hand_soap and shampoo: no fragrance range read for personal care.",
+    "materialBounds": "Material ids belong to each company's own catalogue; none can ship in a data file."
+  },
+  "profiles": [
+    {
+      "productType": "dish_liquid",
+      "tier": "economy",
+      "targetRetailPrice": {
+        "per": "kg",
+        "value": null
+      },
+      "constraints": {
+        "totalActiveMinPct": null,
+        "totalActiveMaxPct": null,
+        "functionBounds": [
+          {
+            "function": "fragrance",
+            "min": "0.2",
+            "max": "1"
+          }
+        ],
+        "requiredMaterials": [],
+        "forbiddenMaterials": [],
+        "maxCostEGPperKg": null,
+        "materialBounds": [],
+        "measuredRequirements": []
+      },
+      "sources": {
+        "functionBounds.fragrance": "hera-musks"
+      },
+      "rangeRefs": {
+        "functionBounds.fragrance": "hera-musks-fragrance"
+      }
+    },
+    {
+      "productType": "dish_liquid",
+      "tier": "mid",
+      "targetRetailPrice": {
+        "per": "kg",
+        "value": null
+      },
+      "constraints": {
+        "totalActiveMinPct": null,
+        "totalActiveMaxPct": null,
+        "functionBounds": [
+          {
+            "function": "fragrance",
+            "min": "0.2",
+            "max": "1"
+          }
+        ],
+        "requiredMaterials": [],
+        "forbiddenMaterials": [],
+        "maxCostEGPperKg": null,
+        "materialBounds": [],
+        "measuredRequirements": []
+      },
+      "sources": {
+        "functionBounds.fragrance": "hera-musks"
+      },
+      "rangeRefs": {
+        "functionBounds.fragrance": "hera-musks-fragrance"
+      }
+    },
+    {
+      "productType": "dish_liquid",
+      "tier": "premium",
+      "targetRetailPrice": {
+        "per": "kg",
+        "value": null
+      },
+      "constraints": {
+        "totalActiveMinPct": null,
+        "totalActiveMaxPct": null,
+        "functionBounds": [
+          {
+            "function": "fragrance",
+            "min": "0.2",
+            "max": "1"
+          }
+        ],
+        "requiredMaterials": [],
+        "forbiddenMaterials": [],
+        "maxCostEGPperKg": null,
+        "materialBounds": [],
+        "measuredRequirements": []
+      },
+      "sources": {
+        "functionBounds.fragrance": "hera-musks"
+      },
+      "rangeRefs": {
+        "functionBounds.fragrance": "hera-musks-fragrance"
+      }
+    },
+    {
+      "productType": "hand_soap",
+      "tier": "economy",
+      "targetRetailPrice": {
+        "per": "kg",
+        "value": null
+      },
+      "constraints": {
+        "totalActiveMinPct": null,
+        "totalActiveMaxPct": null,
+        "functionBounds": [],
+        "requiredMaterials": [],
+        "forbiddenMaterials": [],
+        "maxCostEGPperKg": null,
+        "materialBounds": [],
+        "measuredRequirements": []
+      },
+      "sources": {},
+      "rangeRefs": {}
+    },
+    {
+      "productType": "hand_soap",
+      "tier": "mid",
+      "targetRetailPrice": {
+        "per": "kg",
+        "value": null
+      },
+      "constraints": {
+        "totalActiveMinPct": null,
+        "totalActiveMaxPct": null,
+        "functionBounds": [],
+        "requiredMaterials": [],
+        "forbiddenMaterials": [],
+        "maxCostEGPperKg": null,
+        "materialBounds": [],
+        "measuredRequirements": []
+      },
+      "sources": {},
+      "rangeRefs": {}
+    },
+    {
+      "productType": "hand_soap",
+      "tier": "premium",
+      "targetRetailPrice": {
+        "per": "kg",
+        "value": null
+      },
+      "constraints": {
+        "totalActiveMinPct": null,
+        "totalActiveMaxPct": null,
+        "functionBounds": [],
+        "requiredMaterials": [],
+        "forbiddenMaterials": [],
+        "maxCostEGPperKg": null,
+        "materialBounds": [],
+        "measuredRequirements": []
+      },
+      "sources": {},
+      "rangeRefs": {}
+    },
+    {
+      "productType": "shampoo",
+      "tier": "economy",
+      "targetRetailPrice": {
+        "per": "kg",
+        "value": null
+      },
+      "constraints": {
+        "totalActiveMinPct": null,
+        "totalActiveMaxPct": null,
+        "functionBounds": [],
+        "requiredMaterials": [],
+        "forbiddenMaterials": [],
+        "maxCostEGPperKg": null,
+        "materialBounds": [],
+        "measuredRequirements": []
+      },
+      "sources": {},
+      "rangeRefs": {}
+    },
+    {
+      "productType": "shampoo",
+      "tier": "mid",
+      "targetRetailPrice": {
+        "per": "kg",
+        "value": null
+      },
+      "constraints": {
+        "totalActiveMinPct": null,
+        "totalActiveMaxPct": null,
+        "functionBounds": [],
+        "requiredMaterials": [],
+        "forbiddenMaterials": [],
+        "maxCostEGPperKg": null,
+        "materialBounds": [],
+        "measuredRequirements": []
+      },
+      "sources": {},
+      "rangeRefs": {}
+    },
+    {
+      "productType": "shampoo",
+      "tier": "premium",
+      "targetRetailPrice": {
+        "per": "kg",
+        "value": null
+      },
+      "constraints": {
+        "totalActiveMinPct": null,
+        "totalActiveMaxPct": null,
+        "functionBounds": [],
+        "requiredMaterials": [],
+        "forbiddenMaterials": [],
+        "maxCostEGPperKg": null,
+        "materialBounds": [],
+        "measuredRequirements": []
+      },
+      "sources": {},
+      "rangeRefs": {}
+    },
+    {
+      "productType": "floor_cleaner",
+      "tier": "economy",
+      "targetRetailPrice": {
+        "per": "kg",
+        "value": null
+      },
+      "constraints": {
+        "totalActiveMinPct": null,
+        "totalActiveMaxPct": null,
+        "functionBounds": [
+          {
+            "function": "fragrance",
+            "min": "0.2",
+            "max": "1"
+          }
+        ],
+        "requiredMaterials": [],
+        "forbiddenMaterials": [],
+        "maxCostEGPperKg": null,
+        "materialBounds": [],
+        "measuredRequirements": []
+      },
+      "sources": {
+        "functionBounds.fragrance": "hera-musks"
+      },
+      "rangeRefs": {
+        "functionBounds.fragrance": "hera-musks-fragrance"
+      }
+    },
+    {
+      "productType": "floor_cleaner",
+      "tier": "mid",
+      "targetRetailPrice": {
+        "per": "kg",
+        "value": null
+      },
+      "constraints": {
+        "totalActiveMinPct": null,
+        "totalActiveMaxPct": null,
+        "functionBounds": [
+          {
+            "function": "fragrance",
+            "min": "0.2",
+            "max": "1"
+          }
+        ],
+        "requiredMaterials": [],
+        "forbiddenMaterials": [],
+        "maxCostEGPperKg": null,
+        "materialBounds": [],
+        "measuredRequirements": []
+      },
+      "sources": {
+        "functionBounds.fragrance": "hera-musks"
+      },
+      "rangeRefs": {
+        "functionBounds.fragrance": "hera-musks-fragrance"
+      }
+    },
+    {
+      "productType": "floor_cleaner",
+      "tier": "premium",
+      "targetRetailPrice": {
+        "per": "kg",
+        "value": null
+      },
+      "constraints": {
+        "totalActiveMinPct": null,
+        "totalActiveMaxPct": null,
+        "functionBounds": [
+          {
+            "function": "fragrance",
+            "min": "0.2",
+            "max": "1"
+          }
+        ],
+        "requiredMaterials": [],
+        "forbiddenMaterials": [],
+        "maxCostEGPperKg": null,
+        "materialBounds": [],
+        "measuredRequirements": []
+      },
+      "sources": {
+        "functionBounds.fragrance": "hera-musks"
+      },
+      "rangeRefs": {
+        "functionBounds.fragrance": "hera-musks-fragrance"
+      }
+    },
+    {
+      "productType": "bar_soap",
+      "tier": "economy",
+      "targetRetailPrice": {
+        "per": "kg",
+        "value": null
+      },
+      "constraints": {
+        "totalActiveMinPct": null,
+        "totalActiveMaxPct": null,
+        "functionBounds": [
+          {
+            "function": "fragrance",
+            "min": "0.2",
+            "max": "1"
+          }
+        ],
+        "requiredMaterials": [],
+        "forbiddenMaterials": [],
+        "maxCostEGPperKg": null,
+        "materialBounds": [],
+        "measuredRequirements": []
+      },
+      "sources": {
+        "functionBounds.fragrance": "hera-musks"
+      },
+      "rangeRefs": {
+        "functionBounds.fragrance": "hera-musks-fragrance"
+      }
+    },
+    {
+      "productType": "bar_soap",
+      "tier": "mid",
+      "targetRetailPrice": {
+        "per": "kg",
+        "value": null
+      },
+      "constraints": {
+        "totalActiveMinPct": null,
+        "totalActiveMaxPct": null,
+        "functionBounds": [
+          {
+            "function": "fragrance",
+            "min": "0.2",
+            "max": "1"
+          }
+        ],
+        "requiredMaterials": [],
+        "forbiddenMaterials": [],
+        "maxCostEGPperKg": null,
+        "materialBounds": [],
+        "measuredRequirements": []
+      },
+      "sources": {
+        "functionBounds.fragrance": "hera-musks"
+      },
+      "rangeRefs": {
+        "functionBounds.fragrance": "hera-musks-fragrance"
+      }
+    },
+    {
+      "productType": "bar_soap",
+      "tier": "premium",
+      "targetRetailPrice": {
+        "per": "kg",
+        "value": null
+      },
+      "constraints": {
+        "totalActiveMinPct": null,
+        "totalActiveMaxPct": null,
+        "functionBounds": [
+          {
+            "function": "fragrance",
+            "min": "0.2",
+            "max": "1"
+          }
+        ],
+        "requiredMaterials": [],
+        "forbiddenMaterials": [],
+        "maxCostEGPperKg": null,
+        "materialBounds": [],
+        "measuredRequirements": []
+      },
+      "sources": {
+        "functionBounds.fragrance": "hera-musks"
+      },
+      "rangeRefs": {
+        "functionBounds.fragrance": "hera-musks-fragrance"
+      }
+    }
+  ]
+}

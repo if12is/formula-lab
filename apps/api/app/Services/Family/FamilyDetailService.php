@@ -4,6 +4,9 @@ namespace App\Services\Family;
 
 use App\Models\FormulaTemplate;
 use App\Models\ProductFamily;
+use App\Models\TaxRegime;
+use App\Services\Tax\TaxRegimeService;
+use App\Support\DecimalNormalizer;
 use App\Support\Families\FamilyData;
 
 /**
@@ -12,7 +15,7 @@ use App\Support\Families\FamilyData;
  */
 final class FamilyDetailService
 {
-    public function __construct(private FamilyData $data) {}
+    public function __construct(private FamilyData $data, private TaxRegimeService $taxRegimes) {}
 
     /** @return array<string, mixed> */
     public function forFamily(ProductFamily $family): array
@@ -28,6 +31,16 @@ final class FamilyDetailService
                 'regulator' => $family->regulator?->value,
                 'ifra_category' => $family->ifra_category,
                 'tax_regime' => $family->tax_regime,
+                'vat' => $this->taxRegimes->regimes($family->getKey())->map(fn (TaxRegime $regime): array => [
+                    'rate_pct' => DecimalNormalizer::normalize((string) $regime->rate_pct),
+                    'valid_from' => $regime->valid_from->toDateString(),
+                    'valid_to' => $regime->valid_to?->toDateString(),
+                    'verification' => $regime->verification,
+                    'confidence' => $regime->confidence,
+                    'general' => $regime->product_family_id === null,
+                    'source' => $regime->source->title,
+                ])->all(),
+                'schedule_tax' => $this->taxRegimes->scheduleTax(),
                 'note' => $family->notes_key,
                 'confidence' => $family->confidence->value,
                 'verification' => $family->verification->value,

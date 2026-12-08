@@ -38,11 +38,18 @@ return [
         'verification' => 'Verification',
         'as_of' => 'On the price date',
         'none_in_force' => 'No tax regime of this rate is in force on the price date.',
+        'scope' => 'Applies to',
+        'scope_all' => 'All families',
         'verification_status' => [
             'pending' => 'Waiting for the legal source to be checked',
+            'self_reviewed' => 'Self-reviewed (owner decision, not signed by an accountant)',
             'verified' => 'Verified',
         ],
+        'self_reviewed_alert' => 'The rate is the owner\'s decision (domestic trade, prices before tax), checked by Claude against the law text that was read; it is not an accountant\'s signature. It stays "self-reviewed" until an accountant signs it.',
         'pending_alert' => 'The legal source of this rate has not been attached yet. The value here is the owner\'s decision and stays "pending verification" until the source is added.',
+    ],
+    'schedule' => [
+        'undecided' => 'The schedule tax (Law 67/2016) is undecided and is added to no price: no rate from a source that was read is approved, so it is empty (null) pending the accountant. The price here holds VAT only.',
     ],
     'preview' => [
         'title' => 'Preview the tax on a price',

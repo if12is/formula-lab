@@ -16,14 +16,27 @@ return [
     'allowed_rates' => ['0', '14'],
 
     /*
-    | The regime rows seeded for those rates (TaxRegimeSeeder). `valid_from` is the date the owner's decision was
-    | recorded, NOT a legal start date: prices dated earlier report the regime as missing. The legal source of the
-    | rate is still to be attached (orchestration/HUMAN-TODO.md), so the regime stays `pending` until then.
+    | The regime rows seeded for those rates (TaxRegimeSeeder), general (no product family: a row of one family overrides the
+    | general row of the same rate for that family). `valid_from` is the date the owner's decision was recorded, NOT a legal
+    | start date: prices dated earlier report the regime as missing. The rate is the owner's decision (2026-11-21, confirmed
+    | 2026-12-07: domestic trade, VAT 14%, prices before VAT) and was reviewed by Claude against the law text it opened (see
+    | `legal_reference`), so the regime is `self_reviewed`: not an accountant's signature (`verified` needs one, HUMAN-TODO TAX).
     */
     'regime' => [
         'valid_from' => '2026-11-21',
         'confidence' => 'L6_community',
-        'verification' => 'pending',
+        'verification' => 'self_reviewed',
+    ],
+
+    /*
+    | Schedule ("table") tax of Law 67/2016 (soap and household detergents 5 %, perfume and cosmetics 8 %, as the law text read on
+    | 2026-11-23 lists them). Whether and how it applies to a family today is not decided (no accountant; the owner's scope is VAT only),
+    | so NO rate is held here: `rate_pct` stays null, no schedule tax is added to any price, and every screen that shows a price says so.
+    | Fill `rate_pct` per family only from a source that was opened and read (orchestration/HUMAN-TODO.md, TAX).
+    */
+    'schedule_tax' => [
+        'rate_pct' => null,
+        'status' => 'undecided',
     ],
 
     /* The source record the seeded regimes cite. */

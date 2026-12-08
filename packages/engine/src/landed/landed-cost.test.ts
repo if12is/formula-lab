@@ -66,6 +66,14 @@ describe('G-07 landed cost of a shipment', () => {
     expect(r.warnings).not.toContain('tax.input_vat_added_to_cost');
   });
 
+  it('case 3b: a self_reviewed regime (owner decision, no accountant) is still flagged, only a verified one is not', () => {
+    const flagged = buildLandedCost(base({ vat: vat({ recoverable: true, regimeVerification: 'self_reviewed' }) }));
+    expect(flagged.warnings).toContain('tax.input_vat_regime_pending');
+    expect(flagged.vat?.regimeVerification).toBe('self_reviewed');
+    const signed = buildLandedCost(base({ vat: vat({ recoverable: true, regimeVerification: 'verified' }) }));
+    expect(signed.warnings).not.toContain('tax.input_vat_regime_pending');
+  });
+
   it('case 4: VAT at a rate above zero with recoverability undecided, no VAT setting, or no regime in force on the shipment date is a gap, never an assumption', () => {
     const undecided = buildLandedCost(base({ vat: vat() }));
     expect(undecided.ok).toBe(false);

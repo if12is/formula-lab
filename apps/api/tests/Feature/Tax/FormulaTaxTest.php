@@ -140,7 +140,7 @@ class FormulaTaxTest extends TestCase
         $this->assertSame(TaxMode::Rate, $this->formula->fresh()->tax_mode);
     }
 
-    public function test_the_editor_hands_the_engine_its_dated_regimes_with_source_and_pending_verification(): void
+    public function test_the_editor_hands_the_engine_its_dated_regimes_with_source_and_self_reviewed_verification(): void
     {
         $this->get(route('formulas.versions.edit', [$this->formula, 1]))->assertInertia(function (Assert $page): void {
             $tax = $page->toArray()['props']['tax'];
@@ -156,7 +156,7 @@ class FormulaTaxTest extends TestCase
             }
 
             foreach ($tax['regimeInfo'] as $info) {
-                $this->assertSame('pending', $info['verification']);
+                $this->assertSame('self_reviewed', $info['verification']);
                 $this->assertSame(config('tax.source.title'), $info['sourceTitle']);
             }
         });

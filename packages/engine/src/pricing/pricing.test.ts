@@ -2,7 +2,7 @@ import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { dec } from '../core/decimal';
 import { inputLeaf } from '../trace/trace';
-import { leavesOf } from '../trace/trace';
+import { decOf, leavesOf } from '../trace/trace';
 import { applyMargin, backwardWaterfall, forwardWaterfall, removeMargin, type ForwardWaterfallInput } from './waterfall';
 import { applyProductTax, priceLeaf, resolveProductTax, resolveTaxRegime, TAX_REASONS, type TaxRegime, type TaxSetting } from './tax';
 
@@ -183,6 +183,37 @@ describe('I-05 backward waterfall (shared with the optimizer)', () => {
         expect(b.ok && dec(b.value.maxUnitCost).minus(cost).abs().lt('1e-25')).toBe(true);
       }),
     );
+  });
+});
+
+describe('I-04 dated regime of a product on the calculation date (the engine reads no clock)', () => {
+  // Fictional two-step history for the test only: 14 % to 2027-06-30, 15 % from 2027-07-01 (no real schedule is held by the engine).
+  const hist: TaxRegime[] = [
+    { ...vat14, validFrom: '2026-11-21', validTo: '2027-06-30' },
+    { ...vat14, ratePct: '15', validFrom: '2027-07-01' },
+  ];
+  const at = (asOf: string, setting: TaxSetting) => resolveProductTax(setting, hist, { productFamilyId: 'FAM', taxType: 'vat', asOf }, {});
+
+  it('case 1: price 200.00 on 2027-06-30 with the 14 % setting: tax 200 x 14 / 100 = 28.00, shelf 228.00', () => {
+    const r = at('2027-06-30', { mode: 'rate', ratePct: '14' });
+    expect(r.ok).toBe(true);
+    if (r.ok) {
+      const a = applyProductTax(priceLeaf('p', '200'), r.value);
+      expect([a.taxAmount && decOf(a.taxAmount).toString(), decOf(a.priceWithTax).toString()]).toEqual(['28', '228']);
+    }
+  });
+
+  it('case 2: the 14 % setting on 2027-07-01 has no regime in force (the 14 % row ended the day before): missing, never the old rate', () => {
+    const r = at('2027-07-01', { mode: 'rate', ratePct: '14' });
+    expect(!r.ok && r.missing[0]?.reason).toBe(TAX_REASONS.NO_REGIME);
+  });
+
+  it('case 3: before the first row starts (2026-11-20) a rate is missing, and the 15 % setting on 2027-07-01 gives 200 x 15 / 100 = 30.00', () => {
+    const early = at('2026-11-20', { mode: 'rate', ratePct: '14' });
+    expect(!early.ok && early.missing[0]?.reason).toBe(TAX_REASONS.NO_REGIME);
+    const r = at('2027-07-01', { mode: 'rate', ratePct: '15' });
+    const a = r.ok ? applyProductTax(priceLeaf('p', '200'), r.value) : null;
+    expect(a?.taxAmount && decOf(a.taxAmount).toString()).toBe('30');
   });
 });
 

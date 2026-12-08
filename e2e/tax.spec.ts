@@ -60,7 +60,7 @@ test.describe('tax panel behaviour', () => {
     await expect(page.getByTestId('tax-amount')).toContainText('14.00');
     await expect(page.getByTestId('tax-price-after')).toContainText('114.00');
     await expect(page.getByTestId('tax-regime')).toBeVisible();
-    await expect(page.getByTestId('tax-verification')).toContainText('بانتظار التحقق');
+    await expect(page.getByTestId('tax-verification')).toContainText('مراجعة ذاتية');
     await expect(page.getByTestId('tax-pending')).toBeVisible();
     await save(page);
     await page.reload();

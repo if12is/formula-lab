@@ -13,6 +13,7 @@ import EntitySelect from '../../components/form/EntitySelect.vue';
 import EngineMissing from '../../components/explain/EngineMissing.vue';
 import EngineWarnings from '../../components/explain/EngineWarnings.vue';
 import ConfidenceBadge from '../../components/materials/ConfidenceBadge.vue';
+import VerificationBadge from '../../components/families/VerificationBadge.vue';
 import SourceSelect from '../../components/materials/SourceSelect.vue';
 import Num from '../../components/Num.vue';
 import LadderRatesFields from '../../components/pricing/LadderRatesFields.vue';
@@ -170,6 +171,19 @@ const propertyText = (property) => t(`tiers.excluded.${property}`);
                 <Card :title="t('tiers.profile.title')" :description="t('tiers.profile.description')" data-testid="tier-profile">
                     <form class="flex flex-col gap-5" novalidate @submit.prevent="save">
                         <Alert v-if="!profile.saved" tone="info" icon="ph:info" data-testid="profile-empty">{{ t('tiers.profile.not_saved') }}</Alert>
+                        <div v-if="profile.verification" class="flex flex-wrap items-center gap-2" data-testid="profile-verification" :data-verification="profile.verification">
+                            <span class="text-label text-ink-3">{{ t('tiers.profile.verification') }}</span>
+                            <VerificationBadge kind="data" :status="profile.verification" />
+                        </div>
+                        <div v-if="profile.function_bounds.length" class="flex flex-col gap-2 rounded-lg border border-line p-4" data-testid="function-bounds">
+                            <h3 class="text-sm font-semibold text-ink">{{ t('tiers.profile.function_bounds_title') }}</h3>
+                            <p class="text-label text-ink-3">{{ t('tiers.profile.function_bounds_hint') }}</p>
+                            <ul class="flex flex-col gap-1">
+                                <li v-for="bound in profile.function_bounds" :key="bound.function" class="text-ink" data-testid="function-bound">
+                                    {{ t(`enums.functional_class.${bound.function}`) }}: <bdi dir="ltr" class="font-mono">{{ bound.min ?? '—' }} – {{ bound.max ?? '—' }} %</bdi>
+                                </li>
+                            </ul>
+                        </div>
                         <div class="grid gap-4 sm:grid-cols-2">
                             <DecimalField v-model="form.total_active_min_pct" label-key="tiers.profile.active_min" suffix="%" :error="form.errors.total_active_min_pct" />
                             <DecimalField v-model="form.total_active_max_pct" label-key="tiers.profile.active_max" suffix="%" :error="form.errors.total_active_max_pct" />

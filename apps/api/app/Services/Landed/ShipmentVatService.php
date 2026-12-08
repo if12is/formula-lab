@@ -49,6 +49,7 @@ final class ShipmentVatService
 
         return TaxRegime::query()
             ->where('tax_type', config('tax.type'))
+            ->whereNull('product_family_id')
             ->where('rate_pct', $this->taxRegimesRate($shipment))
             ->whereDate('valid_from', '<=', $date)
             ->where(fn ($query) => $query->whereNull('valid_to')->orWhereDate('valid_to', '>=', $date))

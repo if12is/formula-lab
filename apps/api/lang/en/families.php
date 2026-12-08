@@ -51,6 +51,7 @@ return [
     ],
     'data_verification' => [
         'pending' => 'Pending check',
+        'self_reviewed' => 'Self-reviewed (not signed)',
         'verified' => 'Verified',
     ],
     'show' => [
@@ -60,6 +61,11 @@ return [
         'tax_regime' => 'Default tax regime',
         'confidence' => 'Confidence of the data',
         'verification' => 'Verification',
+        'vat_title' => 'Value added tax',
+        'vat_hint' => 'The rates in force for this family with their dates (domestic trade only, prices before tax). The engine takes the rate valid on the calculation date; with none it stops and reports the gap.',
+        'vat_from' => 'from',
+        'vat_to' => 'until',
+        'vat_missing' => 'No tax regime is recorded for this family: a price with tax stops and asks for it.',
         'calculations_title' => 'Required calculations',
         'calculations_hint' => 'What the formulas of this family must have calculated. A planned calculation has no engine function yet.',
         'calculation_available' => 'Available',

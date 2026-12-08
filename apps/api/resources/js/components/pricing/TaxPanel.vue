@@ -17,7 +17,7 @@ import Num from '../Num.vue';
 
 const props = defineProps({
     formulaId: { type: String, required: true },
-    /** { setting, options, taxType, asOf, regimes, regimeInfo, urls } from App\Services\Tax\TaxRegimeService::editorProps. */
+    /** { setting, options, taxType, asOf, regimes, regimeInfo, scheduleTax, urls } from App\Services\Tax\TaxRegimeService::editorProps. */
     tax: { type: Object, required: true },
     errors: { type: Object, default: () => ({}) },
 });
@@ -63,11 +63,13 @@ const note = computed(() => {
 
     return state === 'applied' && Number(ratePct) === 0 ? t('tax.notes.zero') : null;
 });
+const VERIFICATION_TONES = { pending: 'warning', self_reviewed: 'info', verified: 'success' };
 const facts = computed(() => (info.value
     ? [
         { term: t('tax.regime.rate'), value: `${info.value.ratePct}%`, mono: true },
         { term: t('tax.regime.valid_from'), value: info.value.validFrom, mono: true },
         { term: t('tax.regime.valid_to'), value: info.value.validTo ?? t('tax.regime.open_ended'), mono: Boolean(info.value.validTo) },
+        { term: t('tax.regime.scope'), value: info.value.familyName ?? t('tax.regime.scope_all') },
         { term: t('tax.regime.source'), value: `${info.value.sourceTitle} (${info.value.sourceKind})` },
     ]
     : []));
@@ -105,11 +107,12 @@ function save() {
                 <div class="flex flex-wrap items-center gap-2">
                     <h3 class="type-h6 text-ink">{{ t('tax.regime.title') }}</h3>
                     <ConfidenceBadge :confidence="info.confidence" />
-                    <Badge :tone="info.verification === 'pending' ? 'warning' : 'success'" size="sm" :icon="info.verification === 'pending' ? 'ph:hourglass' : 'ph:seal-check'" data-testid="tax-verification">{{ t(`tax.regime.verification_status.${info.verification}`) }}</Badge>
+                    <Badge :tone="VERIFICATION_TONES[info.verification]" size="sm" :icon="info.verification === 'verified' ? 'ph:seal-check' : 'ph:hourglass'" data-testid="tax-verification" :data-verification="info.verification">{{ t(`tax.regime.verification_status.${info.verification}`) }}</Badge>
                 </div>
                 <DescriptionList :items="facts" :columns="2" />
-                <Alert v-if="info.verification === 'pending'" tone="warning" icon="ph:warning" data-testid="tax-pending">{{ t('tax.regime.pending_alert') }}</Alert>
+                <Alert v-if="info.verification !== 'verified'" :tone="info.verification === 'pending' ? 'warning' : 'info'" icon="ph:warning" data-testid="tax-pending">{{ t(`tax.regime.${info.verification}_alert`) }}</Alert>
             </div>
+            <Alert v-if="!tax.scheduleTax.decided" tone="info" icon="ph:info" data-testid="tax-schedule-undecided">{{ t('tax.schedule.undecided') }}</Alert>
 
             <div class="flex flex-col gap-3 border-t border-line pt-4" data-testid="tax-preview">
                 <h3 class="type-h6 text-ink">{{ t('tax.preview.title') }}</h3>

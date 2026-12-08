@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Concerns\Auditable;
 use App\Concerns\BelongsToTenant;
+use App\Enums\DataVerification;
 use App\Enums\ProductTier;
 use Database\Factories\TierProfileFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -20,12 +21,12 @@ class TierProfile extends Model
     /** @use HasFactory<TierProfileFactory> */
     use Auditable, BelongsToTenant, HasFactory, HasUuids;
 
-    protected $fillable = ['tenant_id', 'product_type', 'tier', 'profile', 'source_id'];
+    protected $fillable = ['tenant_id', 'product_type', 'tier', 'profile', 'source_id', 'verification'];
 
     /** @return array<string, string> */
     protected function casts(): array
     {
-        return ['tier' => ProductTier::class, 'profile' => 'array'];
+        return ['tier' => ProductTier::class, 'profile' => 'array', 'verification' => DataVerification::class];
     }
 
     /** @return BelongsTo<Source, $this> */

@@ -14,7 +14,7 @@ class TaxRegimeSeederTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_it_seeds_one_source_and_one_dated_regime_per_configured_rate_pending_verification(): void
+    public function test_it_seeds_one_source_and_one_general_dated_regime_per_configured_rate_self_reviewed(): void
     {
         $this->seed(TaxRegimeSeeder::class);
 
@@ -30,7 +30,8 @@ class TaxRegimeSeederTest extends TestCase
             $this->assertSame('2026-11-21', $regime->valid_from->toDateString());
             $this->assertNull($regime->valid_to);
             $this->assertSame('L6_community', $regime->confidence);
-            $this->assertTrue($regime->isPending());
+            $this->assertSame('self_reviewed', $regime->verification);
+            $this->assertNull($regime->product_family_id);
         }
     }
 

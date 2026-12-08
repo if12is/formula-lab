@@ -107,8 +107,8 @@ export interface ShipmentVatInput {
   taxType: string;
   /** True: the input VAT is recovered (not part of the cost). False: it is a cost. Absent = undecided = gap (while the rate is above zero). */
   recoverable?: boolean;
-  /** Verification state of the regime in force (config/tax.php): `pending` is flagged on the result. */
-  regimeVerification?: 'pending' | 'verified';
+  /** Verification state of the regime in force (config/tax.php): anything but `verified` (pending, self_reviewed) is flagged on the result. */
+  regimeVerification?: 'pending' | 'self_reviewed' | 'verified';
 }
 
 export interface ShipmentInput {
@@ -178,7 +178,7 @@ export interface LandedVatSummary {
   state: 'disabled' | 'applied';
   ratePct: string | null;
   recoverable: boolean | null;
-  regimeVerification: 'pending' | 'verified' | null;
+  regimeVerification: 'pending' | 'self_reviewed' | 'verified' | null;
 }
 
 export interface LandedCostReport {
@@ -507,7 +507,7 @@ export function buildLandedCost(input: ShipmentInput): LandedCostReport {
       if (rate !== null && rate.gt(0) && input.vat.recoverable === undefined) {
         gaps.push({ property: 'inputVat:recoverable', reason: LANDED_REASONS.VAT_RECOVERABILITY });
       }
-      if (tax.state === 'applied' && input.vat.regimeVerification === 'pending') {
+      if (tax.state === 'applied' && input.vat.regimeVerification !== undefined && input.vat.regimeVerification !== 'verified') {
         warnings.push(LANDED_WARNINGS.VAT_REGIME_PENDING);
       }
       vatSummary = {

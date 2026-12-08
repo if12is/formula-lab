@@ -66,11 +66,12 @@ final class TaxRegimeService
      * The regimes of the configured tax, as the engine's TaxRegime. A formula is its own product family: the regime is a
      * rate of this tax, valid for the dates it says, and the engine picks the one of the chosen rate in force on the price date.
      *
+     * @param  ?string  $registryFamilyId  The registry family (K-01) of the product: its own regimes override the general ones of the same rate.
      * @return list<array<string, string>>
      */
-    public function engineRegimes(string $productFamilyId): array
+    public function engineRegimes(string $productFamilyId, ?string $registryFamilyId = null): array
     {
-        return $this->regimes()->map(fn (TaxRegime $regime): array => [
+        return $this->regimes($registryFamilyId)->map(fn (TaxRegime $regime): array => [
             'productFamilyId' => $productFamilyId,
             'taxType' => $regime->tax_type,
             'ratePct' => DecimalNormalizer::normalize((string) $regime->rate_pct),
@@ -83,11 +84,11 @@ final class TaxRegimeService
 
     /**
      * The tax of a product as the engine's price waterfall reads it (`resolveProductTax` input): the setting (absent while none was chosen,
-     * never a default), the dated regimes of this tax, the tax type and the date. The engine checks the rate against the regimes.
+     * never a default), the dated regimes of this tax, the tax type and the calculation date (`$asOf`, an ISO date; today when none is given). The engine checks the rate against the regimes.
      *
      * @return array<string, mixed>
      */
-    public function engineTax(Formula $formula): array
+    public function engineTax(Formula $formula, ?string $asOf = null): array
     {
         $setting = match ($formula->tax_mode) {
             TaxMode::Disabled => ['mode' => 'disabled'],
@@ -97,10 +98,10 @@ final class TaxRegimeService
 
         return array_filter([
             'setting' => $setting,
-            'regimes' => $this->engineRegimes((string) $formula->getKey()),
+            'regimes' => $this->engineRegimes((string) $formula->getKey(), $formula->product_family_id),
             'productFamilyId' => (string) $formula->getKey(),
             'taxType' => config('tax.type'),
-            'asOf' => $this->asOf(),
+            'asOf' => $asOf ?? $this->asOf(),
         ], fn (mixed $part): bool => $part !== null);
     }
 
@@ -111,19 +112,21 @@ final class TaxRegimeService
      */
     public function editorProps(Formula $formula): array
     {
-        $regimes = $this->regimes();
+        $regimes = $this->regimes($formula->product_family_id);
 
         return [
+            'scheduleTax' => $this->scheduleTax(),
             'setting' => $this->settingOf($formula),
             'options' => $this->settingOptions(),
             'taxType' => config('tax.type'),
             'asOf' => $this->asOf(),
-            'regimes' => $this->engineRegimes((string) $formula->getKey()),
+            'regimes' => $this->engineRegimes((string) $formula->getKey(), $formula->product_family_id),
             'regimeInfo' => $regimes->map(fn (TaxRegime $regime): array => [
                 'ratePct' => DecimalNormalizer::normalize((string) $regime->rate_pct),
                 'validFrom' => $regime->valid_from->toDateString(),
                 'validTo' => $regime->valid_to?->toDateString(),
                 'verification' => $regime->verification,
+                'familyName' => $regime->productFamily?->displayName(),
                 'confidence' => $regime->confidence,
                 'sourceId' => $regime->source_id,
                 'sourceTitle' => $regime->source->title,
@@ -152,7 +155,7 @@ final class TaxRegimeService
         }
 
         $asOf = $this->asOf();
-        $inForce = $this->regimes()->contains(fn (TaxRegime $regime): bool => DecimalNormalizer::normalize((string) $regime->rate_pct) === $rate
+        $inForce = $this->regimes($formula->product_family_id)->contains(fn (TaxRegime $regime): bool => DecimalNormalizer::normalize((string) $regime->rate_pct) === $rate
             && $regime->valid_from->toDateString() <= $asOf
             && ($regime->valid_to === null || $regime->valid_to->toDateString() >= $asOf));
 
@@ -163,10 +166,34 @@ final class TaxRegimeService
         return $this->withPlaces($rate, (int) config('tax.sanad_rate_places'));
     }
 
-    /** @return Collection<int, TaxRegime> */
-    private function regimes(): Collection
+    /**
+     * The schedule ("table") tax of the app: no rate is held, so it is never added to a price and the screens say it is undecided.
+     *
+     * @return array{ratePct: ?string, decided: bool}
+     */
+    public function scheduleTax(): array
     {
-        return TaxRegime::query()->with('source')->where('tax_type', config('tax.type'))->orderBy('rate_pct')->orderBy('valid_from')->get();
+        $rate = config('tax.schedule_tax.rate_pct');
+
+        return ['ratePct' => $rate === null ? null : DecimalNormalizer::normalize((string) $rate), 'decided' => $rate !== null];
+    }
+
+    /**
+     * The regimes of the configured tax that apply to a product of this registry family: the general ones, except for a rate the
+     * family has regimes of its own for (those replace the general rows of that rate, so the engine never sees two rows of one rate).
+     *
+     * @return Collection<int, TaxRegime>
+     */
+    public function regimes(?string $registryFamilyId = null): Collection
+    {
+        $rows = TaxRegime::query()->with(['source', 'productFamily'])
+            ->where('tax_type', config('tax.type'))
+            ->where(fn ($query) => $query->whereNull('product_family_id')->when($registryFamilyId !== null, fn ($inner) => $inner->orWhere('product_family_id', $registryFamilyId)))
+            ->orderBy('rate_pct')->orderBy('valid_from')->get();
+
+        $ownRates = $rows->whereNotNull('product_family_id')->map(fn (TaxRegime $regime): string => DecimalNormalizer::normalize((string) $regime->rate_pct))->unique()->all();
+
+        return $rows->reject(fn (TaxRegime $regime): bool => $regime->product_family_id === null && in_array(DecimalNormalizer::normalize((string) $regime->rate_pct), $ownRates, true))->values();
     }
 
     /** "14" -> "14.00": text padding only, no arithmetic. */

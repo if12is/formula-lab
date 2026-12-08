@@ -6,6 +6,10 @@ return [
     'saved' => 'The tier profile was saved.',
     'empty_title' => 'Pick a product',
     'empty_description' => 'Search a product by code or name to open its tier profile. There are no ready-made constraints: every figure you write here needs a source.',
+    'exceptions' => [
+        'unsourced_figure' => 'The tier profile ":product / :tier" has a figure without a source (:field); nothing was loaded.',
+        'not_self_reviewed' => 'The tier data file is not marked "self-reviewed"; it is not loaded because it may not claim a signature that did not happen.',
+    ],
     'errors' => [
         'source_required' => 'Choose the source of the figures you wrote: a figure is not kept without one.',
     ],
@@ -58,6 +62,9 @@ return [
         'title' => 'Tier constraints',
         'description' => 'An empty field means "no constraint", not zero. Figures you write are kept with their source and the optimizer checks they agree when it solves.',
         'not_saved' => 'No profile is saved for this tier yet. Write the constraints and save them before solving.',
+        'verification' => 'Review status',
+        'function_bounds_title' => 'Function bounds from the source',
+        'function_bounds_hint' => 'Figures loaded from a source that was read. They cannot be edited here, stay with the profile\'s recorded source and are dropped if you change the source.',
         'active_min' => 'Minimum active matter',
         'active_max' => 'Maximum active matter',
         'max_cost' => 'Cost limit',

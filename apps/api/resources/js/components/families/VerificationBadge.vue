@@ -1,7 +1,7 @@
 <script setup>
 /**
  * How far a registry row or a template has been proven, in one badge so the same word always wears the same colour.
- * `template` statuses: theoretical / lab_tested / chemist_approved. `data` statuses (a registry row): pending / verified.
+ * `template` statuses: theoretical / lab_tested / chemist_approved. `data` statuses (a registry row): pending / self_reviewed / verified.
  * Labels come from lang families.verification.* and families.data_verification.*.
  *
  *   <VerificationBadge kind="template" :status="row.status" />
@@ -17,7 +17,7 @@ const props = defineProps({
 
 const TONES = {
     template: { theoretical: 'warning', lab_tested: 'info', chemist_approved: 'success' },
-    data: { pending: 'warning', verified: 'success' },
+    data: { pending: 'warning', self_reviewed: 'info', verified: 'success' },
 };
 
 const { t } = useI18n();

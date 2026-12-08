@@ -60,6 +60,20 @@ const facts = [
                 <Alert v-if="family.note" tone="info" icon="ph:info" class="mt-4">{{ t(`families.notes.${family.note}`) }}</Alert>
             </Card>
 
+            <Card :title="t('families.show.vat_title')" :description="t('families.show.vat_hint')">
+                <ul v-if="family.vat.length" class="flex flex-col divide-y divide-line" data-testid="family-vat">
+                    <li v-for="row in family.vat" :key="`${row.rate_pct}-${row.valid_from}`" class="flex flex-wrap items-center justify-between gap-2 py-2">
+                        <span class="text-ink"><bdi class="font-mono">{{ row.rate_pct }}%</bdi> · {{ t('families.show.vat_from') }} <bdi class="font-mono">{{ row.valid_from }}</bdi><template v-if="row.valid_to"> {{ t('families.show.vat_to') }} <bdi class="font-mono">{{ row.valid_to }}</bdi></template></span>
+                        <span class="flex items-center gap-2">
+                            <Badge tone="neutral" mono>{{ t(`enums.confidence.${row.confidence}`) }}</Badge>
+                            <VerificationBadge kind="data" :status="row.verification" />
+                        </span>
+                    </li>
+                </ul>
+                <p v-else class="text-ink-3" data-testid="family-vat-missing">{{ t('families.show.vat_missing') }}</p>
+                <Alert v-if="!family.schedule_tax.decided" tone="info" icon="ph:info" class="mt-4" data-testid="family-schedule-tax">{{ t('tax.schedule.undecided') }}</Alert>
+            </Card>
+
             <Card :title="t('families.show.calculations_title')" :description="t('families.show.calculations_hint')">
                 <ul class="flex flex-col divide-y divide-line" data-testid="family-calculations">
                     <li v-for="calculation in family.calculations" :key="calculation.id" class="flex flex-wrap items-center justify-between gap-2 py-2">
