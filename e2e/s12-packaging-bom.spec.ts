@@ -142,7 +142,7 @@ for (const theme of ['light', 'dark'] as const) {
         await addLine(label, null);
         await expect(page.getByTestId('bom-cost-incomplete')).toBeVisible();
         await expect(page.getByTestId('bom-cost-total')).toHaveCount(0);
-        const gaps = page.getByTestId('missing-item');
+        const gaps = page.getByTestId('bom-cost-incomplete').getByTestId('missing-item');
         await expect(gaps).toHaveCount(3);
         await expect(page.getByTestId('bom-cost-incomplete')).toContainText(label);
         await expect(page.getByTestId('bom-cost-incomplete')).toContainText('سعر القطعة');
