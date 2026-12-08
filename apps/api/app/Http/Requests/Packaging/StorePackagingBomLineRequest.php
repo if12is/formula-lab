@@ -8,7 +8,10 @@ use App\Enums\PackLevel;
 use App\Http\Requests\Concerns\TranslatesValidationMessages;
 use App\Models\PackagingBom;
 use App\Models\PackagingBomLine;
+use App\Models\Source;
 use App\Models\TradeMaterial;
+use App\Rules\TenantExists;
+use App\Rules\TenantUnique;
 use App\Support\DecimalCompare;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -39,16 +42,19 @@ class StorePackagingBomLineRequest extends FormRequest
         return [
             'trade_material_id' => [
                 'required', 'uuid',
-                Rule::exists(TradeMaterial::class, 'id')->where(fn ($query) => $query->where('item_kind', '<>', ItemKind::RawMaterial->value)),
-                Rule::unique(PackagingBomLine::class, 'trade_material_id')
-                    ->where('packaging_bom_id', $bom instanceof PackagingBom ? $bom->getKey() : null)
-                    ->ignore($line instanceof PackagingBomLine ? $line->getKey() : null),
+                new TenantExists(TradeMaterial::class, 'id', fn ($query) => $query->where('item_kind', '<>', ItemKind::RawMaterial->value)),
+                new TenantUnique(
+                    PackagingBomLine::class,
+                    'trade_material_id',
+                    $line instanceof PackagingBomLine ? (string) $line->getKey() : null,
+                    fn ($query) => $query->where('packaging_bom_id', $bom instanceof PackagingBom ? $bom->getKey() : null),
+                ),
             ],
             'level' => ['required', Rule::enum(PackLevel::class)],
             'qty_per_unit' => ['nullable', 'string', 'regex:/^\d{1,8}(\.\d{1,6})?$/'],
             'reject_pct' => ['nullable', 'string', 'regex:/^\d{1,2}(\.\d{1,6})?$/'],
             'price_egp' => ['nullable', 'string', 'regex:/^\d{1,10}(\.\d{1,6})?$/'],
-            'source_id' => ['nullable', 'uuid', 'exists:sources,id'],
+            'source_id' => ['nullable', 'uuid', new TenantExists(Source::class, 'id')],
             'confidence' => ['nullable', Rule::enum(Confidence::class)],
         ];
     }

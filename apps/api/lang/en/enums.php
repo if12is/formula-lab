@@ -490,8 +490,22 @@ return [
         'runs' => 'Run history',
         'licences' => 'Licences',
     ],
+        'watch' => 'Announcement watch',
     'reference_dataset' => [
         'cosing_annex_ii' => 'CosIng Annex II (prohibited substances)',
+    'reference_watch_source' => [
+        'cosing_page' => 'CosIng page (European Commission)',
+        'ifra_amendments' => 'IFRA standards documentation page (amendments)',
+        'wto_tbt_egypt' => 'WTO TBT notifications by Egypt',
+        'egypt_standards' => 'Egyptian standards (EOS)',
+    ],
+    'reference_watch_outcome' => [
+        'first_seen' => 'First look (nothing to compare)',
+        'unchanged' => 'Unchanged',
+        'changed' => 'Changed since the last look',
+        'unreachable' => 'Page could not be read',
+        'not_configured' => 'No address configured',
+    ],
         'cosing_annex_iii' => 'CosIng Annex III (restricted substances)',
         'cosing_annex_iv' => 'CosIng Annex IV (colourants)',
         'cosing_annex_v' => 'CosIng Annex V (preservatives)',

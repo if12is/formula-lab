@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use App\Enums\Sanad\SanadAbility;
 use App\Models\SanadDevice;
+use App\Support\Tenancy\CurrentTenant;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -55,7 +56,8 @@ class AuthenticateSanadDevice
 
         $request->attributes->set(self::ATTRIBUTE, $device);
 
-        return $next($request);
+        // U-04: no account is signed in on this endpoint, so the device's tenant narrows every query of the request (it never sees another tenant's rows).
+        return app(CurrentTenant::class)->runAs((string) $device->tenant_id, fn (): Response => $next($request));
     }
 
     private function reject(string $key, int $status): Response

@@ -3,6 +3,8 @@
 namespace App\Http\Requests\Pricing;
 
 use App\Http\Requests\Concerns\TranslatesValidationMessages;
+use App\Models\SanadCustomer;
+use App\Rules\TenantExists;
 use Illuminate\Foundation\Http\FormRequest;
 
 /** The merchant (a cached Sanad customer, by uuid) to put on a price list. */
@@ -19,7 +21,7 @@ class AssignPriceListCustomerRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'customer_uuid' => ['required', 'uuid', 'exists:sanad_customers_cache,uuid'],
+            'customer_uuid' => ['required', 'uuid', new TenantExists(SanadCustomer::class, 'uuid')],
         ];
     }
 }

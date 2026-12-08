@@ -41,3 +41,8 @@ Schedule::command('sync:prune')->dailyAt('03:15')->withoutOverlapping();
 if (config('sync.status_log_every_minutes') !== null) {
     Schedule::command('sync:status --log')->cron('*/'.max(1, (int) config('sync.status_log_every_minutes')).' * * * *')->withoutOverlapping();
 }
+
+// X-02 / X-03: the weekly look at the pages that announce Egyptian / WTO TBT notices and CosIng / IFRA amendments. It only records and flags; nothing is applied.
+Schedule::command('reference:watch --scheduled')
+    ->weeklyOn((int) config('reference_data.watch.schedule.day'), (string) config('reference_data.watch.schedule.at'))
+    ->withoutOverlapping();

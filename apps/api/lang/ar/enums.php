@@ -490,8 +490,22 @@ return [
         'runs' => 'سجل التشغيل',
         'licences' => 'التراخيص',
     ],
+        'watch' => 'متابعة الإعلانات',
     'reference_dataset' => [
         'cosing_annex_ii' => 'CosIng الملحق II (مواد ممنوعة)',
+    'reference_watch_source' => [
+        'cosing_page' => 'صفحة CosIng (المفوضية الأوروبية)',
+        'ifra_amendments' => 'صفحة وثائق معايير IFRA (التعديلات)',
+        'wto_tbt_egypt' => 'إشعارات WTO TBT الخاصة بمصر',
+        'egypt_standards' => 'المواصفات المصرية (EOS)',
+    ],
+    'reference_watch_outcome' => [
+        'first_seen' => 'أول نظرة (مفيش حاجة تتقارن بيها)',
+        'unchanged' => 'ما اتغيّرش',
+        'changed' => 'اتغيّر من آخر نظرة',
+        'unreachable' => 'الصفحة ما اتقرتش',
+        'not_configured' => 'مفيش عنوان متظبط',
+    ],
         'cosing_annex_iii' => 'CosIng الملحق III (مواد مقيّدة)',
         'cosing_annex_iv' => 'CosIng الملحق IV (ملوّنات)',
         'cosing_annex_v' => 'CosIng الملحق V (مواد حافظة)',

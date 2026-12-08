@@ -1,6 +1,6 @@
 # Multi-tenancy (U-04)
 
-Status: shared-database pattern built (partial: see "What is and is not narrowed"); dedicated-database option documented only, not implemented.
+Status: PARTIAL. Shared-database pattern built and the validation / machine-endpoint / raw-SQL leaks closed (2026-12-08); eleven tables still not narrowed and the dedicated-database option documented only (see "What is and is not narrowed").
 
 ## Decision (owner, 2026-12-07)
 - The licence carries a stable `tenant_id` (`tenants.id`); the install keeps a "Default" tenant (`config/formula.php` `default_tenant_name`) so a single-tenant install behaves exactly as before.
@@ -19,7 +19,11 @@ Status: shared-database pattern built (partial: see "What is and is not narrowed
 - `EnsureDefaultTenantAction` now answers "the tenant for what is created now" (the signed-in account's tenant, else Default), so every service that used it follows the account without change.
 
 ## What is and is not narrowed
-See `config/tenancy.php`. Not narrowed yet (listed there with the reason): `sync_changes`, `sanad_outbox`, `audit_log`, `user_access_events`, `terms_acceptances`, the assistant consent/disclosure trails, `backup_runs`, `lab_protocols`, `eda_checklist_entries`, `data_qa_decisions`. The scope is Eloquent-only: raw `DB::table()` reads, artisan commands, queue workers and the machine endpoints (Sanad device tokens, desktop sync by signed licence) run unscoped and take their tenant from the licence or the device record.
+See `config/tenancy.php`.
+- **Validation (closed 2026-12-08).** Every FormRequest asks "exists" / "is taken" through `App\Rules\TenantExists` / `TenantUnique` (one source of truth, 31 raw `exists:` rules replaced). They query the model, so the tenant scope applies and a foreign id fails with the same message as a missing one. With nobody signed in the question is asked as the Default tenant. `TenantRulesUsageTest` fails for a raw rule (allowed: account e-mail and substance CAS, unique across the install on purpose).
+- **Machine endpoints (closed 2026-12-08).** The Sanad device endpoints run as the device's tenant and the desktop sync endpoints as the licence's tenant (`CurrentTenant::runAs` in the middleware). Artisan, queue workers and seeders stay unscoped on purpose (the install's own maintenance).
+- **Raw SQL (audited 2026-12-08).** The table in `config/tenancy.php` lists every raw use and why it cannot cross tenants; four real leaks were fixed (rule-set product-type options, the probable-certificate join, the intake shipments count, formula-code uniqueness checked against the Default tenant whoever was signed in).
+- **Not narrowed yet (open), each with the reason in `config/tenancy.php`:** `sync_changes`, `sanad_outbox` (keyed by the tenant-bound device), `audit_log`, `user_access_events`, `terms_acceptances`, the assistant consent/disclosure trails, `backup_runs`, `lab_protocols`, `eda_checklist_entries`, `data_qa_decisions`. Most need a `tenant_id` column and a backfill; `audit_log` reading per tenant is the largest.
 
 ## Dedicated database (documentation only, not implemented)
 For a customer that must not share a database:

@@ -4,6 +4,7 @@ namespace App\Http\Requests\Lab;
 
 use App\Http\Requests\Concerns\TranslatesValidationMessages;
 use App\Models\FormulaVersion;
+use App\Rules\TenantExists;
 use Illuminate\Foundation\Http\FormRequest;
 
 /** A new lab trial: the formula version, the batch (size, unit), the date and the operator. */
@@ -20,7 +21,7 @@ class StoreLabTrialRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'formula_version_id' => ['required', 'uuid', 'exists:formula_versions,id'],
+            'formula_version_id' => ['required', 'uuid', new TenantExists(FormulaVersion::class, 'id')],
             'batch_size' => ['required', 'string', 'regex:/^\d{1,12}(\.\d{1,9})?$/', 'not_regex:/^0+(\.0+)?$/'],
             'batch_unit' => ['required', 'string', 'in:'.implode(',', config('lab.batch_units'))],
             'trial_date' => ['required', 'date_format:Y-m-d'],

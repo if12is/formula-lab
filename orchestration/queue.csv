@@ -220,8 +220,8 @@
 219,W-04,W,human,,todo,محتوى تعليمي عربي (فيديوهات قصيرة لكل حاسبة)
 220,W-05,W,agent,,partial,صفحة هبوط + مقارنة صريحة بالمنافس (بدون ذكر اسمه)
 221,X-01,X,agent,,done,Dashboard جودة الداتا: نسبة كل مستوى ثقة في الحسابات الفعلية
-222,X-02,X,agent,,todo,متابعة تحديثات المواصفات المصرية وWTO TBT notifications لمصر
-223,X-03,X,agent,,todo,متابعة تعديلات CosIng وIFRA (52nd amendment)
+222,X-02,X,agent,,partial,متابعة تحديثات المواصفات المصرية وWTO TBT notifications لمصر
+223,X-03,X,agent,,done,متابعة تعديلات CosIng وIFRA (52nd amendment)
 224,X-04,X,agent,,done,توسيع المنتجات (كلور، منعم أقمشة، معطر جو، كريمات)
 225,X-05,X,agent,,partial,مراجعة golden tests ربع سنوية مع الكيميائي
 226,A-01,A,human,,todo,تحديد 25 مصنع/معمل مستهدف (منظفات وتجميل) في القاهرة والإسكندرية والعاشر

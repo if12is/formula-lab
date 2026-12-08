@@ -6,6 +6,9 @@ use App\Enums\Landed\PriceBasis;
 use App\Enums\ProductTier;
 use App\Http\Requests\Concerns\DecimalRules;
 use App\Http\Requests\Concerns\TranslatesValidationMessages;
+use App\Models\Formula;
+use App\Models\TradeMaterial;
+use App\Rules\TenantExists;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -26,9 +29,9 @@ class SolveTierRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'formula_id' => ['required', 'uuid', Rule::exists('formulas', 'id')],
+            'formula_id' => ['required', 'uuid', new TenantExists(Formula::class, 'id')],
             'tier' => ['required', Rule::enum(ProductTier::class)],
-            'qs_material_id' => ['nullable', 'uuid', Rule::exists('trade_materials', 'id')],
+            'qs_material_id' => ['nullable', 'uuid', new TenantExists(TradeMaterial::class, 'id')],
             'price_basis' => ['nullable', Rule::enum(PriceBasis::class)],
             'scenario_pct' => ['nullable', 'string', 'regex:/^-?\d{1,6}(\.\d{1,6})?$/'],
             'reverse' => ['nullable', 'array'],

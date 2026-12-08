@@ -4,6 +4,8 @@ namespace App\Http\Requests\Material;
 
 use App\Enums\FunctionalClass;
 use App\Http\Requests\Concerns\TranslatesValidationMessages;
+use App\Models\Substance;
+use App\Rules\TenantExists;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
@@ -27,7 +29,7 @@ class StoreDraftMaterialRequest extends FormRequest
             'function' => ['nullable', 'string', 'max:'.config('formula.max_text_length')],
             'functional_classes' => ['nullable', 'array', 'max:'.count(FunctionalClass::cases())],
             'functional_classes.*' => ['distinct', Rule::enum(FunctionalClass::class)],
-            'substance_id' => ['nullable', 'uuid', 'exists:substances,id'],
+            'substance_id' => ['nullable', 'uuid', new TenantExists(Substance::class, 'id')],
             'is_mixture' => ['boolean'],
             'price_per_kg' => ['nullable', 'string', 'regex:/^\d{1,12}(\.\d{1,6})?$/'],
         ];

@@ -35,7 +35,8 @@ final class ApplySanadSupplierChangeAction
             return SanadChangeOutcome::conflict(SanadConflictReason::SchemaMismatch);
         }
 
-        $existing = SanadSupplier::query()->find($uuid);
+        // U-04: unscoped on purpose, to see that the uuid already belongs to another tenant (the device endpoint is narrowed to its own tenant).
+        $existing = SanadSupplier::query()->withoutGlobalScopes()->find($uuid);
         if ($existing !== null && $existing->tenant_id !== $tenantId) {
             return SanadChangeOutcome::conflict(SanadConflictReason::InvalidReference);
         }

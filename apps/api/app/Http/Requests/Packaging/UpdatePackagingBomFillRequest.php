@@ -4,6 +4,8 @@ namespace App\Http\Requests\Packaging;
 
 use App\Enums\Confidence;
 use App\Http\Requests\Concerns\TranslatesValidationMessages;
+use App\Models\Source;
+use App\Rules\TenantExists;
 use App\Support\DecimalCompare;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -31,7 +33,7 @@ class UpdatePackagingBomFillRequest extends FormRequest
             'fill_overfill_pct' => ['nullable', 'string', 'regex:/^\d{1,3}(\.\d{1,6})?$/'],
             'fill_headspace_pct' => ['nullable', 'string', 'regex:/^\d{1,3}(\.\d{1,6})?$/'],
             'product_density_g_ml' => ['nullable', 'string', 'regex:/^\d{1,3}(\.\d{1,6})?$/'],
-            'density_source_id' => ['nullable', 'uuid', 'exists:sources,id'],
+            'density_source_id' => ['nullable', 'uuid', new TenantExists(Source::class, 'id')],
             'density_confidence' => ['nullable', Rule::enum(Confidence::class)],
         ];
     }

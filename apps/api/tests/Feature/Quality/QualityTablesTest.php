@@ -28,6 +28,8 @@ use App\Models\LabMeasurement;
 use App\Models\PerformanceMeasurement;
 use App\Models\ProductionBatchCheck;
 use App\Models\ProductionBatchCostSnapshot;
+use App\Models\ReferenceWatchAcknowledgement;
+use App\Models\ReferenceWatchCheck;
 use App\Models\ShippingDocumentEvent;
 use App\Models\ShippingDocumentExtraction;
 use App\Models\SyncConflict;
@@ -66,6 +68,8 @@ class QualityTablesTest extends TestCase
         'coa_extractions' => CoaExtraction::class,
         'coa_lot_links' => CoaLotLink::class,
         'data_qa_decisions' => DataQaDecision::class,
+        'reference_watch_checks' => ReferenceWatchCheck::class,
+        'reference_watch_acknowledgements' => ReferenceWatchAcknowledgement::class,
         'data_quality_runs' => DataQualityRun::class,
         'data_quality_uses' => DataQualityUse::class,
         'dataset_versions' => DatasetVersion::class,

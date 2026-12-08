@@ -9,6 +9,7 @@ use App\Services\License\PlanCatalog;
 use App\Support\Clock\Clock;
 use App\Support\License\LicenseVerifier;
 use App\Support\Sync\SyncActor;
+use App\Support\Tenancy\CurrentTenant;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -29,12 +30,14 @@ class AuthenticateSyncLicence
     public function handle(Request $request, Closure $next): Response
     {
         try {
-            $request->attributes->set(self::ATTRIBUTE, $this->actor($request));
+            $actor = $this->actor($request);
+            $request->attributes->set(self::ATTRIBUTE, $actor);
         } catch (SyncException $exception) {
             return response()->json(['message' => $exception->getMessage()], $exception->status);
         }
 
-        return $next($request);
+        // U-04: no account is signed in on this endpoint, so the licence's tenant narrows every query of the request.
+        return app(CurrentTenant::class)->runAs($actor->tenantId, fn (): Response => $next($request));
     }
 
     /** @throws SyncException */

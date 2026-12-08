@@ -6,6 +6,8 @@ use App\Enums\Confidence;
 use App\Enums\TaxMode;
 use App\Http\Requests\Concerns\TranslatesValidationMessages;
 use App\Models\Shipment;
+use App\Models\Source;
+use App\Rules\TenantExists;
 use App\Services\Tax\TaxRegimeService;
 use App\Support\Currencies;
 use App\Support\DecimalCompare;
@@ -42,9 +44,9 @@ class StoreShipmentRequest extends FormRequest
             'fx_mode' => ['nullable', Rule::in([Shipment::FX_TABLE, Shipment::FX_MANUAL])],
             'fx_rate' => $manual ? ['required', 'string', 'regex:/^\d{1,10}(\.\d{1,8})?$/'] : ['nullable'],
             'fx_rate_date' => $manual ? ['required', 'date_format:Y-m-d'] : ['nullable'],
-            'fx_source_id' => $manual ? ['required', 'uuid', 'exists:sources,id'] : ['nullable'],
+            'fx_source_id' => $manual ? ['required', 'uuid', new TenantExists(Source::class, 'id')] : ['nullable'],
             'fx_confidence' => $manual ? ['required', Rule::enum(Confidence::class)] : ['nullable'],
-            'source_id' => ['required', 'uuid', 'exists:sources,id'],
+            'source_id' => ['required', 'uuid', new TenantExists(Source::class, 'id')],
             'vat_setting' => ['nullable', 'string', Rule::in(app(TaxRegimeService::class)->settingValues())],
             'vat_recoverable' => ['nullable', Rule::in(['1', '0'])],
             'note' => ['nullable', 'string', 'max:'.config('lab.max_note_length')],

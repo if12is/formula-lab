@@ -13,6 +13,7 @@ use App\Models\IfraStandard;
 use App\Models\ObfProduct;
 use App\Models\PubchemCompound;
 use App\Models\ReferenceImport;
+use App\Models\ReferenceWatchCheck;
 use Illuminate\Http\Request;
 
 /** The reference-data screen: the tab asked for, its list (filters kept in the URL), where its rows came from, the licence note, the import quality reports, the run history and the licence register. */
@@ -30,6 +31,8 @@ final class ReferenceDataPageService
         private PubchemListService $pubchem,
         private ImportQualityListService $quality,
         private EtlRunListService $runs,
+        private ReferenceWatchListService $watchList,
+        private ReferenceWatchService $watch,
         private LicenceRegisterService $licences,
         private ReferenceSourceService $sources,
     ) {}
@@ -56,6 +59,7 @@ final class ReferenceDataPageService
                 ReferenceView::Pubchem => $this->pubchem->list($request),
                 ReferenceView::Quality => $this->quality->list($request),
                 ReferenceView::Runs => $this->runs->list($request),
+                ReferenceView::Watch => $this->watchList->list($request),
                 ReferenceView::Licences => $this->licences->list($request),
             },
             'categories' => $view === ReferenceView::Categories ? $this->productTypes->categories() : [],
@@ -64,6 +68,7 @@ final class ReferenceDataPageService
             'sources' => $this->sources->sources($view),
             'licence' => $this->sources->licence($view),
             'schedule' => $view === ReferenceView::Runs ? $this->runs->schedule() : [],
+            'watch' => $view === ReferenceView::Watch ? ['sources' => $this->watch->statuses(), 'schedule' => $this->watch->schedule(), 'open_changes' => $this->watch->openChanges()] : null,
             'importCommand' => match ($view) {
                 ReferenceView::Cosing => 'php artisan etl:cosing',
                 ReferenceView::Ifra => 'php artisan etl:ifra --only=standards',
@@ -75,6 +80,7 @@ final class ReferenceDataPageService
                 ReferenceView::Pubchem => 'php artisan etl:pubchem',
                 ReferenceView::Quality => 'php artisan etl:cosing',
                 ReferenceView::Runs => 'php artisan etl:cosing',
+                ReferenceView::Watch => 'php artisan reference:watch',
                 ReferenceView::Licences => 'php artisan reference:licences',
             },
         ];
@@ -93,6 +99,7 @@ final class ReferenceDataPageService
             ReferenceView::Pubchem => PubchemCompound::query()->whereNull('removed_at')->count(),
             ReferenceView::Quality => ReferenceImport::query()->count(),
             ReferenceView::Runs => EtlRun::query()->count(),
+            ReferenceView::Watch => ReferenceWatchCheck::query()->count(),
             ReferenceView::Licences => count($this->licences->entries()),
         };
     }

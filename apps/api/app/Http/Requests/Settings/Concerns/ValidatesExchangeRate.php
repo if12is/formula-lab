@@ -3,6 +3,8 @@
 namespace App\Http\Requests\Settings\Concerns;
 
 use App\Enums\Confidence;
+use App\Models\Source;
+use App\Rules\TenantExists;
 use App\Support\Currencies;
 use App\Support\DecimalCompare;
 use Illuminate\Validation\Rule;
@@ -18,7 +20,7 @@ trait ValidatesExchangeRate
             'from_currency' => ['required', 'string', Rule::in(Currencies::foreignCodes())],
             'rate' => ['required', 'string', 'regex:/^\d{1,12}(\.\d{1,8})?$/'],
             'rate_date' => ['required', 'date_format:Y-m-d'],
-            'source_id' => ['required', 'uuid', 'exists:sources,id'],
+            'source_id' => ['required', 'uuid', new TenantExists(Source::class, 'id')],
             'confidence' => ['required', Rule::enum(Confidence::class)],
         ];
     }

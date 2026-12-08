@@ -74,9 +74,25 @@ use App\Models\TradeMaterial;
 |   global         : reference / framework data that is the same for every tenant; never narrowed.
 |   not_scoped     : tables that hold tenant data (or may) and are NOT narrowed yet, each with the reason. This list is the part of U-04 still open.
 |
-| What the scope does not reach (it is Eloquent only): raw DB::table() reads, artisan commands, queue workers and the machine endpoints (Sanad device tokens, desktop
-| sync by signed licence), which run with no signed-in account and so see every tenant (they are the install's own maintenance, and each already takes the tenant it works
-| for from the licence or the device record). A dedicated database for a large customer is documented in plan/02-specs/multi-tenancy.md; it is not implemented.
+| What the scope does not reach (it is Eloquent only): artisan commands, queue workers and seeders run with no signed-in account and so see every tenant (they are the
+| install's own maintenance); a task that is for one tenant narrows itself with CurrentTenant::runAs(). The two machine endpoints are narrowed by their own credential:
+| the Sanad device endpoints (AuthenticateSanadDevice) run as the device's tenant and the desktop sync endpoints (AuthenticateSyncLicence) as the licence's tenant, so no
+| request of this install is unscoped any more. Validation (FormRequest exists / unique) goes through App\Rules\TenantExists / TenantUnique, which ask the model, so a foreign id
+| fails exactly like a missing one (Tests/Feature/Tenancy/TenantRulesUsageTest.php fails for a raw `exists:` / `unique:` rule).
+|
+| Raw SQL audit (every DB::table / DB::select / whereRaw / selectRaw / join / fromSub in app/, 2026-12-08), what it reads and why it cannot cross tenants:
+|   fixed      RuleSetListService::productTypeOptions (read the `rules` table of every tenant: now ComplianceRule through its rule set), LotCoaSql (the "probable certificate"
+|              join matched another tenant's certificate of the same Sanad product and lot: now narrowed by tenant_id), IntakeListService shipments_count (counted the shipments
+|              of every tenant with the same purchase uuid: now by tenant), the formula-code uniqueness rule (three FormRequests asked the Default tenant
+|              whoever was signed in, so a second tenant could not reuse a code the Default tenant held and could not see its own clashes).
+|   by design  list services that join or sub-select by a foreign key of a row the scope already narrowed (formulas -> formula_versions, production_batches -> performance_measurements,
+|              coa_extractions -> events / fields, price_list_items -> formulas, export_logs -> users, sync conflicts -> decisions, data_qa_findings -> data_qa_decisions by the
+|              fingerprint of a finding the tenant can see): the outer rows are scoped, the joined row is the one the key names.
+|   by id      TenantKeyring::tenantIdForVersion and the composition encryption / desktop snapshot readers (MirrorRowReader, PlanSyncGroupsAction, BuildDesktopSnapshotAction,
+|              EncryptTenantCompositionsAction, DatasetSnapshotService) read raw rows of ONE tenant named by a licence / command argument, filtering by that tenant's id themselves.
+|   global     reference-data raw queries (cosing, ifra, obf, pubchem, usage ranges, ETL), framework tables (sessions are read through their account, idempotency keys are scoped by
+|              the bearer token, jobs, cache) and monitoring counts (queue size, DB ping): same for every tenant.
+| A dedicated database for a large customer is documented in plan/02-specs/multi-tenancy.md; it is not implemented.
 */
 return [
     'scoped' => [
@@ -168,6 +184,8 @@ return [
         'usage_ranges' => 'reported usage ranges, reference data',
         'usage_range_imports' => 'reference import log',
         'reference_imports' => 'reference import log',
+        'reference_watch_checks' => 'log of the looks at the publishers\' announcement pages (X-02, X-03): the same pages for every tenant, nothing of a tenant in it',
+        'reference_watch_acknowledgements' => 'who read a flagged change of a watched page (X-02, X-03): the install\'s own review of reference data, an account id and a note, nothing of a tenant\'s formulas',
         'etl_runs' => 'reference import log',
         'dataset_versions' => 'versions of the shared reference datasets',
         'product_families' => 'registry loaded from a versioned data file',
@@ -199,6 +217,6 @@ return [
         'backup_runs' => 'backup log of the install, not of a tenant',
         'lab_protocols' => 'test protocol definitions; no tenant_id column (open: tenant-specific protocols)',
         'eda_checklist_entries' => 'EDA checklist loaded from the install\'s definitions file; no tenant_id column (open)',
-        'data_qa_decisions' => 'append-only decisions on data-quality findings, keyed by fingerprint; no tenant_id column (open)',
+        'data_qa_decisions' => 'append-only decisions on data-quality findings, keyed by the fingerprint of a finding; read only for findings the tenant can see (the fingerprint holds the material id, so it cannot be guessed); no tenant_id column, so a decision on a shared-catalogue finding is visible to every tenant that sees the finding (open: add tenant_id)',
     ],
 ];

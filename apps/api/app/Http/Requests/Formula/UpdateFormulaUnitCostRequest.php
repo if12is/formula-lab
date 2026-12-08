@@ -4,6 +4,8 @@ namespace App\Http\Requests\Formula;
 
 use App\Enums\Confidence;
 use App\Http\Requests\Concerns\TranslatesValidationMessages;
+use App\Models\Source;
+use App\Rules\TenantExists;
 use App\Support\DecimalCompare;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -24,7 +26,7 @@ class UpdateFormulaUnitCostRequest extends FormRequest
     {
         return [
             'unit_cost' => ['required', 'string', 'regex:/^\d{1,12}(\.\d{1,6})?$/'],
-            'source_id' => ['required', 'uuid', 'exists:sources,id'],
+            'source_id' => ['required', 'uuid', new TenantExists(Source::class, 'id')],
             'confidence' => ['required', Rule::enum(Confidence::class)],
         ];
     }

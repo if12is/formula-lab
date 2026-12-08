@@ -4,8 +4,11 @@ namespace App\Http\Requests\StartingPoints;
 
 use App\Enums\ProductTier;
 use App\Http\Requests\Concerns\TranslatesValidationMessages;
+use App\Models\Formula;
 use App\Models\StartingFormula;
-use App\Models\Tenant;
+use App\Models\TradeMaterial;
+use App\Rules\TenantExists;
+use App\Rules\TenantUnique;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -28,16 +31,15 @@ class UseStartingFormulaRequest extends FormRequest
     /** @return array<string, mixed> */
     public function rules(): array
     {
-        $tenantId = Tenant::query()->where('name', config('formula.default_tenant_name'))->value('id');
         /** @var StartingFormula $formula */
         $formula = $this->route('startingFormula');
 
         return [
-            'code' => ['required', 'string', 'max:50', Rule::unique('formulas', 'code')->where('tenant_id', $tenantId)],
+            'code' => ['required', 'string', 'max:50', new TenantUnique(Formula::class, 'code')],
             'name' => ['required', 'string', 'max:'.config('formula.max_text_length')],
             'tier' => ['nullable', Rule::enum(ProductTier::class)],
             'map' => ['present', 'array', 'max:'.count($formula->lines)],
-            'map.*' => ['nullable', 'uuid', 'exists:trade_materials,id'],
+            'map.*' => ['nullable', 'uuid', new TenantExists(TradeMaterial::class, 'id')],
         ];
     }
 

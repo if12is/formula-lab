@@ -3,6 +3,8 @@
 namespace App\Http\Requests\Landed;
 
 use App\Http\Requests\Concerns\TranslatesValidationMessages;
+use App\Models\CoaExtraction;
+use App\Rules\TenantExists;
 use Illuminate\Foundation\Http\FormRequest;
 
 /** A person tying a certificate of analysis to an intake line: the certificate and the reason (required, so the record says why). */
@@ -19,7 +21,7 @@ class LinkPurchaseLineCoaRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'coa_extraction_id' => ['required', 'uuid', 'exists:coa_extractions,id'],
+            'coa_extraction_id' => ['required', 'uuid', new TenantExists(CoaExtraction::class, 'id')],
             'reason' => ['required', 'string', 'max:1000', 'regex:/\S/u'],
         ];
     }

@@ -6,7 +6,9 @@ use App\Enums\Confidence;
 use App\Http\Requests\Concerns\TranslatesValidationMessages;
 use App\Models\IfraCertificate;
 use App\Models\PropertyValue;
+use App\Models\Source;
 use App\Models\TradeMaterial;
+use App\Rules\TenantExists;
 use App\Support\PropertyRegistry;
 use App\Support\PropertyValueShape;
 use Illuminate\Foundation\Http\FormRequest;
@@ -67,7 +69,7 @@ class StorePropertyValueRequest extends FormRequest
             'min' => ['nullable', 'string', 'regex:'.PropertyValueShape::DECIMAL],
             'max' => ['nullable', 'string', 'regex:'.PropertyValueShape::DECIMAL],
             'unit' => ['required', 'string', Rule::in(PropertyRegistry::unitsFor((string) $this->input('property')))],
-            'source_id' => ['required', 'uuid', 'exists:sources,id'],
+            'source_id' => ['required', 'uuid', new TenantExists(Source::class, 'id')],
             'confidence' => ['required', Rule::enum(Confidence::class)],
             'valid_from' => ['required', 'date_format:Y-m-d'],
             'lot_no' => ['nullable', 'string', 'max:100'],
@@ -78,7 +80,7 @@ class StorePropertyValueRequest extends FormRequest
                 Rule::requiredIf(fn (): bool => $this->input('property') === PropertyRegistry::IFRA_LIMIT),
                 'nullable',
                 'uuid',
-                Rule::exists('ifra_certificates', 'id')->where('trade_material_id', $this->route('material')?->getKey()),
+                new TenantExists(IfraCertificate::class, 'id', fn ($query) => $query->where('trade_material_id', $this->route('material')?->getKey())),
             ],
         ];
     }

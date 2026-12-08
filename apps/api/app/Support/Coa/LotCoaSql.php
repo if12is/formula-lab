@@ -14,6 +14,8 @@ namespace App\Support\Coa;
  * model read. The status of an extraction is its latest event (append-only); among probable matches a confirmed one wins over one waiting for a
  * person, which wins over a rejected one, then the newest.
  *
+ * U-04: the probable match only looks at certificates of the line's own tenant (the raw SQL here bypasses the model scope, so it narrows by hand).
+ *
  * Both the intake list (counted per purchase) and the intake page (per line) build their SQL from here, so they can never disagree.
  */
 final class LotCoaSql
@@ -65,6 +67,7 @@ final class LotCoaSql
             from coa_extractions c
             join trade_materials m on m.id = c.trade_material_id
             where m.sanad_product_uuid = {$line}.sanad_product_uuid
+              and (c.tenant_id = {$line}.tenant_id or {$line}.tenant_id is null)
               and nullif(btrim({$line}.supplier_lot_no), '') is not null
               and nullif(btrim({$certificateLot}), '') is not null
               and {$normalizedCertificateLot} = {$normalizedLine}";

@@ -4,10 +4,10 @@ namespace App\Services\Compliance;
 
 use App\Enums\RuleSetStatus;
 use App\Http\Filters\ListQuery;
+use App\Models\ComplianceRule;
 use App\Models\RuleSet;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 
 /** Read side of the rule sets list: search, status and scope product type filters, sorting, paging. */
 final class RuleSetListService
@@ -55,7 +55,8 @@ final class RuleSetListService
      */
     public function productTypeOptions(): array
     {
-        return DB::table('rules')
+        // Through the model: the rules of a rule set another tenant cannot see are not offered (U-04).
+        return ComplianceRule::query()
             ->selectRaw("distinct jsonb_array_elements_text(rule -> 'scope' -> 'productTypes') as product_type")
             ->orderBy('product_type')
             ->pluck('product_type')

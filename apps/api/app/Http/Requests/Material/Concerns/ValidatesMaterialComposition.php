@@ -4,6 +4,8 @@ namespace App\Http\Requests\Material\Concerns;
 
 use App\Enums\Confidence;
 use App\Http\Requests\Concerns\TranslatesValidationMessages;
+use App\Models\Source;
+use App\Rules\TenantExists;
 use App\Support\DecimalCompare;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
@@ -21,7 +23,7 @@ trait ValidatesMaterialComposition
             'cas' => ['nullable', 'string', 'max:50', 'regex:/^\S+$/'],
             'inci' => ['nullable', 'string', 'max:255'],
             'pct_ww' => ['required', 'string', 'regex:/^\d{1,3}(\.\d{1,12})?$/'],
-            'source_id' => ['required', 'uuid', 'exists:sources,id'],
+            'source_id' => ['required', 'uuid', new TenantExists(Source::class, 'id')],
             'confidence' => ['required', Rule::enum(Confidence::class)],
             'valid_from' => ['required', 'date_format:Y-m-d'],
         ];

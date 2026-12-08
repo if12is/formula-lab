@@ -3,7 +3,7 @@
  * Reference data (E-01, E-02, E-05, E-07, E-11, E-12, E-13, V-03): a read-only browser of what the import commands read from the publishers: the CosIng
  * annexes (II to VI), the IFRA standards with their limit per product category (51st Amendment), the IFRA categories with the product types placed in
  * them, the Codex oil ranges and the DID list (both typed in from the source with a review flag), the UK frame formulations (E-03), the Open Beauty Facts products sold in Egypt (E-09, market analysis only), the quality report of every import, the run history of
- * the scheduled imports and the licence register.
+ * the scheduled imports, the watch over the announcement pages (X-02, X-03) and the licence register.
  * Each data tab says where its rows came from (document version, the day it was read, the file's SHA-256, its confidence) and carries the licence
  * and attribution note. Nothing is typed in here: imports run from the command line, and a value the source does not state is a dash.
  *
@@ -24,6 +24,7 @@ import EtlRunsTable from '../../components/referencedata/EtlRunsTable.vue';
 import ImportQualityTable from '../../components/referencedata/ImportQualityTable.vue';
 import LicenceRegisterTable from '../../components/referencedata/LicenceRegisterTable.vue';
 import IfraLimitValue from '../../components/referencedata/IfraLimitValue.vue';
+import ReferenceWatchTable from '../../components/referencedata/ReferenceWatchTable.vue';
 import IfraStandardDrawer from '../../components/referencedata/IfraStandardDrawer.vue';
 import ReferenceSourcePanel from '../../components/referencedata/ReferenceSourcePanel.vue';
 import { useI18n } from '../../composables/useI18n';
@@ -44,6 +45,7 @@ const props = defineProps({
 
 const { t } = useI18n();
 const query = useListQuery(props.list.schema);
+    watch: { type: Object, default: null },
 const drawerOpen = ref(false);
 const selected = ref(null);
 
@@ -207,6 +209,7 @@ function open(row) {
                                 :rows="list.rows"
                                 row-key="id"
                                 :mobile-columns="['category', 'product']"
+                        <ReferenceWatchTable v-else-if="view === 'watch' && watch" :list="list" :query="query" :watch="watch" :import-command="importCommand" />
                                 v-model:sort="query.sort.value"
                                 :busy="query.busy.value"
                                 :title="t('reference_data.categories.title')"

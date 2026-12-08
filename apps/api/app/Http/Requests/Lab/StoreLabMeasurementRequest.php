@@ -4,6 +4,8 @@ namespace App\Http\Requests\Lab;
 
 use App\Enums\LabProperty;
 use App\Http\Requests\Concerns\TranslatesValidationMessages;
+use App\Models\LabProtocol;
+use App\Rules\TenantExists;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
@@ -29,7 +31,7 @@ class StoreLabMeasurementRequest extends FormRequest
             'value' => ['required', 'string', 'regex:/^-?\d{1,18}(\.\d{1,12})?$/'],
             'unit' => ['required', 'string', 'max:20'],
             'salt_pct' => ['nullable', 'string', 'regex:/^\d{1,18}(\.\d{1,12})?$/'],
-            'lab_protocol_id' => ['nullable', 'uuid', 'exists:lab_protocols,id'],
+            'lab_protocol_id' => ['nullable', 'uuid', new TenantExists(LabProtocol::class, 'id')],
             'method' => ['nullable', 'string', 'max:'.config('lab.max_text_length')],
             'instrument' => ['required', 'string', 'max:'.config('lab.max_text_length')],
             'measured_at' => ['required', 'date_format:Y-m-d\TH:i'],

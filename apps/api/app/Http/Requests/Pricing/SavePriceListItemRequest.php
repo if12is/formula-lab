@@ -5,6 +5,9 @@ namespace App\Http\Requests\Pricing;
 use App\Enums\Confidence;
 use App\Enums\PriceListMode;
 use App\Http\Requests\Concerns\TranslatesValidationMessages;
+use App\Models\Formula;
+use App\Models\Source;
+use App\Rules\TenantExists;
 use App\Support\DecimalCompare;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -29,11 +32,11 @@ class SavePriceListItemRequest extends FormRequest
         $override = fn (): string => $this->input('mode') === PriceListMode::Override->value ? 'required' : 'prohibited';
 
         return [
-            'formula_id' => [$this->route('item') === null ? 'required' : 'prohibited', 'uuid', 'exists:formulas,id'],
+            'formula_id' => [$this->route('item') === null ? 'required' : 'prohibited', 'uuid', new TenantExists(Formula::class, 'id')],
             'mode' => ['required', Rule::enum(PriceListMode::class)],
             'rule_key' => [$this->input('mode') === PriceListMode::Rule->value ? 'required' : 'prohibited', 'nullable', 'string', 'max:100'],
             'override_price' => [$override(), 'nullable', 'string', 'regex:/^\d{1,12}(\.\d{1,6})?$/'],
-            'override_source_id' => [$override(), 'nullable', 'uuid', 'exists:sources,id'],
+            'override_source_id' => [$override(), 'nullable', 'uuid', new TenantExists(Source::class, 'id')],
             'override_confidence' => [$override(), 'nullable', Rule::enum(Confidence::class)],
         ];
     }

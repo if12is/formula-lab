@@ -4,7 +4,9 @@ namespace App\Http\Requests\Landed;
 
 use App\Enums\Confidence;
 use App\Http\Requests\Concerns\TranslatesValidationMessages;
+use App\Models\Source;
 use App\Models\TradeMaterial;
+use App\Rules\TenantExists;
 use App\Support\DecimalCompare;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -30,7 +32,7 @@ class StoreShipmentLineRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'trade_material_id' => ['required', 'uuid', Rule::exists(TradeMaterial::class, 'id')],
+            'trade_material_id' => ['required', 'uuid', new TenantExists(TradeMaterial::class, 'id')],
             'quantity' => ['required', 'string', 'regex:'.self::DECIMAL],
             'unit' => ['required', Rule::in(['kg', 'g', 'mg'])],
             'unit_price' => ['required', 'string', 'regex:'.self::DECIMAL],
@@ -38,9 +40,9 @@ class StoreShipmentLineRequest extends FormRequest
             'volume_unit' => ['nullable', Rule::in(['L', 'mL'])],
             'packages' => ['nullable', 'string', 'regex:'.self::DECIMAL],
             'duty_rate_pct' => ['nullable', 'string', 'regex:/^\d{1,4}(\.\d{1,4})?$/'],
-            'duty_source_id' => ['nullable', 'uuid', 'exists:sources,id'],
+            'duty_source_id' => ['nullable', 'uuid', new TenantExists(Source::class, 'id')],
             'duty_confidence' => ['nullable', Rule::enum(Confidence::class)],
-            'source_id' => ['nullable', 'uuid', 'exists:sources,id'],
+            'source_id' => ['nullable', 'uuid', new TenantExists(Source::class, 'id')],
             'confidence' => ['required', Rule::enum(Confidence::class)],
         ];
     }

@@ -5,8 +5,8 @@ namespace App\Http\Requests\Packaging;
 use App\Enums\Sanad\SanadItemKind;
 use App\Http\Requests\Concerns\TranslatesValidationMessages;
 use App\Models\SanadProduct;
+use App\Rules\TenantExists;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
 /** The packaging BOM of a SKU (S-12), for adding and editing: its name, SKU code, Sanad finished good, packing configuration and note. */
 class StorePackagingBomRequest extends FormRequest
@@ -24,7 +24,7 @@ class StorePackagingBomRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:'.config('formula.max_text_length')],
             'sku_code' => ['nullable', 'string', 'max:100'],
-            'sanad_product_uuid' => ['nullable', 'uuid', Rule::exists(SanadProduct::class, 'uuid')->where('item_kind', SanadItemKind::FinishedGood->value)->where('deleted', false)],
+            'sanad_product_uuid' => ['nullable', 'uuid', new TenantExists(SanadProduct::class, 'uuid', fn ($query) => $query->where('item_kind', SanadItemKind::FinishedGood->value)->where('deleted', false))],
             'units_per_carton' => ['nullable', 'integer', 'min:1', 'max:1000000'],
             'cartons_per_pallet' => ['nullable', 'integer', 'min:1', 'max:1000000'],
             'note' => ['nullable', 'string', 'max:'.config('lab.max_note_length')],

@@ -256,3 +256,23 @@ return [
         'conflict_list_limit' => 100,
     ],
 ];
+
+    /*
+    | X-02 / X-03: the watch (`reference:watch`) over the public pages where amendments and notices are announced. It fingerprints what a reader sees, keeps the
+    | log of every look (reference_watch_checks) and flags a change for a person to read. It never imports or applies anything.
+    |  - cosing_page, ifra_amendments: the two pages already read for the licence register (landing_url, documentation_page above); reachable and read on 2026-12-08.
+    |  - wto_tbt_egypt, egypt_standards: NO address is configured. The WTO hosts (eping.wto.org, tbtims.wto.org) answered 403 from the build network, so no page was read,
+    |    and the Egyptian Organization for Standardization page that lists new standards was never opened. Set WATCH_WTO_TBT_EGYPT_URL / WATCH_EGYPT_STANDARDS_URL to
+    |    the page that lists Egypt's notifications / new standards (see orchestration/HUMAN-TODO.md); until then each look is recorded as "not configured", never guessed.
+    | `confidence` is the scale of the project (L4 = regulatory database / publisher's own page) for what the page says; the fingerprint is an observation, not a value.
+    */
+    'watch' => [
+        'timeout_seconds' => 30,
+        'schedule' => ['frequency' => 'weekly', 'day' => 1, 'at' => '05:20', 'max_age_hours' => (int) env('REFERENCE_WATCH_MAX_AGE_HOURS', 192)],
+        'sources' => [
+            'cosing_page' => ['url' => 'https://single-market-economy.ec.europa.eu/sectors/cosmetics/cosmetic-ingredient-database_en', 'extractor' => 'page_text', 'confidence' => Confidence::L4RegulatoryDb->value, 'publisher' => 'European Commission, DG GROW, CosIng database'],
+            'ifra_amendments' => ['url' => 'https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards/ifra-standards-documentation', 'extractor' => 'ifra_amendments', 'confidence' => Confidence::L4RegulatoryDb->value, 'publisher' => 'IFRA (International Fragrance Association)'],
+            'wto_tbt_egypt' => ['url' => env('WATCH_WTO_TBT_EGYPT_URL'), 'extractor' => 'page_text', 'confidence' => Confidence::L4RegulatoryDb->value, 'publisher' => 'WTO TBT notifications (Egypt)'],
+            'egypt_standards' => ['url' => env('WATCH_EGYPT_STANDARDS_URL'), 'extractor' => 'page_text', 'confidence' => Confidence::L4RegulatoryDb->value, 'publisher' => 'Egyptian Organization for Standardization'],
+        ],
+    ],

@@ -7,6 +7,8 @@ use App\Enums\FormulaPhase;
 use App\Enums\Production\ProcessStepKind;
 use App\Http\Requests\Concerns\ProductionDecimals;
 use App\Http\Requests\Concerns\TranslatesValidationMessages;
+use App\Models\Source;
+use App\Rules\TenantExists;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -37,7 +39,7 @@ class UpdateFormulaProcessRequest extends FormRequest
             'steps.*.checks.*.unit' => ['required', 'string', 'max:20'],
             'steps.*.checks.*.limit_min' => ['nullable', 'string', 'regex:'.self::SIGNED_DECIMAL],
             'steps.*.checks.*.limit_max' => ['nullable', 'string', 'regex:'.self::SIGNED_DECIMAL],
-            'steps.*.checks.*.source_id' => ['nullable', 'uuid', 'exists:sources,id'],
+            'steps.*.checks.*.source_id' => ['nullable', 'uuid', new TenantExists(Source::class, 'id')],
             'steps.*.checks.*.confidence' => ['nullable', 'string', Rule::in(array_column(Confidence::cases(), 'value'))],
         ];
     }

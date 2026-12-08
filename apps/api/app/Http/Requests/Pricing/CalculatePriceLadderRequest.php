@@ -4,6 +4,8 @@ namespace App\Http\Requests\Pricing;
 
 use App\Http\Requests\Concerns\DecimalRules;
 use App\Http\Requests\Concerns\TranslatesValidationMessages;
+use App\Models\Formula;
+use App\Rules\TenantExists;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -24,7 +26,7 @@ class CalculatePriceLadderRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'formula_id' => ['required', 'uuid', Rule::exists('formulas', 'id')],
+            'formula_id' => ['required', 'uuid', new TenantExists(Formula::class, 'id')],
             'margin_basis' => ['nullable', Rule::in(['markup_on_cost', 'margin_on_price'])],
             'factory_margin_pct' => $this->decimal(),
             'distribution_cost_per_unit' => $this->decimal(),

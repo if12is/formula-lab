@@ -4,6 +4,8 @@ namespace App\Http\Requests\Tiers;
 
 use App\Enums\ProductTier;
 use App\Http\Requests\Concerns\TranslatesValidationMessages;
+use App\Models\Formula;
+use App\Rules\TenantExists;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -21,7 +23,7 @@ class ShowTierRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'formula' => ['nullable', 'uuid', Rule::exists('formulas', 'id')],
+            'formula' => ['nullable', 'uuid', new TenantExists(Formula::class, 'id')],
             'tier' => ['nullable', Rule::enum(ProductTier::class)],
         ];
     }

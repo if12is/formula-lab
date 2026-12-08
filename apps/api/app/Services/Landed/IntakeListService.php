@@ -88,8 +88,8 @@ final class IntakeListService
             ->selectRaw("sum(case when l.coa_link = 'verified' and l.coa_status = 'confirmed' then 1 else 0 end) as coa_confirmed")
             ->selectRaw("sum(case when l.coa_link = 'verified' and l.coa_status = 'extracted' then 1 else 0 end) as coa_pending")
             ->selectRaw("sum(case when l.coa_link = 'probable' and l.coa_status <> 'rejected' then 1 else 0 end) as coa_probable")
-            ->selectRaw('(select count(*) from shipments sh where sh.sanad_purchase_uuid = l.sanad_purchase_uuid) as shipments_count')
-            ->groupBy('l.sanad_purchase_uuid');
+            ->selectRaw('(select count(*) from shipments sh where sh.sanad_purchase_uuid = l.sanad_purchase_uuid and (sh.tenant_id is null or sh.tenant_id = l.tenant_id)) as shipments_count')
+            ->groupBy('l.sanad_purchase_uuid', 'l.tenant_id');
     }
 
     /** @return array<string, mixed> */

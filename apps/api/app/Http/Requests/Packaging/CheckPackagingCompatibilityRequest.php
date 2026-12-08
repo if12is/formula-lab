@@ -5,8 +5,8 @@ namespace App\Http\Requests\Packaging;
 use App\Enums\ItemKind;
 use App\Http\Requests\Concerns\TranslatesValidationMessages;
 use App\Models\TradeMaterial;
+use App\Rules\TenantExists;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
 /** The packaging components of a BOM to check for compatibility (H-02). */
 class CheckPackagingCompatibilityRequest extends FormRequest
@@ -23,7 +23,7 @@ class CheckPackagingCompatibilityRequest extends FormRequest
     {
         return [
             'item_ids' => ['required', 'array', 'min:1', 'max:50'],
-            'item_ids.*' => ['required', 'uuid', 'distinct', Rule::exists(TradeMaterial::class, 'id')->whereIn('item_kind', ItemKind::packagingValues())],
+            'item_ids.*' => ['required', 'uuid', 'distinct', new TenantExists(TradeMaterial::class, 'id', fn ($query) => $query->whereIn('item_kind', ItemKind::packagingValues()))],
         ];
     }
 

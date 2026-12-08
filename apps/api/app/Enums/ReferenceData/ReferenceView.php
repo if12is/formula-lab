@@ -4,7 +4,7 @@ namespace App\Enums\ReferenceData;
 
 use App\Enums\Concerns\HasOptions;
 
-/** The screens of the reference data (one tab each): the imported datasets, the quality reports of the imports, the run history and the licence register. */
+/** The screens of the reference data (one tab each): the imported datasets, the quality reports of the imports, the run history, the watch over the publishers' announcement pages and the licence register. */
 enum ReferenceView: string
 {
     use HasOptions;
@@ -19,6 +19,7 @@ enum ReferenceView: string
     case Pubchem = 'pubchem';
     case Quality = 'quality';
     case Runs = 'runs';
+    case Watch = 'watch';
     case Licences = 'licences';
 
     /** @return list<ReferenceDataset> The imports that feed this screen. */
@@ -33,7 +34,7 @@ enum ReferenceView: string
             self::Frame => [ReferenceDataset::FrameFormulations],
             self::Obf => [ReferenceDataset::ObfProducts],
             self::Pubchem => [ReferenceDataset::PubchemCompounds],
-            self::Quality, self::Runs, self::Licences => [],
+            self::Quality, self::Runs, self::Watch, self::Licences => [],
         };
     }
 

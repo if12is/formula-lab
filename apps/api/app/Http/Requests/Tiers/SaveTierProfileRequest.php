@@ -5,6 +5,10 @@ namespace App\Http\Requests\Tiers;
 use App\Enums\ProductTier;
 use App\Http\Requests\Concerns\DecimalRules;
 use App\Http\Requests\Concerns\TranslatesValidationMessages;
+use App\Models\Formula;
+use App\Models\Source;
+use App\Models\TradeMaterial;
+use App\Rules\TenantExists;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
@@ -27,7 +31,7 @@ class SaveTierProfileRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'formula_id' => ['required', 'uuid', Rule::exists('formulas', 'id')],
+            'formula_id' => ['required', 'uuid', new TenantExists(Formula::class, 'id')],
             'tier' => ['required', Rule::enum(ProductTier::class)],
             'total_active_min_pct' => $this->decimal(),
             'total_active_max_pct' => $this->decimal(),
@@ -35,13 +39,13 @@ class SaveTierProfileRequest extends FormRequest
             'target_per' => ['required', Rule::in(['kg', 'pack'])],
             'target_value' => $this->decimal(),
             'forbidden' => ['nullable', 'array', 'max:'.config('tiers.max_listed_materials')],
-            'forbidden.*' => ['uuid', Rule::exists('trade_materials', 'id')],
+            'forbidden.*' => ['uuid', new TenantExists(TradeMaterial::class, 'id')],
             'bounds' => ['nullable', 'array', 'max:'.config('tiers.max_listed_materials')],
-            'bounds.*.material_id' => ['required', 'uuid', Rule::exists('trade_materials', 'id')],
+            'bounds.*.material_id' => ['required', 'uuid', new TenantExists(TradeMaterial::class, 'id')],
             'bounds.*.min' => $this->decimal(),
             'bounds.*.max' => $this->decimal(),
             'bounds.*.required' => ['nullable', 'boolean'],
-            'source_id' => ['nullable', 'uuid', Rule::exists('sources', 'id')],
+            'source_id' => ['nullable', 'uuid', new TenantExists(Source::class, 'id')],
         ];
     }
 

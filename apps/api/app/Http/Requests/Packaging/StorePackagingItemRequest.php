@@ -7,6 +7,8 @@ use App\Enums\ItemKind;
 use App\Enums\PackagingMaterial;
 use App\Http\Requests\Concerns\TranslatesValidationMessages;
 use App\Models\SanadSupplier;
+use App\Models\Source;
+use App\Rules\TenantExists;
 use App\Support\DecimalCompare;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -41,8 +43,8 @@ class StorePackagingItemRequest extends FormRequest
             'brimful_capacity_ml' => $number,
             'unit_weight_g' => $number,
             'neck_finish' => ['nullable', 'string', 'max:100'],
-            'sanad_supplier_uuid' => ['nullable', 'uuid', Rule::exists(SanadSupplier::class, 'uuid')],
-            'packaging_source_id' => ['nullable', 'uuid', 'exists:sources,id'],
+            'sanad_supplier_uuid' => ['nullable', 'uuid', new TenantExists(SanadSupplier::class, 'uuid')],
+            'packaging_source_id' => ['nullable', 'uuid', new TenantExists(Source::class, 'id')],
             'packaging_confidence' => ['nullable', Rule::enum(Confidence::class)],
             'status' => ['sometimes', 'in:draft,active'],
         ];

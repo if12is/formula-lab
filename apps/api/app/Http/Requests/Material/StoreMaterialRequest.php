@@ -6,6 +6,8 @@ use App\Enums\FunctionalClass;
 use App\Enums\Ionicity;
 use App\Enums\TradeMaterialStatus;
 use App\Http\Requests\Concerns\TranslatesValidationMessages;
+use App\Models\Substance;
+use App\Rules\TenantExists;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
@@ -29,7 +31,7 @@ class StoreMaterialRequest extends FormRequest
             'functional_classes' => ['nullable', 'array', 'max:'.count(FunctionalClass::cases())],
             'functional_classes.*' => ['distinct', Rule::enum(FunctionalClass::class)],
             'ionicity' => ['nullable', Rule::enum(Ionicity::class)],
-            'substance_id' => ['nullable', 'uuid', 'exists:substances,id'],
+            'substance_id' => ['nullable', 'uuid', new TenantExists(Substance::class, 'id')],
             'is_mixture' => ['boolean'],
             'status' => ['required', Rule::enum(TradeMaterialStatus::class)],
         ];

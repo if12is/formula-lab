@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests\Formula\Concerns;
 
+use App\Models\TradeMaterial;
+use App\Rules\TenantExists;
 use App\Support\DecimalCompare;
 use Illuminate\Validation\Validator;
 
@@ -17,7 +19,7 @@ trait ValidatesFormulaLines
     {
         return [
             'lines' => ['required', 'array', 'min:1', 'max:'.config('formula.max_lines')],
-            'lines.*.trade_material_id' => ['required', 'uuid', 'exists:trade_materials,id'],
+            'lines.*.trade_material_id' => ['required', 'uuid', new TenantExists(TradeMaterial::class, 'id')],
             'lines.*.percent_ww' => ['nullable', 'string', 'regex:/^\d{1,3}(\.\d{1,9})?$/'],
             'lines.*.is_qs' => ['boolean'],
             'lines.*.phase' => ['nullable', 'string', 'max:100'],

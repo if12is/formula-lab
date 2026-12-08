@@ -7,6 +7,8 @@ use App\Enums\Landed\AllocationBasis;
 use App\Enums\Landed\ChargeMode;
 use App\Enums\Landed\ChargeType;
 use App\Http\Requests\Concerns\TranslatesValidationMessages;
+use App\Models\Source;
+use App\Rules\TenantExists;
 use App\Support\Currencies;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -39,7 +41,7 @@ class StoreShipmentChargeRequest extends FormRequest
             'currency' => $fromRates ? ['nullable'] : ['required', Rule::in(Currencies::codes())],
             'allocation_basis' => ['required', Rule::enum(AllocationBasis::class)],
             'vat_base' => ['required', 'boolean'],
-            'source_id' => ['nullable', 'uuid', 'exists:sources,id'],
+            'source_id' => ['nullable', 'uuid', new TenantExists(Source::class, 'id')],
             'confidence' => ['required', Rule::enum(Confidence::class)],
             'note' => ['nullable', 'string', 'max:255'],
         ];

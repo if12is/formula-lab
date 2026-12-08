@@ -64,6 +64,8 @@ return [
         'formula_version_transitions',
         'lab_measurements',
         'performance_measurements',
+        'reference_watch_acknowledgements',
+        'reference_watch_checks',
         'production_batch_checks',
         'production_batch_cost_snapshots',
         'shipping_document_events',

@@ -5,8 +5,10 @@ namespace App\Http\Requests\Formula;
 use App\Enums\ProductTier;
 use App\Http\Requests\Concerns\TranslatesValidationMessages;
 use App\Http\Requests\Formula\Concerns\ValidatesFormulaLines;
+use App\Models\Formula;
 use App\Models\ProductFamily;
-use App\Models\Tenant;
+use App\Rules\TenantExists;
+use App\Rules\TenantUnique;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
@@ -32,13 +34,12 @@ class StoreFormulaRequest extends FormRequest
     /** @return array<string, mixed> */
     public function rules(): array
     {
-        $tenantId = Tenant::query()->where('name', config('formula.default_tenant_name'))->value('id');
 
         return [
-            'code' => ['required', 'string', 'max:50', Rule::unique('formulas', 'code')->where('tenant_id', $tenantId)],
+            'code' => ['required', 'string', 'max:50', new TenantUnique(Formula::class, 'code')],
             'name' => ['required', 'string', 'max:'.config('formula.max_text_length')],
             'product_type' => ['required', 'string', 'max:100'],
-            'product_family' => ['nullable', 'string', Rule::exists('product_families', 'code')],
+            'product_family' => ['nullable', 'string', new TenantExists(ProductFamily::class, 'code')],
             'tier' => ['nullable', Rule::enum(ProductTier::class)],
             ...$this->lineRules(),
         ];

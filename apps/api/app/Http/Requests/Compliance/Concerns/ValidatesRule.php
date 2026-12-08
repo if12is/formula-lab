@@ -5,6 +5,8 @@ namespace App\Http\Requests\Compliance\Concerns;
 use App\Enums\RuleOperator;
 use App\Enums\RuleTargetType;
 use App\Http\Requests\Concerns\TranslatesValidationMessages;
+use App\Models\Source;
+use App\Rules\TenantExists;
 use App\Support\DecimalCompare;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
@@ -39,7 +41,7 @@ trait ValidatesRule
             'rule.unit' => ['required', 'string', 'max:20'],
             'rule.group' => ['nullable', 'string', 'max:100'],
             'rule.source' => ['nullable', 'array:sourceId,title,ref'],
-            'rule.source.sourceId' => ['required_with:rule.source', 'uuid', 'exists:sources,id'],
+            'rule.source.sourceId' => ['required_with:rule.source', 'uuid', new TenantExists(Source::class, 'id')],
             'rule.source.title' => ['nullable', 'string', 'max:255'],
             'rule.source.ref' => ['required_with:rule.source', 'string', 'max:255'],
             'rule.pendingSource' => ['nullable', 'boolean'],
