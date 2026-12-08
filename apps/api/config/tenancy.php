@@ -181,6 +181,7 @@ return [
         'obf_products' => 'Open Beauty Facts market data',
         'obf_product_ingredients' => 'Open Beauty Facts market data',
         'pubchem_compounds' => 'PubChem reference data',
+        'soap_oil_records' => 'soapformulator.com open oil database (reference data)',
         'usage_ranges' => 'reported usage ranges, reference data',
         'usage_range_imports' => 'reference import log',
         'reference_imports' => 'reference import log',
