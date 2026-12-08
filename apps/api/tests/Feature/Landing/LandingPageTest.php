@@ -101,7 +101,8 @@ class LandingPageTest extends TestCase
         // The desktop app exists as a first slice (S-09) but is not installable yet: no packaging config, so "coming soon" stays honest.
         $this->assertFileDoesNotExist(base_path('../desktop/electron-builder.yml'));
         $this->assertFileDoesNotExist(base_path('../desktop/forge.config.js'));
-        $this->assertDirectoryDoesNotExist(base_path('../mobile/src'));
+        // The Android shell exists as source (S-10) but no APK is built, so "coming soon" stays honest.
+        $this->assertEmpty(glob(base_path('../mobile/android/app/build/outputs/apk/*/*.apk')) ?: []);
     }
 
     public function test_the_price_rows_carry_the_computed_gap_to_the_researched_figures(): void
