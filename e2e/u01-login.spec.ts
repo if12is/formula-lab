@@ -86,7 +86,8 @@ for (const theme of ['light', 'dark'] as const) {
         await page.getByTestId('user-password-confirmation').fill(PASSWORD);
         await shot('users-new-user');
         await page.getByTestId('user-submit').click();
-        await expect(page.locator(`[data-user="${email}"]`)).toBeVisible();
+        // The unfiltered list is paginated and other specs add users too, so the new row is checked through the search below.
+        await expect(page.getByTestId('user-submit')).toHaveCount(0);
         await page.goto(`/users?search=${encodeURIComponent(run)}`);
         await expect(page.locator(`[data-user="${email}"]`)).toBeVisible();
         await shot('users-list');
