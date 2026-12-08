@@ -514,6 +514,21 @@
       "familyFileCategory": null,
       "agreesWithFamilyFile": false,
       "note": "Assumed rinse-off."
+    },
+    {
+      "familyCode": "chlorine_bleach",
+      "ifraCategory": "10A",
+      "basis": "inferred",
+      "guidanceProductTypes": [
+        {
+          "category": "10A",
+          "productType": "Hard surface cleaners of all types (bathroom and kitchen cleansers, furniture polish, etc.)"
+        }
+      ],
+      "otherCandidates": [],
+      "familyFileCategory": "10A",
+      "agreesWithFamilyFile": true,
+      "note": "The guidance does not name bleach. Assumed a hard surface cleaner (the entry says \"of all types\"), which also matches plan/00-research/05; a regulatory reviewer must confirm, and a laundry bleach is not named either."
     }
   ]
 }

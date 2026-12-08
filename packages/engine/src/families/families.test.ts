@@ -38,6 +38,14 @@ describe('the shipped registry (K-01)', () => {
     expect(familyByCode(registry, 'shampoo')?.ifraCategory).toBe('9');
   });
 
+  it('X-04: chlorine_bleach is registered as plan/00-research/05 describes it (EOS, IFRA 10A, available chlorine), after the first 24, with the lab unable to record the measurement yet', () => {
+    const f = familyByCode(registry, 'chlorine_bleach');
+    expect(f).toMatchObject({ group: 'detergents', regulator: 'EOS', ifraCategory: '10A', requiredCalculations: ['available_chlorine'], measuredProperties: ['available_chlorine'], taxRegime: null, verification: 'pending' });
+    expect(registry.families.findIndex((x) => x.code === 'chlorine_bleach')).toBeGreaterThanOrEqual(24);
+    expect(familyLabRequirements(registry, 'chlorine_bleach')).toEqual({ lab: [], notYetRecordable: ['available_chlorine'] });
+    expect(registry.vocabulary.roles).toContain('chlorine_active');
+  });
+
   it('dish liquid needs the four calculations and three measurements the research names', () => {
     const dish = familyByCode(registry, 'dish_liquid');
     expect(dish?.requiredCalculations).toEqual(['active_matter', 'neutralization', 'salt_curve', 'litre_kilo']);

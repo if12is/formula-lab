@@ -1729,6 +1729,40 @@
           "optional": true
         }
       ]
+    },
+    {
+      "code": "chlorine_bleach_basic",
+      "familyCode": "chlorine_bleach",
+      "name": {
+        "ar": "كلور / مبيض (هيكل أساسي)",
+        "en": "Chlorine bleach (basic structure)"
+      },
+      "verification": "theoretical",
+      "sourceId": "plan-00-research-05",
+      "confidence": "L7_estimate",
+      "lines": [
+        {
+          "key": "water",
+          "role": "water",
+          "percentWW": null,
+          "qs": true,
+          "optional": false
+        },
+        {
+          "key": "chlorine_active",
+          "role": "chlorine_active",
+          "percentWW": null,
+          "qs": false,
+          "optional": false
+        },
+        {
+          "key": "alkali",
+          "role": "alkali",
+          "percentWW": null,
+          "qs": false,
+          "optional": true
+        }
+      ]
     }
   ]
 }

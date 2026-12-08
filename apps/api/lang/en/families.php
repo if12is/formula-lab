@@ -95,6 +95,7 @@ return [
         'builders_fillers_moisture' => 'Builders, fillers and moisture',
         'enzyme_activity' => 'Enzyme activity',
         'solvent_evaporation' => 'Solvents and evaporation',
+        'available_chlorine' => 'Available chlorine (COA dilution and measured storage loss)',
         'disinfectant_active' => 'Disinfecting active concentration (ethanol %v/v or quaternary ammonium %w/w)',
         'alcohol_dilution' => 'Alcohol dilution (OIML R 22)',
         'aerosol_fill' => 'Aerosol fill (concentrate to propellant ratio and gas mass)',
@@ -116,6 +117,7 @@ return [
         'alcohol_strength' => 'Alcohol strength (% by volume)',
         'centrifuge_separation' => 'Separation after the centrifuge',
         'thermal_cycle_separation' => 'Separation after thermal cycles',
+        'available_chlorine' => 'Available chlorine',
         'preservative_challenge' => 'Preservative challenge test',
     ],
     'roles' => [
@@ -140,6 +142,7 @@ return [
         'fragrance' => 'Fragrance',
         'colorant' => 'Colorant',
         'alcohol_active' => 'Alcohol (disinfecting active)',
+        'chlorine_active' => 'Chlorine source (available chlorine)',
         'quaternary_active' => 'Quaternary ammonium (disinfecting active)',
         'propellant' => 'Propellant (aerosol gas)',
         'gelling_agent' => 'Gelling agent',

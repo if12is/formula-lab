@@ -59,7 +59,7 @@ class StartingPointPagesTest extends TestCase
     public function test_filtering_by_basis_confidence_and_search_in_the_sources_words(): void
     {
         $this->get(route('starting-points.index', ['basis' => 'vv']))->assertInertia(fn (Assert $page) => $page->where('list.meta.total', 3));
-        $this->get(route('starting-points.index', ['confidence' => 'L5_reference']))->assertInertia(fn (Assert $page) => $page->where('list.meta.total', 126));
+        $this->get(route('starting-points.index', ['confidence' => 'L5_reference']))->assertInertia(fn (Assert $page) => $page->where('list.meta.total', 133));
         $this->get(route('starting-points.index', ['search' => 'phenoxyethanol', 'family' => ProductFamily::query()->where('code', 'shampoo')->value('id')]))->assertInertia(fn (Assert $page) => $page
             ->where('list.meta.total', 1)->where('list.rows.0.max', '1'));
     }

@@ -95,6 +95,7 @@ return [
         'builders_fillers_moisture' => 'البنّاءات والمالئات والرطوبة',
         'enzyme_activity' => 'نشاط الإنزيمات',
         'solvent_evaporation' => 'المذيبات والتبخر',
+        'available_chlorine' => 'الكلور الفعال (تخفيف من شهادة التحليل وفقد التخزين المقاس)',
         'disinfectant_active' => 'تركيز المادة المطهرة الفعالة (إيثانول %v/v أو كواترنري %w/w)',
         'alcohol_dilution' => 'تخفيف الكحول (OIML R 22)',
         'aerosol_fill' => 'تعبئة الإيروسول (نسبة المركّز إلى الغاز ووزن الغاز)',
@@ -116,6 +117,7 @@ return [
         'alcohol_strength' => 'تركيز الكحول (% بالحجم)',
         'centrifuge_separation' => 'الانفصال بعد الطرد المركزي',
         'thermal_cycle_separation' => 'الانفصال بعد دورات الحرارة',
+        'available_chlorine' => 'الكلور الفعال',
         'preservative_challenge' => 'اختبار تحدي الحافظ',
     ],
     'roles' => [
@@ -140,6 +142,7 @@ return [
         'fragrance' => 'عطر',
         'colorant' => 'ملوّن',
         'alcohol_active' => 'كحول (مادة مطهرة فعالة)',
+        'chlorine_active' => 'مصدر الكلور (كلور فعال)',
         'quaternary_active' => 'كواترنري أمونيوم (مادة مطهرة فعالة)',
         'propellant' => 'الغاز الدافع (للإيروسول)',
         'gelling_agent' => 'مادة التجليل',

@@ -59,7 +59,7 @@ class FamilyPagesTest extends TestCase
     public function test_filters_by_regulator_group_and_ifra_category_narrow_the_list(): void
     {
         $this->get(route('families.index', ['regulator' => 'EDA']))->assertInertia(fn (Assert $page) => $page->where('list.meta.total', 19));
-        $this->get(route('families.index', ['group' => 'detergents']))->assertInertia(fn (Assert $page) => $page->where('list.meta.total', 9));
+        $this->get(route('families.index', ['group' => 'detergents']))->assertInertia(fn (Assert $page) => $page->where('list.meta.total', 10));
         $this->get(route('families.index', ['group' => 'air_care']))->assertInertia(fn (Assert $page) => $page->where('list.meta.total', 7));
         $this->get(route('families.index', ['ifra_category' => '10B']))->assertInertia(fn (Assert $page) => $page
             ->where('list.meta.total', 4)->where('list.rows.0.code', 'glass_cleaner'));

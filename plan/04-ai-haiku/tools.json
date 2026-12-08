@@ -541,7 +541,8 @@
       "sunscreen",
       "mask",
       "cleansing_cream",
-      "cleansing_foam"
+      "cleansing_foam",
+      "chlorine_bleach"
      ],
      "description": "The product family code the person asked for."
     },
@@ -689,7 +690,8 @@
       "sunscreen",
       "mask",
       "cleansing_cream",
-      "cleansing_foam"
+      "cleansing_foam",
+      "chlorine_bleach"
      ],
      "description": "The product family code."
     },
@@ -724,7 +726,8 @@
       "emollient",
       "occlusive",
       "emulsifier",
-      "skin_active"
+      "skin_active",
+      "chlorine_active"
      ],
      "description": "Only this functional role (a template line role), when the person asked about one."
     }

@@ -3276,6 +3276,146 @@
       "quote": "48 reported records in 48 documents from 6 data sources: lowest 1 %, median 22.5 %, highest 70 % (w/w)",
       "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
       "basis": "w/w"
+    },
+    {
+      "id": "cpdat-chlorine_bleach-chlorine_active-7681-52-9",
+      "scope": {
+        "families": [
+          "chlorine_bleach"
+        ]
+      },
+      "role": "chlorine_active",
+      "materialClass": "Sodium hypochlorite (7681-52-9)",
+      "context": "all",
+      "min": null,
+      "typical": "5.25",
+      "max": "79",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Cleaning products and household care > general household cleaning > bleach, Sodium hypochlorite 7681-52-9, import of 2026-12-04",
+      "quote": "155 reported records in 136 documents from 9 data sources: lowest 0 %, median 5.25 %, highest 79 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-chlorine_bleach-alkali-1310-73-2",
+      "scope": {
+        "families": [
+          "chlorine_bleach"
+        ]
+      },
+      "role": "alkali",
+      "materialClass": "Sodium hydroxide (1310-73-2)",
+      "context": "all",
+      "min": null,
+      "typical": "0.55",
+      "max": null,
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Cleaning products and household care > general household cleaning > bleach, Sodium hydroxide 1310-73-2, import of 2026-12-04",
+      "quote": "71 reported records in 67 documents from 7 data sources: lowest 0 %, median 0.55 %, highest 100 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-quat_disinfectant-quaternary_active-68424-85-1",
+      "scope": {
+        "families": [
+          "quat_disinfectant"
+        ]
+      },
+      "role": "quaternary_active",
+      "materialClass": "C12-16-Alkylbenzyldimethylammonium chlorides (68424-85-1)",
+      "context": "all",
+      "min": null,
+      "typical": "0.55",
+      "max": "10",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Cleaning products and household care > general household cleaning > disinfectant, C12-16-Alkylbenzyldimethylammonium chlorides 68424-85-1, import of 2026-12-04",
+      "quote": "129 reported records in 124 documents from 8 data sources: lowest 0 %, median 0.55 %, highest 10 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-quat_disinfectant-quaternary_active-7173-51-5",
+      "scope": {
+        "families": [
+          "quat_disinfectant"
+        ]
+      },
+      "role": "quaternary_active",
+      "materialClass": "Didecyldimethylammonium chloride (7173-51-5)",
+      "context": "all",
+      "min": "0.015",
+      "typical": "0.682",
+      "max": "22",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Cleaning products and household care > general household cleaning > disinfectant, Didecyldimethylammonium chloride 7173-51-5, import of 2026-12-04",
+      "quote": "24 reported records in 24 documents from 5 data sources: lowest 0.015 %, median 0.682 %, highest 22 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-quat_disinfectant-quaternary_active-68391-01-5",
+      "scope": {
+        "families": [
+          "quat_disinfectant"
+        ]
+      },
+      "role": "quaternary_active",
+      "materialClass": "Benzyl-C12-18-alkyldimethylammonium chlorides (68391-01-5)",
+      "context": "all",
+      "min": "0.05",
+      "typical": "0.145",
+      "max": "1",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Cleaning products and household care > general household cleaning > disinfectant, Benzyl-C12-18-alkyldimethylammonium chlorides 68391-01-5, import of 2026-12-04",
+      "quote": "20 reported records in 15 documents from 4 data sources: lowest 0.05 %, median 0.145 %, highest 1 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-quat_disinfectant-nonionic_surfactant-132778-08-6",
+      "scope": {
+        "families": [
+          "quat_disinfectant"
+        ]
+      },
+      "role": "nonionic_surfactant",
+      "materialClass": "D-Glucopyranose, oligomeric, C9-11-alkyl glycosides (132778-08-6)",
+      "context": "all",
+      "min": "0.1",
+      "typical": "1",
+      "max": "25",
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Cleaning products and household care > general household cleaning > disinfectant, D-Glucopyranose, oligomeric, C9-11-alkyl glycosides 132778-08-6, import of 2026-12-04",
+      "quote": "41 reported records in 41 documents from 3 data sources: lowest 0.1 %, median 1 %, highest 25 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
+    },
+    {
+      "id": "cpdat-quat_disinfectant-chelating_agent-64-02-8",
+      "scope": {
+        "families": [
+          "quat_disinfectant"
+        ]
+      },
+      "role": "chelating_agent",
+      "materialClass": "Ethylenediaminetetraacetic acid tetrasodium salt (64-02-8)",
+      "context": "all",
+      "min": "0.03",
+      "typical": "3",
+      "max": null,
+      "sourceId": "cpdat-chemexpo",
+      "confidence": "L5_reference",
+      "locator": "CPDat usage range: Cleaning products and household care > general household cleaning > disinfectant, Ethylenediaminetetraacetic acid tetrasodium salt 64-02-8, import of 2026-12-04",
+      "quote": "30 reported records in 30 documents from 6 data sources: lowest 0.03 %, median 3 %, highest 100 % (w/w)",
+      "note": "Reported by manufacturers (EPA CPDat), not a limit. The typical value is the median of the records; many records are coarse bands, so the median often sits at a band's midpoint. A lowest of 0 and a highest of 100 are left empty: they come from \"<x\" and \">y\" style declarations.",
+      "basis": "w/w"
     }
   ],
   "formulas": [

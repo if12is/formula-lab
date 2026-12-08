@@ -183,4 +183,30 @@ describe('coverage per family (hand-counted)', () => {
     expect(scoped).toContain('face_cream');
     expect(scoped).not.toContain('dish_liquid');
   });
+
+  describe('X-04: chlorine bleach and quaternary disinfectant coverage (CPDat, read from the 2026-12-04 download)', () => {
+    const range = (id: string) => (dataJson as unknown as StartingPointsData).ranges.find((r) => r.id === id)!;
+
+    it('chlorine_bleach: chlorine_active and alkali sourced, water not', () => {
+      expect([...of('chlorine_bleach').sourcedRoles].sort()).toEqual(['alkali', 'chlorine_active']);
+      expect(of('chlorine_bleach').unsourcedRoles).toEqual(['water']);
+    });
+
+    it('sodium hypochlorite in bleach: 155 reported records, median 5.25, highest 79, lowest 0 left empty', () => {
+      const r = range('cpdat-chlorine_bleach-chlorine_active-7681-52-9');
+      expect([r.min, r.typical, r.max]).toEqual([null, '5.25', '79']);
+      expect(r.quote).toContain('155 reported records');
+      expect(r.sourceId).toBe('cpdat-chemexpo');
+    });
+
+    it('quat_disinfectant: quaternary_active, nonionic_surfactant and chelating_agent sourced; water, fragrance, colorant not', () => {
+      expect([...of('quat_disinfectant').sourcedRoles].sort()).toEqual(['chelating_agent', 'nonionic_surfactant', 'quaternary_active']);
+      expect([...of('quat_disinfectant').unsourcedRoles].sort()).toEqual(['colorant', 'fragrance', 'water']);
+    });
+
+    it('didecyldimethylammonium chloride in disinfectants: lowest 0.015, median 0.682, highest 22', () => {
+      const r = range('cpdat-quat_disinfectant-quaternary_active-7173-51-5');
+      expect([r.min, r.typical, r.max]).toEqual(['0.015', '0.682', '22']);
+    });
+  });
 });

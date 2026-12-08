@@ -84,6 +84,11 @@
         "calculatorKey": null
       },
       {
+        "id": "available_chlorine",
+        "status": "available",
+        "calculatorKey": null
+      },
+      {
         "id": "disinfectant_active",
         "status": "available",
         "calculatorKey": null
@@ -170,6 +175,10 @@
       {
         "id": "preservative_challenge",
         "labProperty": null
+      },
+      {
+        "id": "available_chlorine",
+        "labProperty": null
       }
     ],
     "roles": [
@@ -201,7 +210,8 @@
       "emollient",
       "occlusive",
       "emulsifier",
-      "skin_active"
+      "skin_active",
+      "chlorine_active"
     ]
   },
   "families": [
@@ -959,6 +969,26 @@
       "confidence": "L7_estimate",
       "verification": "pending",
       "notes": "skincare_not_in_research"
+    },
+    {
+      "code": "chlorine_bleach",
+      "group": "detergents",
+      "name": {
+        "ar": "كلور / مبيض",
+        "en": "Chlorine bleach"
+      },
+      "regulator": "EOS",
+      "ifraCategory": "10A",
+      "requiredCalculations": [
+        "available_chlorine"
+      ],
+      "measuredProperties": [
+        "available_chlorine"
+      ],
+      "taxRegime": null,
+      "sourceId": "plan-00-research-05",
+      "confidence": "L7_estimate",
+      "verification": "pending"
     }
   ]
 }

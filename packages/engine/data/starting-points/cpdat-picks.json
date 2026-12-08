@@ -597,6 +597,83 @@
       "type": "bathroom cleaner",
       "cas": "25155-30-0",
       "context": "all"
+    },
+    {
+      "families": [
+        "chlorine_bleach"
+      ],
+      "role": "chlorine_active",
+      "general": "Cleaning products and household care",
+      "family": "general household cleaning",
+      "type": "bleach",
+      "cas": "7681-52-9",
+      "context": "all"
+    },
+    {
+      "families": [
+        "chlorine_bleach"
+      ],
+      "role": "alkali",
+      "general": "Cleaning products and household care",
+      "family": "general household cleaning",
+      "type": "bleach",
+      "cas": "1310-73-2",
+      "context": "all"
+    },
+    {
+      "families": [
+        "quat_disinfectant"
+      ],
+      "role": "quaternary_active",
+      "general": "Cleaning products and household care",
+      "family": "general household cleaning",
+      "type": "disinfectant",
+      "cas": "68424-85-1",
+      "context": "all"
+    },
+    {
+      "families": [
+        "quat_disinfectant"
+      ],
+      "role": "quaternary_active",
+      "general": "Cleaning products and household care",
+      "family": "general household cleaning",
+      "type": "disinfectant",
+      "cas": "7173-51-5",
+      "context": "all"
+    },
+    {
+      "families": [
+        "quat_disinfectant"
+      ],
+      "role": "quaternary_active",
+      "general": "Cleaning products and household care",
+      "family": "general household cleaning",
+      "type": "disinfectant",
+      "cas": "68391-01-5",
+      "context": "all"
+    },
+    {
+      "families": [
+        "quat_disinfectant"
+      ],
+      "role": "nonionic_surfactant",
+      "general": "Cleaning products and household care",
+      "family": "general household cleaning",
+      "type": "disinfectant",
+      "cas": "132778-08-6",
+      "context": "all"
+    },
+    {
+      "families": [
+        "quat_disinfectant"
+      ],
+      "role": "chelating_agent",
+      "general": "Cleaning products and household care",
+      "family": "general household cleaning",
+      "type": "disinfectant",
+      "cas": "64-02-8",
+      "context": "all"
     }
   ]
 }

@@ -24,7 +24,7 @@
 | صابون بار (`bar_soap`) | 1 / 5 | زيت دهني, قلوي, ماء, ملوّن | 18 | مفيش |
 | غسول وجه (`face_wash`) | 3 / 8 | ماء, سطحي نشط أنيوني, مكثّف, ضابط pH, عطر | 19 | مفيش |
 | مطهر كحولي (`alcohol_disinfectant`) | 2 / 5 | ماء, عطر, ملوّن | 4 | أيوه |
-| مطهر كواترنري (`quat_disinfectant`) | 0 / 6 | ماء, كواترنري أمونيوم (مادة مطهرة فعالة), سطحي نشط غير أيوني, عامل مخلّب, عطر, ملوّن | 0 | مفيش |
+| مطهر كواترنري (`quat_disinfectant`) | 3 / 6 | ماء, عطر, ملوّن | 5 | مفيش |
 | معطر جو رشاش (`room_spray`) | 0 / 5 | ماء, عطر, سطحي نشط غير أيوني, حافظ, ملوّن | 0 | مفيش |
 | معطر جو إيروسول (`aerosol_air_freshener`) | 0 / 3 | مذيب, عطر, الغاز الدافع (للإيروسول) | 0 | مفيش |
 | ريد ديفيوزر / زيت فواحة (`reed_diffuser`) | 0 / 3 | مذيب, عطر, ملوّن | 0 | مفيش |
@@ -43,6 +43,7 @@
 | ماسك (`mask`) | 0 / 0 | — | 22 | مفيش |
 | كريم تنظيف (`cleansing_cream`) | 0 / 0 | — | 22 | مفيش |
 | رغوة تنظيف (`cleansing_foam`) | 0 / 0 | — | 22 | مفيش |
+| كلور / مبيض (`chlorine_bleach`) | 2 / 3 | ماء | 2 | مفيش |
 
 ## المصادر
 
@@ -355,6 +356,13 @@
 | `cpdat-bathroom_cleaner-acid-77-92-9` | `bathroom_cleaner` | حمض | Citric acid (77-92-9) | كل الاستخدامات | w/w | — | 3 | 60 | CPDat usage range: Cleaning products and household care > bathroom > bathroom cleaner, Citric acid 77-92-9, import of 2026-12-04 | 60 reported records in 56 documents from 11 data sources: lowest 0 %, median 3 %, highest 60 % (w/w) |
 | `cpdat-bathroom_cleaner-acid-79-14-1` | `bathroom_cleaner` | حمض | Glycolic acid (79-14-1) | كل الاستخدامات | w/w | — | 3 | 30 | CPDat usage range: Cleaning products and household care > bathroom > bathroom cleaner, Glycolic acid 79-14-1, import of 2026-12-04 | 34 reported records in 32 documents from 9 data sources: lowest 0 %, median 3 %, highest 30 % (w/w) |
 | `cpdat-bathroom_cleaner-anionic_surfactant-25155-30-0` | `bathroom_cleaner` | سطحي نشط أنيوني | Sodium dodecylbenzenesulfonate (25155-30-0) | كل الاستخدامات | w/w | 1 | 22.5 | 70 | CPDat usage range: Cleaning products and household care > bathroom > bathroom cleaner, Sodium dodecylbenzenesulfonate 25155-30-0, import of 2026-12-04 | 48 reported records in 48 documents from 6 data sources: lowest 1 %, median 22.5 %, highest 70 % (w/w) |
+| `cpdat-chlorine_bleach-chlorine_active-7681-52-9` | `chlorine_bleach` | مصدر الكلور (كلور فعال) | Sodium hypochlorite (7681-52-9) | كل الاستخدامات | w/w | — | 5.25 | 79 | CPDat usage range: Cleaning products and household care > general household cleaning > bleach, Sodium hypochlorite 7681-52-9, import of 2026-12-04 | 155 reported records in 136 documents from 9 data sources: lowest 0 %, median 5.25 %, highest 79 % (w/w) |
+| `cpdat-chlorine_bleach-alkali-1310-73-2` | `chlorine_bleach` | قلوي | Sodium hydroxide (1310-73-2) | كل الاستخدامات | w/w | — | 0.55 | — | CPDat usage range: Cleaning products and household care > general household cleaning > bleach, Sodium hydroxide 1310-73-2, import of 2026-12-04 | 71 reported records in 67 documents from 7 data sources: lowest 0 %, median 0.55 %, highest 100 % (w/w) |
+| `cpdat-quat_disinfectant-quaternary_active-68424-85-1` | `quat_disinfectant` | كواترنري أمونيوم (مادة مطهرة فعالة) | C12-16-Alkylbenzyldimethylammonium chlorides (68424-85-1) | كل الاستخدامات | w/w | — | 0.55 | 10 | CPDat usage range: Cleaning products and household care > general household cleaning > disinfectant, C12-16-Alkylbenzyldimethylammonium chlorides 68424-85-1, import of 2026-12-04 | 129 reported records in 124 documents from 8 data sources: lowest 0 %, median 0.55 %, highest 10 % (w/w) |
+| `cpdat-quat_disinfectant-quaternary_active-7173-51-5` | `quat_disinfectant` | كواترنري أمونيوم (مادة مطهرة فعالة) | Didecyldimethylammonium chloride (7173-51-5) | كل الاستخدامات | w/w | 0.015 | 0.682 | 22 | CPDat usage range: Cleaning products and household care > general household cleaning > disinfectant, Didecyldimethylammonium chloride 7173-51-5, import of 2026-12-04 | 24 reported records in 24 documents from 5 data sources: lowest 0.015 %, median 0.682 %, highest 22 % (w/w) |
+| `cpdat-quat_disinfectant-quaternary_active-68391-01-5` | `quat_disinfectant` | كواترنري أمونيوم (مادة مطهرة فعالة) | Benzyl-C12-18-alkyldimethylammonium chlorides (68391-01-5) | كل الاستخدامات | w/w | 0.05 | 0.145 | 1 | CPDat usage range: Cleaning products and household care > general household cleaning > disinfectant, Benzyl-C12-18-alkyldimethylammonium chlorides 68391-01-5, import of 2026-12-04 | 20 reported records in 15 documents from 4 data sources: lowest 0.05 %, median 0.145 %, highest 1 % (w/w) |
+| `cpdat-quat_disinfectant-nonionic_surfactant-132778-08-6` | `quat_disinfectant` | سطحي نشط غير أيوني | D-Glucopyranose, oligomeric, C9-11-alkyl glycosides (132778-08-6) | كل الاستخدامات | w/w | 0.1 | 1 | 25 | CPDat usage range: Cleaning products and household care > general household cleaning > disinfectant, D-Glucopyranose, oligomeric, C9-11-alkyl glycosides 132778-08-6, import of 2026-12-04 | 41 reported records in 41 documents from 3 data sources: lowest 0.1 %, median 1 %, highest 25 % (w/w) |
+| `cpdat-quat_disinfectant-chelating_agent-64-02-8` | `quat_disinfectant` | عامل مخلّب | Ethylenediaminetetraacetic acid tetrasodium salt (64-02-8) | كل الاستخدامات | w/w | 0.03 | 3 | — | CPDat usage range: Cleaning products and household care > general household cleaning > disinfectant, Ethylenediaminetetraacetic acid tetrasodium salt 64-02-8, import of 2026-12-04 | 30 reported records in 30 documents from 6 data sources: lowest 0.03 %, median 3 %, highest 100 % (w/w) |
 
 ## تركيبات البداية المنشورة
 

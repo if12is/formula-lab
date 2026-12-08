@@ -128,7 +128,7 @@ describe('golden[dilution] m_raw = M × A_target / a_raw and water = m × (A_cur
   });
 });
 
-describe('golden[dilution] available chlorine (bases NaOCl / Cl2, measured storage loss)', () => {
+describe('golden[available_chlorine] available chlorine (bases NaOCl / Cl2, measured storage loss)', () => {
   const coa = (v: string) => fixture(v, '%w/w', 'L1_coa_batch');
 
   it('1 mol = 1 mol: 74.44 %NaOCl is 74.44 × 70.90 / 74.44 = 70.9 %Cl2, and back', () => {

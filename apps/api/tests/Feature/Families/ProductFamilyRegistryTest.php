@@ -27,12 +27,25 @@ class ProductFamilyRegistryTest extends TestCase
         $this->seed(ProductFamilySeeder::class);
         $this->seed(ProductFamilySeeder::class);
 
-        $this->assertSame(35, ProductFamily::query()->count());
-        $this->assertSame(30, FormulaTemplate::query()->count());
+        $this->assertSame(36, ProductFamily::query()->count());
+        $this->assertSame(31, FormulaTemplate::query()->count());
         $this->assertSame(
-            ['dish_liquid', 'laundry_powder', 'laundry_liquid', 'floor_cleaner', 'glass_cleaner', 'bathroom_cleaner', 'degreaser', 'fabric_softener', 'laundry_fragrance', 'shampoo', 'conditioner', 'hand_soap', 'shower_gel', 'bar_soap', 'face_wash', 'alcohol_disinfectant', 'quat_disinfectant', 'room_spray', 'aerosol_air_freshener', 'reed_diffuser', 'candle_wax_melt', 'gel_air_freshener', 'car_air_freshener', 'fabric_air_freshener', 'lotion', 'cream', 'face_cream', 'body_butter', 'moisturising_gel', 'hand_cream', 'hair_moisturiser', 'sunscreen', 'mask', 'cleansing_cream', 'cleansing_foam'],
+            ['dish_liquid', 'laundry_powder', 'laundry_liquid', 'floor_cleaner', 'glass_cleaner', 'bathroom_cleaner', 'degreaser', 'fabric_softener', 'laundry_fragrance', 'shampoo', 'conditioner', 'hand_soap', 'shower_gel', 'bar_soap', 'face_wash', 'alcohol_disinfectant', 'quat_disinfectant', 'room_spray', 'aerosol_air_freshener', 'reed_diffuser', 'candle_wax_melt', 'gel_air_freshener', 'car_air_freshener', 'fabric_air_freshener', 'lotion', 'cream', 'face_cream', 'body_butter', 'moisturising_gel', 'hand_cream', 'hair_moisturiser', 'sunscreen', 'mask', 'cleansing_cream', 'cleansing_foam', 'chlorine_bleach'],
             ProductFamily::query()->orderBy('position')->pluck('code')->all(),
         );
+    }
+
+    public function test_chlorine_bleach_is_loaded_as_plan_05_describes_it_with_its_template_and_no_numbers(): void
+    {
+        $this->seed(ProductFamilySeeder::class);
+        $family = ProductFamily::query()->where('code', 'chlorine_bleach')->sole();
+
+        $this->assertSame('EOS', $family->regulator->value);
+        $this->assertSame('10A', $family->ifra_category);
+        $this->assertNull($family->tax_regime);
+        $this->assertSame(['available_chlorine'], $family->required_calculations);
+        $this->assertSame(['available_chlorine'], $family->measured_properties);
+        $this->assertSame(1, FormulaTemplate::query()->where('product_family_id', $family->id)->where('code', 'chlorine_bleach_basic')->count());
     }
 
     public function test_the_air_care_families_state_what_the_research_states_and_nothing_more(): void
