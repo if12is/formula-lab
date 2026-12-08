@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Casts\DecimalString;
+use App\Concerns\BelongsToTenant;
 use App\Enums\Sanad\SanadItemKind;
 use Database\Factories\SanadProductFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -12,7 +13,7 @@ use Illuminate\Database\Eloquent\Model;
 class SanadProduct extends Model
 {
     /** @use HasFactory<SanadProductFactory> */
-    use HasFactory;
+    use BelongsToTenant, HasFactory;
 
     protected $table = 'sanad_products_cache';
 

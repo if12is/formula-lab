@@ -2,9 +2,9 @@
 
 namespace Database\Factories;
 
+use App\Actions\Tenancy\EnsureDefaultTenantAction;
 use App\Enums\ProductTier;
 use App\Models\Source;
-use App\Models\Tenant;
 use App\Models\TierProfile;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -15,7 +15,7 @@ class TierProfileFactory extends Factory
     public function definition(): array
     {
         return [
-            'tenant_id' => Tenant::factory(),
+            'tenant_id' => fn (): string => (string) app(EnsureDefaultTenantAction::class)()->getKey(),
             'product_type' => 'test_product',
             'tier' => ProductTier::Economy,
             'profile' => [

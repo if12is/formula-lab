@@ -12,7 +12,6 @@ use App\Listeners\RevokeAssistantConsentOnLogout;
 use App\Models\AssistantConsentEvent;
 use App\Models\AssistantDisclosure;
 use App\Models\CoaExtraction;
-use App\Models\Tenant;
 use App\Models\TradeMaterial;
 use App\Models\User;
 use App\Services\Assistant\AssistantConsentService;
@@ -61,7 +60,7 @@ class AssistantConsentTest extends TestCase
         $this->app->instance(Clock::class, $this->clock);
         $this->setUpCoa();
         $this->runUnderConsentSession('session-under-test');
-        $this->versionId = $this->costedProduct(Tenant::factory()->create()->id)->versions()->firstOrFail()->id;
+        $this->versionId = $this->costedProduct($this->ownTenant()->id)->versions()->firstOrFail()->id;
     }
 
     private function service(): AssistantConsentService

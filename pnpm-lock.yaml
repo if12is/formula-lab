@@ -35,6 +35,9 @@ importers:
       '@inertiajs/vue3':
         specifier: ^3.11.0
         version: 3.11.0(axios@1.21.1)(vue@3.5.46(typescript@5.9.3))
+      qrcode-generator:
+        specifier: 2.0.4
+        version: 2.0.4
       reka-ui:
         specifier: ^2.11.0
         version: 2.11.0(vue@3.5.46(typescript@5.9.3))
@@ -1957,6 +1960,9 @@ packages:
 
   pure-rand@8.4.2:
     resolution: {integrity: sha512-vvuOGgcuPJAirlHvuQw1TrOiw7ptaIXXmIbNuiNOY6lNGJJH49PQ1Kj4nd783nPdQhQdicgOjVI2yI/9BD6/Ng==}
+
+  qrcode-generator@2.0.4:
+    resolution: {integrity: sha512-mZSiP6RnbHl4xL2Ap5HfkjLnmxfKcPWpWe/c+5XxCuetEenqmNFf1FH/ftXPCtFG5/TDobjsjz6sSNL0Sr8Z9g==}
 
   qs-esm@8.0.2:
     resolution: {integrity: sha512-1usFLrE/VS+23TxRpOJvELzt67e4LqbrtjvQSlsnIX0vQta1QCucxa0hcUdPiOWA5SvBLK/0JwKYHH5h7lEnVQ==}
@@ -4112,6 +4118,8 @@ snapshots:
   punycode@2.3.1: {}
 
   pure-rand@8.4.2: {}
+
+  qrcode-generator@2.0.4: {}
 
   qs-esm@8.0.2: {}
 

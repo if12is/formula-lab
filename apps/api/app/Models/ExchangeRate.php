@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Casts\DecimalString;
 use App\Concerns\Auditable;
+use App\Concerns\BelongsToTenant;
 use App\Enums\Confidence;
 use Database\Factories\ExchangeRateFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -15,7 +16,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class ExchangeRate extends Model
 {
     /** @use HasFactory<ExchangeRateFactory> */
-    use Auditable, HasFactory, HasUuids;
+    use Auditable, BelongsToTenant, HasFactory, HasUuids;
 
     protected $fillable = [
         'tenant_id', 'from_currency', 'to_currency', 'rate', 'rate_date', 'source_id', 'confidence', 'created_by',
@@ -35,5 +36,11 @@ class ExchangeRate extends Model
     public function source(): BelongsTo
     {
         return $this->belongsTo(Source::class);
+    }
+
+    /** Rows with no tenant are the shared catalogue every tenant reads (U-04); a tenant's own rows carry its id. */
+    public function tenantRowsMayBeShared(): bool
+    {
+        return true;
     }
 }

@@ -2,9 +2,9 @@
 
 namespace Database\Factories;
 
+use App\Actions\Tenancy\EnsureDefaultTenantAction;
 use App\Enums\Sync\SyncEntryStatus;
 use App\Models\SyncEntry;
-use App\Models\Tenant;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
 
@@ -15,7 +15,7 @@ class SyncEntryFactory extends Factory
     public function definition(): array
     {
         return [
-            'tenant_id' => Tenant::factory(),
+            'tenant_id' => fn (): string => (string) app(EnsureDefaultTenantAction::class)()->getKey(),
             'device_id' => 'device-'.fake()->bothify('????##'),
             'idempotency_key' => hash('sha256', fake()->unique()->uuid()),
             'batch_key' => null,

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Concerns\BelongsToTenantThrough;
 use App\Enums\Confidence;
 use App\Enums\Quality\DataQualityCalc;
 use App\Enums\Quality\UsageStatus;
@@ -17,7 +18,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class DataQualityUse extends Model
 {
     /** @use HasFactory<DataQualityUseFactory> */
-    use HasFactory, HasUuids;
+    use BelongsToTenantThrough, HasFactory, HasUuids;
 
     public $timestamps = false;
 
@@ -52,5 +53,11 @@ class DataQualityUse extends Model
     public function formula(): BelongsTo
     {
         return $this->belongsTo(Formula::class);
+    }
+
+    /** @return array{0: string, 1: class-string<Model>} A child row belongs to the tenant of its parent (U-04). */
+    public static function tenantParent(): array
+    {
+        return ['run_id', DataQualityRun::class];
     }
 }

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Casts\DecimalString;
 use App\Concerns\Auditable;
+use App\Concerns\BelongsToTenant;
 use App\Enums\Production\ProductionBatchStatus;
 use Database\Factories\ProductionBatchFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -16,7 +17,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class ProductionBatch extends Model
 {
     /** @use HasFactory<ProductionBatchFactory> */
-    use Auditable, HasFactory, HasUuids;
+    use Auditable, BelongsToTenant, HasFactory, HasUuids;
 
     protected $fillable = [
         'tenant_id', 'production_order_id', 'batch_number', 'status', 'formula_version_id', 'formula_hash', 'snapshot', 'operator', 'started_at',

@@ -2,9 +2,9 @@
 
 namespace Database\Factories;
 
+use App\Actions\Tenancy\EnsureDefaultTenantAction;
 use App\Models\CoaExtraction;
 use App\Models\CoaLotLink;
-use App\Models\Tenant;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /** @extends Factory<CoaLotLink> */
@@ -14,7 +14,7 @@ class CoaLotLinkFactory extends Factory
     public function definition(): array
     {
         return [
-            'tenant_id' => Tenant::factory(),
+            'tenant_id' => fn (): string => (string) app(EnsureDefaultTenantAction::class)()->getKey(),
             'sanad_purchase_line_uuid' => fake()->uuid(),
             'coa_extraction_id' => CoaExtraction::factory(),
             'linked_by' => null,

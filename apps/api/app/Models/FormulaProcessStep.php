@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Casts\DecimalString;
 use App\Concerns\Auditable;
+use App\Concerns\BelongsToTenantThrough;
 use App\Enums\Production\ProcessStepKind;
 use App\Support\DecimalNormalizer;
 use Database\Factories\FormulaProcessStepFactory;
@@ -17,7 +18,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class FormulaProcessStep extends Model
 {
     /** @use HasFactory<FormulaProcessStepFactory> */
-    use Auditable, HasFactory, HasUuids;
+    use Auditable, BelongsToTenantThrough, HasFactory, HasUuids;
 
     public $timestamps = false;
 
@@ -80,5 +81,11 @@ class FormulaProcessStep extends Model
         }
 
         return $canonical;
+    }
+
+    /** @return array{0: string, 1: class-string<Model>} A child row belongs to the tenant of its parent (U-04). */
+    public static function tenantParent(): array
+    {
+        return ['formula_version_id', FormulaVersion::class];
     }
 }

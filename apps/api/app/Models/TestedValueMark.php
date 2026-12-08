@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Casts\DecimalString;
+use App\Concerns\BelongsToTenant;
 use App\Enums\Confidence;
 use App\Enums\TestedValueKind;
 use App\Exceptions\Domain\ImmutableRecordException;
@@ -19,7 +20,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class TestedValueMark extends Model
 {
     /** @use HasFactory<TestedValueMarkFactory> */
-    use HasFactory, HasUuids;
+    use BelongsToTenant, HasFactory, HasUuids;
 
     public const UPDATED_AT = null;
 

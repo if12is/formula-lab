@@ -41,6 +41,7 @@ return [
     'lab_protocols' => 'بروتوكولات الاختبار',
     'user' => [
         'profile' => 'الإعدادات',
+        'security' => 'الأمان والجلسات',
     ],
     'users' => 'المستخدمون',
     'main_navigation' => 'القائمة الرئيسية',

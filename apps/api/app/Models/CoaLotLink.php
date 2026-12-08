@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Concerns\BelongsToTenant;
 use App\Exceptions\Domain\ImmutableRecordException;
 use Database\Factories\CoaLotLinkFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -16,7 +17,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class CoaLotLink extends Model
 {
     /** @use HasFactory<CoaLotLinkFactory> */
-    use HasFactory, HasUuids;
+    use BelongsToTenant, HasFactory, HasUuids;
 
     public $timestamps = false;
 

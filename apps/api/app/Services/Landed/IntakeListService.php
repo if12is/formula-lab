@@ -28,7 +28,7 @@ final class IntakeListService
         $statusOptions = SanadPurchaseLine::query()->distinct()->orderBy('purchase_status')->pluck('purchase_status')
             ->map(fn (string $status): array => ['value' => $status, 'label' => trans()->has("purchase_prices.status.{$status}") ? __("purchase_prices.status.{$status}") : $status])->values()->all();
 
-        $page = ListQuery::for(SanadPurchaseLine::query()->fromSub($this->grouped(), 'sanad_purchase_lines'), $request)
+        $page = ListQuery::for(SanadPurchaseLine::query()->withoutGlobalScopes()->fromSub($this->grouped(), 'sanad_purchase_lines'), $request)
             ->search(['supplier_name', 'invoice_number', 'purchase_uuid_text'], 'landed.intake.search_placeholder')
             ->select('status', $statusOptions, column: 'purchase_status', labelKey: 'landed.intake.filters.status')
             ->select('supplier', $this->supplierOptions(), column: 'supplier_uuid', labelKey: 'landed.intake.filters.supplier')
@@ -74,7 +74,8 @@ final class IntakeListService
             ->selectRaw('s.name as supplier_name')
             ->leftJoin('sanad_suppliers_cache as s', 's.uuid', '=', 'sanad_purchase_lines.sanad_supplier_uuid');
 
-        return SanadPurchaseLine::query()->fromSub($lines, 'l')
+        // The inner query is tenant-scoped; the outer ones read from it, which carries no tenant column to narrow on.
+        return SanadPurchaseLine::query()->withoutGlobalScopes()->fromSub($lines, 'l')
             ->selectRaw('l.sanad_purchase_uuid as sanad_uuid')
             ->selectRaw('l.sanad_purchase_uuid as purchase_uuid')
             ->selectRaw('l.sanad_purchase_uuid::text as purchase_uuid_text')

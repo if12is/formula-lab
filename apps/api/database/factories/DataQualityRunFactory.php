@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Actions\Tenancy\EnsureDefaultTenantAction;
 use App\Models\DataQualityRun;
-use App\Models\Tenant;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /** @extends Factory<DataQualityRun> */
@@ -13,7 +13,7 @@ class DataQualityRunFactory extends Factory
     public function definition(): array
     {
         return [
-            'tenant_id' => Tenant::factory(),
+            'tenant_id' => fn (): string => (string) app(EnsureDefaultTenantAction::class)()->getKey(),
             'taken_at' => '2026-12-04 09:00:00+00',
             'engine_version' => '0.1.0',
             'input_hash' => str_repeat('a', 64),

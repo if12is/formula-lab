@@ -5,7 +5,6 @@ namespace Tests\Feature\Purchase;
 use App\Enums\Landed\PriceBasis;
 use App\Models\SanadProduct;
 use App\Models\SanadPurchaseLine;
-use App\Models\Tenant;
 use App\Models\TradeMaterial;
 use App\Services\Costing\CostReportService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -22,7 +21,7 @@ class CostReportPurchaseBasisTest extends TestCase
 
     public function test_the_default_basis_is_the_stored_quotes_and_the_purchases_basis_is_explicit(): void
     {
-        $formula = $this->costedProduct(Tenant::factory()->create()->id);
+        $formula = $this->costedProduct($this->ownTenant()->id);
         $version = $formula->versions()->firstOrFail();
         $this->purchase($this->materialA, '100', '8.00');
 
@@ -38,7 +37,7 @@ class CostReportPurchaseBasisTest extends TestCase
 
     public function test_a_material_with_no_usable_purchase_is_a_gap_and_never_falls_back_to_its_quote(): void
     {
-        $formula = $this->costedProduct(Tenant::factory()->create()->id);
+        $formula = $this->costedProduct($this->ownTenant()->id);
         $version = $formula->versions()->firstOrFail();
         $this->purchase($this->materialA, '100', '8.00');
 
@@ -53,7 +52,7 @@ class CostReportPurchaseBasisTest extends TestCase
 
     public function test_the_window_cuts_the_purchases_used(): void
     {
-        $formula = $this->costedProduct(Tenant::factory()->create()->id);
+        $formula = $this->costedProduct($this->ownTenant()->id);
         $version = $formula->versions()->firstOrFail();
         $this->purchase($this->materialA, '100', '8.00', '2026-10-01');
         $this->purchase($this->materialA, '100', '12.00', '2026-11-10');
@@ -67,7 +66,7 @@ class CostReportPurchaseBasisTest extends TestCase
 
     public function test_the_page_renders_on_the_purchases_basis_and_cannot_be_approved_there(): void
     {
-        $formula = $this->costedProduct(Tenant::factory()->create()->id);
+        $formula = $this->costedProduct($this->ownTenant()->id);
         $this->purchase($this->materialA, '100', '8.00');
 
         $this->get(route('formulas.cost-report', ['formula' => $formula->id, 'price_basis' => 'purchases', 'purchase_from' => '2026-11-01', 'purchase_to' => 'garbage']))

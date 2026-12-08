@@ -9,7 +9,6 @@ use App\Models\Formula;
 use App\Models\FormulaCostApproval;
 use App\Models\Price;
 use App\Models\Source;
-use App\Models\Tenant;
 use App\Models\User;
 use App\Services\Costing\CostApprovalService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -28,7 +27,7 @@ class CostApprovalTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->formula = $this->costedProduct(Tenant::factory()->create()->id);
+        $this->formula = $this->costedProduct($this->ownTenant()->id);
         $this->service = app(CostApprovalService::class);
     }
 
@@ -49,7 +48,7 @@ class CostApprovalTest extends TestCase
 
     public function test_a_formula_with_no_approved_version_cannot_have_its_cost_approved(): void
     {
-        $draft = $this->costedProduct(Tenant::factory()->create()->id, ['code' => 'DRAFT'], approved: false);
+        $draft = $this->costedProduct($this->ownTenant()->id, ['code' => 'DRAFT'], approved: false);
 
         $this->expectException(CostApprovalException::class);
         $this->service->approve($draft, null, null);
@@ -128,7 +127,7 @@ class CostApprovalTest extends TestCase
 
         $this->assertSame('ok', FormulaCostApproval::query()->firstOrFail()->comment);
 
-        $draft = $this->costedProduct(Tenant::factory()->create()->id, ['code' => 'DRAFT-2'], approved: false);
+        $draft = $this->costedProduct($this->ownTenant()->id, ['code' => 'DRAFT-2'], approved: false);
         $this->post(route('formulas.cost-approvals.store', $draft))->assertRedirect()->assertSessionHas('error');
     }
 }

@@ -6,6 +6,7 @@ use App\Actions\Reference\RecordCalcRunAction;
 use App\Models\CalcRun;
 use App\Models\DatasetVersion;
 use App\Models\Tenant;
+use App\Support\Tenancy\CurrentTenant;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -34,7 +35,9 @@ class RecordCalcRunActionTest extends TestCase
         $run = app(RecordCalcRunAction::class)(str_repeat('a', 64), str_repeat('b', 64), '0.1.0', $dataset->id, $tenant->id);
 
         $this->assertSame($tenant->id, $run->fresh()->tenant_id);
-        $this->assertSame(1, CalcRun::count());
+        // The run belongs to another tenant than the signed-in owner's, so it is read as the install itself (nothing narrowed), not as that owner.
+        $this->assertSame(1, app(CurrentTenant::class)->runAs(null, fn () => CalcRun::count()));
+        $this->assertSame(0, CalcRun::count());
     }
 
     public function test_it_refuses_an_unknown_dataset_version(): void

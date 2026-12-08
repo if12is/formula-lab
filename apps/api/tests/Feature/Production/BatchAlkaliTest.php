@@ -11,7 +11,6 @@ use App\Models\ProductionBatchLine;
 use App\Models\PropertyValue;
 use App\Models\Source;
 use App\Models\Substance;
-use App\Models\Tenant;
 use App\Models\TradeMaterial;
 use App\Services\Formula\FormulaVersionService;
 use App\Services\Production\BatchAlkaliService;
@@ -65,7 +64,7 @@ class BatchAlkaliTest extends TestCase
     /** A 2.5 kg batch of a formula made of the given materials and a q.s. water line. */
     private function batchOf(array $lines): ProductionBatch
     {
-        $formula = Formula::factory()->create(['tenant_id' => Tenant::factory()->create()->id]);
+        $formula = Formula::factory()->create(['tenant_id' => $this->ownTenant()->id]);
         $water = TradeMaterial::factory()->create(['trade_name' => 'Water', 'substance_id' => null]);
         $version = app(FormulaVersionService::class)->createVersion($formula, [
             ...array_map(fn (array $line): array => ['trade_material_id' => $line[0]->id, 'percent_ww' => $line[1]], $lines),

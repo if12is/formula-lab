@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Casts\DecimalString;
 use App\Concerns\Auditable;
+use App\Concerns\BelongsToTenant;
 use App\Enums\Production\ProductionOrderStatus;
 use App\Enums\Sanad\SanadOutboxKind;
 use Database\Factories\ProductionOrderFactory;
@@ -17,7 +18,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 class ProductionOrder extends Model
 {
     /** @use HasFactory<ProductionOrderFactory> */
-    use Auditable, HasFactory, HasUuids;
+    use Auditable, BelongsToTenant, HasFactory, HasUuids;
 
     protected $fillable = [
         'tenant_id', 'code', 'batch_number', 'formula_version_id', 'formula_hash', 'snapshot', 'batch_size', 'batch_unit', 'scale_resolution_g', 'units_count',

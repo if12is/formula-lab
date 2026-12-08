@@ -52,7 +52,7 @@ trait BuildsProductionFixtures
     /** An approved, linked, costed product; pass false to leave something out. */
     protected function productionProduct(bool $linkToSanad = true, bool $approveCost = true, bool $withSteps = true): FormulaVersion
     {
-        $this->tenant = Tenant::factory()->create();
+        $this->tenant = $this->ownTenant();
         $source = Source::factory()->create(['title' => 'Cost sheet 2026-11']);
         $this->formula = Formula::factory()->create([
             'tenant_id' => $this->tenant->id,

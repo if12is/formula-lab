@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Concerns\BelongsToTenantThrough;
 use App\Enums\FormulaVersionOrigin;
 use App\Exceptions\Domain\ImmutableRecordException;
 use Database\Factories\FormulaVersionProvenanceFactory;
@@ -17,7 +18,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class FormulaVersionProvenance extends Model
 {
     /** @use HasFactory<FormulaVersionProvenanceFactory> */
-    use HasFactory, HasUuids;
+    use BelongsToTenantThrough, HasFactory, HasUuids;
 
     public const UPDATED_AT = null;
 
@@ -48,5 +49,11 @@ class FormulaVersionProvenance extends Model
     public function tierProfile(): BelongsTo
     {
         return $this->belongsTo(TierProfile::class);
+    }
+
+    /** @return array{0: string, 1: class-string<Model>} A child row belongs to the tenant of its parent (U-04). */
+    public static function tenantParent(): array
+    {
+        return ['formula_version_id', FormulaVersion::class];
     }
 }

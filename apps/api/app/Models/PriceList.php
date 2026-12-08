@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Concerns\Auditable;
+use App\Concerns\BelongsToTenant;
 use App\Enums\PriceListSyncStatus;
 use Database\Factories\PriceListFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -15,7 +16,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class PriceList extends Model
 {
     /** @use HasFactory<PriceListFactory> */
-    use Auditable, HasFactory, HasUuids;
+    use Auditable, BelongsToTenant, HasFactory, HasUuids;
 
     protected $fillable = [
         'tenant_id', 'name', 'currency', 'is_active', 'sync_status', 'sync_outbox_id', 'sync_detail',

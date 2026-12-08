@@ -5,6 +5,7 @@ namespace App\Services\Users;
 use App\Enums\Role;
 use App\Http\Filters\ListQuery;
 use App\Models\User;
+use App\Support\Tenancy\CurrentTenant;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 
@@ -18,7 +19,7 @@ final class UserListService
      */
     public function list(Request $request): array
     {
-        return ListQuery::for(User::query(), $request)
+        return ListQuery::for(User::query()->where('tenant_id', app(CurrentTenant::class)->id()), $request)
             ->search(['name', 'email'], 'users.search_placeholder')
             ->select('role', Role::class, labelKey: 'users.filters.role')
             ->select('status', [

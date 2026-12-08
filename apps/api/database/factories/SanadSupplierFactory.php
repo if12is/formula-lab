@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Actions\Tenancy\EnsureDefaultTenantAction;
 use App\Models\SanadSupplier;
-use App\Models\Tenant;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /** @extends Factory<SanadSupplier> */
@@ -14,7 +14,7 @@ class SanadSupplierFactory extends Factory
     {
         return [
             'uuid' => fake()->uuid(),
-            'tenant_id' => Tenant::factory(),
+            'tenant_id' => fn (): string => (string) app(EnsureDefaultTenantAction::class)()->getKey(),
             'code' => null,
             'name' => 'Supplier '.fake()->unique()->bothify('??##'),
             'name_en' => null,

@@ -88,7 +88,7 @@ return [
 
     'always_open' => [
         'home', 'coming-soon', 'terms.*', 'settings.theme', 'settings.nav-layout', 'settings.locale', 'settings.display-currency', 'settings.license.*',
-        'landing.*', 'login', 'login.attempt', 'logout', 'users.*', 'system.health', 'health.*', 'sources.*', 'substances.*', 'sanad.*', 'mock.sanad.*', 'dev.*',
+        'landing.*', 'login', 'login.attempt', 'two-factor.*', 'account.*', 'logout', 'users.*', 'system.health', 'health.*', 'sources.*', 'substances.*', 'sanad.*', 'mock.sanad.*', 'dev.*',
         // The desktop sync API authenticates by the signed licence itself and checks the `formulas` feature there (V-07).
         'api.sync.*',
     ],

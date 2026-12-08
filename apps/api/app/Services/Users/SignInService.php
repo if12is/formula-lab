@@ -7,6 +7,7 @@ use App\Actions\Users\VerifyCredentialsAction;
 use App\Enums\UserEventType;
 use App\Exceptions\Domain\AccessException;
 use App\Models\User;
+use App\Support\Auth\TwoFactorPendingSignIn;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
@@ -21,10 +22,16 @@ final class SignInService
     public function __construct(
         private readonly VerifyCredentialsAction $verify,
         private readonly RecordUserAccessEventAction $record,
+        private readonly TwoFactorPendingSignIn $challenge,
     ) {}
 
-    /** @throws AccessException */
-    public function signIn(Request $request, string $email, string $password, bool $remember): User
+    /**
+     * Checks the password. An account with the second factor on is not signed in yet: the browser session holds who passed the password step
+     * (TwoFactorChallengeService) and the answer says the code is still needed.
+     *
+     * @throws AccessException
+     */
+    public function signIn(Request $request, string $email, string $password, bool $remember): SignInOutcome
     {
         $keys = $this->throttleKeys($email, (string) $request->ip());
         $this->assertNotThrottled($keys);
@@ -48,12 +55,24 @@ final class SignInService
             RateLimiter::clear($key);
         }
 
+        if ($user->hasTwoFactorEnabled()) {
+            $this->challenge->begin($request, $user, $remember);
+
+            return SignInOutcome::TwoFactorRequired;
+        }
+
+        $this->completeSignIn($request, $user, $remember);
+
+        return SignInOutcome::SignedIn;
+    }
+
+    /** The one place an account becomes signed in: after the password, or after the password and the second factor. */
+    public function completeSignIn(Request $request, User $user, bool $remember): void
+    {
         Auth::login($user, $remember);
         $request->session()->regenerate();
         $user->forceFill(['last_login_at' => now()])->save();
         ($this->record)($user, UserEventType::SignedIn, $user, ip: $request->ip());
-
-        return $user;
     }
 
     public function signOut(Request $request): void

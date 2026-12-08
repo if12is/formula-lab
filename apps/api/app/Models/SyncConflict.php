@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Concerns\BelongsToTenant;
 use App\Enums\Sync\SyncConflictReason;
 use App\Exceptions\Domain\ImmutableRecordException;
 use Database\Factories\SyncConflictFactory;
@@ -14,7 +15,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 class SyncConflict extends Model
 {
     /** @use HasFactory<SyncConflictFactory> */
-    use HasFactory;
+    use BelongsToTenant, HasFactory;
 
     public $timestamps = false;
 

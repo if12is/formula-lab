@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Actions\Tenancy\EnsureDefaultTenantAction;
 use App\Models\SanadPurchaseLine;
-use App\Models\Tenant;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /** @extends Factory<SanadPurchaseLine> */
@@ -14,7 +14,7 @@ class SanadPurchaseLineFactory extends Factory
     {
         return [
             'sanad_uuid' => fake()->uuid(),
-            'tenant_id' => Tenant::factory(),
+            'tenant_id' => fn (): string => (string) app(EnsureDefaultTenantAction::class)()->getKey(),
             'sanad_purchase_uuid' => fake()->uuid(),
             'sanad_supplier_uuid' => fake()->uuid(),
             'sanad_product_uuid' => fake()->uuid(),

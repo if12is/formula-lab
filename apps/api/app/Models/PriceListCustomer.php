@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Concerns\BelongsToTenantThrough;
 use Database\Factories\PriceListCustomerFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -12,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class PriceListCustomer extends Model
 {
     /** @use HasFactory<PriceListCustomerFactory> */
-    use HasFactory, HasUuids;
+    use BelongsToTenantThrough, HasFactory, HasUuids;
 
     protected $fillable = ['price_list_id', 'customer_uuid'];
 
@@ -26,5 +27,11 @@ class PriceListCustomer extends Model
     public function customer(): BelongsTo
     {
         return $this->belongsTo(SanadCustomer::class, 'customer_uuid', 'uuid');
+    }
+
+    /** @return array{0: string, 1: class-string<Model>} A child row belongs to the tenant of its parent (U-04). */
+    public static function tenantParent(): array
+    {
+        return ['price_list_id', PriceList::class];
     }
 }

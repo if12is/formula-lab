@@ -21,13 +21,13 @@ export async function signInAsOperator(context: BrowserContext, run: string): Pr
 }
 
 /**
- * Signs in a user of any of the four roles (owner, chemist, production, accountant) WITHOUT the sign-in screen: creates the user (the role is not mass assignable,
- * so it is forced), writes a database session for them and hands the browser the encrypted session cookie Laravel would have issued, replacing the owner cookie the
+ * Signs in a user of any of the four roles (owner, chemist, production, accountant) WITHOUT the sign-in screen: creates the user (the role and the tenant are not mass assignable,
+ * so they are forced: the Default tenant, the one the e2e owner belongs to), writes a database session for them and hands the browser the encrypted session cookie Laravel would have issued, replacing the owner cookie the
  * spec started with. The real screen is covered by u01-login.spec.ts; this is the fast path for the specs about something else. Only the disposable e2e database.
  */
 export async function signInAs(context: BrowserContext, run: string, role: string, label: string): Promise<string> {
   const email = `e2e-${role}-${run}@example.test`;
-  const id = tinker(`$u = new App\\Models\\User(["name" => "E2E ${label} ${run}", "email" => "${email}", "password" => "${E2E_PASSWORD}"]); $u->forceFill(["role" => "${role}"])->save(); echo $u->id;`);
+  const id = tinker(`$u = new App\\Models\\User(["name" => "E2E ${label} ${run}", "email" => "${email}", "password" => "${E2E_PASSWORD}"]); $u->forceFill(["role" => "${role}", "tenant_id" => app(App\\Actions\\Tenancy\\EnsureDefaultTenantAction::class)()->id])->save(); echo $u->id;`);
   const cookie = tinker(
     `$sid = Illuminate\\Support\\Str::random(40); Illuminate\\Support\\Facades\\DB::table("sessions")->insert(["id" => $sid, "user_id" => ${id}, "ip_address" => "127.0.0.1", "user_agent" => "e2e", "payload" => base64_encode(serialize(["login_web_" . sha1(Illuminate\\Auth\\SessionGuard::class) => ${id}])), "last_activity" => time()]); ` +
       `echo config("session.cookie") . "=" . Illuminate\\Support\\Facades\\Crypt::encryptString(Illuminate\\Cookie\\CookieValuePrefix::create(config("session.cookie"), Illuminate\\Support\\Facades\\Crypt::getKey()) . $sid);`,

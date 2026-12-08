@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Actions\Tenancy\EnsureDefaultTenantAction;
 use App\Models\DecisionOverride;
-use App\Models\Tenant;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -14,7 +14,7 @@ class DecisionOverrideFactory extends Factory
     public function definition(): array
     {
         return [
-            'tenant_id' => Tenant::factory(),
+            'tenant_id' => fn (): string => (string) app(EnsureDefaultTenantAction::class)()->getKey(),
             'kind' => 'publish-to-sanad',
             'subject_ref' => fake()->uuid(),
             'decision_hash' => hash('sha256', fake()->unique()->uuid()),

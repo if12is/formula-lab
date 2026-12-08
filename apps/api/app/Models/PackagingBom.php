@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Casts\DecimalString;
 use App\Concerns\Auditable;
+use App\Concerns\BelongsToTenant;
 use App\Enums\Confidence;
 use Database\Factories\PackagingBomFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -19,7 +20,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class PackagingBom extends Model
 {
     /** @use HasFactory<PackagingBomFactory> */
-    use Auditable, HasFactory, HasUuids;
+    use Auditable, BelongsToTenant, HasFactory, HasUuids;
 
     protected $fillable = [
         'tenant_id', 'name', 'sku_code', 'sanad_product_uuid', 'units_per_carton', 'cartons_per_pallet',
@@ -57,5 +58,11 @@ class PackagingBom extends Model
     public function hasImage(): bool
     {
         return $this->image_path !== null;
+    }
+
+    /** Rows with no tenant are the shared catalogue every tenant reads (U-04); a tenant's own rows carry its id. */
+    public function tenantRowsMayBeShared(): bool
+    {
+        return true;
     }
 }

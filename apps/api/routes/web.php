@@ -24,6 +24,7 @@ Route::middleware(['auth', 'auth.session', 'active'])->group(function (): void {
     Route::get('/', [DashboardController::class, 'index'])->name('home');
 
     Route::group([], base_path('routes/terms.php'));
+    Route::group([], base_path('routes/account.php'));
 
     Route::middleware('area:formulas')->group(function (): void {
         foreach (['formulation', 'families', 'starting-points', 'packaging', 'calculators', 'reference-data'] as $file) {

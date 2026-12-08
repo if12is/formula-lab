@@ -20,6 +20,9 @@ class EncryptCompositionsCommandTest extends TestCase
 {
     use RefreshDatabase;
 
+    /** Per-tenant keys are the subject here: the tests build several tenants' compositions themselves, with no signed-in account narrowing them. */
+    protected bool $signedInAsOwner = false;
+
     private Formula $formula;
 
     private TradeMaterial $material;
@@ -132,7 +135,7 @@ class EncryptCompositionsCommandTest extends TestCase
     public function test_a_tenant_option_limits_the_run(): void
     {
         $mine = $this->legacyVersion();
-        $other = Formula::factory()->create();
+        $other = Formula::factory()->create(['tenant_id' => Tenant::factory()->create()->id]);
         $otherVersion = fake()->uuid();
         DB::table('formula_versions')->insert(['id' => $otherVersion, 'formula_id' => $other->id, 'version' => 1, 'hash' => str_repeat('a', 64), 'status' => 'draft']);
         DB::table('formula_lines')->insert(['id' => fake()->uuid(), 'formula_version_id' => $otherVersion, 'line_no' => 1, 'trade_material_id' => $this->material->id, 'percent_ww' => '5', 'is_qs' => false]);

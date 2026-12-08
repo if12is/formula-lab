@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Casts\DecimalString;
 use App\Concerns\Auditable;
+use App\Concerns\BelongsToTenantThrough;
 use App\Enums\Confidence;
 use App\Enums\PriceListMode;
 use Database\Factories\PriceListItemFactory;
@@ -16,7 +17,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class PriceListItem extends Model
 {
     /** @use HasFactory<PriceListItemFactory> */
-    use Auditable, HasFactory, HasUuids;
+    use Auditable, BelongsToTenantThrough, HasFactory, HasUuids;
 
     protected $fillable = [
         'price_list_id', 'formula_id', 'mode', 'rule_key', 'override_price', 'override_source_id', 'override_confidence',
@@ -48,5 +49,11 @@ class PriceListItem extends Model
     public function overrideSource(): BelongsTo
     {
         return $this->belongsTo(Source::class, 'override_source_id');
+    }
+
+    /** @return array{0: string, 1: class-string<Model>} A child row belongs to the tenant of its parent (U-04). */
+    public static function tenantParent(): array
+    {
+        return ['price_list_id', PriceList::class];
     }
 }

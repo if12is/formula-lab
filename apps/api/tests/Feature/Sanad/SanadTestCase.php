@@ -13,6 +13,9 @@ abstract class SanadTestCase extends TestCase
 {
     use RefreshDatabase;
 
+    /** The Sanad endpoints authenticate by device token with no signed-in account (U-04: then nothing narrows), so the tests make their requests the same way. */
+    protected bool $signedInAsOwner = false;
+
     protected const TOKEN = 'fls_test-token';
 
     protected Tenant $tenant;
@@ -23,7 +26,7 @@ abstract class SanadTestCase extends TestCase
     {
         parent::setUp();
 
-        $this->tenant = Tenant::factory()->create();
+        $this->tenant = $this->ownTenant();
         $this->device = SanadDevice::factory()->for($this->tenant)->withToken(self::TOKEN)->create();
     }
 

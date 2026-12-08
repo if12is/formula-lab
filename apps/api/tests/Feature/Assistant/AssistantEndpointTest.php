@@ -37,7 +37,7 @@ class AssistantEndpointTest extends TestCase
         // P-10: the questions below involve formulas, so they run in a session that has consented (the refusals are tested in AssistantConsentTest).
         $this->runUnderConsentSession();
         $this->consentTo();
-        $this->versionId = $this->costedProduct(Tenant::factory()->create()->id)->versions()->firstOrFail()->id;
+        $this->versionId = $this->costedProduct($this->ownTenant()->id)->versions()->firstOrFail()->id;
         Http::preventStrayRequests();
     }
 

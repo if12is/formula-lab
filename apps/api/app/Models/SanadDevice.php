@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Concerns\BelongsToTenant;
 use App\Enums\Sanad\SanadAbility;
 use Database\Factories\SanadDeviceFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -14,7 +15,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class SanadDevice extends Model
 {
     /** @use HasFactory<SanadDeviceFactory> */
-    use HasFactory, HasUuids;
+    use BelongsToTenant, HasFactory, HasUuids;
 
     protected $fillable = [
         'tenant_id', 'name', 'token_hash', 'abilities', 'sanad_device_uuid',

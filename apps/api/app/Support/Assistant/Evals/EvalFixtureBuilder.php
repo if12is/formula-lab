@@ -2,6 +2,7 @@
 
 namespace App\Support\Assistant\Evals;
 
+use App\Actions\Tenancy\EnsureDefaultTenantAction;
 use App\Enums\Confidence;
 use App\Enums\FormulaStatus;
 use App\Enums\SourceKind;
@@ -10,7 +11,6 @@ use App\Models\FormulaLine;
 use App\Models\FormulaVersion;
 use App\Models\Price;
 use App\Models\Source;
-use App\Models\Tenant;
 use App\Models\TradeMaterial;
 
 /**
@@ -26,7 +26,7 @@ final class EvalFixtureBuilder
     /** @return array<string, string> Placeholder name => value. */
     public function build(): array
     {
-        $tenant = Tenant::factory()->create();
+        $tenant = app(EnsureDefaultTenantAction::class)();
         $formula = Formula::factory()->create([
             'tenant_id' => $tenant->id,
             'unit_cost' => '18.4573',

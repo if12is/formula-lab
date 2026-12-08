@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Concerns\BelongsToTenant;
 use App\Enums\Sync\SyncEntryStatus;
 use App\Exceptions\Domain\ImmutableRecordException;
 use Database\Factories\SyncEntryFactory;
@@ -13,7 +14,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class SyncEntry extends Model
 {
     /** @use HasFactory<SyncEntryFactory> */
-    use HasFactory;
+    use BelongsToTenant, HasFactory;
 
     public $timestamps = false;
 

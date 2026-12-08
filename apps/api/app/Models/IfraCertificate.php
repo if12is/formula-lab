@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Concerns\Auditable;
+use App\Concerns\BelongsToTenant;
 use App\Enums\Confidence;
 use Database\Factories\IfraCertificateFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -15,7 +16,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class IfraCertificate extends Model
 {
     /** @use HasFactory<IfraCertificateFactory> */
-    use Auditable, HasFactory, HasUuids;
+    use Auditable, BelongsToTenant, HasFactory, HasUuids;
 
     protected $fillable = ['tenant_id', 'trade_material_id', 'certificate_number', 'ifra_amendment', 'issuer', 'issued_on', 'source_id', 'confidence'];
 
@@ -41,5 +42,11 @@ class IfraCertificate extends Model
     public function limits(): HasMany
     {
         return $this->hasMany(PropertyValue::class, 'ifra_certificate_id')->orderBy('category');
+    }
+
+    /** Rows with no tenant are the shared catalogue every tenant reads (U-04); a tenant's own rows carry its id. */
+    public function tenantRowsMayBeShared(): bool
+    {
+        return true;
     }
 }

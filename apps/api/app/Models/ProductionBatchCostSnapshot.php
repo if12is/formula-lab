@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Casts\DecimalString;
+use App\Concerns\BelongsToTenant;
 use App\Enums\Production\CostVarianceDirection;
 use App\Exceptions\Domain\ImmutableRecordException;
 use Database\Factories\ProductionBatchCostSnapshotFactory;
@@ -18,7 +19,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class ProductionBatchCostSnapshot extends Model
 {
     /** @use HasFactory<ProductionBatchCostSnapshotFactory> */
-    use HasFactory, HasUuids;
+    use BelongsToTenant, HasFactory, HasUuids;
 
     public $timestamps = false;
 

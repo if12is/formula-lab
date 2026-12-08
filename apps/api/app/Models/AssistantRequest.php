@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Casts\DecimalString;
+use App\Concerns\BelongsToTenant;
 use App\Enums\Assistant\AssistantRequestStatus;
 use Database\Factories\AssistantRequestFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -14,7 +15,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class AssistantRequest extends Model
 {
     /** @use HasFactory<AssistantRequestFactory> */
-    use HasFactory, HasUuids;
+    use BelongsToTenant, HasFactory, HasUuids;
 
     protected $fillable = [
         'tenant_id', 'user_id', 'model', 'status', 'api_calls', 'tool_calls', 'guard_retries',
@@ -46,5 +47,11 @@ class AssistantRequest extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    /** Rows with no tenant are the shared catalogue every tenant reads (U-04); a tenant's own rows carry its id. */
+    public function tenantRowsMayBeShared(): bool
+    {
+        return true;
     }
 }

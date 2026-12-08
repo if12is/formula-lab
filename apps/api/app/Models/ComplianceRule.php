@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Concerns\Auditable;
+use App\Concerns\BelongsToTenantThrough;
 use App\Exceptions\Domain\ImmutableRecordException;
 use Database\Factories\ComplianceRuleFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -19,7 +20,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class ComplianceRule extends Model
 {
     /** @use HasFactory<ComplianceRuleFactory> */
-    use Auditable, HasFactory, HasUuids;
+    use Auditable, BelongsToTenantThrough, HasFactory, HasUuids;
 
     protected $table = 'rules';
 
@@ -49,5 +50,11 @@ class ComplianceRule extends Model
     public function ruleSet(): BelongsTo
     {
         return $this->belongsTo(RuleSet::class);
+    }
+
+    /** @return array{0: string, 1: class-string<Model>} A child row belongs to the tenant of its parent (U-04). */
+    public static function tenantParent(): array
+    {
+        return ['rule_set_id', RuleSet::class];
     }
 }

@@ -20,6 +20,7 @@ final class EnsureAnotherOwnerAction
         }
 
         $others = User::query()
+            ->where('tenant_id', $user->getAttribute('tenant_id'))
             ->where('role', Role::Owner->value)
             ->whereNull('disabled_at')
             ->whereKeyNot($user->getKey())

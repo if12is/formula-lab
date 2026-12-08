@@ -2,9 +2,9 @@
 
 namespace Database\Factories;
 
+use App\Actions\Tenancy\EnsureDefaultTenantAction;
 use App\Enums\Sync\SyncConflictReason;
 use App\Models\SyncConflict;
-use App\Models\Tenant;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
 
@@ -17,7 +17,7 @@ class SyncConflictFactory extends Factory
         $recordId = (string) Str::uuid();
 
         return [
-            'tenant_id' => Tenant::factory(),
+            'tenant_id' => fn (): string => (string) app(EnsureDefaultTenantAction::class)()->getKey(),
             'device_id' => 'device-'.fake()->bothify('????##'),
             'table_name' => 'formulas',
             'record_id' => $recordId,

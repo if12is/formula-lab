@@ -69,5 +69,22 @@ return [
         'max_attempts_per_ip' => (int) env('AUTH_LOGIN_MAX_ATTEMPTS_PER_IP', 20),
     ],
 
+    /*
+    | U-08: the optional second factor (TOTP, RFC 6238) and the sign-in that asks for it. Off for every account until its owner turns it on. The parameters
+    | are what authenticator apps support (SHA-1, six digits, thirty seconds, one step of clock drift either side); the attempt budget and the time the
+    | password step stays valid are operating choices.
+    */
+    'two_factor' => [
+        'issuer' => env('AUTH_TWO_FACTOR_ISSUER', 'Formula Lab'),
+        'digits' => 6,
+        'period_seconds' => 30,
+        'window_steps' => 1,
+        'recovery_code_count' => 8,
+        /* How long the code step may wait after the password step. */
+        'pending_minutes' => (int) env('AUTH_TWO_FACTOR_PENDING_MINUTES', 5),
+        'max_attempts' => (int) env('AUTH_TWO_FACTOR_MAX_ATTEMPTS', 5),
+        'decay_seconds' => (int) env('AUTH_TWO_FACTOR_DECAY_SECONDS', 300),
+    ],
+
     'password_min_length' => (int) env('AUTH_PASSWORD_MIN_LENGTH', 10),
 ];

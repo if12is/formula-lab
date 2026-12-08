@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Concerns\Auditable;
+use App\Concerns\BelongsToTenant;
 use App\Enums\ProductTier;
 use Database\Factories\TierProfileFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -17,7 +18,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class TierProfile extends Model
 {
     /** @use HasFactory<TierProfileFactory> */
-    use Auditable, HasFactory, HasUuids;
+    use Auditable, BelongsToTenant, HasFactory, HasUuids;
 
     protected $fillable = ['tenant_id', 'product_type', 'tier', 'profile', 'source_id'];
 

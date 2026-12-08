@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Concerns\BelongsToTenantThrough;
 use App\Enums\Coa\CoaExtractionStatus;
 use App\Exceptions\Domain\ImmutableRecordException;
 use Database\Factories\CoaExtractionEventFactory;
@@ -13,7 +14,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class CoaExtractionEvent extends Model
 {
     /** @use HasFactory<CoaExtractionEventFactory> */
-    use HasFactory;
+    use BelongsToTenantThrough, HasFactory;
 
     public $timestamps = false;
 
@@ -46,5 +47,11 @@ class CoaExtractionEvent extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    /** @return array{0: string, 1: class-string<Model>} A child row belongs to the tenant of its parent (U-04). */
+    public static function tenantParent(): array
+    {
+        return ['coa_extraction_id', CoaExtraction::class];
     }
 }

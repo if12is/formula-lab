@@ -2,9 +2,9 @@
 
 namespace Database\Factories;
 
+use App\Actions\Tenancy\EnsureDefaultTenantAction;
 use App\Enums\Sanad\SanadItemKind;
 use App\Models\SanadProduct;
-use App\Models\Tenant;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /** @extends Factory<SanadProduct> */
@@ -15,7 +15,7 @@ class SanadProductFactory extends Factory
     {
         return [
             'uuid' => fake()->uuid(),
-            'tenant_id' => Tenant::factory(),
+            'tenant_id' => fn (): string => (string) app(EnsureDefaultTenantAction::class)()->getKey(),
             'name' => 'Product '.fake()->unique()->bothify('??##'),
             'name_en' => null,
             'sku' => null,

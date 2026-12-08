@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Casts\DecimalString;
+use App\Concerns\BelongsToTenant;
 use App\Enums\Quality\MeasurementKind;
 use App\Enums\Quality\MeasurementSource;
 use App\Exceptions\Domain\ImmutableRecordException;
@@ -16,7 +17,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class PerformanceMeasurement extends Model
 {
     /** @use HasFactory<PerformanceMeasurementFactory> */
-    use HasFactory, HasUuids;
+    use BelongsToTenant, HasFactory, HasUuids;
 
     public $timestamps = false;
 

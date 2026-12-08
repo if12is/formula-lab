@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Casts\DecimalString;
 use App\Concerns\Auditable;
+use App\Concerns\BelongsToTenant;
 use App\Enums\Confidence;
 use Database\Factories\ShipmentLineFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -19,7 +20,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class ShipmentLine extends Model
 {
     /** @use HasFactory<ShipmentLineFactory> */
-    use Auditable, HasFactory, HasUuids;
+    use Auditable, BelongsToTenant, HasFactory, HasUuids;
 
     protected $fillable = [
         'tenant_id', 'shipment_id', 'trade_material_id', 'quantity', 'unit', 'unit_price', 'volume', 'volume_unit', 'packages',
@@ -63,5 +64,11 @@ class ShipmentLine extends Model
     public function dutySource(): BelongsTo
     {
         return $this->belongsTo(Source::class, 'duty_source_id');
+    }
+
+    /** Rows with no tenant are the shared catalogue every tenant reads (U-04); a tenant's own rows carry its id. */
+    public function tenantRowsMayBeShared(): bool
+    {
+        return true;
     }
 }

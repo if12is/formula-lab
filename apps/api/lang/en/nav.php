@@ -41,6 +41,7 @@ return [
     'lab_protocols' => 'Test protocols',
     'user' => [
         'profile' => 'Settings',
+        'security' => 'Security and sessions',
     ],
     'users' => 'Users',
     'main_navigation' => 'Main navigation',

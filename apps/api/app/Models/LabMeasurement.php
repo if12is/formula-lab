@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Casts\DecimalString;
 use App\Concerns\Auditable;
+use App\Concerns\BelongsToTenantThrough;
 use App\Enums\Confidence;
 use App\Enums\LabProperty;
 use App\Exceptions\Domain\ImmutableRecordException;
@@ -16,7 +17,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class LabMeasurement extends Model
 {
     /** @use HasFactory<LabMeasurementFactory> */
-    use Auditable, HasFactory;
+    use Auditable, BelongsToTenantThrough, HasFactory;
 
     public const UPDATED_AT = null;
 
@@ -53,5 +54,11 @@ class LabMeasurement extends Model
     public function protocol(): BelongsTo
     {
         return $this->belongsTo(LabProtocol::class, 'lab_protocol_id');
+    }
+
+    /** @return array{0: string, 1: class-string<Model>} A child row belongs to the tenant of its parent (U-04). */
+    public static function tenantParent(): array
+    {
+        return ['lab_trial_id', LabTrial::class];
     }
 }

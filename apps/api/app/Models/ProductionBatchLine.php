@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Casts\DecimalString;
 use App\Concerns\Auditable;
+use App\Concerns\BelongsToTenantThrough;
 use App\Enums\Production\BatchLineKind;
 use Database\Factories\ProductionBatchLineFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -15,7 +16,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class ProductionBatchLine extends Model
 {
     /** @use HasFactory<ProductionBatchLineFactory> */
-    use Auditable, HasFactory, HasUuids;
+    use Auditable, BelongsToTenantThrough, HasFactory, HasUuids;
 
     protected $fillable = [
         'production_batch_id', 'line_no', 'kind', 'trade_material_id', 'phase', 'uom', 'planned_quantity', 'weigh_quantity', 'actual_quantity',
@@ -46,5 +47,11 @@ class ProductionBatchLine extends Model
     public function tradeMaterial(): BelongsTo
     {
         return $this->belongsTo(TradeMaterial::class);
+    }
+
+    /** @return array{0: string, 1: class-string<Model>} A child row belongs to the tenant of its parent (U-04). */
+    public static function tenantParent(): array
+    {
+        return ['production_batch_id', ProductionBatch::class];
     }
 }

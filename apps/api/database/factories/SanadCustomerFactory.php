@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Actions\Tenancy\EnsureDefaultTenantAction;
 use App\Models\SanadCustomer;
-use App\Models\Tenant;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /** @extends Factory<SanadCustomer> */
@@ -14,7 +14,7 @@ class SanadCustomerFactory extends Factory
     {
         return [
             'uuid' => fake()->uuid(),
-            'tenant_id' => Tenant::factory(),
+            'tenant_id' => fn (): string => (string) app(EnsureDefaultTenantAction::class)()->getKey(),
             'code' => 'CLT-'.fake()->unique()->numerify('####'),
             'name' => 'Customer '.fake()->unique()->bothify('??##'),
             'name_en' => null,

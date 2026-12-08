@@ -48,7 +48,7 @@ class IntakeTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->tenant = Tenant::factory()->create();
+        $this->tenant = $this->ownTenant();
         $this->supplier = SanadSupplier::factory()->create(['tenant_id' => $this->tenant->id, 'name' => 'Nile Chemicals']);
         foreach (['A', 'B', 'C'] as $name) {
             $this->products[$name] = SanadProduct::factory()->create(['tenant_id' => $this->tenant->id, 'name' => 'Sanad '.$name]);

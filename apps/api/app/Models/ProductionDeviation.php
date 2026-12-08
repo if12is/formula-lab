@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Casts\DecimalString;
 use App\Concerns\Auditable;
+use App\Concerns\BelongsToTenantThrough;
 use App\Enums\Production\DeviationApprovalStatus;
 use App\Enums\Production\DeviationKind;
 use App\Enums\Production\DeviationVerdict;
@@ -17,7 +18,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class ProductionDeviation extends Model
 {
     /** @use HasFactory<ProductionDeviationFactory> */
-    use Auditable, HasFactory, HasUuids;
+    use Auditable, BelongsToTenantThrough, HasFactory, HasUuids;
 
     protected $fillable = [
         'production_batch_id', 'kind', 'subject', 'planned', 'actual', 'unit', 'deviation_pct', 'threshold_pct', 'verdict', 'requires_approval',
@@ -50,5 +51,11 @@ class ProductionDeviation extends Model
     public function isPending(): bool
     {
         return $this->approval_status === DeviationApprovalStatus::Pending;
+    }
+
+    /** @return array{0: string, 1: class-string<Model>} A child row belongs to the tenant of its parent (U-04). */
+    public static function tenantParent(): array
+    {
+        return ['production_batch_id', ProductionBatch::class];
     }
 }

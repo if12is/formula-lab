@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Concerns\BelongsToTenant;
 use App\Enums\ExportKind;
 use App\Enums\PrintWatermark;
 use App\Exceptions\Domain\ImmutableRecordException;
@@ -15,7 +16,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class ExportLog extends Model
 {
     /** @use HasFactory<ExportLogFactory> */
-    use HasFactory, HasUuids;
+    use BelongsToTenant, HasFactory, HasUuids;
 
     public $timestamps = false;
 

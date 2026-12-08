@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Casts\DecimalString;
 use App\Concerns\Auditable;
+use App\Concerns\BelongsToTenant;
 use App\Enums\Confidence;
 use App\Enums\Ionicity;
 use App\Enums\ItemKind;
@@ -25,7 +26,7 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 class TradeMaterial extends Model
 {
     /** @use HasFactory<TradeMaterialFactory> */
-    use Auditable, HasFactory, HasUuids;
+    use Auditable, BelongsToTenant, HasFactory, HasUuids;
 
     protected $fillable = [
         'tenant_id', 'substance_id', 'sanad_product_uuid', 'sanad_supplier_uuid',
@@ -106,5 +107,11 @@ class TradeMaterial extends Model
     public function propertyValues(): MorphMany
     {
         return $this->morphMany(PropertyValue::class, 'entity');
+    }
+
+    /** Rows with no tenant are the shared catalogue every tenant reads (U-04); a tenant's own rows carry its id. */
+    public function tenantRowsMayBeShared(): bool
+    {
+        return true;
     }
 }

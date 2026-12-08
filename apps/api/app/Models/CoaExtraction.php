@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Concerns\BelongsToTenant;
 use App\Enums\Coa\CoaExtractionStatus;
 use App\Exceptions\Domain\ImmutableRecordException;
 use Database\Factories\CoaExtractionFactory;
@@ -18,7 +19,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class CoaExtraction extends Model
 {
     /** @use HasFactory<CoaExtractionFactory> */
-    use HasFactory, HasUuids;
+    use BelongsToTenant, HasFactory, HasUuids;
 
     public $timestamps = false;
 

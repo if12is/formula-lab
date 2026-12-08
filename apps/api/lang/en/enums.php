@@ -579,5 +579,16 @@ return [
         'disabled' => 'Disabled',
         'enabled' => 'Enabled',
         'password_changed' => 'Password changed',
+        'two_factor_enabled' => 'Two-step verification turned on',
+        'two_factor_disabled' => 'Two-step verification turned off',
+        'two_factor_failed' => 'Failed two-step verification',
+        'recovery_code_used' => 'Recovery code used',
+        'recovery_codes_regenerated' => 'New recovery codes generated',
+        'session_revoked' => 'Session ended',
+        'other_sessions_revoked' => 'Other sessions ended',
+    ],
+    'two_factor_method' => [
+        'totp' => 'App code',
+        'recovery_code' => 'Recovery code',
     ],
 ];

@@ -18,6 +18,9 @@ class SyncPruneTest extends TestCase
 {
     use RefreshDatabase;
 
+    /** The desktop sync endpoint authenticates by the signed licence, with no signed-in account: the test makes its requests the same way. */
+    protected bool $signedInAsOwner = false;
+
     private const NOW = '2026-12-08T12:00:00Z';
 
     protected function setUp(): void

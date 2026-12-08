@@ -12,7 +12,6 @@ use App\Models\ShipmentCharge;
 use App\Models\ShipmentLine;
 use App\Models\Source;
 use App\Models\TaxRegime;
-use App\Models\Tenant;
 use App\Models\TradeMaterial;
 use App\Services\Costing\CostReportService;
 use App\Services\Landed\ShipmentCostService;
@@ -175,7 +174,7 @@ class ShipmentLandedCostTest extends TestCase
 
     public function test_the_cost_report_keeps_the_stored_quotes_unless_the_delivered_basis_is_chosen(): void
     {
-        $formula = $this->costedProduct(Tenant::factory()->create()->id);
+        $formula = $this->costedProduct($this->ownTenant()->id);
         $version = $formula->versions()->firstOrFail();
         $this->deliveredShipment($this->materialA, '10', '100', 'DEL-A');
         $this->deliveredShipment($this->materialB, '25', '100', 'DEL-B');
@@ -193,7 +192,7 @@ class ShipmentLandedCostTest extends TestCase
 
     public function test_a_material_with_no_complete_shipment_is_a_gap_on_the_delivered_basis_and_is_never_priced_with_its_quote(): void
     {
-        $formula = $this->costedProduct(Tenant::factory()->create()->id);
+        $formula = $this->costedProduct($this->ownTenant()->id);
         $version = $formula->versions()->firstOrFail();
         $this->deliveredShipment($this->materialA, '10', '100', 'DEL-A');
 
@@ -207,7 +206,7 @@ class ShipmentLandedCostTest extends TestCase
 
     public function test_an_incomplete_shipment_offers_no_delivered_cost(): void
     {
-        $formula = $this->costedProduct(Tenant::factory()->create()->id);
+        $formula = $this->costedProduct($this->ownTenant()->id);
         $version = $formula->versions()->firstOrFail();
         $incomplete = $this->deliveredShipment($this->materialA, '10', '100', 'DEL-A');
         $incomplete->update(['vat_mode' => null]);

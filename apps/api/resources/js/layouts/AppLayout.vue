@@ -102,6 +102,7 @@ function switchLocale(code) {
             <UserMenu v-if="user" :name="user.name" :email="user.role_label" data-testid="user-menu">
                 <DropdownLabel><bdi dir="ltr" data-testid="user-menu-email">{{ user.email }}</bdi></DropdownLabel>
                 <DropdownItem icon="ph:gear" href="/settings">{{ t('nav.user.profile') }}</DropdownItem>
+                <DropdownItem icon="ph:shield-check" href="/account/security" data-testid="user-menu-security">{{ t('nav.user.security') }}</DropdownItem>
                 <DropdownItem icon="ph:scroll" href="/terms">{{ t('nav.terms') }}</DropdownItem>
                 <DropdownSeparator />
                 <DropdownItem icon="ph:sign-out" data-testid="sign-out" @select="signOut">{{ t('access.menu.sign_out') }}</DropdownItem>

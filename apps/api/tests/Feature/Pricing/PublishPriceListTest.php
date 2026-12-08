@@ -14,6 +14,7 @@ use App\Models\PriceListCustomer;
 use App\Models\SanadCustomer;
 use App\Models\SanadDevice;
 use App\Models\SanadOutbox;
+use App\Models\Tenant;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Sleep;
 use Illuminate\Support\Str;
@@ -236,7 +237,7 @@ class PublishPriceListTest extends SanadTestCase
     public function test_a_device_of_another_tenant_cannot_publish_the_list(): void
     {
         $list = $this->list();
-        $other = SanadDevice::factory()->create();
+        $other = SanadDevice::factory()->for(Tenant::factory()->create())->create();
 
         $this->assertThrowsException(PriceListException::class, fn () => app(PublishPriceListToSanadAction::class)($list, $other));
     }

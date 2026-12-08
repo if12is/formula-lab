@@ -34,7 +34,7 @@ return [
     | lang/<locale>/<group>.php files shared with the frontend as one flat
     | dictionary ("group.key"). Server-only groups (validation, auth) stay out.
     */
-    'shared_groups' => ['app', 'nav', 'common', 'filters', 'theme', 'locale', 'dashboard', 'errors', 'enums', 'dev', 'engine', 'materials', 'formulas', 'properties', 'calculators', 'currencies', 'exchange_rates', 'compliance', 'tax', 'lab', 'price_lists', 'packaging', 'cost_report', 'sanad_publish', 'families', 'templates', 'starting_points', 'fragrance', 'disinfection', 'decision_ui', 'production', 'tiers', 'price_ladder', 'eda', 'terms', 'print', 'exports', 'coa', 'data_qa', 'system_health', 'assistant_ui', 'purchase_prices', 'landed', 'data_quality', 'measurements', 'license', 'ship_docs', 'reference_data', 'usage_ranges', 'landing', 'sync', 'access', 'users'],
+    'shared_groups' => ['app', 'nav', 'common', 'filters', 'theme', 'locale', 'dashboard', 'errors', 'enums', 'dev', 'engine', 'materials', 'formulas', 'properties', 'calculators', 'currencies', 'exchange_rates', 'compliance', 'tax', 'lab', 'price_lists', 'packaging', 'cost_report', 'sanad_publish', 'families', 'templates', 'starting_points', 'fragrance', 'disinfection', 'decision_ui', 'production', 'tiers', 'price_ladder', 'eda', 'terms', 'print', 'exports', 'coa', 'data_qa', 'system_health', 'assistant_ui', 'purchase_prices', 'landed', 'data_quality', 'measurements', 'license', 'ship_docs', 'reference_data', 'usage_ranges', 'landing', 'sync', 'access', 'users', 'account'],
 
     /* Sidebar destinations that render the ComingSoon page until they are built. */
     'placeholder_sections' => ['settings'],

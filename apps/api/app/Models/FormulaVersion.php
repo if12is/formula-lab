@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Concerns\Auditable;
+use App\Concerns\BelongsToTenantThrough;
 use App\Enums\FormulaStatus;
 use App\Exceptions\Domain\CompositionCryptoException;
 use App\Exceptions\Domain\ImmutableRecordException;
@@ -19,7 +20,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 class FormulaVersion extends Model
 {
     /** @use HasFactory<FormulaVersionFactory> */
-    use Auditable, HasFactory, HasUuids;
+    use Auditable, BelongsToTenantThrough, HasFactory, HasUuids;
 
     public const UPDATED_AT = null;
 
@@ -138,5 +139,11 @@ class FormulaVersion extends Model
         } catch (CompositionCryptoException) {
             return false;
         }
+    }
+
+    /** @return array{0: string, 1: class-string<Model>} A child row belongs to the tenant of its parent (U-04). */
+    public static function tenantParent(): array
+    {
+        return ['formula_id', Formula::class];
     }
 }

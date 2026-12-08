@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Casts\DecimalString;
+use App\Concerns\BelongsToTenant;
 use Database\Factories\SanadPurchaseLineFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -14,7 +15,7 @@ use Illuminate\Database\Eloquent\Model;
 class SanadPurchaseLine extends Model
 {
     /** @use HasFactory<SanadPurchaseLineFactory> */
-    use HasFactory;
+    use BelongsToTenant, HasFactory;
 
     protected $primaryKey = 'sanad_uuid';
 

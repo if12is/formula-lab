@@ -5,7 +5,6 @@ namespace Tests\Feature\Purchase;
 use App\Models\SanadProduct;
 use App\Models\SanadPurchaseLine;
 use App\Models\SanadSupplier;
-use App\Models\Tenant;
 use App\Models\TradeMaterial;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
@@ -29,7 +28,7 @@ class MaterialPurchaseTabTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $tenant = Tenant::factory()->create();
+        $tenant = $this->ownTenant();
         SanadProduct::factory()->create(['uuid' => self::PRODUCT, 'tenant_id' => $tenant->id, 'uom' => 'كجم', 'units' => [['uom_name' => 'جركن 25 كجم', 'conversion_factor' => '25.000000']]]);
         SanadSupplier::factory()->create(['uuid' => self::CHEM, 'tenant_id' => $tenant->id, 'name' => 'مورد الكيماويات']);
         SanadSupplier::factory()->create(['uuid' => self::PACK, 'tenant_id' => $tenant->id, 'name' => 'مصنع العبوات']);

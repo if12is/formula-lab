@@ -2,6 +2,8 @@
 
 namespace Tests;
 
+use App\Actions\Tenancy\EnsureDefaultTenantAction;
+use App\Models\Tenant;
 use App\Models\User;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
@@ -45,6 +47,15 @@ abstract class TestCase extends BaseTestCase
         }
 
         return parent::actingAs($user, $guard);
+    }
+
+    /**
+     * U-04: the tenant of the signed-in owner (the Default tenant). A fixture that builds "the tenant's" data uses this, so the owner of the test sees it; a test of
+     * isolation makes its other tenant with Tenant::factory().
+     */
+    protected function ownTenant(): Tenant
+    {
+        return app(EnsureDefaultTenantAction::class)();
     }
 
     private function usesDatabase(): bool

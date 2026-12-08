@@ -1,0 +1,204 @@
+<?php
+
+use App\Models\AssistantRequest;
+use App\Models\CalcRun;
+use App\Models\CoaExtraction;
+use App\Models\CoaExtractionEvent;
+use App\Models\CoaExtractionField;
+use App\Models\CoaLotLink;
+use App\Models\ComplianceRule;
+use App\Models\DataQaFinding;
+use App\Models\DataQualityRun;
+use App\Models\DataQualityUse;
+use App\Models\DecisionOverride;
+use App\Models\ExchangeRate;
+use App\Models\ExportLog;
+use App\Models\Formula;
+use App\Models\FormulaCostApproval;
+use App\Models\FormulaLine;
+use App\Models\FormulaProcessCheck;
+use App\Models\FormulaProcessStep;
+use App\Models\FormulaPublication;
+use App\Models\FormulaVersion;
+use App\Models\FormulaVersionProvenance;
+use App\Models\FormulaVersionTransition;
+use App\Models\IfraCertificate;
+use App\Models\LabMeasurement;
+use App\Models\LabTrial;
+use App\Models\PackagingBom;
+use App\Models\PackagingBomLine;
+use App\Models\PackagingCompatibility;
+use App\Models\PerformanceMeasurement;
+use App\Models\Price;
+use App\Models\PriceList;
+use App\Models\PriceListCustomer;
+use App\Models\PriceListItem;
+use App\Models\ProductionBatch;
+use App\Models\ProductionBatchCheck;
+use App\Models\ProductionBatchCostSnapshot;
+use App\Models\ProductionBatchLine;
+use App\Models\ProductionDeviation;
+use App\Models\ProductionOrder;
+use App\Models\PropertyValue;
+use App\Models\RuleSet;
+use App\Models\SanadCustomer;
+use App\Models\SanadDevice;
+use App\Models\SanadProduct;
+use App\Models\SanadPurchaseLine;
+use App\Models\SanadRef;
+use App\Models\SanadSupplier;
+use App\Models\SanadSyncCursor;
+use App\Models\Shipment;
+use App\Models\ShipmentCharge;
+use App\Models\ShipmentLine;
+use App\Models\ShippingDocumentEvent;
+use App\Models\ShippingDocumentExtraction;
+use App\Models\Source;
+use App\Models\SyncConflict;
+use App\Models\SyncConflictDecision;
+use App\Models\SyncEntry;
+use App\Models\TestedValueMark;
+use App\Models\TierProfile;
+use App\Models\TradeMaterial;
+
+/*
+| U-04: multi-tenancy, shared-database pattern. One mechanism (App\Concerns\BelongsToTenant for a table with its own tenant_id, BelongsToTenantThrough for a child
+| table that belongs to the tenant of its parent row) narrows every Eloquent query to the signed-in account's tenant (users.tenant_id, App\Support\Tenancy\CurrentTenant)
+| and refuses writes that cross tenants. This file is the honest map: every table of the database is in exactly one list, and
+| Tests/Feature/Tenancy/TenancyTablesTest.php fails for a table in none (a new table cannot be forgotten) or for a model that does not carry the trait it is listed under.
+|
+|   scoped         : table => model, the table has its own tenant_id.
+|   shared         : the subset of `scoped` where tenant_id is nullable and NULL means "shared catalogue row, readable by every tenant, changed only by the platform tenant"
+|                    (the Default tenant). Seeded materials, sources, rule sets are such rows; a tenant's own rows carry its id.
+|   through_parent : table => model, no tenant_id of its own; narrowed through its parent row.
+|   global         : reference / framework data that is the same for every tenant; never narrowed.
+|   not_scoped     : tables that hold tenant data (or may) and are NOT narrowed yet, each with the reason. This list is the part of U-04 still open.
+|
+| What the scope does not reach (it is Eloquent only): raw DB::table() reads, artisan commands, queue workers and the machine endpoints (Sanad device tokens, desktop
+| sync by signed licence), which run with no signed-in account and so see every tenant (they are the install's own maintenance, and each already takes the tenant it works
+| for from the licence or the device record). A dedicated database for a large customer is documented in plan/02-specs/multi-tenancy.md; it is not implemented.
+*/
+return [
+    'scoped' => [
+        'formulas' => Formula::class,
+        'price_lists' => PriceList::class,
+        'lab_trials' => LabTrial::class,
+        'decision_overrides' => DecisionOverride::class,
+        'tested_value_marks' => TestedValueMark::class,
+        'production_orders' => ProductionOrder::class,
+        'production_batches' => ProductionBatch::class,
+        'production_batch_cost_snapshots' => ProductionBatchCostSnapshot::class,
+        'formula_publications' => FormulaPublication::class,
+        'formula_cost_approvals' => FormulaCostApproval::class,
+        'tier_profiles' => TierProfile::class,
+        'export_logs' => ExportLog::class,
+        'coa_extractions' => CoaExtraction::class,
+        'coa_lot_links' => CoaLotLink::class,
+        'data_quality_runs' => DataQualityRun::class,
+        'shipping_document_extractions' => ShippingDocumentExtraction::class,
+        'performance_measurements' => PerformanceMeasurement::class,
+        'sanad_products_cache' => SanadProduct::class,
+        'sanad_suppliers_cache' => SanadSupplier::class,
+        'sanad_customers_cache' => SanadCustomer::class,
+        'sanad_purchase_lines' => SanadPurchaseLine::class,
+        'sanad_refs' => SanadRef::class,
+        'sanad_devices' => SanadDevice::class,
+        'sanad_sync_cursors' => SanadSyncCursor::class,
+        'sync_conflicts' => SyncConflict::class,
+        'sync_entries' => SyncEntry::class,
+        // tenant_id nullable: the shared catalogue plus each tenant's own rows.
+        'trade_materials' => TradeMaterial::class,
+        'prices' => Price::class,
+        'property_values' => PropertyValue::class,
+        'sources' => Source::class,
+        'rule_sets' => RuleSet::class,
+        'exchange_rates' => ExchangeRate::class,
+        'packaging_compatibilities' => PackagingCompatibility::class,
+        'ifra_certificates' => IfraCertificate::class,
+        'packaging_boms' => PackagingBom::class,
+        'packaging_bom_lines' => PackagingBomLine::class,
+        'shipments' => Shipment::class,
+        'shipment_lines' => ShipmentLine::class,
+        'shipment_charges' => ShipmentCharge::class,
+        'assistant_requests' => AssistantRequest::class,
+        'calc_runs' => CalcRun::class,
+        'data_qa_findings' => DataQaFinding::class,
+    ],
+
+    'shared' => [
+        'trade_materials', 'prices', 'property_values', 'sources', 'rule_sets', 'exchange_rates', 'packaging_compatibilities', 'ifra_certificates',
+        'packaging_boms', 'packaging_bom_lines', 'shipments', 'shipment_lines', 'shipment_charges', 'assistant_requests', 'calc_runs', 'data_qa_findings',
+    ],
+
+    'through_parent' => [
+        'formula_versions' => FormulaVersion::class,
+        'formula_lines' => FormulaLine::class,
+        'formula_process_steps' => FormulaProcessStep::class,
+        'formula_process_checks' => FormulaProcessCheck::class,
+        'formula_version_transitions' => FormulaVersionTransition::class,
+        'formula_version_provenances' => FormulaVersionProvenance::class,
+        'production_batch_lines' => ProductionBatchLine::class,
+        'production_batch_checks' => ProductionBatchCheck::class,
+        'production_deviations' => ProductionDeviation::class,
+        'lab_measurements' => LabMeasurement::class,
+        'price_list_items' => PriceListItem::class,
+        'price_list_customers' => PriceListCustomer::class,
+        'rules' => ComplianceRule::class,
+        'coa_extraction_events' => CoaExtractionEvent::class,
+        'coa_extraction_fields' => CoaExtractionField::class,
+        'shipping_document_events' => ShippingDocumentEvent::class,
+        'sync_conflict_decisions' => SyncConflictDecision::class,
+        'data_quality_uses' => DataQualityUse::class,
+    ],
+
+    'global' => [
+        'substances' => 'reference data of substances (CAS, INCI), the same for every tenant',
+        'material_compositions' => 'composition of a base substance: reference data keyed by substance',
+        'cosing_entries' => 'regulatory reference data (CosIng)',
+        'ifra_standards' => 'regulatory reference data (IFRA)',
+        'ifra_standard_limits' => 'regulatory reference data (IFRA)',
+        'ifra_categories' => 'regulatory reference data (IFRA)',
+        'ifra_product_types' => 'regulatory reference data (IFRA)',
+        'codex_oil_values' => 'regulatory reference data (Codex)',
+        'frame_formulation_limits' => 'regulatory reference data (frame formulations)',
+        'did_entries' => 'regulatory reference data (DID list)',
+        'obf_products' => 'Open Beauty Facts market data',
+        'obf_product_ingredients' => 'Open Beauty Facts market data',
+        'pubchem_compounds' => 'PubChem reference data',
+        'usage_ranges' => 'reported usage ranges, reference data',
+        'usage_range_imports' => 'reference import log',
+        'reference_imports' => 'reference import log',
+        'etl_runs' => 'reference import log',
+        'dataset_versions' => 'versions of the shared reference datasets',
+        'product_families' => 'registry loaded from a versioned data file',
+        'formula_templates' => 'registry loaded from a versioned data file',
+        'starting_points' => 'sourced suggestions loaded from a versioned data file',
+        'starting_formulas' => 'sourced suggestions loaded from a versioned data file',
+        'tax_regimes' => 'reference data loaded from a seeder',
+        'tenants' => 'the tenants themselves',
+        'users' => 'accounts carry tenant_id and are narrowed by hand (UserListService, the `user` route binding, EnsureAnotherOwnerAction): the scope is resolved from them',
+        'migrations' => 'framework',
+        'cache' => 'framework',
+        'cache_locks' => 'framework',
+        'jobs' => 'framework',
+        'job_batches' => 'framework',
+        'failed_jobs' => 'framework',
+        'password_reset_tokens' => 'framework',
+        'sessions' => 'framework; a session row is keyed by its account and read only through that account (App\Actions\Account)',
+        'idempotency_keys' => 'transport bookkeeping',
+    ],
+
+    'not_scoped' => [
+        'sync_changes' => 'change feed written by database triggers and read by the desktop sync endpoint (signed licence, no account): a pointer row per change; the tenant_id column is filled by the trigger and used by that endpoint itself',
+        'sanad_outbox' => 'integration queue of the install, drained by a worker with no account; no tenant_id column yet',
+        'audit_log' => 'append-only audit of every tenant\'s changes with no tenant_id column: reading it per tenant needs the column (open)',
+        'user_access_events' => 'append-only account trail, reached through its subject account (no tenant_id column; the Users screen lists only the tenant\'s accounts)',
+        'terms_acceptances' => 'acceptance of the terms of use by an account; no tenant_id column',
+        'assistant_consent_events' => 'append-only consent trail of the assistant session; no tenant_id column',
+        'assistant_disclosures' => 'append-only disclosure record of the assistant; no tenant_id column',
+        'backup_runs' => 'backup log of the install, not of a tenant',
+        'lab_protocols' => 'test protocol definitions; no tenant_id column (open: tenant-specific protocols)',
+        'eda_checklist_entries' => 'EDA checklist loaded from the install\'s definitions file; no tenant_id column (open)',
+        'data_qa_decisions' => 'append-only decisions on data-quality findings, keyed by fingerprint; no tenant_id column (open)',
+    ],
+];

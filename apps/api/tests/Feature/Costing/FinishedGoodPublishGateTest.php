@@ -27,6 +27,9 @@ class FinishedGoodPublishGateTest extends SanadTestCase
 {
     use BuildsCostedFormulas;
 
+    /** The publish page is a signed-in screen, unlike the Sanad endpoints the base class is made for. */
+    protected bool $signedInAsOwner = true;
+
     private const DETAILS = ['sku' => 'FG-SHP-400', 'barcode' => '6221234567890', 'uom' => 'unit', 'sell_price' => '39.00', 'wholesale_price' => '31.00', 'guide_price' => '45.00', 'name_en' => 'Premium Shampoo 400ml'];
 
     private Formula $formula;

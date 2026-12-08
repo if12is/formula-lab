@@ -18,7 +18,6 @@ use App\Models\Shipment;
 use App\Models\ShipmentCharge;
 use App\Models\ShipmentLine;
 use App\Models\Source;
-use App\Models\Tenant;
 use App\Models\TradeMaterial;
 use App\Services\Formula\FormulaVersionService;
 use App\Support\Assistant\AssistantToolRegistry;
@@ -137,7 +136,7 @@ class AssistantFormulaToolsTest extends TestCase
 
     public function test_landed_cost_gives_each_material_its_engine_price_with_the_quote_and_says_it_has_no_shipment_cost(): void
     {
-        $this->costedProduct(Tenant::factory()->create()->id);
+        $this->costedProduct($this->ownTenant()->id);
 
         $answer = $this->tool('landed_cost', ['materialIds' => [$this->materialA->id, $this->materialB->id, $this->materialA->id]]);
 
@@ -165,7 +164,7 @@ class AssistantFormulaToolsTest extends TestCase
 
     public function test_landed_cost_of_a_shipment_is_the_engines_delivered_cost_without_the_old_overlay_warning(): void
     {
-        $this->costedProduct(Tenant::factory()->create()->id);
+        $this->costedProduct($this->ownTenant()->id);
         $shipment = $this->completeShipment($this->materialA);
 
         $answer = $this->tool('landed_cost', ['shipmentId' => $shipment->id]);
@@ -181,7 +180,7 @@ class AssistantFormulaToolsTest extends TestCase
 
     public function test_landed_cost_of_an_incomplete_shipment_names_the_gaps_and_gives_no_cost(): void
     {
-        $this->costedProduct(Tenant::factory()->create()->id);
+        $this->costedProduct($this->ownTenant()->id);
         $shipment = $this->completeShipment($this->materialA);
         $shipment->update(['vat_mode' => null]);
 
@@ -196,7 +195,7 @@ class AssistantFormulaToolsTest extends TestCase
 
     public function test_landed_cost_of_materials_shows_the_delivered_cost_beside_the_quote_and_never_instead_of_it(): void
     {
-        $this->costedProduct(Tenant::factory()->create()->id);
+        $this->costedProduct($this->ownTenant()->id);
         $this->completeShipment($this->materialA);
 
         $answer = $this->tool('landed_cost', ['materialIds' => [$this->materialA->id, $this->materialB->id]]);
@@ -210,7 +209,7 @@ class AssistantFormulaToolsTest extends TestCase
 
     public function test_landed_cost_reports_a_material_with_no_price_as_missing_and_never_as_zero(): void
     {
-        $this->costedProduct(Tenant::factory()->create()->id);
+        $this->costedProduct($this->ownTenant()->id);
         $unpriced = TradeMaterial::factory()->create(['trade_name' => 'Unpriced']);
 
         $answer = $this->tool('landed_cost', ['materialIds' => [$this->materialA->id, $unpriced->id]]);

@@ -157,7 +157,8 @@ class SyncConflictResolveTest extends TestCase
     {
         $conflict = SyncConflict::factory()->create(['tenant_id' => Tenant::factory()->create(['name' => 'Other'])->id, 'local_state' => ['root' => 'k', 'entries' => []]]);
 
-        $this->resolve($conflict, ['decision' => 'keep_server', 'reason' => 'x'])->assertForbidden();
+        // U-04: another tenant's conflict is not even visible, so it is not found (it used to be refused as forbidden).
+        $this->resolve($conflict, ['decision' => 'keep_server', 'reason' => 'x'])->assertNotFound();
     }
 
     public function test_a_role_that_cannot_see_the_values_cannot_decide(): void

@@ -5,6 +5,7 @@ namespace Tests\Feature\Sync;
 use App\Models\Formula;
 use App\Models\SyncConflict;
 use App\Models\SyncConflictDecision;
+use App\Models\Tenant;
 use App\Models\User;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -70,7 +71,7 @@ class SyncScreenTest extends TestCase
     public function test_another_tenants_conflicts_are_not_listed(): void
     {
         $this->conflict();
-        SyncConflict::factory()->create(['local_state' => ['root' => 'k', 'entries' => []]]);
+        SyncConflict::factory()->create(['tenant_id' => Tenant::factory()->create(['name' => 'Rival'])->id, 'local_state' => ['root' => 'k', 'entries' => []]]);
 
         $this->actingAs(User::factory()->create())->get(route('sync.conflicts.index'))->assertInertia(fn (Assert $page) => $page->has('list.rows', 1));
     }

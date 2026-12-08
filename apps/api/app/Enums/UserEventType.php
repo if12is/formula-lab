@@ -15,4 +15,11 @@ enum UserEventType: string
     case Disabled = 'disabled';
     case Enabled = 'enabled';
     case PasswordChanged = 'password_changed';
+    case TwoFactorEnabled = 'two_factor_enabled';
+    case TwoFactorDisabled = 'two_factor_disabled';
+    case TwoFactorFailed = 'two_factor_failed';
+    case RecoveryCodeUsed = 'recovery_code_used';
+    case RecoveryCodesRegenerated = 'recovery_codes_regenerated';
+    case SessionRevoked = 'session_revoked';
+    case OtherSessionsRevoked = 'other_sessions_revoked';
 }

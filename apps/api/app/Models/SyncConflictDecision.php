@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Concerns\BelongsToTenantThrough;
 use App\Enums\Sync\SyncResolution;
 use App\Exceptions\Domain\ImmutableRecordException;
 use Database\Factories\SyncConflictDecisionFactory;
@@ -13,7 +14,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class SyncConflictDecision extends Model
 {
     /** @use HasFactory<SyncConflictDecisionFactory> */
-    use HasFactory;
+    use BelongsToTenantThrough, HasFactory;
 
     public $timestamps = false;
 
@@ -41,5 +42,11 @@ class SyncConflictDecision extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    /** @return array{0: string, 1: class-string<Model>} A child row belongs to the tenant of its parent (U-04). */
+    public static function tenantParent(): array
+    {
+        return ['sync_conflict_id', SyncConflict::class];
     }
 }

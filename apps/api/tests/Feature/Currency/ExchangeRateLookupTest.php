@@ -11,6 +11,7 @@ use App\Models\TradeMaterial;
 use App\Services\Currency\ExchangeRateLookupService;
 use App\Services\Material\MaterialDetailService;
 use App\Services\Material\MaterialOptionService;
+use App\Support\Tenancy\CurrentTenant;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -101,8 +102,11 @@ class ExchangeRateLookupTest extends TestCase
         $this->rate('USD', '2026-11-20', '49', ['tenant_id' => $tenant->id, 'source_id' => $other->id, 'confidence' => Confidence::L6Community]);
         $this->rate('USD', '2026-11-20', '99', ['tenant_id' => $stranger->id, 'source_id' => Source::factory()->create()->id]);
 
-        $this->assertSame('48', $this->lookup->rateOn('USD', '2026-11-20')['rate']);
-        $this->assertSame('49', $this->lookup->rateOn('USD', '2026-11-20', $tenant->id)['rate']);
+        // The lookup takes the tenant as an argument; no signed-in account narrows the rows here, so the stranger's rate really is in the table.
+        app(CurrentTenant::class)->runAs(null, function () use ($tenant): void {
+            $this->assertSame('48', $this->lookup->rateOn('USD', '2026-11-20')['rate']);
+            $this->assertSame('49', $this->lookup->rateOn('USD', '2026-11-20', $tenant->id)['rate']);
+        });
     }
 
     public function test_latest_uses_today_and_ignores_a_future_rate(): void

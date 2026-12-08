@@ -4,6 +4,7 @@ namespace Tests\Feature\Sanad;
 
 use App\Models\SanadCustomer;
 use App\Models\SanadRef;
+use App\Models\Tenant;
 use App\Services\Sanad\SanadCustomerSyncService;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Sleep;
@@ -92,7 +93,7 @@ class SanadCustomerSyncTest extends SanadTestCase
 
     public function test_one_tenant_cannot_overwrite_another_tenants_customer(): void
     {
-        SanadCustomer::factory()->create(['uuid' => self::CUSTOMER, 'name' => 'Theirs']);
+        SanadCustomer::factory()->create(['uuid' => self::CUSTOMER, 'name' => 'Theirs', 'tenant_id' => Tenant::factory()->create()->id]);
 
         $response = $this->push([$this->item('customer', self::CUSTOMER, $this->payload())])->assertOk();
 

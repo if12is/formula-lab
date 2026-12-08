@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Casts\DecimalString;
+use App\Concerns\BelongsToTenantThrough;
 use App\Enums\Coa\CoaReadingConfidence;
 use App\Exceptions\Domain\ImmutableRecordException;
 use Database\Factories\CoaExtractionFieldFactory;
@@ -15,7 +16,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class CoaExtractionField extends Model
 {
     /** @use HasFactory<CoaExtractionFieldFactory> */
-    use HasFactory, HasUuids;
+    use BelongsToTenantThrough, HasFactory, HasUuids;
 
     public $timestamps = false;
 
@@ -47,5 +48,11 @@ class CoaExtractionField extends Model
     public function extraction(): BelongsTo
     {
         return $this->belongsTo(CoaExtraction::class, 'coa_extraction_id');
+    }
+
+    /** @return array{0: string, 1: class-string<Model>} A child row belongs to the tenant of its parent (U-04). */
+    public static function tenantParent(): array
+    {
+        return ['coa_extraction_id', CoaExtraction::class];
     }
 }

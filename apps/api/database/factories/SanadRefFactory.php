@@ -2,9 +2,9 @@
 
 namespace Database\Factories;
 
+use App\Actions\Tenancy\EnsureDefaultTenantAction;
 use App\Enums\Sanad\SanadRefType;
 use App\Models\SanadRef;
-use App\Models\Tenant;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /** @extends Factory<SanadRef> */
@@ -14,7 +14,7 @@ class SanadRefFactory extends Factory
     public function definition(): array
     {
         return [
-            'tenant_id' => Tenant::factory(),
+            'tenant_id' => fn (): string => (string) app(EnsureDefaultTenantAction::class)()->getKey(),
             'entity_type' => SanadRefType::Product,
             'sanad_uuid' => fake()->uuid(),
             'local_table' => null,

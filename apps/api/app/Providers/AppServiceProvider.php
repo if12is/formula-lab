@@ -20,6 +20,7 @@ use App\Support\Clock\MonotonicClock;
 use App\Support\Clock\SystemClock;
 use App\Support\Coa\DocumentTextReader;
 use App\Support\Coa\PdftotextReader;
+use App\Support\Tenancy\CurrentTenant;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Database\Schema\Blueprint;
@@ -27,6 +28,7 @@ use Illuminate\Database\Schema\Grammars\PostgresGrammar;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Fluent;
 use Illuminate\Support\ServiceProvider;
 
@@ -46,6 +48,8 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(MonotonicClock::class, HrtimeMonotonicClock::class);
         // One keyring per process: unwrapped tenant data keys are cached in memory only (U-02).
         $this->app->singleton(TenantKeyring::class);
+        // Which tenant the signed-in account belongs to (U-04); one per process so the platform-tenant answer is read once.
+        $this->app->singleton(CurrentTenant::class);
 
         // The PostgreSQL tools behind backups (U-05); tests bind a fake so they need no pg_dump.
         $this->app->bind(DatabaseDriver::class, PostgresDriver::class);
@@ -72,6 +76,9 @@ class AppServiceProvider extends ServiceProvider
 
         // Q-01 / Q-11: who may approve a production order or a deviation above the threshold (the roles in config production.approver_roles).
         Gate::define('production.approve', fn (User $user): bool => app(ProductionAudience::class)->allowsApproval($user));
+
+        // U-04: an account id in a URL is only ever one of the signed-in tenant's own accounts (accounts are not under the tenant scope: it is resolved from them).
+        Route::bind('user', fn (string $value): User => User::query()->where('tenant_id', app(CurrentTenant::class)->id())->whereKey($value)->firstOrFail());
 
         // Stable, DB-visible names for polymorphic references (property_values.entity_type).
         Relation::morphMap([

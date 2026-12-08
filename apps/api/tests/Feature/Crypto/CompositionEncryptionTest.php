@@ -21,6 +21,9 @@ class CompositionEncryptionTest extends TestCase
 {
     use RefreshDatabase;
 
+    /** Per-tenant keys are the subject here: the tests build several tenants' compositions themselves, with no signed-in account narrowing them. */
+    protected bool $signedInAsOwner = false;
+
     private Formula $formula;
 
     private TradeMaterial $secret;
@@ -136,7 +139,7 @@ class CompositionEncryptionTest extends TestCase
     public function test_another_tenants_key_cannot_open_the_composition(): void
     {
         $version = $this->version();
-        $other = $this->version(Formula::factory()->create());
+        $other = $this->version(Formula::factory()->create(['tenant_id' => Tenant::factory()->create()->id]));
         $stolen = DB::table('formula_lines')->where('formula_version_id', $version->id)->where('line_no', 1)->value('percent_ww');
         DB::table('formula_lines')->where('formula_version_id', $other->id)->where('line_no', 1)->update(['percent_ww' => $stolen]);
 

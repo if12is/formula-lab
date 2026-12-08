@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Casts\EncryptedComposition;
 use App\Concerns\Auditable;
+use App\Concerns\BelongsToTenantThrough;
 use App\Concerns\HasEncryptedComposition;
 use App\Enums\FormulaStatus;
 use App\Exceptions\Domain\ImmutableRecordException;
@@ -23,7 +24,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class FormulaLine extends Model implements EncryptsComposition
 {
     /** @use HasFactory<FormulaLineFactory> */
-    use Auditable, HasEncryptedComposition, HasFactory, HasUuids;
+    use Auditable, BelongsToTenantThrough, HasEncryptedComposition, HasFactory, HasUuids;
 
     private const ENCRYPTED_COLUMNS = ['trade_material_id', 'percent_ww', 'addition_temp_c'];
 
@@ -102,5 +103,11 @@ class FormulaLine extends Model implements EncryptsComposition
         }
 
         return $canonical;
+    }
+
+    /** @return array{0: string, 1: class-string<Model>} A child row belongs to the tenant of its parent (U-04). */
+    public static function tenantParent(): array
+    {
+        return ['formula_version_id', FormulaVersion::class];
     }
 }

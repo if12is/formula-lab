@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Casts\DecimalString;
+use App\Concerns\BelongsToTenantThrough;
 use Database\Factories\ProductionBatchCheckFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -12,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class ProductionBatchCheck extends Model
 {
     /** @use HasFactory<ProductionBatchCheckFactory> */
-    use HasFactory;
+    use BelongsToTenantThrough, HasFactory;
 
     public const UPDATED_AT = null;
 
@@ -28,5 +29,11 @@ class ProductionBatchCheck extends Model
     public function batch(): BelongsTo
     {
         return $this->belongsTo(ProductionBatch::class, 'production_batch_id');
+    }
+
+    /** @return array{0: string, 1: class-string<Model>} A child row belongs to the tenant of its parent (U-04). */
+    public static function tenantParent(): array
+    {
+        return ['production_batch_id', ProductionBatch::class];
     }
 }

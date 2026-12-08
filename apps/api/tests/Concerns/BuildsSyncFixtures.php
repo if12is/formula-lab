@@ -26,7 +26,8 @@ trait BuildsSyncFixtures
 
     protected function setUpSync(string $tenantName = 'Acme'): void
     {
-        $this->tenant = Tenant::factory()->create(['name' => $tenantName]);
+        // The install's own tenant is the one the signed-in owner belongs to (the Default tenant); another name is a separate customer.
+        $this->tenant = Tenant::query()->firstOrCreate(['name' => $tenantName]);
         config(['license.public_key' => base64_encode($this->licenseKeys()['public'])]);
     }
 

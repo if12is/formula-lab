@@ -2,9 +2,9 @@
 
 namespace Database\Factories;
 
+use App\Actions\Tenancy\EnsureDefaultTenantAction;
 use App\Enums\Sanad\SanadAbility;
 use App\Models\SanadDevice;
-use App\Models\Tenant;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /** @extends Factory<SanadDevice> */
@@ -14,7 +14,7 @@ class SanadDeviceFactory extends Factory
     public function definition(): array
     {
         return [
-            'tenant_id' => Tenant::factory(),
+            'tenant_id' => fn (): string => (string) app(EnsureDefaultTenantAction::class)()->getKey(),
             'name' => 'Sanad '.fake()->unique()->bothify('??##'),
             'token_hash' => SanadDevice::hashToken(fake()->unique()->sha256()),
             'abilities' => SanadAbility::values(),

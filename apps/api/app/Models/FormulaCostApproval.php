@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Casts\DecimalString;
+use App\Concerns\BelongsToTenant;
 use App\Enums\Confidence;
 use App\Exceptions\Domain\ImmutableRecordException;
 use Database\Factories\FormulaCostApprovalFactory;
@@ -15,7 +16,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class FormulaCostApproval extends Model
 {
     /** @use HasFactory<FormulaCostApprovalFactory> */
-    use HasFactory, HasUuids;
+    use BelongsToTenant, HasFactory, HasUuids;
 
     public $timestamps = false;
 

@@ -6,7 +6,6 @@ use App\Models\Formula;
 use App\Models\Price;
 use App\Models\SanadPurchaseLine;
 use App\Models\Source;
-use App\Models\Tenant;
 use App\Models\TradeMaterial;
 use App\Services\Costing\CostReportService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -24,7 +23,7 @@ class CostReportTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->formula = $this->costedProduct(Tenant::factory()->create()->id);
+        $this->formula = $this->costedProduct($this->ownTenant()->id);
     }
 
     /** @return array<string, mixed> */
@@ -101,7 +100,7 @@ class CostReportTest extends TestCase
 
     public function test_an_unapproved_version_cannot_be_approved_from_the_page(): void
     {
-        $draft = $this->costedProduct(Tenant::factory()->create()->id, ['code' => 'DRAFT-1'], approved: false);
+        $draft = $this->costedProduct($this->ownTenant()->id, ['code' => 'DRAFT-1'], approved: false);
 
         $this->get(route('formulas.cost-report', $draft))->assertInertia(fn (Assert $page) => $page->where('canApprove', false)->where('report.version.status', 'draft'));
     }

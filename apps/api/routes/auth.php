@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
+use App\Http\Controllers\Auth\TwoFactorChallengeController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -12,6 +13,11 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('guest')->group(function (): void {
     Route::get('login', [LoginController::class, 'show'])->name('login');
     Route::post('login', [LoginController::class, 'store'])->name('login.attempt');
+
+    // U-08: the code step for an account that turned the second factor on. Only reachable with a password step in this session (otherwise back to /login).
+    Route::get('two-factor-challenge', [TwoFactorChallengeController::class, 'show'])->name('two-factor.challenge');
+    Route::post('two-factor-challenge', [TwoFactorChallengeController::class, 'store'])->name('two-factor.verify');
+    Route::delete('two-factor-challenge', [TwoFactorChallengeController::class, 'cancel'])->name('two-factor.cancel');
 });
 
 Route::post('logout', LogoutController::class)->middleware(['auth', 'active'])->name('logout');

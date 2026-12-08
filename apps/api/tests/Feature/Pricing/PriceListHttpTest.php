@@ -261,7 +261,7 @@ class PriceListHttpTest extends TestCase
         $list = $this->list();
         $foreign = $this->costedFormula(Tenant::factory()->create()->id);
 
-        $this->post("/price-lists/{$list->id}/items", ['formula_id' => $foreign->id, 'mode' => 'rule', 'rule_key' => 'merchants'])->assertSessionHasErrors('formula_id');
+        $this->post("/price-lists/{$list->id}/items", ['formula_id' => $foreign->id, 'mode' => 'rule', 'rule_key' => 'merchants'])->assertNotFound(); // U-04: another tenant's formula is not visible at all, so it is not found
         $this->assertSame(0, PriceListItem::query()->count());
     }
 

@@ -42,4 +42,42 @@ class AccessException extends BusinessRuleViolationException
     {
         return new self(__('exceptions.access_owner_exists'), 'owner_exists');
     }
+
+    /** A wrong or already used one-time code, or a recovery code that is not (or no longer) valid. Never says which. */
+    public static function invalidTwoFactorCode(): self
+    {
+        return new self(__('exceptions.access_two_factor_invalid_code'), 'two_factor_invalid_code');
+    }
+
+    /** The password step was too long ago (or never happened in this browser): start the sign-in again. */
+    public static function twoFactorExpired(): self
+    {
+        return new self(__('exceptions.access_two_factor_expired'), 'two_factor_expired');
+    }
+
+    public static function twoFactorAlreadyEnabled(): self
+    {
+        return new self(__('exceptions.access_two_factor_already_enabled'), 'two_factor_already_enabled');
+    }
+
+    public static function twoFactorNotStarted(): self
+    {
+        return new self(__('exceptions.access_two_factor_not_started'), 'two_factor_not_started');
+    }
+
+    public static function twoFactorNotEnabled(): self
+    {
+        return new self(__('exceptions.access_two_factor_not_enabled'), 'two_factor_not_enabled');
+    }
+
+    /** Asked for the account's own password (turning the second factor off, new recovery codes) and it was wrong. */
+    public static function wrongPassword(): self
+    {
+        return new self(__('exceptions.access_wrong_password'), 'wrong_password');
+    }
+
+    public static function sessionNotFound(): self
+    {
+        return new self(__('exceptions.access_session_not_found'), 'session_not_found');
+    }
 }

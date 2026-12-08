@@ -11,7 +11,6 @@ use App\Models\Price;
 use App\Models\PropertyValue;
 use App\Models\RuleSet;
 use App\Models\Source;
-use App\Models\Tenant;
 use App\Models\TradeMaterial;
 use App\Services\Formula\FormulaVersionService;
 use App\Support\Assistant\AssistantToolRegistry;
@@ -64,7 +63,7 @@ class AssistantToolsTest extends TestCase
 
     public function test_get_material_returns_properties_and_prices_with_source_and_confidence(): void
     {
-        $this->costedProduct(Tenant::factory()->create()->id);
+        $this->costedProduct($this->ownTenant()->id);
         PropertyValue::factory()->create([
             'entity_type' => 'trade_material', 'entity_id' => $this->materialA->id, 'property' => 'density', 'value' => '1.03', 'unit' => 'g/mL',
             'source_id' => Source::factory()->create(['title' => 'Supplier TDS A'])->id, 'confidence' => Confidence::L2SupplierTds, 'valid_from' => '2026-03-01',
@@ -109,7 +108,7 @@ class AssistantToolsTest extends TestCase
 
     public function test_calculate_formula_costs_a_saved_version_with_the_engine(): void
     {
-        $formula = $this->costedProduct(Tenant::factory()->create()->id);
+        $formula = $this->costedProduct($this->ownTenant()->id);
 
         $answer = $this->tool('calculate_formula', ['formulaVersionId' => $formula->versions()->firstOrFail()->id]);
 
@@ -127,7 +126,7 @@ class AssistantToolsTest extends TestCase
 
     public function test_calculate_formula_costs_what_if_lines_without_saving_anything(): void
     {
-        $this->costedProduct(Tenant::factory()->create()->id);
+        $this->costedProduct($this->ownTenant()->id);
 
         $answer = $this->tool('calculate_formula', ['lines' => [
             ['materialId' => $this->materialA->id, 'percentWW' => '50'],
@@ -239,7 +238,7 @@ class AssistantToolsTest extends TestCase
 
     public function test_convert_units_uses_the_sourced_density_of_a_material(): void
     {
-        $this->costedProduct(Tenant::factory()->create()->id);
+        $this->costedProduct($this->ownTenant()->id);
         PropertyValue::factory()->create([
             'entity_type' => 'trade_material', 'entity_id' => $this->materialA->id, 'property' => 'density', 'value' => '1.25', 'unit' => 'g/mL',
             'confidence' => Confidence::L2SupplierTds, 'valid_from' => '2026-03-01',
@@ -362,7 +361,7 @@ class AssistantToolsTest extends TestCase
 
     public function test_explain_result_lists_sources_confidence_and_what_is_below_l2_from_an_earlier_answer(): void
     {
-        $formula = $this->costedProduct(Tenant::factory()->create()->id);
+        $formula = $this->costedProduct($this->ownTenant()->id);
         $context = new ToolContext;
         $context->record('t1', 'calculate_formula', $this->tool('calculate_formula', ['formulaVersionId' => $formula->versions()->firstOrFail()->id]));
 

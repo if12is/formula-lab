@@ -14,6 +14,7 @@ use App\Models\TradeMaterial;
 use App\Models\User;
 use App\Services\Costing\CostApprovalService;
 use App\Services\Landed\DeliveredCoverageService;
+use App\Support\Tenancy\CurrentTenant;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\App;
 use Tests\Concerns\BuildsCostedFormulas;
@@ -186,8 +187,11 @@ class DefaultPriceBasisTest extends TestCase
         $this->version($formula, 2, [[$a, '100']]);
         $draft = Formula::factory()->create(['tenant_id' => $this->tenantId(), 'code' => 'COV-3']);
         $this->version($draft, 1, [[TradeMaterial::factory()->create(['trade_name' => 'Cover D']), '100']], approved: false);
-        $other = Formula::factory()->create(['tenant_id' => Tenant::factory()->create()->id, 'code' => 'COV-4']);
-        $this->version($other, 1, [[TradeMaterial::factory()->create(['trade_name' => 'Cover E']), '100']]);
+        // Another tenant's data is set up as the install itself (no signed-in tenant), as the signed-in one could not write it.
+        app(CurrentTenant::class)->runAs(null, function (): void {
+            $other = Formula::factory()->create(['tenant_id' => Tenant::factory()->create()->id, 'code' => 'COV-4']);
+            $this->version($other, 1, [[TradeMaterial::factory()->create(['trade_name' => 'Cover E']), '100']]);
+        });
         $this->shipment($a, '10');
 
         $report = $this->coverage();

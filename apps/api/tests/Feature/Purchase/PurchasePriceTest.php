@@ -28,7 +28,7 @@ class PurchasePriceTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->tenant = Tenant::factory()->create();
+        $this->tenant = $this->ownTenant();
     }
 
     private function product(array $attributes = []): SanadProduct

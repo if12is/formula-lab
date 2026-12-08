@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Concerns\Auditable;
+use App\Concerns\BelongsToTenant;
 use App\Enums\RuleSetStatus;
 use App\Exceptions\Domain\ImmutableRecordException;
 use Database\Factories\RuleSetFactory;
@@ -16,7 +17,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class RuleSet extends Model
 {
     /** @use HasFactory<RuleSetFactory> */
-    use Auditable, HasFactory, HasUuids;
+    use Auditable, BelongsToTenant, HasFactory, HasUuids;
 
     protected $fillable = ['tenant_id', 'code', 'version', 'name', 'scope_notes', 'status', 'hash', 'source_id', 'published_at', 'created_by'];
 
@@ -52,5 +53,11 @@ class RuleSet extends Model
     public function isPublished(): bool
     {
         return $this->status === RuleSetStatus::Published;
+    }
+
+    /** Rows with no tenant are the shared catalogue every tenant reads (U-04); a tenant's own rows carry its id. */
+    public function tenantRowsMayBeShared(): bool
+    {
+        return true;
     }
 }

@@ -19,6 +19,9 @@ class SyncPushTest extends TestCase
 {
     use BuildsSyncFixtures, RefreshDatabase;
 
+    /** The desktop sync endpoint authenticates by the signed licence, with no signed-in account: the test makes its requests the same way. */
+    protected bool $signedInAsOwner = false;
+
     protected function setUp(): void
     {
         parent::setUp();

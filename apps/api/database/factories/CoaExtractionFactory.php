@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Actions\Tenancy\EnsureDefaultTenantAction;
 use App\Models\CoaExtraction;
-use App\Models\Tenant;
 use App\Models\TradeMaterial;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -14,7 +14,7 @@ class CoaExtractionFactory extends Factory
     public function definition(): array
     {
         return [
-            'tenant_id' => Tenant::factory(),
+            'tenant_id' => fn (): string => (string) app(EnsureDefaultTenantAction::class)()->getKey(),
             'trade_material_id' => TradeMaterial::factory(),
             'uploaded_by' => null,
             'file_path' => 'coa/test/'.fake()->unique()->uuid().'.pdf',

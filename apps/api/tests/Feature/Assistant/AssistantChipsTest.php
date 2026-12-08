@@ -2,7 +2,6 @@
 
 namespace Tests\Feature\Assistant;
 
-use App\Models\Tenant;
 use App\Support\Assistant\AssistantChipBuilder;
 use App\Support\Assistant\ToolContext;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -34,7 +33,7 @@ class AssistantChipsTest extends TestCase
 
     private function versionId(): string
     {
-        return $this->costedProduct(Tenant::factory()->create()->id)->versions()->firstOrFail()->id;
+        return $this->costedProduct($this->ownTenant()->id)->versions()->firstOrFail()->id;
     }
 
     public function test_a_costed_formula_gives_the_total_and_one_chip_per_material_with_unit_confidence_source_and_link(): void

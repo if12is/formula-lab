@@ -182,7 +182,10 @@ class SignInTest extends TestCase
 
     public function test_role_is_not_mass_assignable(): void
     {
-        $user = User::query()->create(['name' => 'Sneaky', 'email' => 'sneaky@example.test', 'password' => 'whatever-long-password', 'role' => 'owner']);
+        // The tenant is not mass assignable either (U-04): it is set by hand, the way CreateUserAction does.
+        $user = (new User(['name' => 'Sneaky', 'email' => 'sneaky@example.test', 'password' => 'whatever-long-password', 'role' => 'owner', 'tenant_id' => 'ignored']))
+            ->forceFill(['tenant_id' => $this->ownTenant()->id]);
+        $user->save();
 
         $this->assertNull($user->fresh()->role);
     }

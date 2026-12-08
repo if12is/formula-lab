@@ -2,7 +2,9 @@
 
 namespace Database\Factories;
 
+use App\Actions\Tenancy\EnsureDefaultTenantAction;
 use App\Enums\Role;
+use App\Models\Tenant;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
@@ -33,6 +35,8 @@ class UserFactory extends Factory
             'remember_token' => Str::random(10),
             // A test account may open everything unless the test says otherwise (withRole); no real account is ever made this way.
             'role' => Role::Owner->value,
+            // U-04: the Default tenant unless the test says otherwise (inTenant); it is created on first use.
+            'tenant_id' => fn (): string => (string) app(EnsureDefaultTenantAction::class)()->getKey(),
         ];
     }
 
@@ -50,6 +54,12 @@ class UserFactory extends Factory
     public function withRole(Role|string $role): static
     {
         return $this->state(fn (array $attributes) => ['role' => $role instanceof Role ? $role->value : $role]);
+    }
+
+    /** An account of the given tenant (U-04). */
+    public function inTenant(Tenant|string $tenant): static
+    {
+        return $this->state(fn (array $attributes) => ['tenant_id' => $tenant instanceof Tenant ? $tenant->getKey() : $tenant]);
     }
 
     public function owner(): static

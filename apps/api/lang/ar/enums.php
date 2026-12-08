@@ -579,5 +579,16 @@ return [
         'disabled' => 'إيقاف',
         'enabled' => 'تفعيل',
         'password_changed' => 'تغيير كلمة المرور',
+        'two_factor_enabled' => 'تفعيل التحقق بخطوتين',
+        'two_factor_disabled' => 'إيقاف التحقق بخطوتين',
+        'two_factor_failed' => 'محاولة تحقق بخطوتين فاشلة',
+        'recovery_code_used' => 'استخدام رمز استرداد',
+        'recovery_codes_regenerated' => 'إنشاء رموز استرداد جديدة',
+        'session_revoked' => 'إنهاء جلسة',
+        'other_sessions_revoked' => 'إنهاء الجلسات الأخرى',
+    ],
+    'two_factor_method' => [
+        'totp' => 'رمز التطبيق',
+        'recovery_code' => 'رمز استرداد',
     ],
 ];

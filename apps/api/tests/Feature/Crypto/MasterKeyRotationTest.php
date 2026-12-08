@@ -18,6 +18,9 @@ class MasterKeyRotationTest extends TestCase
 {
     use RefreshDatabase;
 
+    /** Per-tenant keys are the subject here: the tests build several tenants' compositions themselves, with no signed-in account narrowing them. */
+    protected bool $signedInAsOwner = false;
+
     private string $newKey;
 
     protected function setUp(): void
@@ -30,7 +33,7 @@ class MasterKeyRotationTest extends TestCase
     /** @return array{0: string, 1: string} The tenant id and the version id. */
     private function tenantWithVersion(): array
     {
-        $formula = Formula::factory()->create();
+        $formula = Formula::factory()->create(['tenant_id' => Tenant::factory()->create()->id]);
         $version = app(FormulaVersionService::class)->createVersion($formula, [['trade_material_id' => TradeMaterial::factory()->create()->id, 'percent_ww' => '42']], null);
 
         return [$formula->tenant_id, $version->id];

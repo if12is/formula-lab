@@ -43,6 +43,9 @@ class SecurityArchitectureTest extends TestCase
     private const PUBLIC_ROUTES = [
         'login' => 'the sign-in door',
         'login.attempt' => 'the sign-in door',
+        'two-factor.challenge' => 'second step of sign-in (U-08): the account is pending in the session, not yet signed in',
+        'two-factor.verify' => 'second step of sign-in (U-08), throttled per account and address',
+        'two-factor.cancel' => 'abandons the pending second step (U-08)',
         'landing.show' => 'the public landing page (W-05)',
         'settings.theme' => 'theme cookie: no data, the sign-in screen uses it',
         'settings.nav-layout' => 'layout cookie: no data',

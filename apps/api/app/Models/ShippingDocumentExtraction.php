@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Concerns\BelongsToTenant;
 use App\Enums\Shipping\ShippingDocumentKind;
 use App\Enums\Shipping\ShippingDocumentStatus;
 use App\Exceptions\Domain\ImmutableRecordException;
@@ -19,7 +20,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class ShippingDocumentExtraction extends Model
 {
     /** @use HasFactory<ShippingDocumentExtractionFactory> */
-    use HasFactory, HasUuids;
+    use BelongsToTenant, HasFactory, HasUuids;
 
     public $timestamps = false;
 

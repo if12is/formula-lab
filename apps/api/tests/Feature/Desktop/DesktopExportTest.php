@@ -31,6 +31,9 @@ class DesktopExportTest extends TestCase
 {
     use RefreshDatabase;
 
+    /** The export is a server-side task (artisan / the desktop build), not an account's request: nothing is signed in. */
+    protected bool $signedInAsOwner = false;
+
     private Tenant $tenant;
 
     private FormulaVersion $version;
