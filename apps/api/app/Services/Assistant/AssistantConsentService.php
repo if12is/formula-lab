@@ -12,6 +12,7 @@ use App\Enums\Assistant\AssistantDataCategory;
 use App\Enums\Assistant\AssistantDisclosureOutcome;
 use App\Exceptions\Domain\AssistantException;
 use App\Support\DTOs\AssistantConsentState;
+use Illuminate\Support\Facades\Auth;
 
 /**
  * The single write path of the assistant's privacy consent (P-10). Formula content, costs and supplier certificates reach the model provider
@@ -79,7 +80,7 @@ final class AssistantConsentService
             return;
         }
 
-        ($this->recordDisclosure)($sessionKey ?? self::NO_SESSION, $surface, $categories, AssistantDisclosureOutcome::Refused);
+        ($this->recordDisclosure)($sessionKey ?? self::NO_SESSION, $surface, $categories, AssistantDisclosureOutcome::Refused, Auth::id());
 
         throw AssistantException::consentRequired($categories);
     }
@@ -92,7 +93,7 @@ final class AssistantConsentService
     public function disclosed(?string $sessionKey, string $surface, array $categories): void
     {
         if ($categories !== []) {
-            ($this->recordDisclosure)($sessionKey ?? self::NO_SESSION, $surface, $categories, AssistantDisclosureOutcome::Sent);
+            ($this->recordDisclosure)($sessionKey ?? self::NO_SESSION, $surface, $categories, AssistantDisclosureOutcome::Sent, Auth::id());
         }
     }
 

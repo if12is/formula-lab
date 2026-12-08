@@ -28,8 +28,21 @@ export const E2E_PRICING_RULES = JSON.stringify({
   },
 });
 
-/** TEST-FIXTURE role allowed to override a blocked decision in the e2e run. */
-export const E2E_OVERRIDE_ROLE = 'quality_manager';
+/**
+ * The role that overrides a blocked decision and approves a production order in the e2e run: the owner, the app's own default (U-01: owner = everything;
+ * config decisions.override_roles and production.approver_roles). The "quality manager" of the older specs is an owner account named Quality.
+ */
+export const E2E_OVERRIDE_ROLE = 'owner';
+
+/**
+ * TEST-FIXTURE owner of the e2e run (U-01). The app ships no account and no default password: global-setup creates this one with `user:create-owner`
+ * (the password goes through an environment variable, never the command line) and logs in once through the real sign-in screen, saving the browser
+ * state every spec starts from. Only the disposable `_e2e` database ever holds it.
+ */
+export const E2E_OWNER_EMAIL = 'e2e-owner@example.test';
+export const E2E_OWNER_PASSWORD = 'e2e-owner-password-123';
+/** One state file per run (the port is part of the name), so two runs side by side do not overwrite each other's. */
+export const E2E_OWNER_STATE = `e2e/.auth/owner-${E2E_PORT}.json`;
 
 /**
  * TEST-FIXTURE production settings (phase Q). The owner has not decided the deviation threshold or the roles that approve a production order or
@@ -37,7 +50,7 @@ export const E2E_OVERRIDE_ROLE = 'quality_manager';
  */
 export const E2E_DEVIATION_THRESHOLD_PCT = '5';
 
-/** TEST-FIXTURE role of an operator: weights only, no prices (central field policy, apps/api/config/field_visibility.php). */
+/** The role of an operator: weights only, no prices (central field policy, apps/api/config/field_visibility.php). */
 export const E2E_OPERATOR_ROLE = 'production';
 
 /** TEST-FIXTURE price age limit (the owner has not decided it: HUMAN-TODO S-15). The app ships none; the e2e run uses 30 days so the stale-price figure can be exercised. */
@@ -54,11 +67,7 @@ export const e2eServerEnv = (): Record<string, string> => ({
   DB_DATABASE: E2E_DATABASE,
   APP_MASTER_KEY: E2E_MASTER_KEY,
   PRICING_RULES: E2E_PRICING_RULES,
-  // Y-04 TEST-FIXTURE role: the owner has not named the roles that may override a blocked decision yet (HUMAN-TODO).
-  DECISIONS_OVERRIDE_ROLES: E2E_OVERRIDE_ROLE,
   PRODUCTION_DEVIATION_THRESHOLD_PCT: E2E_DEVIATION_THRESHOLD_PCT,
-  PRODUCTION_APPROVER_ROLES: E2E_OVERRIDE_ROLE,
-  PRODUCTION_WEIGHTS_ONLY_ROLES: E2E_OPERATOR_ROLE,
   DASHBOARD_STALE_PRICE_DAYS: E2E_STALE_PRICE_DAYS,
   // The home lists are capped (5) and ordered by code: with every spec adding products to the shared database, a fixed product can fall off the first five. The e2e run lifts the cap.
   DASHBOARD_LIST_LIMIT: '200',

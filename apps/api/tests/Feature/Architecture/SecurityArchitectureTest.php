@@ -5,7 +5,6 @@ namespace Tests\Feature\Architecture;
 use App\Http\Middleware\SecurityHeaders;
 use App\Models\DecisionOverride;
 use App\Models\StartingPoint;
-use App\Models\User;
 use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Contracts\Routing\Registrar;
 use Illuminate\Database\Eloquent\Model;
@@ -28,13 +27,37 @@ class SecurityArchitectureTest extends TestCase
     /** Mass-assignment keys no fillable list may carry, with the model that has an agreed exception. */
     private const PRIVILEGED_FILLABLE = ['is_admin', 'is_superuser', 'role', 'roles', 'permissions', 'remember_token', 'email_verified_at'];
 
-    /** @var array<class-string<Model>, list<string>> U-01 (owner decision): `users.role` is set by the sign-in work; no registration route exists yet. */
+    /** @var array<class-string<Model>, list<string>> The agreed exceptions. `users.role` is NOT one (U-01): only the account actions set it, never mass assignment from a request. */
     private const PRIVILEGED_FILLABLE_EXCEPTIONS = [
-        User::class => ['role'],
         // The role the signer held, copied into an append-only audit row: it grants nothing.
         DecisionOverride::class => ['role'],
         // SP-1: the functional role of an ingredient (e.g. preservative), loaded from the sourced data file by the sync action: no request reaches it.
         StartingPoint::class => ['role'],
+    ];
+
+    /**
+     * U-01: the routes that need no account, by name or by URI prefix, and why. Everything else must carry the `auth` middleware.
+     *
+     * @var array<string, string>
+     */
+    private const PUBLIC_ROUTES = [
+        'login' => 'the sign-in door',
+        'login.attempt' => 'the sign-in door',
+        'landing.show' => 'the public landing page (W-05)',
+        'settings.theme' => 'theme cookie: no data, the sign-in screen uses it',
+        'settings.nav-layout' => 'layout cookie: no data',
+        'settings.locale' => 'language cookie: no data, the sign-in screen uses it',
+        'settings.display-currency' => 'display currency cookie: no data',
+        'health.live' => 'probe (V-04)',
+        'health.ready' => 'probe (V-04)',
+    ];
+
+    /** @var array<string, string> URI prefixes of machine endpoints that authenticate by their own means. */
+    private const OWN_AUTH_PREFIXES = [
+        'api/sanad/v1/' => 'Sanad device token (ability checked by sanad.device)',
+        'api/sync/' => 'the signed licence (sync.licence)',
+        '__mock/' => 'mock Sanad, only registered in local and testing',
+        'up' => 'the framework liveness route',
     ];
 
     /** URI prefixes of state-changing routes that do not use the browser session, and why. */
@@ -162,6 +185,12 @@ class SecurityArchitectureTest extends TestCase
         return false;
     }
 
+    /** @return list<string> The middleware names exactly as the route files declare them (`auth`, `area:formulas`), not resolved to classes. */
+    private function declaredMiddleware(Route $route): array
+    {
+        return array_values(array_map('strval', $route->gatherMiddleware()));
+    }
+
     /** @return list<string> */
     private function middlewareOf(Route $route): array
     {
@@ -190,6 +219,64 @@ class SecurityArchitectureTest extends TestCase
         }
 
         return false;
+    }
+
+    public function test_every_route_needs_an_account_unless_it_is_a_named_public_door_or_authenticates_by_its_own_means(): void
+    {
+        $checked = 0;
+        foreach (app(Router::class)->getRoutes()->getRoutes() as $route) {
+            $name = (string) $route->getName();
+            if (array_key_exists($name, self::PUBLIC_ROUTES)) {
+                continue;
+            }
+            foreach (array_keys(self::OWN_AUTH_PREFIXES) as $prefix) {
+                if ($route->uri() === rtrim($prefix, '/') || str_starts_with($route->uri(), $prefix)) {
+                    continue 2;
+                }
+            }
+            $checked++;
+            $this->assertContains('auth', $this->declaredMiddleware($route), 'No auth middleware on '.implode('|', $route->methods()).' /'.$route->uri().' ('.$name.')');
+        }
+
+        $this->assertGreaterThan(150, $checked);
+    }
+
+    public function test_the_public_door_list_names_only_routes_that_exist(): void
+    {
+        foreach (array_keys(self::PUBLIC_ROUTES) as $name) {
+            $this->assertNotNull(app(Router::class)->getRoutes()->getByName($name), "{$name} is listed as public but no route has that name.");
+        }
+    }
+
+    public function test_every_signed_in_route_checks_the_account_is_still_active_and_every_machine_route_has_its_own_guard(): void
+    {
+        foreach (app(Router::class)->getRoutes()->getRoutes() as $route) {
+            $middleware = $this->declaredMiddleware($route);
+            if (in_array('auth', $middleware, true)) {
+                $this->assertContains('active', $middleware, 'auth without the active-account check on /'.$route->uri());
+            }
+            if (str_starts_with($route->uri(), 'api/sanad/v1/')) {
+                $this->assertNotEmpty(array_filter($middleware, fn (string $name): bool => str_starts_with($name, 'sanad.device:')), '/'.$route->uri());
+            }
+            if (str_starts_with($route->uri(), 'api/sync/')) {
+                $this->assertContains('sync.licence', $middleware, '/'.$route->uri());
+            }
+        }
+    }
+
+    public function test_every_route_group_with_an_area_uses_an_area_that_config_defines(): void
+    {
+        $found = 0;
+        foreach (app(Router::class)->getRoutes()->getRoutes() as $route) {
+            foreach ($this->declaredMiddleware($route) as $name) {
+                if (str_starts_with($name, 'area:')) {
+                    $found++;
+                    $this->assertArrayHasKey(substr($name, 5), config('rbac.areas'), $name.' on /'.$route->uri());
+                }
+            }
+        }
+
+        $this->assertGreaterThan(100, $found);
     }
 
     public function test_every_upload_route_is_rate_limited(): void

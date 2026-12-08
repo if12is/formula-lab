@@ -168,7 +168,10 @@ class SyncConflictResolveTest extends TestCase
             'local_state' => ['root' => 'k', 'entries' => [['key' => 'k', 'table' => 'prices', 'record_id' => $this->uuid(), 'op' => 'upsert', 'payload' => ['amount' => '10'], 'base_version' => null]]],
         ]);
 
-        $this->resolve($conflict, ['decision' => 'keep_server', 'reason' => 'x'], User::factory()->create(['role' => 'production']))->assertSessionHas('error', __('sync.errors.hidden_fields'));
+        // U-01: only the owner reaches this screen, so the hidden-values case is made by taking the groups off the owner's role.
+        config(['field_visibility.roles.owner' => []]);
+
+        $this->resolve($conflict, ['decision' => 'keep_server', 'reason' => 'x'])->assertSessionHas('error', __('sync.errors.hidden_fields'));
         $this->assertSame(0, SyncConflictDecision::query()->count());
     }
 }

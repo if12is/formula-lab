@@ -152,4 +152,10 @@ return [
     'outbound_url_scheme' => 'عنوان :purpose مرفوض: المسموح https بس (http لروابط الشبكة المحلية المعتمدة بس).',
     'outbound_url_credentials' => 'عنوان :purpose مرفوض: ممنوع اسم مستخدم أو كلمة سر جوه الرابط، استخدم مفتاح الإعدادات.',
     'outbound_url_forbidden_address' => 'عنوان :purpose مرفوض: المضيف :host بيشاور على عنوان داخلي أو محجوز.',
+    'access_invalid_credentials' => 'البريد الإلكتروني أو كلمة المرور غير صحيحة.',
+    'access_throttled' => 'محاولات دخول كثيرة. حاول مرة أخرى بعد :seconds ثانية.',
+    'access_disabled' => 'هذا الحساب موقوف. اطلب من المالك تفعيله.',
+    'access_last_owner' => 'يجب أن يبقى مالك فعّال واحد على الأقل: اجعل حسابًا آخر مالكًا أولًا.',
+    'access_owner_exists' => 'يوجد مالك بالفعل. أنشئ باقي الحسابات من شاشة المستخدمين.',
+    'area_forbidden' => 'دورك لا يسمح بفتح :area.',
 ];

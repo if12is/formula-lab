@@ -309,7 +309,7 @@ class BatchActualCostTest extends TestCase
         $this->assertSame('40.28', $owner['actual_cost']['report']['totals']['total']['value']);
         $this->assertCount(1, $owner['actual_cost']['history']);
 
-        $accountant = $this->pageProps($this->actingAs(User::factory()->create(['role' => 'accountant']))->get(route('production.batches.show', $batch))->assertOk());
+        $accountant = $this->pageProps($this->actingAs(User::factory()->withRole('chemist')->create())->get(route('production.batches.show', $batch))->assertOk());
         $this->assertSame('2026-11-10', $this->linesByName($accountant['actual_cost']['report'])['Surfactant X']['pricedOn'], 'The accountant sees the cost group, and the purchase date is not stripped as a sell price.');
 
         $operator = $this->actingAs(User::factory()->create(['role' => 'production']))->get(route('production.batches.show', $batch))->assertOk();
@@ -335,7 +335,7 @@ class BatchActualCostTest extends TestCase
         $batch = $this->batch(prices: true);
         $this->bought($this->surfactant, '100', '110', '2026-11-20');
 
-        $this->actingAs(User::factory()->create(['role' => 'accountant']))->post(route('production.batches.actual-cost.store', $batch))->assertRedirect()->assertSessionHas('success', __('production.actual_cost.recorded'));
+        $this->actingAs(User::factory()->withRole('chemist')->create())->post(route('production.batches.actual-cost.store', $batch))->assertRedirect()->assertSessionHas('success', __('production.actual_cost.recorded'));
 
         $this->assertSame(2, ProductionBatchCostSnapshot::query()->count());
     }

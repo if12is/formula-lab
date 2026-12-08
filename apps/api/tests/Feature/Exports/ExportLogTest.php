@@ -48,7 +48,7 @@ class ExportLogTest extends TestCase
         $this->assertSame($this->formula->id, $log->formula_id);
         $this->assertSame($this->tenant->id, $log->tenant_id);
         $this->assertSame('2026-11-23T10:15:00+00:00', $log->exported_at->toIso8601String());
-        $this->assertNull($log->user_id);
+        $this->assertSame(auth()->id(), $log->user_id);
         $response->assertJsonPath('id', $log->id)->assertJsonPath('reference', strtoupper(substr($log->id, 0, 8)))->assertJsonPath('exported_at', '2026-11-23T10:15:00+00:00');
     }
 

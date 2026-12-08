@@ -46,10 +46,10 @@ class DecisionOverrideTest extends SanadTestCase
         Sleep::fake();
         SanadFake::use();
         $this->seed(TaxRegimeSeeder::class);
-        config(['decisions.override_roles' => ['quality_manager']]);
+        config(['decisions.override_roles' => ['owner']]);
         $this->formula = $this->costedProduct($this->tenant->id, ['tax_mode' => 'rate', 'tax_rate_pct' => '14']);
         $this->service = app(FinishedGoodPublishService::class);
-        $this->manager = User::factory()->withRole('quality_manager')->create(['password' => self::PASSWORD]);
+        $this->manager = User::factory()->withRole('owner')->create(['password' => self::PASSWORD]);
         app(CostApprovalService::class)->approve($this->formula, null, null);
         $this->priceA->update(['amount' => '10.6']);
     }
@@ -63,10 +63,10 @@ class DecisionOverrideTest extends SanadTestCase
     {
         $override = $this->override();
 
-        $this->assertSame([$this->manager->id, 'quality_manager', 'Trial batch, price rise reviewed', 'password_reentry'], [$override->signed_by, $override->role, $override->reason, $override->signature_method]);
+        $this->assertSame([$this->manager->id, 'owner', 'Trial batch, price rise reviewed', 'password_reentry'], [$override->signed_by, $override->role, $override->reason, $override->signature_method]);
         $record = $override->record;
         $this->assertSame(['overridden', 'blocked', ['PS-04']], [$record['result'], $record['originalDecision'], array_column($record['reasons'], 'ruleId')]);
-        $this->assertSame([(string) $this->manager->id, 'quality_manager', $override->id], [$record['override']['by'], $record['override']['role'], $record['override']['signatureRef']]);
+        $this->assertSame([(string) $this->manager->id, 'owner', $override->id], [$record['override']['by'], $record['override']['role'], $record['override']['signatureRef']]);
         $this->assertSame($record['decisionHash'], $override->decision_hash);
         $this->assertSame(1, DecisionOverride::query()->count());
     }
@@ -110,7 +110,7 @@ class DecisionOverrideTest extends SanadTestCase
 
     public function test_a_role_that_may_not_override_and_nobody_signed_in_are_refused(): void
     {
-        $clerk = User::factory()->withRole('clerk')->create(['password' => self::PASSWORD]);
+        $clerk = User::factory()->withRole('production')->create(['password' => self::PASSWORD]);
 
         $this->assertThrowsException(DecisionOverrideException::class, fn () => $this->override($clerk), __('exceptions.override_role_not_allowed'));
         $this->assertThrowsException(DecisionOverrideException::class, fn () => $this->service->overrideBlocked($this->formula->fresh(), self::DETAILS, null, 'x', self::PASSWORD), __('exceptions.override_not_signed_in'));
@@ -143,16 +143,16 @@ class DecisionOverrideTest extends SanadTestCase
 
     public function test_the_panel_offers_the_override_to_an_allowed_role_and_explains_why_not_to_others(): void
     {
-        $this->get(route('formulas.publish', $this->formula))->assertInertia(fn (Assert $page) => $page
+        $this->actingAs(User::factory()->withRole('chemist')->create())->get(route('formulas.publish', $this->formula))->assertInertia(fn (Assert $page) => $page
             ->where('decision.state', 'blocked')
-            ->where('override.available', false)->where('override.why', __('decision_ui.override.why_not_signed_in'))->where('override.active', null));
+            ->where('override.available', false)->where('override.why', __('decision_ui.override.why_role'))->where('override.active', null));
 
         $this->actingAs($this->manager)->get(route('formulas.publish', $this->formula))->assertInertia(fn (Assert $page) => $page
             ->where('override.available', true)->where('override.why', null));
 
         $this->override();
         $this->actingAs($this->manager)->get(route('formulas.publish', ['formula' => $this->formula, 'sell_price' => '39.00']))->assertInertia(fn (Assert $page) => $page
-            ->where('override.active.role', 'quality_manager')->where('override.active.by', $this->manager->name)->where('override.active.reason', 'Trial batch, price rise reviewed'));
+            ->where('override.active.role', 'owner')->where('override.active.by', $this->manager->name)->where('override.active.reason', 'Trial batch, price rise reviewed'));
     }
 
     public function test_the_override_route_signs_with_the_password_and_validates_the_reason(): void
@@ -160,8 +160,8 @@ class DecisionOverrideTest extends SanadTestCase
         $url = route('formulas.publish.override', $this->formula);
         $body = ['reason' => 'Trial batch', 'password' => self::PASSWORD, 'sell_price' => '39.00'];
 
-        $this->post($url, $body)->assertForbidden();
-        $this->actingAs(User::factory()->withRole('clerk')->create())->post($url, $body)->assertForbidden();
+        $this->actingAs(User::factory()->withRole('chemist')->create())->post($url, $body)->assertForbidden();
+        $this->actingAs(User::factory()->withRole('accountant')->create())->post($url, $body)->assertForbidden();
 
         $this->actingAs($this->manager)->post($url, [...$body, 'reason' => ''])->assertSessionHasErrors('reason');
         $this->actingAs($this->manager)->post($url, [...$body, 'password' => 'wrong'])->assertSessionHasErrors(['password' => __('exceptions.override_wrong_password')]);

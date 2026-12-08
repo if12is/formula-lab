@@ -2,7 +2,7 @@ import { execSync } from 'node:child_process';
 import { expect, test, type Page } from '@playwright/test';
 import { E2E_GATE_PORT } from './support/e2e-env';
 import { expectNoHorizontalScroll, setTheme, settle } from './support/kit';
-import { signInAsQualityManager } from './support/sign-in';
+import { signInAs, signInAsQualityManager } from './support/sign-in';
 
 /**
  * S-16 the terms-of-use gate, S-17 the print preview with watermark and the version hash, U-03 the export log, in Arabic RTL, light and dark,
@@ -46,6 +46,8 @@ for (const theme of ['light', 'dark'] as const) {
       test('terms gate: ask, refuse without the tick, accept, return to the page asked for', async ({ browser }) => {
         test.setTimeout(180_000);
         const context = await browser.newContext({ viewport, deviceScaleFactor: 2 });
+        // U-01: the terms are accepted per account, so each run signs in a new owner who has not accepted yet (the sign-in screen itself is u01-login.spec.ts).
+        await signInAs(context, `terms-${theme}-${device}-${Date.now()}`, 'owner', 'Terms');
         const page = await context.newPage();
         const shot = async (name: string): Promise<void> => {
           await settle(page);
@@ -82,7 +84,7 @@ for (const theme of ['light', 'dark'] as const) {
         const row = JSON.parse(tinker('$a = App\\Models\\TermsAcceptance::query()->orderByDesc("accepted_at")->first(); echo json_encode(["version" => $a->terms_version, "hash" => $a->terms_hash, "user" => $a->user_id, "key" => $a->session_key]);'));
         expect(row.version).toBe('2026-11-draft-1');
         expect(row.hash).toMatch(HASH);
-        expect(row.user).toBeNull();
+        expect(row.user).not.toBeNull(); // U-01: the signed-in account is recorded
         expect(Number(tinker('echo App\\Models\\TermsAcceptance::query()->count();'))).toBe(before + 1);
 
         // Afterwards every page is open, and the terms stay readable from the user menu's address with the acceptance shown.

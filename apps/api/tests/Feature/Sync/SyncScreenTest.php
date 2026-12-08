@@ -85,13 +85,17 @@ class SyncScreenTest extends TestCase
             'server_state' => ['rows' => [['table' => 'prices', 'record_id' => $id, 'row' => [...$row, 'amount' => '77.7']]]],
         ]);
 
-        $response = $this->actingAs(User::factory()->create(['role' => 'production']))->get(route('sync.conflicts.index'))->assertOk();
+        // U-01: only the owner reaches this screen, so a role without the groups is made by taking them off the owner's role.
+        $groups = config('field_visibility.roles.owner');
+        config(['field_visibility.roles.owner' => []]);
+        $response = $this->get(route('sync.conflicts.index'))->assertOk();
 
         $this->assertStringNotContainsString('99.5', $response->getContent());
         $this->assertStringNotContainsString('77.7', $response->getContent());
         $response->assertInertia(fn (Assert $page) => $page->where('list.rows.0.decidable', false)->where('list.rows.0.hidden_for_you', true)->where('list.rows.0.records.0.local.amount', null)->where('list.rows.0.mergeable', null));
 
-        $this->actingAs(User::factory()->create(['role' => 'owner']))->get(route('sync.conflicts.index'))->assertInertia(fn (Assert $page) => $page->where('list.rows.0.records.0.local.amount', '99.5')->where('list.rows.0.decidable', true));
+        config(['field_visibility.roles.owner' => $groups]);
+        $this->get(route('sync.conflicts.index'))->assertInertia(fn (Assert $page) => $page->where('list.rows.0.records.0.local.amount', '99.5')->where('list.rows.0.decidable', true));
     }
 
     public function test_the_status_command_reports_the_feed_head_and_open_conflicts(): void

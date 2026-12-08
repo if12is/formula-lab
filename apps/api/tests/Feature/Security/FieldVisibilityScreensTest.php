@@ -86,7 +86,13 @@ class FieldVisibilityScreensTest extends TestCase
         $operator = User::factory()->create(['role' => 'production']);
         $url = $this->url($route);
 
-        $first = $this->actingAs($operator)->get($url)->assertOk();
+        $first = $this->actingAs($operator)->get($url);
+        if ($first->getStatusCode() === 403) {
+            $this->assertContains($route, ['formulas.index', 'lab.trials.index', 'materials.index'], 'U-01: the operator is refused only the screens outside the production area');
+
+            return;
+        }
+        $first->assertOk();
         $version = $first->original->getData()['page']['version'];
         $json = $this->actingAs($operator)->get($url, ['X-Inertia' => 'true', 'X-Inertia-Version' => $version])->assertOk();
 

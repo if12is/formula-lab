@@ -6,16 +6,14 @@ use App\Models\User;
 
 /**
  * Who may override a blocked decision (Y-04): a signed-in user whose role is in config('decisions.override_roles'). The role is
- * read in ONE place, roleOf(), which U-01 (RBAC) replaces. Registered as the `decisions.override` gate in AppServiceProvider, so
+ * read in ONE place, roleOf() (the account's role, U-01). Registered as the `decisions.override` gate in AppServiceProvider, so
  * FormRequests ask `$user->can('decisions.override')` and keep working when login and real permissions land.
  */
 final class OverrideAuthorizer
 {
     public function roleOf(User $user): ?string
     {
-        $role = $user->getAttribute('role');
-
-        return is_string($role) && $role !== '' ? $role : null;
+        return $user->roleEnum()?->value;
     }
 
     public function allows(?User $user): bool

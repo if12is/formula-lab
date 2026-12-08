@@ -333,7 +333,7 @@ class IntakeTest extends TestCase
 
     public function test_a_person_links_a_certificate_to_a_line_with_a_reason_and_the_record_keeps_who_and_when(): void
     {
-        $this->actingAs($user = User::factory()->create(['role' => 'admin']));
+        $this->actingAs($user = User::factory()->withRole('owner')->create());
         $line = $this->line(self::P1, $this->products['A']->uuid, null);
         $coa = $this->certificate('A', 'X-1', CoaExtractionStatus::Confirmed);
 

@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -15,17 +14,12 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
         $this->call(ComplianceRuleSetSeeder::class);
         $this->call(TaxRegimeSeeder::class);
         $this->call(LabProtocolSeeder::class);
         $this->call(ProductFamilySeeder::class);
         $this->call(StartingPointSeeder::class);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        // U-01: no account is ever seeded (a seeded account would carry a known password). The first owner is made by `php artisan user:create-owner`.
     }
 }

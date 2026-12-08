@@ -1,0 +1,72 @@
+<?php
+
+/* U-01: the Users screen of the owner. */
+return [
+    'title' => 'Users',
+    'description' => 'The accounts that can sign in, and what each role may open. Accounts are disabled, never deleted: the records they signed keep their name.',
+    'search_placeholder' => 'Search by name or e-mail',
+    'add' => 'New user',
+    'created' => 'The account was created.',
+    'role_changed' => 'The role was changed.',
+    'disabled' => 'The account was disabled.',
+    'enabled' => 'The account was enabled.',
+    'you' => 'You',
+    'never_signed_in' => 'Never signed in',
+    'empty_title' => 'No users yet',
+    'empty_description' => 'Add the first account of your team.',
+    'status' => [
+        'active' => 'Active',
+        'disabled' => 'Disabled',
+    ],
+    'columns' => [
+        'name' => 'Name',
+        'email' => 'E-mail',
+        'role' => 'Role',
+        'status' => 'Status',
+        'last_login_at' => 'Last sign-in',
+        'actions' => 'Actions',
+    ],
+    'filters' => [
+        'role' => 'Role',
+        'status' => 'Status',
+        'last_login_at' => 'Last sign-in',
+    ],
+    'sorts' => [
+        'name' => 'Name',
+        'email' => 'E-mail',
+        'role' => 'Role',
+        'last_login_at' => 'Last sign-in',
+        'created_at' => 'Created',
+    ],
+    'form' => [
+        'title' => 'New user',
+        'description' => 'The person signs in with this e-mail address and the password you set here. Choose a password they do not use elsewhere and hand it over privately.',
+        'name' => 'Full name',
+        'email' => 'E-mail address',
+        'role' => 'Role',
+        'role_placeholder' => 'Choose a role',
+        'password' => 'Password',
+        'password_hint' => 'At least {min} characters.',
+        'password_confirmation' => 'Password again',
+        'submit' => 'Create user',
+    ],
+    'role_dialog' => [
+        'title' => 'Change role of {name}',
+        'description' => 'The new role applies on the person\'s next click. The change is recorded with your name.',
+        'role' => 'New role',
+        'reason' => 'Why (optional)',
+        'submit' => 'Change role',
+    ],
+    'disable_dialog' => [
+        'title' => 'Disable {name}?',
+        'description' => 'They are signed out at once and cannot sign in until you enable the account again. What they signed stays as it is.',
+        'reason' => 'Why (optional)',
+        'submit' => 'Disable',
+    ],
+    'actions' => [
+        'change_role' => 'Change role',
+        'disable' => 'Disable',
+        'enable' => 'Enable',
+    ],
+    'roles_title' => 'What each role may open',
+];

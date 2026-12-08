@@ -1,5 +1,6 @@
 import { execSync } from 'node:child_process';
 import { expect, test, type Page } from '@playwright/test';
+import { withdrawAssistantConsent } from './support/sign-in';
 import { expectRtlAndFits, pickRecord } from './support/kit';
 
 /**
@@ -8,6 +9,11 @@ import { expectRtlAndFits, pickRecord } from './support/kit';
  * becomes L1 only after it. The model is never called here (no network, no key).
  */
 test.describe.configure({ mode: 'serial' });
+
+// U-01: one shared owner session, so every test starts with nothing allowed.
+test.beforeEach(async ({ page }) => {
+  await withdrawAssistantConsent(page);
+});
 
 const artisan = (command: string): string => execSync(`php artisan ${command}`, { cwd: 'apps/api', stdio: 'pipe', encoding: 'utf8' });
 const readDemo = (material: string): void => {

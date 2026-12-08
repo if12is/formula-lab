@@ -2,49 +2,61 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Enums\Role;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
+/**
+ * An account (U-01). `role` is never mass assignable: only the account actions set it (CreateUserAction, ChangeUserRoleAction, the owner command),
+ * so no request can promote itself. It is stored as the role's string value and read through roleEnum(), which is null for a value that is no role.
+ */
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var list<string>
-     */
+    /** @var list<string> */
     protected $fillable = [
         'name',
         'email',
         'password',
-        'role',
     ];
 
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var list<string>
-     */
+    /** @var list<string> */
     protected $hidden = [
         'password',
         'remember_token',
     ];
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
+    /** @return array<string, string> */
     protected function casts(): array
     {
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'disabled_at' => 'datetime',
+            'last_login_at' => 'datetime',
         ];
+    }
+
+    public function roleEnum(): ?Role
+    {
+        $role = $this->getAttribute('role');
+
+        return is_string($role) ? Role::tryFrom($role) : null;
+    }
+
+    public function hasRole(Role ...$roles): bool
+    {
+        $own = $this->roleEnum();
+
+        return $own !== null && in_array($own, $roles, true);
+    }
+
+    public function isDisabled(): bool
+    {
+        return $this->getAttribute('disabled_at') !== null;
     }
 }

@@ -1,5 +1,6 @@
 import { execSync } from 'node:child_process';
 import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
+import { withdrawAssistantConsent } from './support/sign-in';
 import { E2E_PROVIDER_PORT } from './support/e2e-env';
 import { expectNoHorizontalScroll, setTheme, settle } from './support/kit';
 
@@ -13,6 +14,11 @@ const OUT = 'orchestration/evidence/P-08-P-10';
 const PROVIDER = `http://127.0.0.1:${E2E_PROVIDER_PORT}`;
 
 test.describe.configure({ mode: 'serial' });
+
+// U-01: one shared owner session, so every test starts with nothing allowed.
+test.beforeEach(async ({ page }) => {
+  await withdrawAssistantConsent(page);
+});
 
 type ProviderBody = {
   temperature?: number;

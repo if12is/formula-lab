@@ -7,12 +7,11 @@ use App\Models\User;
 use App\Services\Security\FieldVisibilityService;
 
 /**
- * Who sees what in production. The role is read in ONE place (FieldVisibilityService::roleOf(), which U-01 replaces); the gate
- * `production.approve` (AppServiceProvider) asks allowsApproval(), so FormRequests and controllers keep working when real permissions land.
+ * Who sees what in production. The role is read in ONE place (FieldVisibilityService::roleOf(), the account's role); the gate
+ * `production.approve` (AppServiceProvider) asks allowsApproval(), so FormRequests and controllers ask the gate, not the role.
  *
  * What a role may see is decided by the central field policy (config/field_visibility.php, U-07): the operator (role `production`) gets
- * weights, order and lots, never a price, a cost or a percentage. With nobody signed in (no accounts yet) the full view is shown, as
- * everywhere else in the app; the weighing sheet itself is weights only for everybody.
+ * weights, order and lots, never a price, a cost or a percentage. Nobody signed in sees nothing (every screen is behind sign-in); the weighing sheet itself is weights only for everybody.
  */
 final class ProductionAudience
 {

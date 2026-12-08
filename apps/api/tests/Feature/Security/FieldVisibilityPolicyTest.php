@@ -29,14 +29,9 @@ class FieldVisibilityPolicyTest extends TestCase
         $this->assertSame(['cost'], $this->groupsOf('accountant'), 'The accountant sees cost only.');
     }
 
-    public function test_nobody_signed_in_and_an_unlisted_role_keep_the_full_view_until_the_owner_switches_to_deny(): void
+    public function test_nobody_signed_in_sees_nothing(): void
     {
-        $this->assertSame(['cost', 'price', 'percentage'], $this->groupsOf(null));
-        $this->assertSame(['cost', 'price', 'percentage'], $this->groupsOf('quality_manager'));
-
-        config(['field_visibility.unlisted_role_groups' => [], 'field_visibility.anonymous_groups' => []]);
         $this->assertSame([], $this->groupsOf(null));
-        $this->assertSame([], $this->groupsOf('quality_manager'));
     }
 
     public function test_the_role_list_is_config_so_the_owner_can_change_it_without_code(): void

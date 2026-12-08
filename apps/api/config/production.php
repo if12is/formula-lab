@@ -44,10 +44,11 @@ return [
     'cost_variance_threshold_pct' => env('PRODUCTION_COST_VARIANCE_THRESHOLD_PCT') === '' ? null : env('PRODUCTION_COST_VARIANCE_THRESHOLD_PCT'),
 
     /*
-    | Roles that may approve a deviation or a production order: empty until the owner names them, so nobody can (the safe default;
-    | U-01 brings real accounts). Comma separated. Who sees prices, costs and percentages is the central policy, config/field_visibility.php.
+    | Roles that may approve a deviation or a production order (comma separated, role names as in App\Enums\Role). The owner role by default
+    | (owner = everything, U-01); add `chemist` or others only on the owner's say (HUMAN-TODO Q). Empty = nobody. Who sees prices, costs and
+    | percentages is the central policy, config/field_visibility.php.
     */
-    'approver_roles' => array_values(array_filter(array_map('trim', explode(',', (string) env('PRODUCTION_APPROVER_ROLES', ''))))),
+    'approver_roles' => array_values(array_filter(array_map('trim', explode(',', (string) env('PRODUCTION_APPROVER_ROLES', 'owner'))))),
 
     /* The properties a process check point can name: the lab measurements plus the temperature of the mass. */
     'check_properties' => ['temperature', 'ph', 'density', 'viscosity', 'cloud_point', 'foam', 'active_matter'],

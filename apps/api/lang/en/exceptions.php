@@ -152,4 +152,10 @@ return [
     'outbound_url_scheme' => 'The :purpose URL is refused: https only (http only for the approved local-network links).',
     'outbound_url_credentials' => 'The :purpose URL is refused: no user name or password inside the URL, use the settings key.',
     'outbound_url_forbidden_address' => 'The :purpose URL is refused: host :host points to an internal or reserved address.',
+    'access_invalid_credentials' => 'The e-mail address or the password is not right.',
+    'access_throttled' => 'Too many sign-in attempts. Try again in :seconds seconds.',
+    'access_disabled' => 'This account is disabled. Ask the owner to enable it.',
+    'access_last_owner' => 'There must always be at least one active owner: make another account an owner first.',
+    'access_owner_exists' => 'An owner already exists. Create further accounts from the Users screen.',
+    'area_forbidden' => 'Your role may not open :area.',
 ];

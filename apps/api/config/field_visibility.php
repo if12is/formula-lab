@@ -6,7 +6,7 @@
 | (first load, partial reloads, deferred props) before it leaves the server, and the screens that exist only to show such a group
 | answer 403. Hiding something in the UI is never the protection.
 |
-| The role comes from `users.role` (the minimal carrier until U-01 brings accounts and real permissions). The four roles are the
+| The role comes from the account (`users.role`, App\Enums\Role; what each role may open at all is config/rbac.php). The four roles are the
 | owner's own wording in queue item U-01 (owner, chemist, production = weights only without percentages, accountant = cost only);
 | which exact groups each one gets is a default the owner confirms (orchestration/HUMAN-TODO.md, U-07). Nothing here is a chemical or
 | regulatory number.
@@ -26,11 +26,11 @@ return [
     ],
 
     /*
-    | Nobody signed in (no accounts exist before U-01) and a role the owner has not named keep the full view, exactly as the app behaved
-    | before this item, so existing fixtures and the demo keep working. Set both to [] to switch to deny-by-default once U-01 is done.
+    | Deny-by-default (U-01): nobody signed in (a request that reached a screen without an account) and a role this file does not name receive no
+    | field group at all. Every screen is behind sign-in, so these only matter for a role that is later added to Role without a line above.
     */
-    'anonymous_groups' => ['cost', 'price', 'percentage'],
-    'unlisted_role_groups' => ['cost', 'price', 'percentage'],
+    'anonymous_groups' => [],
+    'unlisted_role_groups' => [],
 
     /*
     | Key patterns per group, matched against the snake_case form of a payload key (unitCost -> unit_cost) with `*` as the wildcard.

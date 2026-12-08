@@ -101,7 +101,7 @@ class CoaConfirmationTest extends TestCase
         $this->assertCount(2, $this->extraction->events);
 
         $event = $this->extraction->currentEvent();
-        $this->assertNull($event->user_id);
+        $this->assertNotNull($event->user_id, 'the signed-in account is recorded (U-01)');
         $this->assertNotNull($event->occurred_at);
         $this->assertCount(2, $event->property_value_ids);
         $this->assertSame(['accept', 'reject', 'accept'], array_column($event->decisions['fields'], 'decision'));

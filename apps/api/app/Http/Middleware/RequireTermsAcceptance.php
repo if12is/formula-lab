@@ -19,7 +19,8 @@ class RequireTermsAcceptance
 
     public function handle(Request $request, Closure $next): Response
     {
-        if (! config('terms.enforce') || $this->isOpen($request)) {
+        // A visitor without an account is sent to sign in first (the `auth` middleware of the route); the terms are accepted by an account.
+        if (! config('terms.enforce') || $this->isOpen($request) || $request->user() === null) {
             return $next($request);
         }
 

@@ -6,7 +6,7 @@
  */
 import { computed, ref, watch } from 'vue';
 import { router, usePage } from '@inertiajs/vue3';
-import { AppShell, Breadcrumbs, DropdownItem, IconButton, LocaleSwitcher, NavItem, SidebarSection, UserMenu, toast } from '@kit';
+import { AppShell, Breadcrumbs, DropdownItem, DropdownLabel, DropdownSeparator, IconButton, LocaleSwitcher, NavItem, SidebarSection, UserMenu, toast } from '@kit';
 import { useI18n } from '../composables/useI18n';
 import AssistantPanel from '../components/assistant/AssistantPanel.vue';
 import DisplayCurrencyMenu from '../components/currency/DisplayCurrencyMenu.vue';
@@ -17,9 +17,16 @@ const { t, locale } = useI18n();
 
 const locales = computed(() => page.props.locale.supported);
 
-// U-07: a destination that exists only to show a field group the role was not sent (`requires`) is not offered; the server answers 403 for it anyway.
+const user = computed(() => page.props.auth?.user ?? null);
+
+// U-07: a destination that exists only to show a field group the role was not sent (`requires`) is not offered; U-01: nor is an area the role may not open
+// (`area`). Both only tidy the menu: the server answers 403 for the screen anyway.
 const visibleNavigation = computed(() => navigation
-    .map((group) => ({ ...group, items: group.items.filter((item) => !item.requires || page.props.fieldAudience?.[`sees_${item.requires}`] !== false) }))
+    .map((group) => ({
+        ...group,
+        items: group.items.filter((item) => (!item.requires || page.props.fieldAudience?.[`sees_${item.requires}`] !== false)
+            && (!item.area || page.props.auth?.areas?.view?.includes(item.area))),
+    }))
     .filter((group) => group.items.length > 0));
 
 // The assistant is off unless the server says so (production default); its panel is mounted once here for every page.
@@ -55,6 +62,10 @@ watch(
     { immediate: true },
 );
 
+function signOut() {
+    router.post('/logout');
+}
+
 function switchLocale(code) {
     if (code !== locale.value) {
         router.put('/settings/locale', { locale: code }, { preserveState: true, preserveScroll: true, showProgress: false });
@@ -87,11 +98,13 @@ function switchLocale(code) {
         <!-- The display currency is one more section of the kit's Display menu. -->
         <template #theme-extra><DisplayCurrencyMenu /></template>
 
-        <!-- Placeholder until sign-in exists (the users table and its settings come later). -->
         <template #user>
-            <UserMenu :name="t('nav.user.name')" :email="t('nav.user.role')">
+            <UserMenu v-if="user" :name="user.name" :email="user.role_label" data-testid="user-menu">
+                <DropdownLabel><bdi dir="ltr" data-testid="user-menu-email">{{ user.email }}</bdi></DropdownLabel>
                 <DropdownItem icon="ph:gear" href="/settings">{{ t('nav.user.profile') }}</DropdownItem>
                 <DropdownItem icon="ph:scroll" href="/terms">{{ t('nav.terms') }}</DropdownItem>
+                <DropdownSeparator />
+                <DropdownItem icon="ph:sign-out" data-testid="sign-out" @select="signOut">{{ t('access.menu.sign_out') }}</DropdownItem>
             </UserMenu>
         </template>
 

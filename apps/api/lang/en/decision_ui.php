@@ -12,7 +12,7 @@ return [
         'password_hint' => 'Signing needs your password again.',
         'confirm' => 'Sign and override',
         'recorded' => 'The override is signed and recorded. The decision can now go ahead.',
-        'why_not_signed_in' => 'Overriding needs a signed-in user, and sign-in is not available yet.',
+        'why_not_signed_in' => 'Overriding needs a signed-in user.',
         'why_role' => 'Your role is not allowed to override a blocked decision.',
         'active_title' => 'Overridden',
         'active_description' => 'This blocked decision was overridden and signed. The failed rules above still stand in the record.',

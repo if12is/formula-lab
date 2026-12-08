@@ -55,9 +55,9 @@ class ProductionBatchTest extends TestCase
 
     private function approver(): User
     {
-        config(['production.approver_roles' => ['quality_manager']]);
+        config(['production.approver_roles' => ['chemist']]);
 
-        return User::factory()->create(['role' => 'quality_manager']);
+        return User::factory()->create(['role' => 'chemist']);
     }
 
     private function line(ProductionBatch $batch, string $name): ProductionBatchLine

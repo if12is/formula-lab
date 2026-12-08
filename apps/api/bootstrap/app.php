@@ -4,9 +4,11 @@ use App\Exceptions\Domain\SanadLinkException;
 use App\Http\Middleware\ApplyFieldVisibility;
 use App\Http\Middleware\AssignRequestId;
 use App\Http\Middleware\AuthenticateMockSanad;
-use App\Http\Middleware\AuthenticateSyncLicence;
 use App\Http\Middleware\AuthenticateSanadDevice;
+use App\Http\Middleware\AuthenticateSyncLicence;
 use App\Http\Middleware\EnforceLicensedPlan;
+use App\Http\Middleware\EnsureAccountIsActive;
+use App\Http\Middleware\EnsureAreaAccess;
 use App\Http\Middleware\EnsureAssistantEnabled;
 use App\Http\Middleware\EnsureIdempotency;
 use App\Http\Middleware\HandleInertiaRequests;
@@ -59,7 +61,14 @@ return Application::configure(basePath: dirname(__DIR__))
             'sanad.mock' => AuthenticateMockSanad::class,
             'sync.licence' => AuthenticateSyncLicence::class,
             'assistant.enabled' => EnsureAssistantEnabled::class,
+            // U-01: `area:<name>` (config/rbac.php) and the check that a signed-in account is still active.
+            'area' => EnsureAreaAccess::class,
+            'active' => EnsureAccountIsActive::class,
         ]);
+
+        // U-01: a visitor without an account is sent to the sign-in screen; an account that is already signed in is sent home from it.
+        $middleware->redirectGuestsTo(fn (Request $request): string => route('login'));
+        $middleware->redirectUsersTo(fn (Request $request): string => route('home'));
 
         // The assistant's JSON routes (api prefix) run inside the browser session, with CSRF, so the privacy consent can belong to that session (P-10).
         $middleware->group('assistant.session', [

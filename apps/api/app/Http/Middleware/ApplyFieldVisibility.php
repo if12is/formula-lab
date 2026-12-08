@@ -4,12 +4,12 @@ namespace App\Http\Middleware;
 
 use App\Exceptions\Domain\FieldGroupForbiddenException;
 use App\Services\Security\FieldVisibilityService;
+use App\Support\Access\ForbiddenResponse;
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Inertia\Inertia;
 use Symfony\Component\HttpFoundation\Response as SymfonyResponse;
 
 /**
@@ -26,10 +26,13 @@ class ApplyFieldVisibility
     {
         $user = $request->user();
 
-        try {
-            $this->visibility->assertRouteAllowed($user, $request->route()?->getName());
-        } catch (FieldGroupForbiddenException $exception) {
-            return $this->refuse($request, $exception);
+        // A visitor without an account is sent to sign in by the `auth` middleware of the route, not told 403 here.
+        if ($user !== null) {
+            try {
+                $this->visibility->assertRouteAllowed($user, $request->route()?->getName());
+            } catch (FieldGroupForbiddenException $exception) {
+                return ForbiddenResponse::make($request, $exception->getMessage());
+            }
         }
 
         $response = $next($request);
@@ -56,15 +59,5 @@ class ApplyFieldVisibility
         }
 
         return $response;
-    }
-
-    /** A page visit (first load or Inertia visit) gets the refusal as a screen in the app's own look; a data request gets JSON. Both are 403. */
-    private function refuse(Request $request, FieldGroupForbiddenException $exception): SymfonyResponse
-    {
-        if ($request->expectsJson() && ! $request->header('X-Inertia')) {
-            return new JsonResponse(['message' => $exception->getMessage()], 403);
-        }
-
-        return Inertia::render('Errors/Forbidden', ['message' => $exception->getMessage()])->toResponse($request)->setStatusCode(403);
     }
 }

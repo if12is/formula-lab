@@ -40,9 +40,8 @@ return [
     'terms' => 'Terms of use',
     'lab_protocols' => 'Test protocols',
     'user' => [
-        'name' => 'Demo user',
-        'role' => 'No account connected yet',
-        'profile' => 'Profile',
+        'profile' => 'Settings',
     ],
+    'users' => 'Users',
     'main_navigation' => 'Main navigation',
 ];

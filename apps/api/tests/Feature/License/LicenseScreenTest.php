@@ -2,7 +2,6 @@
 
 namespace Tests\Feature\License;
 
-use App\Models\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -96,9 +95,10 @@ class LicenseScreenTest extends TestCase
     public function test_a_role_without_the_price_group_is_not_sent_the_plan_prices(): void
     {
         $this->installLicense($this->signedLicense('professional'));
-        $user = User::factory()->create(['role' => 'production']);
+        // U-01: only the owner opens this screen, so the role without the price group is made by taking the group off the owner's role.
+        config(['field_visibility.roles.owner' => ['cost', 'percentage']]);
 
-        $this->actingAs($user)->get(route('settings.license.show'))->assertInertia(fn (Assert $page) => $page
+        $this->get(route('settings.license.show'))->assertInertia(fn (Assert $page) => $page
             ->where('plans.0.key', 'free')
             ->missing('plans.0.price_options')
             ->missing('plans.1.price_options')

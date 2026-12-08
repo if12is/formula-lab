@@ -103,7 +103,7 @@ class EngineKeysTest extends TestCase
 
     public function test_the_texts_are_shared_with_the_frontend(): void
     {
-        $this->get('/')->assertInertia(fn ($page) => $page
+        $this->get(route('login'))->assertInertia(fn ($page) => $page
             ->where('translations', fn ($translations) => isset($translations['engine.formula.sum_not_100'], $translations['engine.confidence.l7_requires_signed_override'])));
     }
 

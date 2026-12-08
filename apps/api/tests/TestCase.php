@@ -2,17 +2,56 @@
 
 namespace Tests;
 
+use App\Models\User;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Illuminate\Foundation\Testing\DatabaseMigrations;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 use Throwable;
 
 abstract class TestCase extends BaseTestCase
 {
+    /**
+     * U-01: every screen is behind sign-in, so a test that uses the database starts signed in as an owner (the role that may open everything), and
+     * the many screen tests need no sign-in line. A test of sign-in, of a role, or of the signed-out visitor sets this to false (or calls actingAs).
+     */
+    protected bool $signedInAsOwner = true;
+
     protected function setUp(): void
     {
         parent::setUp();
 
         // Views render without the Vite manifest, so tests do not depend on a frontend build.
         $this->withoutVite();
+
+        if ($this->signedInAsOwner && $this->usesDatabase()) {
+            $this->actingAs(User::factory()->owner()->create());
+        }
+    }
+
+    /**
+     * Switching to another account inside one test starts a fresh session, as a real sign-in does: the session guard (`auth.session`) would otherwise
+     * see the password hash of the previous account in the session and sign the new one out.
+     *
+     * @param  string|null  $guard
+     */
+    public function actingAs(Authenticatable $user, $guard = null)
+    {
+        $current = $this->app['auth']->guard($guard)->user();
+
+        if ($current !== null && $current->getAuthIdentifier() !== $user->getAuthIdentifier()) {
+            $this->flushSession();
+        }
+
+        return parent::actingAs($user, $guard);
+    }
+
+    private function usesDatabase(): bool
+    {
+        $traits = class_uses_recursive($this);
+
+        return isset($traits[RefreshDatabase::class]) || isset($traits[DatabaseTransactions::class]) || isset($traits[DatabaseMigrations::class]);
     }
 
     /**

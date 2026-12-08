@@ -202,8 +202,8 @@ class AssistantEndpointTest extends TestCase
         $this->assertSame([2, 1, 0, 320, 70, AssistantRequestStatus::Answered, 'claude-haiku-5-5'], [
             $record->api_calls, $record->tool_calls, $record->guard_retries, $record->input_tokens, $record->output_tokens, $record->status, $record->model,
         ]);
-        $this->assertNull($record->tenant_id);
-        $this->assertNull($record->user_id);
+        $this->assertSame(Tenant::query()->where('name', config('formula.default_tenant_name'))->value('id'), $record->tenant_id);
+        $this->assertSame(auth()->id(), $record->user_id);
     }
 
     public function test_the_cost_is_null_until_the_prices_are_sourced_never_zero(): void

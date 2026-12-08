@@ -1,7 +1,7 @@
 import { execSync } from 'node:child_process';
 import { expect, test } from '@playwright/test';
 import { expectNoHorizontalScroll, setTheme, settle, stamp } from './support/kit';
-import { E2E_PASSWORD, signInAsQualityManager } from './support/sign-in';
+import { E2E_PASSWORD, signInAs, signInAsQualityManager } from './support/sign-in';
 
 /**
  * Y-08 "why was the decision blocked" and Y-04 override, end to end, in Arabic RTL, light and dark, desktop and a 390px phone.
@@ -62,8 +62,10 @@ for (const theme of ['light', 'dark'] as const) {
         await expect(card.locator('[data-rule="PS-01"]')).toContainText('التكلفة لم تُعتمد بعد');
         await expect(card.locator('[data-rule="PS-01"]')).toContainText('الخطوة المطلوبة');
         await expect(card.locator('[data-rule="PS-02"]')).toContainText('سعر البيع');
-        // Nobody can sign in yet: the card says why the override is not offered.
-        await expect(card.getByTestId('override-unavailable')).toContainText('الدخول لسه مش متاح');
+        // U-01: a chemist is signed in but may not override: the card says why it is not offered.
+        await signInAs(context, `${run}-chemist`, 'chemist', 'Chemist');
+        await page.goto(`/formulas/${id}/publish`);
+        await expect(card.getByTestId('override-unavailable')).toContainText('دورك مش مسموح له يتجاوز');
         await expect(card.getByTestId('override-open')).toHaveCount(0);
         await shot('publish-blocked-every-condition', 'publish-decision');
 
@@ -93,7 +95,7 @@ for (const theme of ['light', 'dark'] as const) {
 
         const active = card.getByTestId('override-active');
         await expect(active).toContainText('Trial batch for the distributor');
-        await expect(active).toContainText('quality_manager');
+        await expect(active).toContainText('owner');
         await expect(card.locator('[data-rule="PS-04"]')).toBeVisible();
         await expect(page.getByTestId('publish-submit')).toBeEnabled();
         await shot('publish-overridden', 'publish-decision');
@@ -104,7 +106,7 @@ for (const theme of ['light', 'dark'] as const) {
         await shot('publish-done-after-override');
 
         const stored = JSON.parse(artisan(`tinker --execute='$o = App\\Models\\DecisionOverride::query()->where("subject_ref", "${id}")->sole(); $p = App\\Models\\FormulaPublication::query()->where("formula_id", "${id}")->latest("published_at")->first(); echo json_encode(["result" => $o->record["result"], "original" => $o->record["originalDecision"], "failed" => array_column($o->record["reasons"], "ruleId"), "role" => $o->role, "ref" => $o->record["override"]["signatureRef"] === $o->id, "linked" => $p->decision_override_id === $o->id]);'`).trim());
-        expect(stored).toEqual({ result: 'overridden', original: 'blocked', failed: ['PS-04'], role: 'quality_manager', ref: true, linked: true });
+        expect(stored).toEqual({ result: 'overridden', original: 'blocked', failed: ['PS-04'], role: 'owner', ref: true, linked: true });
       });
     });
   }

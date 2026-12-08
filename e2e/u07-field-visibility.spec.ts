@@ -136,8 +136,12 @@ for (const theme of ['light', 'dark'] as const) {
         const batch = new URL(page.url()).pathname;
 
         // What the server SENT: nothing restricted in the first load or in the Inertia JSON of any of these screens.
-        for (const screen of ['/', path, weighing, batch, '/production/orders', '/formulas', '/materials']) {
+        for (const screen of ['/', path, weighing, batch, '/production/orders']) {
           expectNothingRestricted(await serverBodies(context, page, screen), screen);
+        }
+        // U-01: the recipe screens are outside the operator's areas altogether.
+        for (const refused of ['/formulas', '/materials']) {
+          expect((await context.request.get(refused)).status(), refused).toBe(403);
         }
         // The deferred figures of the home page.
         const kpis = await context.request.get('/', { headers: { 'X-Inertia': 'true', 'X-Inertia-Partial-Component': 'Dashboard', 'X-Inertia-Partial-Data': 'kpis', 'X-Inertia-Version': await versionOf(page) } });

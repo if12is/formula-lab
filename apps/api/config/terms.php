@@ -18,5 +18,5 @@ return [
     'is_draft' => true,
 
     /* Routes that stay open without acceptance: the terms screen itself, the preference switches and the health check. */
-    'open_routes' => ['terms.show', 'terms.accept', 'settings.theme', 'settings.nav-layout', 'settings.locale', 'settings.display-currency', 'landing.show'],
+    'open_routes' => ['terms.show', 'terms.accept', 'settings.theme', 'settings.nav-layout', 'settings.locale', 'settings.display-currency', 'landing.show', 'login', 'login.attempt', 'logout'],
 ];

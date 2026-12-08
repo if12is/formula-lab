@@ -96,8 +96,8 @@ class StructuredLoggingTest extends TestCase
     {
         Log::spy();
 
-        $this->get('/?secret=1');
-        Log::shouldHaveReceived('info')->withArgs(fn ($message, $context = []) => $message === 'request.completed' && $context['route'] === 'home' && $context['status'] === 200 && ! str_contains(json_encode($context), 'secret'))->once();
+        $this->get('/login?secret=1');
+        Log::shouldHaveReceived('info')->withArgs(fn ($message, $context = []) => $message === 'request.completed' && $context['route'] === 'login' && $context['status'] === 200 && ! str_contains(json_encode($context), 'secret'))->once();
 
         Log::spy();
         $this->getJson('/health/live');

@@ -65,10 +65,12 @@ class AppServiceProvider extends ServiceProvider
         $this->registerAssistantRateLimiter();
         $this->registerUploadRateLimiter();
 
-        // Y-04: who may override a blocked decision (replaced by a real permission when RBAC lands, U-01).
+        $this->registerAreaGates();
+
+        // Y-04: who may override a blocked decision (the roles in config decisions.override_roles).
         Gate::define('decisions.override', fn (User $user): bool => app(OverrideAuthorizer::class)->allows($user));
 
-        // Q-01 / Q-11: who may approve a production order or a deviation above the threshold (replaced by a real permission at U-01).
+        // Q-01 / Q-11: who may approve a production order or a deviation above the threshold (the roles in config production.approver_roles).
         Gate::define('production.approve', fn (User $user): bool => app(ProductionAudience::class)->allowsApproval($user));
 
         // Stable, DB-visible names for polymorphic references (property_values.entity_type).
@@ -100,7 +102,7 @@ class AppServiceProvider extends ServiceProvider
             ->response(fn (Request $request, array $headers) => response()->json(['message' => __('sanad.throttled')], 429, $headers)));
     }
 
-    /** U-06: limit for the file upload routes (certificates, pack images, EDA documents), per client (per IP until accounts exist, U-01). */
+    /** U-06: limit for the file upload routes (certificates, pack images, EDA documents), per user. */
     private function registerUploadRateLimiter(): void
     {
         RateLimiter::for('uploads', fn (Request $request): Limit => Limit::perMinute((int) config('security.rate_limits.uploads_per_minute'))
@@ -110,7 +112,17 @@ class AppServiceProvider extends ServiceProvider
                 : response(__('security.throttled'), 429, $headers)));
     }
 
-    /** Limit for the assistant route, per client (per IP until accounts exist, U-01). */
+    /** U-01: one Gate per area ability in config/rbac.php (`formulas.view`, `costs.manage`...), so a route group and a FormRequest ask the same question. */
+    private function registerAreaGates(): void
+    {
+        foreach ((array) config('rbac.areas') as $area => $levels) {
+            foreach ((array) $levels as $level => $roles) {
+                Gate::define("{$area}.{$level}", fn (User $user): bool => $user->hasRole(...(array) $roles));
+            }
+        }
+    }
+
+    /** Limit for the assistant route, per user. */
     private function registerAssistantRateLimiter(): void
     {
         RateLimiter::for('assistant', fn (Request $request): Limit => Limit::perMinute(config('assistant.rate_limit_per_minute'))

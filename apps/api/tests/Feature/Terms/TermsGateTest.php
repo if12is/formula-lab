@@ -64,7 +64,7 @@ class TermsGateTest extends TestCase
         $this->assertSame(config('terms.version'), $row->terms_version);
         $this->assertSame(TermsDocument::hash(), $row->terms_hash);
         $this->assertSame('2026-11-23T10:15:00+00:00', $row->accepted_at->toIso8601String(), 'the time is the clock\'s, not the database default');
-        $this->assertNull($row->user_id, 'nullable until sign-in exists (U-01)');
+        $this->assertSame(auth()->id(), $row->user_id);
         $this->assertSame(hash('sha256', self::SESSION_ID), $row->session_key, 'the session id is stored hashed');
     }
 

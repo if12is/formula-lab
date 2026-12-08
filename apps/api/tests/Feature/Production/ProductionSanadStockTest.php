@@ -69,9 +69,9 @@ class ProductionSanadStockTest extends TestCase
 
     private function approver(): User
     {
-        config(['production.approver_roles' => ['quality_manager']]);
+        config(['production.approver_roles' => ['chemist']]);
 
-        return User::factory()->create(['role' => 'quality_manager']);
+        return User::factory()->create(['role' => 'chemist']);
     }
 
     public function test_the_queued_message_consumes_every_material_and_packaging_line_and_receives_the_finished_good_with_the_approved_cost(): void

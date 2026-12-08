@@ -46,9 +46,9 @@ class ProductionOrderTest extends TestCase
 
     private function approver(): User
     {
-        config(['production.approver_roles' => ['quality_manager']]);
+        config(['production.approver_roles' => ['chemist']]);
 
-        return User::factory()->create(['role' => 'quality_manager']);
+        return User::factory()->create(['role' => 'chemist']);
     }
 
     public function test_an_order_snapshots_the_approved_version_with_its_hash(): void
@@ -172,7 +172,7 @@ class ProductionOrderTest extends TestCase
     {
         $order = $this->order();
 
-        $response = $this->get(route('production.orders.weighing', $order))->assertOk();
+        $response = $this->actingAs(User::factory()->withRole('production')->create())->get(route('production.orders.weighing', $order))->assertOk();
         $response->assertInertia(function (Assert $page): void {
             $sheet = $page->toArray()['props']['sheet'];
             $this->assertTrue($sheet['ok']);

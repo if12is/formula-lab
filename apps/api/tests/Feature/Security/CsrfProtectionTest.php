@@ -38,6 +38,13 @@ class CsrfProtectionTest extends TestCase
         $this->postJson('/api/assistant/consent', [])->assertStatus(419);
     }
 
+    public function test_sign_in_and_sign_out_need_the_token_too(): void
+    {
+        $this->post(route('login.attempt'), ['email' => 'a@example.test', 'password' => 'x'])->assertStatus(419);
+        $this->post(route('logout'))->assertStatus(419);
+        $this->post(route('users.store'), [])->assertStatus(419);
+    }
+
     public function test_the_sanad_device_api_has_no_session_and_answers_by_its_bearer_token_instead(): void
     {
         $this->postJson('/api/sanad/v1/changes', [])->assertUnauthorized();

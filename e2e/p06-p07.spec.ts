@@ -1,5 +1,6 @@
 import { execSync } from 'node:child_process';
 import { expect, test, type Page } from '@playwright/test';
+import { withdrawAssistantConsent } from './support/sign-in';
 import { expectNoHorizontalScroll, setTheme, settle } from './support/kit';
 
 /**
@@ -16,6 +17,11 @@ const artisan = (command: string): void => {
 };
 
 test.describe.configure({ mode: 'serial' });
+
+// U-01: one shared owner session, so every test starts with nothing allowed.
+test.beforeEach(async ({ page }) => {
+  await withdrawAssistantConsent(page);
+});
 
 test.beforeAll(() => {
   artisan('db:seed --class=DataQaDemoSeeder --force');

@@ -12,14 +12,14 @@ return [
     */
     'reapproval_price_change_threshold_pct' => '5',
 
-    /* The actor written on a decision record while nobody is signed in (no accounts yet, U-01). */
+    /* The actor written on a decision record while nobody is signed in (a system action with no account). */
     'anonymous_actor' => 'unauthenticated',
 
     /*
-    | Y-04: roles allowed to override a blocked decision (comma separated in DECISIONS_OVERRIDE_ROLES). Empty until the owner
-    | names them (HUMAN-TODO), so nobody can override: the safe default.
+    | Y-04: roles allowed to override a blocked decision (comma separated in DECISIONS_OVERRIDE_ROLES, role names as in App\Enums\Role). The owner
+    | role by default (owner = everything, U-01); add `chemist` or others only on the owner's say (HUMAN-TODO Y-04). Empty = nobody.
     */
-    'override_roles' => array_values(array_filter(array_map('trim', explode(',', (string) env('DECISIONS_OVERRIDE_ROLES', ''))))),
+    'override_roles' => array_values(array_filter(array_map('trim', explode(',', (string) env('DECISIONS_OVERRIDE_ROLES', 'owner'))))),
 
     /* Y-04: longest written reason. */
     'override_reason_max_length' => 1000,

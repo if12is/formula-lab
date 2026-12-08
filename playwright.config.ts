@@ -1,5 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
-import { E2E_GATE_PORT, E2E_LICENSE_PORT, E2E_PORT, E2E_PROVIDER_PORT, e2eServerEnv } from './e2e/support/e2e-env';
+import { E2E_GATE_PORT, E2E_LICENSE_PORT, E2E_OWNER_STATE, E2E_PORT, E2E_PROVIDER_PORT, e2eServerEnv } from './e2e/support/e2e-env';
 import { E2E_LICENSE_PATH, E2E_LICENSE_PUBLIC_KEY } from './e2e/support/e2e-license';
 
 const EXCLUSIVE = [/j09-n08-evidence\.spec\.ts/, /currency\.spec\.ts/, /core-journey\.spec\.ts/];
@@ -12,7 +12,8 @@ export default defineConfig({
   globalSetup: './e2e/support/global-setup.ts',
   fullyParallel: true,
   reporter: 'list',
-  use: { baseURL: `http://127.0.0.1:${E2E_PORT}`, trace: 'off' },
+  // U-01: every spec starts signed in as the owner (the state global-setup saved after one real sign-in); a spec that needs a visitor or another role says so.
+  use: { baseURL: `http://127.0.0.1:${E2E_PORT}`, trace: 'off', storageState: E2E_OWNER_STATE },
   // One database serves every worker. A spec that rewrites rows other specs read runs alone, after everything else, in a chain:
   // currency.spec wipes and re-adds every exchange rate (the tiers/ladder/home numbers read the USD rate), and j09-n08-evidence
   // clears and rewrites the EDA checklist entries that j09-n08.spec walks through. Run in parallel they gave wrong costs and missing validation.

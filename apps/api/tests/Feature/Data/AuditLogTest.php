@@ -50,7 +50,7 @@ class AuditLogTest extends TestCase
         $this->assertSame('Substance A', $rows[0]->after['name_en']);
         $this->assertSame('Substance A', $rows[1]->before['name_en']);
         $this->assertNull($rows[1]->after);
-        $this->assertNull($rows[0]->actor_id);
+        $this->assertSame(auth()->id(), $rows[0]->actor_id, 'the signed-in account is the actor (U-01)');
     }
 
     public function test_it_audits_every_reference_data_model(): void

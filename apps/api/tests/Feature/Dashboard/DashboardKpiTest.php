@@ -58,7 +58,7 @@ class DashboardKpiTest extends TestCase
     /** @return array<string, mixed> */
     private function kpis(): array
     {
-        return app(DashboardService::class)->kpis();
+        return app(DashboardService::class)->kpis(auth()->user());
     }
 
     public function test_it_shows_what_the_price_moves_since_approval_did_to_the_material_cost_and_the_most_they_can_do_to_the_margin(): void

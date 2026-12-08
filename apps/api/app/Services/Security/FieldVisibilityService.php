@@ -10,7 +10,7 @@ use Illuminate\Support\Str;
 
 /**
  * U-07: the single policy that says which field groups a user receives from the server (config/field_visibility.php). The role is read
- * in ONE place, roleOf(), which U-01 (RBAC) replaces. Everything else asks this class: the middleware that strips the payloads and
+ * in ONE place, roleOf(): the account's role (U-01). Everything else asks this class: the middleware that strips the payloads and
  * guards group-only screens, the dashboard, the production screens (ProductionAudience) and the audience flags the pages read.
  */
 final class FieldVisibilityService
@@ -19,9 +19,7 @@ final class FieldVisibilityService
 
     public function roleOf(?User $user): ?string
     {
-        $role = $user?->getAttribute('role');
-
-        return is_string($role) && $role !== '' ? $role : null;
+        return $user?->roleEnum()?->value;
     }
 
     /** @return list<FieldGroup> */

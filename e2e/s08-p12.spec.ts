@@ -1,5 +1,6 @@
 import { execSync } from 'node:child_process';
 import { expect, test, type Page } from '@playwright/test';
+import { withdrawAssistantConsent } from './support/sign-in';
 import { expectNoHorizontalScroll, pickOption, setTheme, settle, stamp } from './support/kit';
 
 /**
@@ -18,6 +19,11 @@ const artisan = (command: string): string => execSync(`php artisan ${command}`, 
 const tinker = (php: string): string => execSync(`php artisan tinker --execute='${php}'`, { cwd: 'apps/api', stdio: 'pipe', encoding: 'utf8' }).trim();
 
 test.describe.configure({ mode: 'serial' });
+
+// U-01: one shared owner session, so every test starts with nothing allowed.
+test.beforeEach(async ({ page }) => {
+  await withdrawAssistantConsent(page);
+});
 
 test.beforeAll(() => {
   artisan('db:seed --class=FormulationDemoSeeder --force');

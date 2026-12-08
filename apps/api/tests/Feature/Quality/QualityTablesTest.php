@@ -8,7 +8,6 @@ use App\Models\AssistantConsentEvent;
 use App\Models\AssistantDisclosure;
 use App\Models\AuditLog;
 use App\Models\BackupRun;
-use App\Models\EtlRun;
 use App\Models\CalcRun;
 use App\Models\CoaExtraction;
 use App\Models\CoaExtractionEvent;
@@ -19,6 +18,7 @@ use App\Models\DataQualityRun;
 use App\Models\DataQualityUse;
 use App\Models\DatasetVersion;
 use App\Models\DecisionOverride;
+use App\Models\EtlRun;
 use App\Models\ExportLog;
 use App\Models\FormulaCostApproval;
 use App\Models\FormulaPublication;
@@ -30,8 +30,12 @@ use App\Models\ProductionBatchCheck;
 use App\Models\ProductionBatchCostSnapshot;
 use App\Models\ShippingDocumentEvent;
 use App\Models\ShippingDocumentExtraction;
+use App\Models\SyncConflict;
+use App\Models\SyncConflictDecision;
+use App\Models\SyncEntry;
 use App\Models\TermsAcceptance;
 use App\Models\TestedValueMark;
+use App\Models\UserAccessEvent;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -53,9 +57,9 @@ class QualityTablesTest extends TestCase
         'audit_log' => AuditLog::class,
         'backup_runs' => BackupRun::class,
         'etl_runs' => EtlRun::class,
-        'sync_conflict_decisions' => \App\Models\SyncConflictDecision::class,
-        'sync_conflicts' => \App\Models\SyncConflict::class,
-        'sync_entries' => \App\Models\SyncEntry::class,
+        'sync_conflict_decisions' => SyncConflictDecision::class,
+        'sync_conflicts' => SyncConflict::class,
+        'sync_entries' => SyncEntry::class,
         'calc_runs' => CalcRun::class,
         'coa_extraction_events' => CoaExtractionEvent::class,
         'coa_extraction_fields' => CoaExtractionField::class,
@@ -79,6 +83,7 @@ class QualityTablesTest extends TestCase
         'production_batch_cost_snapshots' => ProductionBatchCostSnapshot::class,
         'terms_acceptances' => TermsAcceptance::class,
         'tested_value_marks' => TestedValueMark::class,
+        'user_access_events' => UserAccessEvent::class,
     ];
 
     /** @return list<string> */

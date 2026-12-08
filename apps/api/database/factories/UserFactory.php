@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Enums\Role;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
@@ -30,6 +31,8 @@ class UserFactory extends Factory
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
+            // A test account may open everything unless the test says otherwise (withRole); no real account is ever made this way.
+            'role' => Role::Owner->value,
         ];
     }
 
@@ -43,9 +46,19 @@ class UserFactory extends Factory
         ]);
     }
 
-    /** A user holding the given role (what the decision override rule checks). */
-    public function withRole(string $role): static
+    /** A user holding the given role (a Role or its value; the role is never mass assignable, so it is a factory state). */
+    public function withRole(Role|string $role): static
     {
-        return $this->state(fn (array $attributes) => ['role' => $role]);
+        return $this->state(fn (array $attributes) => ['role' => $role instanceof Role ? $role->value : $role]);
+    }
+
+    public function owner(): static
+    {
+        return $this->withRole(Role::Owner);
+    }
+
+    public function disabled(): static
+    {
+        return $this->state(fn (array $attributes) => ['disabled_at' => now()]);
     }
 }
