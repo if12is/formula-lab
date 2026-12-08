@@ -8,7 +8,8 @@ namespace App\Support\License;
  *
  *   {"format":"fl-license","version":1,"alg":"Ed25519","payload":"...","signature":"..."}
  *
- * Payload claims: tenant, plan, features[], issued_at, expires_at (UTC, Y-m-d\TH:i:s\Z), device (optional).
+ * Payload claims: tenant, plan, features[], issued_at, expires_at (UTC, Y-m-d\TH:i:s\Z), device (optional),
+ * tenant_id (optional, the stable tenants.id; a licence without it is matched by tenant name, which is deprecated: CL-2 / OWNER-DECISIONS item 8).
  */
 final class LicenseFormat
 {

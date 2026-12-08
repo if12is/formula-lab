@@ -61,6 +61,20 @@ return [
             'report' => false,
         ],
 
+        // CL-2: the off-site backup target (S3-compatible: AWS S3, Backblaze B2, Cloudflare R2, MinIO). Credentials come from the owner (HUMAN-TODO);
+        // nothing uploads until the flysystem S3 package is installed and a bucket is configured. See config/backup.php `offsite_disk`.
+        'backup_offsite' => [
+            'driver' => 's3',
+            'key' => env('BACKUP_S3_KEY'),
+            'secret' => env('BACKUP_S3_SECRET'),
+            'region' => env('BACKUP_S3_REGION'),
+            'bucket' => env('BACKUP_S3_BUCKET'),
+            'endpoint' => env('BACKUP_S3_ENDPOINT'),
+            'use_path_style_endpoint' => (bool) env('BACKUP_S3_PATH_STYLE', true),
+            'throw' => true,
+            'report' => false,
+        ],
+
     ],
 
     /*

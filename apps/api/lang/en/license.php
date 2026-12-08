@@ -101,6 +101,7 @@ return [
         'keys_generated' => 'The private key was written to :path. Keep it away from the repository. The public key (put it in the app settings):',
         'out_required' => '--out is required and must name a file that does not exist (the command never overwrites a file).',
         'issued' => 'License issued to :path.',
+        'name_only_deprecated' => 'Deprecated: a license without tenant_id is matched by tenant name only, and renaming the tenant breaks it. Reissue it with --tenant-id.',
         'status' => 'License status: :status',
     ],
 
@@ -112,6 +113,7 @@ return [
         'invalid_date' => 'The value of :field is invalid (:value): use UTC like 2026-12-01T00:00:00Z.',
         'expiry_not_after_issue' => 'The expiry must be after the issue date.',
         'empty_tenant' => 'The customer name is required.',
+        'invalid_tenant_id' => 'The tenant id ":value" is not a valid UUID.',
         'key_file_exists' => 'The file :path exists: the command never overwrites a key.',
     ],
 ];

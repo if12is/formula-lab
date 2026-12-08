@@ -5,7 +5,7 @@ For the owner or whoever operates the server. All commands run from `apps/api`.
 ## What runs by itself
 | When | Command | What |
 | --- | --- | --- |
-| daily 02:00 (`BACKUP_DAILY_AT`) | `backup:run` | `pg_dump` (custom format, one consistent snapshot) streamed through libsodium secretstream (XChaCha20-Poly1305) into `fl-backup-<UTC time>.flbak`, plus `<file>.manifest.json`; then prunes backups older than `BACKUP_RETENTION_DAYS` (the newest backup is never pruned) |
+| daily 02:00 (`BACKUP_DAILY_AT`) | `backup:run` | `pg_dump` (custom format, one consistent snapshot) streamed through libsodium secretstream (XChaCha20-Poly1305) into `fl-backup-<UTC time>.flbak`, plus `<file>.manifest.json`; then prunes by the retention policy (owner decision 2026-12-07): the newest backup of each of the last `BACKUP_RETENTION_DAILY`=14 days, `BACKUP_RETENTION_WEEKLY`=8 ISO weeks and `BACKUP_RETENTION_MONTHLY`=12 months is kept (UTC, current period included), the rest is deleted; the newest backup is never pruned; a tier set to 0 is off, all three 0 keeps everything |
 | 1st of the month 04:00 (`BACKUP_RESTORE_TEST_DAY/AT`) | `backup:restore-test` | restores the newest backup into a throwaway database `fl_restore_test_<time>`, compares row counts with the manifest, drops it |
 
 The Laravel scheduler must be running (`* * * * * php artisan schedule:run` in cron). Every attempt, failed ones included, is appended to `backup_runs` (append-only): kind, status, file, SHA-256, sizes, duration, reason. **Check it**: a failed or missing row is the alarm; nothing else sends one yet.
@@ -14,7 +14,7 @@ The Laravel scheduler must be running (`* * * * * php artisan schedule:run` in c
 1. Generate the key: `php -r 'echo base64_encode(random_bytes(32));'` and put it in `.env` as `BACKUP_ENCRYPTION_KEY`.
 2. **Keep a copy of that key somewhere else** (password manager, printed in a safe). Without it every backup is unreadable. It is never committed. Keep it separate from `APP_MASTER_KEY` (U-02), and keep a copy of `APP_MASTER_KEY` too: a restored database holds the formula composition encrypted with it.
 3. Optional: `BACKUP_PATH` (default `storage/app/backups`). Put it on a different disk than the database. The PostgreSQL role needs CREATEDB (for the restore test); `pg_dump` and `pg_restore` must be on the PATH (or set `BACKUP_PG_DUMP_BINARY` / `BACKUP_PG_RESTORE_BINARY`).
-4. Copy the backup directory off the server regularly (S3 or another machine is not built yet; see HUMAN-TODO). A backup on the same machine does not survive losing the machine.
+4. Copy the backup directory off the server regularly. The owner chose an S3-compatible off-site copy; only the disk definition (`backup_offsite`, `BACKUP_S3_*`) exists, the upload is NOT built until the owner supplies the bucket and keys and approves the flysystem S3 package (HUMAN-TODO CL-2). A backup on the same machine does not survive losing the machine.
 
 ## Check a backup
 `php artisan backup:verify [file]` (default newest): manifest signature (HMAC with the key), SHA-256 of the file against it, then a full authenticated decryption. A changed byte, a cut file, a wrong key or a missing manifest each fail with a clear message.

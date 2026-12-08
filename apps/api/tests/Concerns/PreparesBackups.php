@@ -16,7 +16,7 @@ trait PreparesBackups
         config([
             'backup.path' => $this->backupDirectory,
             'backup.encryption_key' => base64_encode(str_repeat('k', 32)),
-            'backup.retention_days' => 30,
+            'backup.retention' => ['daily' => 14, 'weekly' => 8, 'monthly' => 12],
             'backup.key_tables' => ['formulas', 'audit_log'],
         ]);
 

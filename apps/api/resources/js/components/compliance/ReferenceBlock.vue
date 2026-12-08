@@ -137,6 +137,10 @@ const warnings = computed(() => report.value?.warnings ?? []);
                             <span class="block">{{ t('compliance.reference.labels.group_reading') }}</span>
                         </p>
                         <p v-if="row.provenance.basis" class="text-ink-3">{{ t('compliance.reference.labels.basis', { basis: row.provenance.basis }) }}</p>
+                        <p v-if="row.provenance.basisOrigin === 'owner_decision' && !row.provenance.basisVerified" class="font-semibold text-warning-ink" data-testid="reference-basis-owner-decision">
+                            {{ t('compliance.reference.labels.basis_owner_decision') }}
+                            <bdi v-if="row.provenance.basisDecidedAt" dir="ltr" class="font-normal text-ink-3">({{ row.provenance.basisDecidedAt }})</bdi>
+                        </p>
                         <p v-for="fact in facts(row)" :key="fact.key" class="text-ink-3">{{ clip(fact.text) }}</p>
                     </div>
                 </template>

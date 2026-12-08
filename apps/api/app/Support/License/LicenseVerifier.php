@@ -17,8 +17,9 @@ final class LicenseVerifier
      * @param  list<string>  $knownPlans  plan keys of config/plans.php
      * @param  string|null  $expectedTenant  the tenant this install belongs to, or null to skip the check
      * @param  string|null  $deviceId  the id of this device, or null when it has none
+     * @param  string|null  $expectedTenantId  the stable id of this install's tenant; checked against a licence that carries `tenant_id` (which then needs no name match)
      */
-    public function verify(?string $contents, ?string $publicKeyBase64, CarbonImmutable $now, array $knownPlans, ?string $expectedTenant = null, ?string $deviceId = null): LicenseCheck
+    public function verify(?string $contents, ?string $publicKeyBase64, CarbonImmutable $now, array $knownPlans, ?string $expectedTenant = null, ?string $deviceId = null, ?string $expectedTenantId = null): LicenseCheck
     {
         if ($contents === null || trim($contents) === '') {
             return new LicenseCheck(LicenseStatus::Missing);
@@ -54,15 +55,16 @@ final class LicenseVerifier
             return new LicenseCheck(LicenseStatus::Unreadable);
         }
 
-        return new LicenseCheck($this->statusOf($license, $now, $knownPlans, $expectedTenant, $deviceId), $license);
+        return new LicenseCheck($this->statusOf($license, $now, $knownPlans, $expectedTenant, $deviceId, $expectedTenantId), $license);
     }
 
     /** @param  list<string>  $knownPlans */
-    private function statusOf(License $license, CarbonImmutable $now, array $knownPlans, ?string $expectedTenant, ?string $deviceId): LicenseStatus
+    private function statusOf(License $license, CarbonImmutable $now, array $knownPlans, ?string $expectedTenant, ?string $deviceId, ?string $expectedTenantId): LicenseStatus
     {
         return match (true) {
             ! in_array($license->plan, $knownPlans, true) => LicenseStatus::UnknownPlan,
-            $expectedTenant !== null && $expectedTenant !== $license->tenant => LicenseStatus::WrongTenant,
+            ! $license->isNameOnly() && $expectedTenantId !== null && $expectedTenantId !== $license->tenantId => LicenseStatus::WrongTenant,
+            $license->isNameOnly() && $expectedTenant !== null && $expectedTenant !== $license->tenant => LicenseStatus::WrongTenant,
             $license->device !== null && $license->device !== $deviceId => LicenseStatus::WrongDevice,
             $now->lt($license->issuedAt) => LicenseStatus::NotYetValid,
             $now->gte($license->expiresAt) => LicenseStatus::Expired,
@@ -78,7 +80,8 @@ final class LicenseVerifier
             || ! is_string($data['plan'] ?? null)
             || ! is_array($data['features'] ?? null) || array_filter($data['features'], 'is_string') !== $data['features']
             || ! is_string($data['issued_at'] ?? null) || ! is_string($data['expires_at'] ?? null)
-            || (isset($data['device']) && ! is_string($data['device']))) {
+            || (isset($data['device']) && ! is_string($data['device']))
+            || (isset($data['tenant_id']) && (! is_string($data['tenant_id']) || $data['tenant_id'] === ''))) {
             return null;
         }
 
@@ -88,7 +91,7 @@ final class LicenseVerifier
             return null;
         }
 
-        return new License($data['tenant'], $data['plan'], array_values($data['features']), $issued, $expires, $data['device'] ?? null);
+        return new License($data['tenant'], $data['plan'], array_values($data['features']), $issued, $expires, $data['device'] ?? null, $data['tenant_id'] ?? null);
     }
 
     private function publicKey(?string $base64): ?string

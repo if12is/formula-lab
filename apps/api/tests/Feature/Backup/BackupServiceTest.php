@@ -84,10 +84,11 @@ class BackupServiceTest extends TestCase
     public function test_run_prunes_old_backups_and_logs_how_many(): void
     {
         $service = app(BackupService::class);
-        $this->clock->advanceTo(CarbonImmutable::parse('2026-09-01 02:00:00', 'UTC'));
+        $this->clock->advanceTo(CarbonImmutable::parse('2025-09-01 02:00:00', 'UTC'));
         $service->run();
         $this->clock->advanceTo(CarbonImmutable::parse('2026-11-24 02:00:00', 'UTC'));
 
+        // 14 months old: outside the 12-month tier, so it goes; the new one is kept.
         $this->assertSame(1, $service->run()['pruned']);
         $this->assertCount(1, glob($this->backupDirectory.'/*.flbak'));
         $this->assertSame(1, BackupRun::query()->where('kind', BackupRunKind::Backup)->orderByDesc('started_at')->first()->detail['pruned']);

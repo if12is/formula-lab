@@ -11,12 +11,13 @@ use App\Support\License\LicenseVerifier;
 use App\Support\Sync\SyncActor;
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * V-07: authenticates /api/sync/* with the signed licence the desktop already holds (U-09): no new auth system. The licence travels as
  * `Authorization: Licence <base64 of the .lic file>` and is verified with the same verifier the screens use (signature, plan, dates, tenant,
- * device). Its tenant claim names the tenant (the tenant NAME, as everywhere in U-09); the device is the `X-Device-Id` header, which a
+ * device). Its `tenant_id` claim names the tenant (stable id; a name-only licence from before CL-2 is matched by tenant name, deprecated); the device is the `X-Device-Id` header, which a
  * device-bound licence must match. The result is the `sync_actor` request attribute. It knows a device and a tenant, not a person (U-01).
  */
 class AuthenticateSyncLicence
@@ -62,6 +63,18 @@ class AuthenticateSyncLicence
             throw SyncException::featureMissing($feature);
         }
 
+        if (! $check->license->isNameOnly()) {
+            // The stable claim: the tenant is looked up by id, so a renamed tenant keeps working.
+            $tenantId = Tenant::query()->whereKey($check->license->tenantId)->value('id');
+            if ($tenantId === null) {
+                throw SyncException::unknownTenant();
+            }
+
+            return new SyncActor((string) $tenantId, $device);
+        }
+
+        // DEPRECATED name-only licence (issued before `tenant_id`): still matched by name until it is reissued.
+        Log::warning('sync: licence without tenant_id matched by tenant name (deprecated, reissue it with license:issue --tenant-id)', ['tenant' => $check->license->tenant, 'device' => $device]);
         $tenants = Tenant::query()->where('name', $check->license->tenant)->limit(2)->pluck('id');
         if ($tenants->isEmpty()) {
             throw SyncException::unknownTenant();

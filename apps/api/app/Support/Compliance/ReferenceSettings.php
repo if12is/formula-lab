@@ -14,7 +14,7 @@ final class ReferenceSettings
     public const KNOWN_BASES = ['w/w'];
 
     /**
-     * @return array{cosingPercentBasis: array{basis: string, reference: string}|null, ifraPercentBasis: array{basis: string, reference: string}|null}
+     * @return array{cosingPercentBasis: array{basis: string, reference: string, origin: string, decidedAt: string|null, decidedBy: string|null, verified: bool}|null, ifraPercentBasis: array{basis: string, reference: string, origin: string, decidedAt: string|null, decidedBy: string|null, verified: bool}|null}
      *
      * @throws ReferenceSettingsException
      */
@@ -38,7 +38,7 @@ final class ReferenceSettings
         return hash('sha256', json_encode([$this->options(), $this->cosingFamilyGroups()], JSON_THROW_ON_ERROR));
     }
 
-    /** @return array{basis: string, reference: string}|null */
+    /** @return array{basis: string, reference: string, origin: string, decidedAt: string|null, decidedBy: string|null, verified: bool}|null */
     private function decision(string $key): ?array
     {
         $basis = config("compliance_reference.{$key}");
@@ -51,6 +51,16 @@ final class ReferenceSettings
             throw ReferenceSettingsException::unknownBasis($key, (string) $basis, implode(', ', self::KNOWN_BASES));
         }
 
-        return ['basis' => (string) $basis, 'reference' => (string) config("compliance_reference.{$key}_reference", '')];
+        $decidedAt = config("compliance_reference.{$key}_decided_at");
+        $decidedBy = config("compliance_reference.{$key}_decided_by");
+
+        return [
+            'basis' => (string) $basis,
+            'reference' => (string) config("compliance_reference.{$key}_reference", ''),
+            'origin' => (string) config("compliance_reference.{$key}_origin", 'source_text'),
+            'decidedAt' => $decidedAt === null ? null : (string) $decidedAt,
+            'decidedBy' => $decidedBy === null ? null : (string) $decidedBy,
+            'verified' => (bool) config("compliance_reference.{$key}_verified", true),
+        ];
     }
 }

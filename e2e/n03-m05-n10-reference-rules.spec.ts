@@ -7,11 +7,11 @@ import { expectNoHorizontalScroll, expectRtlAndFits, seedFormulationDemo, setThe
  * "SYNTHETIC N-03 DEMO", database/seeders/ReferenceComplianceDemoSeeder.php): the screens are walked on rows that stand for nothing real.
  * Every verdict is checked against numbers worked out by hand from that seeder:
  *   REF-BANNED     3 % of a base holding 40 % RC-0001 (Annex II, prohibited)  = 1.2  -> FAIL
- *   REF-RESTRICTED 2 % of a base holding 20 % RC-0002 (Annex III, "0.5 %")   = 0.4  -> UNKNOWN: percent basis undecided
- *   REF-PRESERVED  2 % of a blend 50 % RC-0003 ("2% (acid)") and 10 % RC-0004 ("0.3%") = 1 and 0.2 -> UNKNOWN, UNKNOWN
+ *   REF-RESTRICTED 2 % of a base holding 20 % RC-0002 (Annex III, "0.5 %")   = 0.4  -> PASS (basis w/w, owner decision 2026-12-07), margin 0.5 - 0.4 = 0.1
+ *   REF-PRESERVED  2 % of a blend 50 % RC-0003 ("2% (acid)") and 10 % RC-0004 ("0.3%") = 1 ("as acid": UNKNOWN) and 0.2 (<= 0.3: PASS, margin 0.1)
  *   REF-IFRA       8 % of an oil holding 10 % RC-0007 (IFRA 5A: 0.8)         = 0.8  -> PASS with margin 0; category 4 (1.2): margin 0.4
  *   REF-IFRA-BANNED 1 % of an oil holding 5 % RC-0008 (IFRA prohibition)     = 0.05 -> FAIL
- *   REF-UV         2 % of a blend 30 % RC-0005 + 30 % RC-0006 (Annex VI, shared "6 %") = 0.6 + 0.6 -> UNKNOWN: basis undecided
+ *   REF-UV         2 % of a blend 30 % RC-0005 + 30 % RC-0006 (Annex VI, shared "6 %") = 0.6 + 0.6 = 1.2 -> PASS (sum of ratios 0.1 + 0.1 = 0.2 <= 1)
  * Screenshots (light and dark, desktop and 390 px, RTL) go to orchestration/evidence/N-03-M-05-N-10/.
  */
 const OUT = 'orchestration/evidence/N-03-M-05-N-10';
@@ -52,26 +52,28 @@ test.describe('regulatory screening in the formula editor', () => {
     await expectRtlAndFits(page);
   });
 
-  test('a restricted limit is not compared while the percent basis is undecided: "cannot evaluate", never a pass', async ({ page }) => {
+  test('a restricted limit is compared on the owner-decided w/w basis and says it is an owner decision, not a verified source', async ({ page }) => {
     await openFormula(page, 'REF-RESTRICTED');
-    const row = verdict(page, 'cosing-III-9002:9002:n03demo');
-    await expect(row).toHaveAttribute('data-status', 'UNKNOWN');
-    await expect(row).toHaveAttribute('data-cannot-evaluate', 'true');
-    await expect(page.getByTestId('reference-reason')).toContainText('أساس النسبة غير معروف');
+    const row = verdict(page, 'cosing-III-9002-RC-0002');
+    await expect(row).toHaveAttribute('data-status', 'PASS');
+    await expect(row).toHaveAttribute('data-cannot-evaluate', 'false');
     await expect(page.getByTestId('reference-value')).toContainText('0.4');
-    await expect(page.getByTestId('reference-limit')).toContainText('0.5 %');
-    await expect(page.getByTestId('reference-overall')).toContainText('غير معروف');
-    await expect(page.getByTestId('compliance-overall')).toContainText('غير معروف');
+    await expect(page.getByTestId('reference-limit')).toContainText('0.5');
+    // 0.5 - 0.4 = 0.1 margin; the basis note is shown wherever a limit relies on it.
+    await expect(row.locator('xpath=ancestor::tr')).toContainText('0.1');
+    await expect(page.getByTestId('reference-basis-owner-decision')).toContainText('قرار المالك — غير متحقق من مصدر');
+    await expect(page.getByTestId('reference-basis-owner-decision')).toContainText('2026-12-07');
+    await expect(page.getByTestId('reference-overall')).toContainText('نجح');
     await expect(page.getByTestId('reference-partial')).toBeVisible();
   });
 
-  test('a preservative written "as acid" and a plain one: each says why it cannot be evaluated', async ({ page }) => {
+  test('a preservative written "as acid" cannot be evaluated; the plain one is compared (0.2 <= 0.3)', async ({ page }) => {
     await openFormula(page, 'REF-PRESERVED');
     const acid = verdict(page, 'cosing-V-9003:9003:n03demo');
     await expect(acid).toHaveAttribute('data-cannot-evaluate', 'true');
     await expect(page.locator('[data-reference-verdict="cosing-V-9003:9003:n03demo"] >> xpath=ancestor::tr').getByTestId('reference-reason')).toContainText('أساس مختلف');
-    await expect(verdict(page, 'cosing-V-9004:9004:n03demo')).toHaveAttribute('data-cannot-evaluate', 'true');
-    await expect(page.locator('[data-reference-verdict="cosing-V-9004:9004:n03demo"] >> xpath=ancestor::tr').getByTestId('reference-reason')).toContainText('أساس النسبة غير معروف');
+    await expect(verdict(page, 'cosing-V-9004-RC-0004')).toHaveAttribute('data-status', 'PASS');
+    await expect(page.locator('[data-reference-verdict="cosing-V-9004-RC-0004"] >> xpath=ancestor::tr').getByTestId('reference-basis-owner-decision')).toBeVisible();
     await expect(page.getByTestId('reference-overall')).toContainText('غير معروف');
   });
 
@@ -112,11 +114,12 @@ test.describe('regulatory screening in the formula editor', () => {
     await expect(page.getByTestId('reference-overall')).toContainText('فشل');
   });
 
-  test('an entry that lists two CAS numbers is one group (here undecided: both cannot be evaluated)', async ({ page }) => {
+  test('an entry that lists two CAS numbers is one group: 0.6 and 0.6 against the shared 6 % (sum of ratios 0.1 + 0.1 = 0.2)', async ({ page }) => {
     await openFormula(page, 'REF-UV');
-    const row = verdict(page, 'cosing-VI-9005:9005:n03demo');
-    await expect(row).toHaveAttribute('data-status', 'UNKNOWN');
-    await expect(row.locator('xpath=ancestor::tr').getByTestId('reference-value')).toContainText('1.2');
+    const row = verdict(page, 'cosing-VI-9005-RC-0005');
+    await expect(row).toHaveAttribute('data-status', 'PASS');
+    await expect(row.locator('xpath=ancestor::tr').getByTestId('reference-value')).toContainText('0.6');
+    await expect(row.locator('xpath=ancestor::tr').getByTestId('reference-group')).toContainText('0.2');
   });
 });
 
@@ -125,13 +128,13 @@ test.describe('coverage screen', () => {
     await page.goto('/compliance/reference-coverage');
     await expect(page.getByRole('heading', { level: 1, name: 'تغطية قواعد CosIng و IFRA' })).toBeVisible();
     await expectRtlAndFits(page);
-    await expect(page.getByTestId('coverage-cosing-basis')).toContainText('غير محدد');
+    await expect(page.getByTestId('coverage-cosing-basis')).toContainText('w/w');
+    await expect(page.getByTestId('coverage-cosing-basis-owner-decision')).toContainText('قرار المالك — غير متحقق من مصدر');
     await expect(page.getByTestId('coverage-ifra-basis')).toContainText('weight-per-weight');
     await expect(page.locator('[data-coverage-group="cosing:II"]')).toBeVisible();
     await expect(page.locator('[data-coverage-group="ifra:limits"]')).toBeVisible();
     await expect(page.getByTestId('coverage-rules-total')).toBeVisible();
     await expect(page.getByTestId('coverage-gaps-total')).toBeVisible();
-    await expect(page.locator('[data-coverage-reason="basis_unknown"]').first()).toBeVisible();
     await expect(page.getByTestId('coverage-samples')).toBeVisible();
   });
 
@@ -173,8 +176,8 @@ for (const theme of ['light', 'dark'] as const) {
         await shot('reference-fail', page.getByTestId('reference-block'));
 
         await openFormula(page, 'REF-RESTRICTED');
-        await expect(page.getByTestId('reference-reason')).toContainText('أساس النسبة غير معروف');
-        await shot('reference-cannot-evaluate', page.getByTestId('reference-block'));
+        await expect(page.getByTestId('reference-basis-owner-decision')).toBeVisible();
+        await shot('reference-owner-basis', page.getByTestId('reference-block'));
 
         await openFormula(page, 'REF-IFRA');
         await expect(verdict(page, 'ifra-IFRA_STD_N03A-5A-RC-0007')).toHaveAttribute('data-status', 'PASS');

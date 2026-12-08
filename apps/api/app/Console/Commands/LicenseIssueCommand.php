@@ -10,6 +10,7 @@ class LicenseIssueCommand extends Command
 {
     protected $signature = 'license:issue
         {--tenant= : Tenant the license belongs to}
+        {--tenant-id= : Stable tenant id (tenants.id, a UUID) carried in the signed claims; without it the license is matched by name only (deprecated)}
         {--plan= : Plan key (config/plans.php)}
         {--issued-at= : UTC time, e.g. 2026-12-01T00:00:00Z}
         {--expires-at= : UTC time, e.g. 2027-12-01T00:00:00Z}
@@ -39,11 +40,16 @@ class LicenseIssueCommand extends Command
                 (string) $this->option('expires-at'),
                 $features === [] ? null : $features,
                 $this->option('device') !== null ? (string) $this->option('device') : null,
+                ($this->option('tenant-id') ?? '') !== '' ? (string) $this->option('tenant-id') : null,
             );
         } catch (LicenseException $exception) {
             $this->components->error($exception->getMessage());
 
             return self::FAILURE;
+        }
+
+        if (($this->option('tenant-id') ?? '') === '') {
+            $this->components->warn(__('license.command.name_only_deprecated'));
         }
 
         file_put_contents($out, $text);

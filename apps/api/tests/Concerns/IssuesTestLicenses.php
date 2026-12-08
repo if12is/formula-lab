@@ -20,12 +20,12 @@ trait IssuesTestLicenses
     }
 
     /** @param  list<string>  $features */
-    protected function signedLicense(string $plan = 'professional', ?array $features = null, string $issuedAt = '2026-12-01T00:00:00Z', string $expiresAt = '2027-12-01T00:00:00Z', string $tenant = 'Acme', ?string $device = null, ?string $secret = null): string
+    protected function signedLicense(string $plan = 'professional', ?array $features = null, string $issuedAt = '2026-12-01T00:00:00Z', string $expiresAt = '2027-12-01T00:00:00Z', string $tenant = 'Acme', ?string $device = null, ?string $secret = null, ?string $tenantId = null): string
     {
         $features ??= array_values(array_unique([...app(PlanCatalog::class)->featuresOfPlan($plan)]));
 
         return (new LicenseSigner)->sign(
-            new License($tenant, $plan, $features, CarbonImmutable::parse($issuedAt), CarbonImmutable::parse($expiresAt), $device),
+            new License($tenant, $plan, $features, CarbonImmutable::parse($issuedAt), CarbonImmutable::parse($expiresAt), $device, $tenantId),
             $secret ?? $this->licenseKeys()['secret'],
         );
     }
@@ -44,6 +44,7 @@ trait IssuesTestLicenses
             'license.public_key' => base64_encode($this->licenseKeys()['public']),
             'license.path' => $path,
             'license.tenant' => null,
+            'license.tenant_id' => null,
             'license.device_id' => null,
         ]);
     }

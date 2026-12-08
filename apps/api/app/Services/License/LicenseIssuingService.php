@@ -37,9 +37,9 @@ final class LicenseIssuingService
      *
      * @throws LicenseException
      */
-    public function issue(?string $privateKeyPath, string $tenant, string $plan, string $issuedAt, string $expiresAt, ?array $features = null, ?string $device = null): string
+    public function issue(?string $privateKeyPath, string $tenant, string $plan, string $issuedAt, string $expiresAt, ?array $features = null, ?string $device = null, ?string $tenantId = null): string
     {
-        return ($this->issue)($this->secretKey($privateKeyPath), $tenant, $plan, $issuedAt, $expiresAt, $features, $device);
+        return ($this->issue)($this->secretKey($privateKeyPath), $tenant, $plan, $issuedAt, $expiresAt, $features, $device, $tenantId);
     }
 
     /** @throws LicenseException */

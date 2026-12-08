@@ -8,6 +8,7 @@ use App\Models\SyncEntry;
 use App\Models\Tenant;
 use App\Support\License\LicenseSigner;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Log;
 use Tests\Concerns\BuildsSyncFixtures;
 use Tests\TestCase;
 
@@ -71,6 +72,33 @@ class SyncAuthTest extends TestCase
 
         $this->push($this->onePrice(), licence: $bound)->assertOk();
         $this->push($this->onePrice(), device: 'device-two', licence: $bound)->assertStatus(403);
+    }
+
+    public function test_a_licence_with_the_stable_tenant_id_survives_a_tenant_rename(): void
+    {
+        $byId = $this->signedLicense(tenant: 'Name At Issue Time', tenantId: $this->tenant->id);
+        $this->tenant->update(['name' => 'Renamed After Issue']);
+
+        $this->push($this->onePrice(), licence: $byId)->assertOk();
+        // The same tenant under its OLD name, by name only (the deprecated way), no longer matches.
+        $this->push($this->onePrice(), licence: $this->signedLicense(tenant: 'Name At Issue Time'))->assertStatus(403);
+    }
+
+    public function test_a_licence_with_an_unknown_tenant_id_is_refused_even_when_the_name_matches(): void
+    {
+        $other = $this->signedLicense(tenant: $this->tenant->name, tenantId: '00000000-0000-4000-8000-000000000000');
+
+        $this->push($this->onePrice(), licence: $other)->assertStatus(403)->assertJsonPath('message', __('sync.errors.unknown_tenant'));
+        $this->assertSame(0, SyncEntry::query()->count());
+    }
+
+    public function test_a_name_only_licence_still_works_but_logs_the_deprecation(): void
+    {
+        Log::spy();
+
+        $this->push($this->onePrice(), licence: $this->signedLicense(tenant: $this->tenant->name))->assertOk();
+
+        Log::shouldHaveReceived('warning')->withArgs(fn (string $message): bool => str_contains($message, 'deprecated'))->once();
     }
 
     public function test_the_device_header_is_required_and_must_look_like_an_id(): void

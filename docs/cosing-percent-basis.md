@@ -4,7 +4,17 @@ Question: do the "maximum concentration in ready for use preparation" values of 
 % w/w (or % v/v, or something else)? The compliance engine refuses to compare 61 CosIng limits while this is unknown
 (`COMPLIANCE_COSING_PERCENT_BASIS` unset).
 
-## Result: NOT stated. The setting stays unset (`null`).
+## Update 2026-12-08 (CL-2): the basis is now an OWNER DECISION, w/w, not verified against a source
+
+The owner decided on 2026-12-07 (`orchestration/OWNER-DECISIONS.md`, item 5) that the percent basis is w/w. `COMPLIANCE_COSING_PERCENT_BASIS` now
+defaults to `w/w` in `apps/api/config/compliance_reference.php`, so the 61 plain Annex III / V / VI limits are compared. Everything below this
+paragraph is still true: **no official source that could be opened states the basis**. The decision is therefore carried as such:
+the report data of every verdict that uses it has `basisOrigin = owner_decision`, `basisVerified = false`, `basisDecidedAt = 2026-12-07`,
+`basisDecidedBy = owner`, and the UI shows «قرار المالك — غير متحقق من مصدر» on those verdicts and on the coverage page. The confidence of the rows
+stays L4. Setting the variable to an empty value switches the comparison off again. To make it verified, quote the official sentence (eur-lex or the
+SCCS Notes of Guidance) and set `cosing_percent_basis_verified` to true with the reference.
+
+## Result of the source search (2026-12-04): NOT stated.
 
 No general statement of the basis was found in any source that could be opened. Nothing here was decided from memory.
 
@@ -40,9 +50,8 @@ No general statement of the basis was found in any source that could be opened. 
 - `ec.europa.eu/docsroom` (Commission FAQs on preservatives, SCCS Notes of Guidance): the proxy refused the connection (403).
 - No CosIng help or user-guide page that defines the column was found on the pages above.
 
-## Consequence
+## Consequence (as of the 2026-12-04 search; superseded by the owner decision above)
 
-The 61 limits (Annex III 21, Annex V 22, Annex VI 18) stay "cannot evaluate: percent basis unknown". The owner decision stays open in
-`orchestration/HUMAN-TODO.md` (N-03). To close it from a source, someone with access must read the EU consolidated text (eur-lex) or the
+The 61 limits (Annex III 21, Annex V 22, Annex VI 18) stayed "cannot evaluate: percent basis unknown" until the owner decided. To close it from a source, someone with access must read the EU consolidated text (eur-lex) or the
 SCCS Notes of Guidance and quote the sentence; then set `COMPLIANCE_COSING_PERCENT_BASIS` and `COMPLIANCE_COSING_PERCENT_BASIS_REFERENCE`
 (the confidence stays L4 for these rows).

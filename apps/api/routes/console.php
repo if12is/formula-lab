@@ -34,6 +34,9 @@ Schedule::command('etl:prices --scheduled')
     ->dailyAt((string) config('reference_data.schedule.prices.at'))
     ->withoutOverlapping();
 
+// CL-2: the change feed keeps 90 days (config sync.retention_days, owner decision); daily, after the nightly backup window.
+Schedule::command('sync:prune')->dailyAt('03:15')->withoutOverlapping();
+
 // V-07: the sync status line in the structured log. Only when an interval is configured (config sync.status_log_every_minutes, null = no basis, not scheduled).
 if (config('sync.status_log_every_minutes') !== null) {
     Schedule::command('sync:status --log')->cron('*/'.max(1, (int) config('sync.status_log_every_minutes')).' * * * *')->withoutOverlapping();

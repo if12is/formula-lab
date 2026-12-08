@@ -32,11 +32,36 @@ class ReferenceRulesTest extends TestCase
         config(['compliance_reference.cosing_percent_basis' => null]);
     }
 
-    public function test_the_cosing_percent_basis_ships_undecided_because_no_official_source_states_it(): void
+    public function test_the_cosing_percent_basis_ships_as_an_unverified_owner_decision(): void
     {
-        // The shipped default (no env override) is null: the basis was searched in the official sources (docs/cosing-percent-basis.md) and not found.
-        $this->assertNull((require config_path('compliance_reference.php'))['cosing_percent_basis']);
+        // The shipped default (no env override) is the owner decision of 2026-12-07 (OWNER-DECISIONS.md item 5): no official source states the basis (docs/cosing-percent-basis.md).
+        $shipped = require config_path('compliance_reference.php');
+
+        $this->assertSame('w/w', $shipped['cosing_percent_basis']);
+        $this->assertSame('owner_decision', $shipped['cosing_percent_basis_origin']);
+        $this->assertSame('2026-12-07', $shipped['cosing_percent_basis_decided_at']);
+        $this->assertSame('owner', $shipped['cosing_percent_basis_decided_by']);
+        $this->assertFalse($shipped['cosing_percent_basis_verified']);
+        $this->assertStringContainsString('OWNER-DECISIONS.md', $shipped['cosing_percent_basis_reference']);
         $this->assertFileExists(base_path('../../docs/cosing-percent-basis.md'));
+    }
+
+    public function test_the_shipped_basis_reaches_the_engine_with_its_provenance_and_can_be_switched_off(): void
+    {
+        config([
+            'compliance_reference.cosing_percent_basis' => 'w/w',
+            'compliance_reference.cosing_percent_basis_origin' => 'owner_decision',
+            'compliance_reference.cosing_percent_basis_decided_at' => '2026-12-07',
+            'compliance_reference.cosing_percent_basis_decided_by' => 'owner',
+            'compliance_reference.cosing_percent_basis_verified' => false,
+        ]);
+
+        $decision = app(ReferenceSettings::class)->options()['cosingPercentBasis'];
+
+        $this->assertSame(['basis' => 'w/w', 'origin' => 'owner_decision', 'decidedAt' => '2026-12-07', 'decidedBy' => 'owner', 'verified' => false], array_intersect_key($decision, array_flip(['basis', 'origin', 'decidedAt', 'decidedBy', 'verified'])));
+
+        config(['compliance_reference.cosing_percent_basis' => null]);
+        $this->assertNull(app(ReferenceSettings::class)->options()['cosingPercentBasis']);
     }
 
     /** @param array<string, mixed> $over */
@@ -130,7 +155,8 @@ class ReferenceRulesTest extends TestCase
 
         $answer = $this->postJson(route('compliance.reference.rows'), ['cas' => ['TEST-R999']])->assertOk()->json();
 
-        $this->assertSame(['basis' => 'w/w', 'reference' => 'Owner decision 2026-12-10'], $answer['options']['cosingPercentBasis']);
+        $this->assertSame('w/w', $answer['options']['cosingPercentBasis']['basis']);
+        $this->assertSame('Owner decision 2026-12-10', $answer['options']['cosingPercentBasis']['reference']);
     }
 
     public function test_the_rows_endpoint_validates_its_request(): void

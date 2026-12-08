@@ -161,6 +161,23 @@ class DefaultPriceBasisTest extends TestCase
         $this->assertSame(['3', '3', '100.000', 0, []], [$full['used'], $full['covered'], $full['percent'], $full['uncovered_count'], $full['uncovered']]);
     }
 
+    public function test_the_owner_threshold_of_80_percent_is_reported_by_the_engine_and_never_switches_the_basis_itself(): void
+    {
+        $this->assertSame('80', (require config_path('costing.php'))['delivered_switch_coverage_percent']);
+
+        [$a, $b, $c] = $this->approvedWorld();
+        $this->shipment($a, '10');
+        $this->shipment($b, '25');
+        // 2 of 3 = 66.667 % (not above 80); all 3 = 100 % (above).
+        $two = $this->coverage();
+        $this->assertSame(['80', false, 'quote'], [$two['switch_threshold_percent'], $two['switch_threshold_exceeded'], $two['default_basis']]);
+
+        $this->shipment($c, '40');
+        $three = $this->coverage();
+        $this->assertSame(['80', true], [$three['switch_threshold_percent'], $three['switch_threshold_exceeded']]);
+        $this->assertSame('quote', $three['default_basis'], 'the person makes the switch, not the report');
+    }
+
     public function test_only_the_newest_approved_version_of_each_formula_counts_and_drafts_and_other_tenants_do_not(): void
     {
         [$a, $b, $c] = $this->approvedWorld();

@@ -195,22 +195,59 @@ class BackupActionsTest extends TestCase
         $this->assertSame([], glob($this->backupDirectory.'/.restore-*') ?: []);
     }
 
-    public function test_pruning_removes_backups_older_than_the_retention_and_keeps_the_newest(): void
+    /** Writes one backup per given UTC day (02:00) and returns day => path. @param list<string> $days */
+    private function backupsOn(array $days): array
     {
         $store = app(BackupStore::class);
-        $names = [];
-        foreach (['2026-09-01', '2026-11-01', '2026-11-20'] as $day) {
+        $paths = [];
+        foreach ($days as $day) {
             $this->clock->advanceTo(CarbonImmutable::parse("{$day} 02:00:00", 'UTC'));
-            $names[$day] = $store->pathFor(app(CreateBackupAction::class)('source_db')->file);
+            $paths[$day] = $store->pathFor(app(CreateBackupAction::class)('source_db')->file);
         }
 
+        return $paths;
+    }
+
+    public function test_pruning_removes_backups_no_tier_keeps_and_keeps_the_newest(): void
+    {
+        // Today is 2026-11-24 (Tuesday). Daily window: 11-11..11-24. Weekly: weeks starting 2026-10-05 .. 2026-11-23. Monthly: 2025-12 .. 2026-11.
+        $paths = $this->backupsOn(['2025-10-15', '2026-09-01', '2026-11-01', '2026-11-20']);
         $this->clock->advanceTo(CarbonImmutable::parse('2026-11-24 02:00:00', 'UTC'));
+
+        // 2025-10-15: older than 12 months, its week is far out, its day is out: the only one pruned.
+        // 2026-09-01: the newest of September (monthly tier keeps it). 2026-11-01: newest of its week? it is a Sunday, week of 10-26: inside 8 weeks. 2026-11-20: daily.
         $this->assertSame(1, app(PruneBackupsAction::class)());
 
-        $this->assertFileDoesNotExist($names['2026-09-01']);
-        $this->assertFileDoesNotExist($names['2026-09-01'].'.manifest.json');
-        $this->assertFileExists($names['2026-11-01']);
-        $this->assertFileExists($names['2026-11-20']);
+        $this->assertFileDoesNotExist($paths['2025-10-15']);
+        $this->assertFileDoesNotExist($paths['2025-10-15'].'.manifest.json');
+        $this->assertFileExists($paths['2026-09-01']);
+        $this->assertFileExists($paths['2026-11-01']);
+        $this->assertFileExists($paths['2026-11-20']);
+    }
+
+    public function test_daily_weekly_and_monthly_tiers_each_keep_the_newest_backup_of_their_bucket(): void
+    {
+        // Now = 2026-12-08 (Tuesday). Daily window 11-25..12-08; weekly window = weeks starting 10-19..12-07; monthly window 2026-01..2026-12.
+        $days = [
+            '2026-12-08', '2026-12-07', '2026-12-06', '2026-12-05', '2026-12-04', '2026-12-03', '2026-12-02', '2026-12-01',   // 8 daily
+            '2026-11-30', '2026-11-29', '2026-11-28', '2026-11-27', '2026-11-26', '2026-11-25',                               // 6 more daily (14 days total)
+            '2026-11-24', '2026-11-23',   // 11-24 (Tue) and 11-23 (Mon) share the week of 11-23
+            '2026-11-17', '2026-11-16',   // Tue/Mon of week 11-16
+            '2026-10-20', '2026-10-19',   // week of 10-19: the oldest week in the window
+            '2026-10-14', '2026-10-13',   // week of 10-12: outside 8 weeks, in October (monthly)
+            '2025-12-31', '2025-12-01',   // Dec 2025: outside the 12 months (window starts 2026-01)
+        ];
+        $paths = $this->backupsOn($days);
+        $this->clock->advanceTo(CarbonImmutable::parse('2026-12-08 12:00:00', 'UTC'));
+
+        $pruned = app(PruneBackupsAction::class)();
+
+        $kept = array_keys(array_filter($paths, 'file_exists'));
+        // Daily: 12-08 .. 11-25 (14 days). Weekly = the newest of each week: week 11-23 -> 11-29, week 11-30 -> 12-06 (both already daily), week 11-16 -> 11-17,
+        // week 10-19 -> 10-20. Monthly = newest of each month in the window: Dec 12-08, Nov 11-30, Oct 10-20 (all already kept). So 11-24 and 11-23 (not the newest
+        // of their week, outside the daily window) go, as do 11-16, 10-19, 10-14, 10-13 and the two December-2025 backups: 8 pruned.
+        $this->assertEqualsCanonicalizing([...array_slice($days, 0, 14), '2026-11-17', '2026-10-20'], $kept);
+        $this->assertSame(8, $pruned);
     }
 
     public function test_pruning_always_keeps_the_newest_backup_even_when_it_is_old(): void
@@ -222,22 +259,32 @@ class BackupActionsTest extends TestCase
         $this->assertFileExists($path);
     }
 
-    public function test_pruning_is_off_with_zero_retention_and_skips_unreadable_manifests(): void
+    public function test_pruning_is_off_with_every_tier_at_zero_and_skips_unreadable_manifests(): void
     {
         $store = app(BackupStore::class);
-        $this->clock->advanceTo(CarbonImmutable::parse('2026-01-01', 'UTC'));
+        $this->clock->advanceTo(CarbonImmutable::parse('2024-01-01', 'UTC'));
         $old = $store->pathFor(app(CreateBackupAction::class)('source_db')->file);
         $this->clock->advanceTo(CarbonImmutable::parse('2026-11-20', 'UTC'));
         $this->backup();
         $this->clock->advanceTo(CarbonImmutable::parse('2026-11-24', 'UTC'));
 
-        config(['backup.retention_days' => 0]);
+        config(['backup.retention' => ['daily' => 0, 'weekly' => 0, 'monthly' => 0]]);
         $this->assertSame(0, app(PruneBackupsAction::class)());
+        $this->assertFileExists($old);
 
-        config(['backup.retention_days' => 30]);
+        config(['backup.retention' => ['daily' => 14, 'weekly' => 8, 'monthly' => 12]]);
         file_put_contents($old.'.manifest.json', 'not json');
         $this->assertSame(0, app(PruneBackupsAction::class)());
         $this->assertFileExists($old);
+    }
+
+    public function test_the_shipped_retention_is_14_daily_8_weekly_12_monthly(): void
+    {
+        $shipped = (require config_path('backup.php'))['retention'];
+
+        $this->assertSame(['daily' => 14, 'weekly' => 8, 'monthly' => 12], $shipped);
+        $this->assertSame('backup_offsite', (require config_path('backup.php'))['offsite_disk']);
+        $this->assertSame('s3', (require config_path('filesystems.php'))['disks']['backup_offsite']['driver']);
     }
 
     public function test_the_store_resolves_the_newest_backup_by_default_and_complains_when_there_is_none(): void

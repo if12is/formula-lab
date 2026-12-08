@@ -21,7 +21,16 @@ return [
     */
     'public_key' => env('LICENSE_PUBLIC_KEY'),
 
-    /* A license carrying a tenant is valid only for this tenant name; null skips the check. */
+    /*
+    | A license is bound to its tenant by the stable `tenant_id` claim (tenants.id, CL-2 / OWNER-DECISIONS item 8): valid only when it equals this id;
+    | null skips the check. A tenant renamed later still matches.
+    */
+    'tenant_id' => env('LICENSE_TENANT_ID'),
+
+    /*
+    | DEPRECATED: licences issued before `tenant_id` existed carry only the tenant NAME and are matched by it (valid only for this name; null skips
+    | the check). They still work; reissue them with `license:issue --tenant-id=...`. A licence that carries `tenant_id` ignores this setting.
+    */
     'tenant' => env('LICENSE_TENANT'),
 
     /* A license bound to a device is valid only on the device with this id; null means this install has no device id (a bound license is then refused). */

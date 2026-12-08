@@ -133,6 +133,22 @@ describe('Annex III restricted: limit as stored, compared only with a known basi
     expect(v.limitTraced?.trace).toMatchObject({ sourceId: 'cosing-annex-iii', confidence: 'L4_regulatory_db' });
   });
 
+  it('an owner-decided basis is carried into the provenance as unverified, with who and when (hand-computed: 0.7 <= 1 PASS, margin 0.3)', () => {
+    const owner: BasisDecision = { basis: 'w/w', reference: 'TEST owner decision', origin: 'owner_decision', decidedAt: '2026-12-07', decidedBy: 'owner', verified: false };
+    const r = run({ cosing: [cosing({ annex: 'III', refNumber: '3', maxPercent: '1', maxConcentrationRaw: '1 %' })] }, { options: { ...OPTIONS, cosingPercentBasis: owner } });
+    const v = only(r);
+    expect(v.status).toBe('PASS');
+    expect(v.margin?.value).toBe('0.3');
+    expect(v.provenance).toMatchObject({ basis: 'w/w', basisOrigin: 'owner_decision', basisDecidedAt: '2026-12-07', basisDecidedBy: 'owner', basisVerified: false });
+  });
+
+  it('a basis with no origin stated counts as source text (verified); an Annex II prohibition carries no basis at all', () => {
+    const v = only(run({ cosing: [cosing({ annex: 'III', refNumber: '3', maxPercent: '1', maxConcentrationRaw: '1 %' })] }));
+    expect(v.provenance).toMatchObject({ basisOrigin: 'source_text', basisVerified: true, basisDecidedAt: null });
+    const p = only(run({ cosing: [cosing({ annex: 'II', refNumber: '12' })] }));
+    expect(p.provenance).toMatchObject({ basis: null, basisOrigin: null, basisVerified: null });
+  });
+
   it('with the basis undecided the limit is NOT compared: UNKNOWN "basis unknown", the value is still shown, never PASS', () => {
     const r = run({ cosing: [cosing({ annex: 'III', refNumber: '4', maxPercent: '1', maxConcentrationRaw: '1 %' })] }, { options: { ...OPTIONS, cosingPercentBasis: null } });
     const v = only(r);

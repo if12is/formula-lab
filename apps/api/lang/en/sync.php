@@ -162,7 +162,7 @@ return [
         'licence_missing' => 'A licence is required: send Authorization: Licence <licence file in base64>.',
         'licence_invalid' => 'The licence is not valid (:status).',
         'feature_missing' => 'The licence does not carry the :feature feature the sync needs.',
-        'unknown_tenant' => 'No tenant on the server has the licence tenant name.',
+        'unknown_tenant' => 'No tenant on the server matches the licence (tenant id, or the tenant name of an older licence).',
         'ambiguous_tenant' => 'More than one tenant on the server has the licence tenant name: sync is refused until the name is unique.',
         'device_missing' => 'The X-Device-Id header is required (letters, digits, dots, dashes, up to 64).',
         'tenant_mismatch' => 'The tenant or device in the request is not the one in the licence.',
@@ -177,6 +177,8 @@ return [
         'group_incomplete' => 'The change is not complete in this conflict, so it cannot be applied.',
     ],
     'command' => [
+        'pruned' => 'Deleted :count change-feed pointers older than :days days (superseded ones and old resolutions).',
+        'prune_off' => 'Pruning is switched off (sync.retention_days is 0).',
         'head' => 'Latest change number on the server: :seq',
         'conflicts' => 'Open conflicts: :open, resolved: :resolved',
         'columns' => [

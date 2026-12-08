@@ -72,6 +72,41 @@ class LicenseCommandsTest extends TestCase
         $this->assertNotContains('production', $check->license->features);
     }
 
+    private function deprecation(): string
+    {
+        return \Illuminate\Support\Str::before(__('license.command.name_only_deprecated'), ':');
+    }
+
+    public function test_issue_with_a_tenant_id_signs_it_and_without_one_warns_of_the_deprecation(): void
+    {
+        $this->generateKeys();
+        $id = '9b2f6c1e-3d4a-4b7e-8a10-5c6d7e8f9a0b';
+
+        $this->artisan('license:issue', [
+            '--tenant' => 'Acme', '--tenant-id' => $id, '--plan' => 'professional', '--issued-at' => '2026-12-01T00:00:00Z', '--expires-at' => '2027-12-01T00:00:00Z',
+            '--out' => $this->dir.'/id.lic',
+        ])->doesntExpectOutputToContain($this->deprecation())->assertSuccessful();
+        $this->assertSame($id, app(LicenseService::class)->check(file_get_contents($this->dir.'/id.lic'))->license->tenantId);
+
+        $this->artisan('license:issue', [
+            '--tenant' => 'Acme', '--plan' => 'professional', '--issued-at' => '2026-12-01T00:00:00Z', '--expires-at' => '2027-12-01T00:00:00Z',
+            '--out' => $this->dir.'/name.lic',
+        ])->expectsOutputToContain($this->deprecation())->assertSuccessful();
+        $this->artisan('license:verify', ['file' => $this->dir.'/name.lic'])->expectsOutputToContain($this->deprecation())->assertSuccessful();
+        $this->artisan('license:verify', ['file' => $this->dir.'/id.lic'])->doesntExpectOutputToContain($this->deprecation())->assertSuccessful();
+    }
+
+    public function test_issue_refuses_a_tenant_id_that_is_not_a_uuid(): void
+    {
+        $this->generateKeys();
+
+        $this->artisan('license:issue', [
+            '--tenant' => 'Acme', '--tenant-id' => 'acme', '--plan' => 'professional', '--issued-at' => '2026-12-01T00:00:00Z', '--expires-at' => '2027-12-01T00:00:00Z',
+            '--out' => $this->dir.'/bad.lic',
+        ])->assertFailed();
+        $this->assertFileDoesNotExist($this->dir.'/bad.lic');
+    }
+
     public function test_features_option_narrows_the_license_and_device_binds_it(): void
     {
         $this->generateKeys();

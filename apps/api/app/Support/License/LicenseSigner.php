@@ -22,6 +22,9 @@ final class LicenseSigner
         if ($claims['device'] === null) {
             unset($claims['device']);
         }
+        if ($claims['tenant_id'] === null) {
+            unset($claims['tenant_id']);
+        }
         ksort($claims);
         $payload = json_encode($claims, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
 

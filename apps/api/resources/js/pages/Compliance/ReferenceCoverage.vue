@@ -63,7 +63,10 @@ const cosingGroupsText = computed(() => settings.value.cosingFamilyGroups.map((g
                     <dt class="font-semibold text-ink">{{ t('compliance.reference.coverage.cosing_basis') }}</dt>
                     <dd class="text-ink-2" data-testid="coverage-cosing-basis">
                         <Alert v-if="!cosingBasis" tone="warning" icon="ph:warning">{{ t('compliance.reference.coverage.cosing_basis_undecided') }}</Alert>
-                        <template v-else>{{ t('compliance.reference.coverage.cosing_basis_decided', { basis: cosingBasis.basis, reference: cosingBasis.reference }) }}</template>
+                        <template v-else>
+                            {{ t('compliance.reference.coverage.cosing_basis_decided', { basis: cosingBasis.basis, reference: cosingBasis.reference }) }}
+                            <Alert v-if="cosingBasis.origin === 'owner_decision' && !cosingBasis.verified" tone="warning" icon="ph:warning" data-testid="coverage-cosing-basis-owner-decision">{{ t('compliance.reference.labels.basis_owner_decision') }} ({{ cosingBasis.decidedAt }})</Alert>
+                        </template>
                     </dd>
                     <dt class="font-semibold text-ink">{{ t('compliance.reference.coverage.ifra_basis') }}</dt>
                     <dd class="text-ink-2" data-testid="coverage-ifra-basis">

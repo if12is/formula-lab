@@ -29,6 +29,10 @@ class LicenseVerifyCommand extends Command
             }
         }
 
+        if ($check->license?->isNameOnly()) {
+            $this->components->warn(__('license.command.name_only_deprecated'));
+        }
+
         return $check->isValid() ? self::SUCCESS : self::FAILURE;
     }
 }

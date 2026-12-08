@@ -107,6 +107,17 @@ export interface BasisDecision {
   basis: PercentBasis;
   /** Citation: the owner's decision, or the sentence of the imported source that states the basis. */
   reference: string;
+  /**
+   * Where the basis comes from. 'owner_decision' = decided by the owner, NOT verified against a source text (L4 stays);
+   * 'source_text' = a sentence of the imported/official source states it. Absent = treated as 'source_text'.
+   */
+  origin?: 'owner_decision' | 'source_text';
+  /** ISO date (YYYY-MM-DD) of an owner decision, as configured (never read from a clock). */
+  decidedAt?: string | null;
+  /** Who decided (e.g. 'owner'). */
+  decidedBy?: string | null;
+  /** True only when a source text was actually read and quoted. */
+  verified?: boolean;
 }
 
 export interface ReferenceOptions {
@@ -145,6 +156,11 @@ export interface ReferenceProvenance {
   notes: string | null;
   basis: PercentBasis | null;
   basisReference: string | null;
+  /** Provenance of the basis: an owner decision that no source verifies is flagged so the UI can say so. */
+  basisOrigin: 'owner_decision' | 'source_text' | null;
+  basisDecidedAt: string | null;
+  basisDecidedBy: string | null;
+  basisVerified: boolean | null;
   groupId: string | null;
   /** How the CAS numbers of the entry were read: all listed CAS numbers share one limit (summed). */
   groupReading: 'cas_list_summed' | null;
@@ -292,6 +308,10 @@ function cosingProvenance(row: CosingRow, kind: ReferenceKind, basis: BasisDecis
     notes: null,
     basis: basis?.basis ?? null,
     basisReference: basis?.reference ?? null,
+    basisOrigin: basis === null ? null : (basis.origin ?? 'source_text'),
+    basisDecidedAt: basis?.decidedAt ?? null,
+    basisDecidedBy: basis?.decidedBy ?? null,
+    basisVerified: basis === null ? null : (basis.verified ?? basis.origin !== 'owner_decision'),
     groupId,
     groupReading: groupId === null ? null : 'cas_list_summed',
   };
@@ -324,6 +344,10 @@ function ifraProvenance(
     notes: clean(kind === 'ifra_prohibition' ? row.prohibitionNotes : row.restrictionNotes),
     basis: basis?.basis ?? null,
     basisReference: basis?.reference ?? null,
+    basisOrigin: basis === null ? null : (basis.origin ?? 'source_text'),
+    basisDecidedAt: basis?.decidedAt ?? null,
+    basisDecidedBy: basis?.decidedBy ?? null,
+    basisVerified: basis === null ? null : (basis.verified ?? basis.origin !== 'owner_decision'),
     groupId,
     groupReading: groupId === null ? null : 'cas_list_summed',
   };

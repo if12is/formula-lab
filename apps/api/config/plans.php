@@ -12,8 +12,10 @@
 | 2026-12-04 ("near / above / below the competitor by your judgement, we are a new product"); the figures below are that judgement, derived in
 | plan/02-specs/pricing.md against the competitor numbers in plan/00-research/03-competitor-pricing.md, and flagged for the owner's review
 | in orchestration/HUMAN-TODO.md. Prices are DECIMAL STRINGS (never floats) in `currency`, keyed by billing period (App\Enums\License\BillingPeriod);
-| a period that is not offered is null, never 0. VAT is NOT included and its treatment is not decided (owner decision pending): the screen says
-| "excluding VAT" and no VAT amount is computed or invented. What an annual payment saves is computed by App\Support\License\PlanPricing.
+| a period that is not offered is null, never 0. The prices EXCLUDE VAT: owner decision 2026-12-07 (orchestration/OWNER-DECISIONS.md items 3 and 13: Professional
+| 199/month and 1,990/year, Factory 399/month and 3,990/year, before the 14% VAT, internal trade only). The screen says "excluding VAT"; no VAT amount is
+| computed here (the 14% is the tax regime's, config/tax.php).
+| What an annual payment saves is computed by App\Support\License\PlanPricing.
 | `trial_days` is carried by the signed license itself: a trial is a license whose `expires_at` is `issued_at` + trial_days, so it ends by itself
 | (the competitor activates a 7-day trial by hand).
 |

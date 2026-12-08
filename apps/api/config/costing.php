@@ -14,5 +14,13 @@ use App\Enums\Landed\PriceBasis;
 | ALWAYS on the stored quotes, whatever this says. This is an operational preference, not a commercial or regulatory figure.
 */
 return [
+    /*
+    | OWNER DECISION 2026-12-07 (orchestration/OWNER-DECISIONS.md item 14): the default basis stays `quote` until the delivered-cost coverage of the
+    | materials used in the approved formulas EXCEEDS this percentage (a decimal string, strictly greater), then `delivered`. The coverage screen
+    | reports whether it does (delivered-coverage `thresholdExceeded`); the switch itself is still made by a person through COSTING_DEFAULT_PRICE_BASIS
+    | (an automatic switch would change every cost silently).
+    */
+    'delivered_switch_coverage_percent' => env('COSTING_DELIVERED_SWITCH_COVERAGE_PERCENT', '80'),
+
     'default_price_basis' => env('COSTING_DEFAULT_PRICE_BASIS', PriceBasis::Quote->value),
 ];

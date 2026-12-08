@@ -11,8 +11,23 @@ return [
     /* 32 random bytes, base64 encoded (a "base64:" prefix is accepted). Never committed; absent => backups refuse to run. */
     'encryption_key' => env('BACKUP_ENCRYPTION_KEY'),
 
-    /* Days a backup is kept before `backup:run` prunes it. 0 keeps every backup. The newest backup is never pruned. */
-    'retention_days' => (int) env('BACKUP_RETENTION_DAYS', 30),
+    /*
+    | Retention policy, OWNER DECISION 2026-12-07 (orchestration/OWNER-DECISIONS.md item 10): `backup:run` keeps the newest backup of each of the last
+    | 14 days, of each of the last 8 weeks and of each of the last 12 months (UTC; the current day/week/month counts) and prunes the rest. The newest
+    | backup is never pruned. A tier set to 0 is off; all three 0 keeps every backup.
+    */
+    'retention' => [
+        'daily' => (int) env('BACKUP_RETENTION_DAILY', 14),
+        'weekly' => (int) env('BACKUP_RETENTION_WEEKLY', 8),
+        'monthly' => (int) env('BACKUP_RETENTION_MONTHLY', 12),
+    ],
+
+    /*
+    | Off-site copy (OWNER-DECISIONS item 10: S3-compatible). Only the DISK is defined here (config/filesystems.php, `backup_offsite`, read from
+    | BACKUP_S3_*): no upload is built, and none can run until the owner supplies the bucket and keys (HUMAN-TODO CL-2) and approves adding the
+    | league/flysystem-aws-s3-v3 dependency. Nothing is ever uploaded by this setting alone.
+    */
+    'offsite_disk' => env('BACKUP_OFFSITE_DISK', 'backup_offsite'),
 
     /* Tables whose row counts are written into each manifest and compared after a restore. A name that does not exist is skipped. */
     'key_tables' => [

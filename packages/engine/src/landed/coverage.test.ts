@@ -4,6 +4,35 @@ import { COVERAGE_REASONS, deliveredCoverage } from './coverage';
 // TEST-FIXTURE ids: fictional, chosen so every percentage is hand-checkable. Percent of the distinct materials used, to 0.001.
 const item = (materialId: string, hasDelivered: boolean) => ({ materialId, hasDelivered });
 
+describe('deliveredCoverage threshold (owner rule: quote until coverage exceeds 80 %, then delivered)', () => {
+  const cover = (covered: number, total: number) => Array.from({ length: total }, (_, i) => item(`m${i}`, i < covered));
+
+  it('exactly 80 % (4 of 5) is NOT above the threshold; 5 of 6 = 83.333 % is', () => {
+    const four = deliveredCoverage(cover(4, 5), '80');
+    expect(four.ok && [four.value.coveragePct, four.value.thresholdPct, four.value.thresholdExceeded]).toEqual(['80.000', '80', false]);
+    const five = deliveredCoverage(cover(5, 6), '80');
+    expect(five.ok && [five.value.coveragePct, five.value.thresholdExceeded]).toEqual(['83.333', true]);
+  });
+
+  it('is exact on the unrounded ratio: 4001 of 5001 = 80.0 % + a hair is above 80, though it displays 80.004 (and 4000 of 5001 is below)', () => {
+    // 4001 / 5001 = 0.80004 -> 80.004 %. 4000 * 100 = 400000 vs 80 * 5001 = 400080: below.
+    expect((deliveredCoverage(cover(4001, 5001), '80') as { ok: true; value: { thresholdExceeded: boolean } }).value.thresholdExceeded).toBe(true);
+    expect((deliveredCoverage(cover(4000, 5001), '80') as { ok: true; value: { thresholdExceeded: boolean } }).value.thresholdExceeded).toBe(false);
+  });
+
+  it('nothing used is never "above"; no threshold asked leaves the old shape untouched; a bad threshold stops with missing[]', () => {
+    const none = deliveredCoverage([], '80');
+    expect(none.ok && none.value.thresholdExceeded).toBe(false);
+    const plain = deliveredCoverage(cover(1, 1));
+    expect(plain.ok && 'thresholdExceeded' in plain.value).toBe(false);
+    for (const bad of ['abc', '-1', '101', '8e1']) {
+      const r = deliveredCoverage(cover(1, 1), bad);
+      expect(r.ok).toBe(false);
+      expect(!r.ok && r.missing[0]).toEqual({ property: 'thresholdPct', reason: COVERAGE_REASONS.THRESHOLD_INVALID });
+    }
+  });
+});
+
 describe('deliveredCoverage', () => {
   it('3 of 4 distinct materials with a complete delivered cost = 75.000 %, the fourth is listed', () => {
     const r = deliveredCoverage([item('a', true), item('b', true), item('c', true), item('d', false)]);

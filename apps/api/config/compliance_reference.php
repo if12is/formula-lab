@@ -7,17 +7,26 @@
 */
 return [
     /*
-    | What the "%" of a CosIng annex limit means. The export does not say (the plain cell is just "0.5 %"), so it is UNDECIDED (null)
-    | and no CosIng limit is compared: the check says "cannot evaluate: basis unknown". When the owner decides, set COMPLIANCE_COSING_PERCENT_BASIS=w/w
-    | (the only basis the engine knows); Annex II prohibitions need no basis and always run.
-    | Searched in the official sources that could be opened on 2026-12-04 (Regulation (EC) No 1223/2009 text on legislation.gov.uk, the CosIng page
-    | of the Commission): none states the basis of the plain column, so it stays null. What was read and what could not be opened (eur-lex,
-    | docsroom): docs/cosing-percent-basis.md.
+    | What the "%" of a CosIng annex limit means. The export does not say (the plain cell is just "0.5 %") and no official source that could
+    | be opened states it (docs/cosing-percent-basis.md, searched 2026-12-04). It is therefore an OWNER DECISION, taken 2026-12-07
+    | (orchestration/OWNER-DECISIONS.md item 5): w/w. The 61 plain Annex III / V / VI limits are compared on it. It is NOT verified against a
+    | source text, so every verdict that relies on it says so (origin owner_decision, verified false) and the confidence of those rows stays L4.
+    | Set COMPLIANCE_COSING_PERCENT_BASIS to an empty value to switch the comparison off again (the check then says "basis unknown").
+    | The only basis the engine knows is w/w; Annex II prohibitions need no basis and always run.
     */
-    'cosing_percent_basis' => env('COMPLIANCE_COSING_PERCENT_BASIS') ?: null,
+    'cosing_percent_basis' => env('COMPLIANCE_COSING_PERCENT_BASIS', 'w/w') ?: null,
 
     /* Cited with every CosIng limit that is compared, so the verdict says whose decision the basis is. */
-    'cosing_percent_basis_reference' => env('COMPLIANCE_COSING_PERCENT_BASIS_REFERENCE', 'Owner decision (orchestration/HUMAN-TODO.md, N-03)'),
+    'cosing_percent_basis_reference' => env('COMPLIANCE_COSING_PERCENT_BASIS_REFERENCE', 'Owner decision 2026-12-07 (orchestration/OWNER-DECISIONS.md item 5), not verified against a source text'),
+
+    /*
+    | Provenance of the CosIng basis, copied into the report data of every verdict that uses it (ReferenceProvenance.basisOrigin / basisDecidedAt /
+    | basisDecidedBy / basisVerified). `verified` becomes true only when someone quotes the official sentence (docs/cosing-percent-basis.md).
+    */
+    'cosing_percent_basis_origin' => 'owner_decision',
+    'cosing_percent_basis_decided_at' => '2026-12-07',
+    'cosing_percent_basis_decided_by' => 'owner',
+    'cosing_percent_basis_verified' => false,
 
     /*
     | What the "%" of an IFRA standard limit means: the IFRA guidance for the 51st Amendment (imported as the categories source) says it itself,
@@ -25,6 +34,8 @@ return [
     */
     'ifra_percent_basis' => 'w/w',
     'ifra_percent_basis_reference' => 'IFRA Guidance for the use of IFRA Standards, 51st Amendment, section 1.3: "Unless otherwise specified, concentrations are expressed in weight-per-weight percent."',
+    'ifra_percent_basis_origin' => 'source_text',
+    'ifra_percent_basis_verified' => true,
 
     /*
     | CosIng is the list for cosmetic products. The product families (packages/engine/data/product-families.json) whose group is listed here are

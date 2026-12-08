@@ -30,6 +30,7 @@ final class LicenseService
             $this->catalog->planKeys(),
             config('license.tenant'),
             config('license.device_id'),
+            config('license.tenant_id'),
         );
     }
 

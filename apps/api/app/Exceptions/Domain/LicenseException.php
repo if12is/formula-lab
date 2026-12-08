@@ -40,6 +40,11 @@ class LicenseException extends BusinessRuleViolationException
         return new self(__('license.errors.empty_tenant'));
     }
 
+    public static function invalidTenantId(string $value): self
+    {
+        return new self(__('license.errors.invalid_tenant_id', ['value' => $value]));
+    }
+
     public static function keyFileExists(string $path): self
     {
         return new self(__('license.errors.key_file_exists', ['path' => $path]));

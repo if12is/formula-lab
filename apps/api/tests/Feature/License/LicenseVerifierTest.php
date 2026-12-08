@@ -18,9 +18,9 @@ class LicenseVerifierTest extends TestCase
 
     private const PLANS = ['free', 'professional', 'factory'];
 
-    private function verify(?string $text, ?string $now = '2026-12-04T00:00:00Z', ?string $publicKey = null, ?string $tenant = null, ?string $device = null): LicenseCheck
+    private function verify(?string $text, ?string $now = '2026-12-04T00:00:00Z', ?string $publicKey = null, ?string $tenant = null, ?string $device = null, ?string $tenantId = null): LicenseCheck
     {
-        return (new LicenseVerifier)->verify($text, $publicKey ?? base64_encode($this->licenseKeys()['public']), CarbonImmutable::parse($now), self::PLANS, $tenant, $device);
+        return (new LicenseVerifier)->verify($text, $publicKey ?? base64_encode($this->licenseKeys()['public']), CarbonImmutable::parse($now), self::PLANS, $tenant, $device, $tenantId);
     }
 
     public function test_a_good_license_verifies_and_carries_its_claims(): void
@@ -118,6 +118,43 @@ class LicenseVerifierTest extends TestCase
         $this->assertSame(LicenseStatus::WrongDevice, $this->verify($text, device: 'dev-2')->status);
         $this->assertSame(LicenseStatus::WrongDevice, $this->verify($text, device: null)->status);
         $this->assertSame(LicenseStatus::Valid, $this->verify($this->signedLicense(), device: 'anything')->status, 'an unbound license runs anywhere');
+    }
+
+    public function test_the_stable_tenant_id_binds_the_license_and_ignores_the_name(): void
+    {
+        $id = '9b2f6c1e-3d4a-4b7e-8a10-5c6d7e8f9a0b';
+        $text = $this->signedLicense(tenantId: $id);
+
+        $check = $this->verify($text, tenantId: $id);
+        $this->assertSame(LicenseStatus::Valid, $check->status);
+        $this->assertSame($id, $check->license->tenantId);
+        $this->assertSame($id, $check->license->toArray()['tenant_id']);
+        $this->assertFalse($check->license->isNameOnly());
+        $this->assertSame(LicenseStatus::WrongTenant, $this->verify($text, tenantId: '00000000-0000-4000-8000-000000000000')->status);
+        // A renamed tenant: the name in the licence no longer matches, the id does.
+        $this->assertSame(LicenseStatus::Valid, $this->verify($text, tenant: 'Renamed Co', tenantId: $id)->status);
+        // No id configured on this install: no id check.
+        $this->assertSame(LicenseStatus::Valid, $this->verify($text)->status);
+    }
+
+    public function test_a_name_only_license_still_verifies_by_name_and_is_flagged_deprecated(): void
+    {
+        $text = $this->signedLicense();
+
+        $check = $this->verify($text, tenant: 'Acme', tenantId: '9b2f6c1e-3d4a-4b7e-8a10-5c6d7e8f9a0b');
+        $this->assertSame(LicenseStatus::Valid, $check->status, 'the id setting does not apply to a licence that carries none');
+        $this->assertTrue($check->license->isNameOnly());
+        $this->assertSame(LicenseStatus::WrongTenant, $this->verify($text, tenant: 'Other')->status);
+        $this->assertArrayNotHasKey('tenant_id', json_decode(LicenseFormat::decode(json_decode($text, true)['payload']), true), 'a name-only licence signs no tenant_id claim');
+    }
+
+    public function test_a_tenant_id_claim_of_the_wrong_type_is_unreadable(): void
+    {
+        $keys = $this->licenseKeys();
+        $payload = json_encode(['tenant' => 'Acme', 'tenant_id' => 5, 'plan' => 'professional', 'features' => [], 'issued_at' => '2026-12-01T00:00:00Z', 'expires_at' => '2027-12-01T00:00:00Z']);
+        $text = json_encode(['format' => LicenseFormat::FORMAT, 'version' => 1, 'alg' => 'Ed25519', 'payload' => LicenseFormat::encode($payload), 'signature' => LicenseFormat::encode(sodium_crypto_sign_detached($payload, $keys['secret']))]);
+
+        $this->assertSame(LicenseStatus::Unreadable, $this->verify($text)->status);
     }
 
     public function test_a_plan_the_catalog_does_not_know_is_refused(): void

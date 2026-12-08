@@ -125,15 +125,15 @@ class ReferenceComplianceDemoSeeder extends Seeder
 
         // RC-0001 = 3 x 40/100 = 1.2 (Annex II: prohibited): FAIL.
         $formula('REF-BANNED', 'Lotion with a prohibited substance (screens)', [['trade_material_id' => $banned->getKey(), 'percent_ww' => '3'], $qs]);
-        // RC-0002 = 2 x 20/100 = 0.4 against 0.5 % in Annex III; with the basis undecided: UNKNOWN (basis unknown).
+        // RC-0002 = 2 x 20/100 = 0.4 against 0.5 % in Annex III; w/w by the owner decision of 2026-12-07: PASS, margin 0.1.
         $formula('REF-RESTRICTED', 'Lotion with a restricted substance (screens)', [['trade_material_id' => $restricted->getKey(), 'percent_ww' => '2'], $qs]);
-        // RC-0003 = 2 x 50/100 = 1 (written "as acid": UNKNOWN); RC-0004 = 2 x 10/100 = 0.2 (plain 0.3 % but basis undecided: UNKNOWN).
+        // RC-0003 = 2 x 50/100 = 1 (written "as acid": UNKNOWN); RC-0004 = 2 x 10/100 = 0.2 (plain 0.3 %, w/w by the owner decision: PASS, margin 0.1).
         $formula('REF-PRESERVED', 'Lotion with preservatives (screens)', [['trade_material_id' => $preserved->getKey(), 'percent_ww' => '2'], $qs]);
         // RC-0007 = 8 x 10/100 = 0.8 against IFRA 0.8 % (category 5A): PASS, margin 0; under category 4 (1.2 %) PASS too.
         $formula('REF-IFRA', 'Lotion with a fragrance oil, category 5A (screens)', [['trade_material_id' => $oil->getKey(), 'percent_ww' => '8'], $qs], '5A');
         // RC-0008 prohibited by an IFRA standard: FAIL whatever the category.
         $formula('REF-IFRA-BANNED', 'Lotion with a banned fragrance ingredient (screens)', [['trade_material_id' => $banOil->getKey(), 'percent_ww' => '1'], $qs], '4');
-        // UV pair: RC-0005 = RC-0006 = 2 x 30/100 = 0.6 each, against one shared 6 %: sum of ratios 0.1 + 0.1 = 0.2 -> PASS (once the basis is decided).
+        // UV pair: RC-0005 = RC-0006 = 2 x 30/100 = 0.6 each, against one shared 6 %: sum of ratios 0.1 + 0.1 = 0.2 -> PASS (w/w by the owner decision).
         $formula('REF-UV', 'Lotion with UV filters (screens)', [['trade_material_id' => $uv->getKey(), 'percent_ww' => '2'], $qs]);
     }
 

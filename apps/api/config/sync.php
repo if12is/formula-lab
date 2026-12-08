@@ -30,6 +30,13 @@ return [
     */
     'status_log_every_minutes' => env('SYNC_STATUS_LOG_EVERY_MINUTES') === null ? null : (int) env('SYNC_STATUS_LOG_EVERY_MINUTES'),
 
+    /*
+    | Days a change-feed pointer (sync_changes) is kept before `sync:prune` may delete it: OWNER DECISION 2026-12-07 (orchestration/OWNER-DECISIONS.md item 8).
+    | 0 switches pruning off. Only pointers a newer pointer of the same record supersedes (and old conflict resolutions) are deleted, so a device that
+    | comes back after the retention loses no change (device pull cursors are not tracked on the server).
+    */
+    'retention_days' => (int) env('SYNC_RETENTION_DAYS', 90),
+
     /* Rows per page of the conflicts screen when the request does not say. OPERATING ASSUMPTION (display only). */
     'list_per_page' => 25,
 

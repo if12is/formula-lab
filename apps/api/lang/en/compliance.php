@@ -303,6 +303,7 @@ return [
             'forbidden' => 'Must not be present',
             'group_sum' => 'Sum of ratios to the limit: {sum} (must be ≤ 1)',
             'group_reading' => 'The row lists several CAS numbers, so their concentrations are summed against one limit.',
+            'basis_owner_decision' => 'Owner decision — not verified against a source',
             'basis' => 'Basis: {basis}',
             'raw_limit' => 'Limit text as in the source: {text}',
             'product_type' => 'Product type in the source: {text}',

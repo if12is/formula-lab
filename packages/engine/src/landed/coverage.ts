@@ -4,7 +4,7 @@
  * counts them and says what percentage that is. Pure Decimal, no clock, no threshold: this file never says what coverage is "high enough".
  * Nothing used => the percentage is `null` with a warning, never 0 %.
  */
-import { D, dec } from '../core/decimal';
+import { D, dec, isDecimalString, type Dec } from '../core/decimal';
 import { missing, ok, type Result } from '../core/result';
 import { roundPercent } from '../core/round';
 import type { MissingData } from '../contract';
@@ -14,6 +14,7 @@ export const COVERAGE_REASONS = {
   FLAG_INVALID: 'coverage.flag_invalid',
   FLAG_CONFLICT: 'coverage.flag_conflict',
   NOTHING_USED: 'coverage.nothing_used',
+  THRESHOLD_INVALID: 'coverage.threshold_invalid',
 } as const;
 
 export interface CoverageItem {
@@ -30,9 +31,12 @@ export interface DeliveredCoverage {
   uncovered: string[];
   /** covered / used, in percent, to the display step; null when nothing is used. */
   coveragePct: string | null;
+  /** Only when a threshold was asked about: the threshold (percent) as given, and whether coverage is strictly above it (exact, on the unrounded ratio); false when nothing is used. */
+  thresholdPct?: string;
+  thresholdExceeded?: boolean;
 }
 
-export function deliveredCoverage(items: readonly CoverageItem[]): Result<DeliveredCoverage> {
+export function deliveredCoverage(items: readonly CoverageItem[], thresholdPct?: string): Result<DeliveredCoverage> {
   const gaps: MissingData[] = [];
   const flags = new Map<string, boolean>();
   items.forEach((item, index) => {
@@ -51,6 +55,13 @@ export function deliveredCoverage(items: readonly CoverageItem[]): Result<Delive
     }
     flags.set(item.materialId, item.hasDelivered);
   });
+  let threshold: Dec | null = null;
+  if (thresholdPct !== undefined) {
+    threshold = isDecimalString(thresholdPct) ? dec(thresholdPct) : null;
+    if (threshold === null || threshold.isNegative() || threshold.gt(100)) {
+      gaps.push({ property: 'thresholdPct', reason: COVERAGE_REASONS.THRESHOLD_INVALID });
+    }
+  }
   if (gaps.length > 0) {
     return missing(gaps);
   }
@@ -63,5 +74,10 @@ export function deliveredCoverage(items: readonly CoverageItem[]): Result<Delive
     uncovered,
     coveragePct: used.isZero() ? null : roundPercent(covered.mul(100).div(dec(used))),
   };
+  if (threshold !== null) {
+    value.thresholdPct = thresholdPct;
+    // covered / used > threshold / 100  <=>  covered * 100 > threshold * used (no division, so no rounding).
+    value.thresholdExceeded = !used.isZero() && covered.mul(100).gt(threshold.mul(used));
+  }
   return ok(value, used.isZero() ? [COVERAGE_REASONS.NOTHING_USED] : []);
 }
