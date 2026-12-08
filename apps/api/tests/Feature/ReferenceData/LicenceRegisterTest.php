@@ -105,10 +105,10 @@ class LicenceRegisterTest extends TestCase
         $show([])->assertInertia(fn (Assert $page) => $page->component('ReferenceData/Index')->where('view', 'licences')->has('list.rows', $total)->where('list.meta.total', $total)->where('licence', null));
         $show(['status' => 'planned'])->assertInertia(fn (Assert $page) => $page->has('list.rows', count(config('reference_data.planned_licences'))));
         $show(['share_alike' => 'yes'])->assertInertia(fn (Assert $page) => $page->has('list.rows', 2));
-        $show(['share_alike' => 'unknown'])->assertInertia(fn (Assert $page) => $page->has('list.rows', count(ReferenceDataset::cases()) - 2));
+        $show(['share_alike' => 'unknown'])->assertInertia(fn (Assert $page) => $page->has('list.rows', count(ReferenceDataset::cases()) - 3)); // OBF and soapformulator say yes, Codex (FAO terms, E-02) says no
         $show(['ships' => 'yes'])->assertInertia(fn (Assert $page) => $page->has('list.rows', 2)->where('list.rows.0.ships_data', true));
         $show(['search' => 'open beauty'])->assertInertia(fn (Assert $page) => $page->has('list.rows', 1)->where('list.rows.0.key', 'obf_products')->where('list.rows.0.status', 'not_imported'));
-        $show(['verified' => 'yes'])->assertInertia(fn (Assert $page) => $page->has('list.rows', 2)->where('list.rows.0.key', 'obf_products')->where('list.rows.1.key', 'soap_oils'));
+        $show(['verified' => 'yes'])->assertInertia(fn (Assert $page) => $page->has('list.rows', 3)->where('list.rows.0.key', 'codex_oils')->where('list.rows.1.key', 'obf_products')->where('list.rows.2.key', 'soap_oils'));
         $show(['per' => 10, 'page' => 2])->assertInertia(fn (Assert $page) => $page->has('list.rows', $total - 10));
         $show(['sort' => 'status', 'dir' => 'desc'])->assertInertia(fn (Assert $page) => $page->where('list.rows.0.status', 'not_imported'));
     }
