@@ -1,0 +1,4025 @@
+{
+ "generator": "tests/excel-crosscheck/python/golden_recompute.py",
+ "reviewStatus": "self_reviewed",
+ "cases": [
+  {
+   "id": "rounding-001",
+   "area": "rounding",
+   "fn": "roundToStep",
+   "args": [
+    "0.125",
+    "0.01"
+   ],
+   "expect": "0.12",
+   "arith": "0.125 / 0.01 = 12.5 steps; half-even: 12.5 hundredths: tie, 12 is even -> 0.12"
+  },
+  {
+   "id": "rounding-002",
+   "area": "rounding",
+   "fn": "roundToStep",
+   "args": [
+    "0.135",
+    "0.01"
+   ],
+   "expect": "0.14",
+   "arith": "0.135 / 0.01 = 13.5 steps; half-even: 13.5 hundredths: tie, 14 is even -> 0.14"
+  },
+  {
+   "id": "rounding-003",
+   "area": "rounding",
+   "fn": "roundToStep",
+   "args": [
+    "0.145",
+    "0.01"
+   ],
+   "expect": "0.14",
+   "arith": "0.145 / 0.01 = 14.5 steps; half-even: 14.5 hundredths: tie, 14 is even -> 0.14"
+  },
+  {
+   "id": "rounding-004",
+   "area": "rounding",
+   "fn": "roundToStep",
+   "args": [
+    "0.155",
+    "0.01"
+   ],
+   "expect": "0.16",
+   "arith": "0.155 / 0.01 = 15.5 steps; half-even: 15.5 hundredths: tie, 16 is even -> 0.16"
+  },
+  {
+   "id": "rounding-005",
+   "area": "rounding",
+   "fn": "roundToStep",
+   "args": [
+    "12.345",
+    "0.01"
+   ],
+   "expect": "12.34",
+   "arith": "12.345 / 0.01 = 1234.5 steps; half-even: 1234.5 hundredths: tie, 1234 is even -> 12.34"
+  },
+  {
+   "id": "rounding-006",
+   "area": "rounding",
+   "fn": "roundToStep",
+   "args": [
+    "12.355",
+    "0.01"
+   ],
+   "expect": "12.36",
+   "arith": "12.355 / 0.01 = 1235.5 steps; half-even: 1235.5 hundredths: tie, 1236 is even -> 12.36"
+  },
+  {
+   "id": "rounding-007",
+   "area": "rounding",
+   "fn": "roundToStep",
+   "args": [
+    "2.5",
+    "1"
+   ],
+   "expect": "2",
+   "arith": "2.5 / 1 = 2.5 steps; half-even: tie, 2 is even -> 2"
+  },
+  {
+   "id": "rounding-008",
+   "area": "rounding",
+   "fn": "roundToStep",
+   "args": [
+    "3.5",
+    "1"
+   ],
+   "expect": "4",
+   "arith": "3.5 / 1 = 3.5 steps; half-even: tie, 4 is even -> 4"
+  },
+  {
+   "id": "rounding-009",
+   "area": "rounding",
+   "fn": "roundToStep",
+   "args": [
+    "0.5",
+    "1"
+   ],
+   "expect": "0",
+   "arith": "0.5 / 1 = 0.5 steps; half-even: tie, 0 is even -> 0"
+  },
+  {
+   "id": "rounding-010",
+   "area": "rounding",
+   "fn": "roundToStep",
+   "args": [
+    "1.5",
+    "1"
+   ],
+   "expect": "2",
+   "arith": "1.5 / 1 = 1.5 steps; half-even: tie, 2 is even -> 2"
+  },
+  {
+   "id": "rounding-011",
+   "area": "rounding",
+   "fn": "roundToStep",
+   "args": [
+    "-2.5",
+    "1"
+   ],
+   "expect": "-2",
+   "arith": "-2.5 / 1 = -2.5 steps; half-even: tie, -2 is even -> -2"
+  },
+  {
+   "id": "rounding-012",
+   "area": "rounding",
+   "fn": "roundToStep",
+   "args": [
+    "0.05",
+    "0.1"
+   ],
+   "expect": "0.0",
+   "arith": "0.05 / 0.1 = 0.5 steps; half-even: 0.5 tenths: tie, 0 is even -> 0.0"
+  },
+  {
+   "id": "rounding-013",
+   "area": "rounding",
+   "fn": "roundToStep",
+   "args": [
+    "0.15",
+    "0.1"
+   ],
+   "expect": "0.2",
+   "arith": "0.15 / 0.1 = 1.5 steps; half-even: 1.5 tenths: tie, 2 is even -> 0.2"
+  },
+  {
+   "id": "rounding-014",
+   "area": "rounding",
+   "fn": "roundToStep",
+   "args": [
+    "0.25",
+    "0.1"
+   ],
+   "expect": "0.2",
+   "arith": "0.25 / 0.1 = 2.5 steps; half-even: 2.5 tenths: tie, 2 is even -> 0.2"
+  },
+  {
+   "id": "rounding-015",
+   "area": "rounding",
+   "fn": "roundToStep",
+   "args": [
+    "12.5",
+    "5"
+   ],
+   "expect": "10",
+   "arith": "12.5 / 5 = 2.5 steps; half-even: 2.5 steps of 5: tie, 2 is even -> 10"
+  },
+  {
+   "id": "rounding-016",
+   "area": "rounding",
+   "fn": "roundToStep",
+   "args": [
+    "17.5",
+    "5"
+   ],
+   "expect": "20",
+   "arith": "17.5 / 5 = 3.5 steps; half-even: 3.5 steps of 5: tie, 4 is even -> 20"
+  },
+  {
+   "id": "rounding-017",
+   "area": "rounding",
+   "fn": "roundToStep",
+   "args": [
+    "17.4999",
+    "0.001"
+   ],
+   "expect": "17.500",
+   "arith": "17.4999 / 0.001 = 17499.9 steps; half-even: below the tie: 17.5 steps? 17499.9 thousandths -> 17500 -> 17.500"
+  },
+  {
+   "id": "rounding-018",
+   "area": "rounding",
+   "fn": "roundToStep",
+   "args": [
+    "40.625",
+    "0.01"
+   ],
+   "expect": "40.62",
+   "arith": "40.625 / 0.01 = 4062.5 steps; half-even: 4062.5 hundredths: tie, 4062 is even -> 40.62"
+  },
+  {
+   "id": "rounding-019",
+   "area": "rounding",
+   "fn": "roundToStep",
+   "args": [
+    "99.9951",
+    "0.01"
+   ],
+   "expect": "100.00",
+   "arith": "99.9951 / 0.01 = 9999.51 steps; half-even: 9999.51 hundredths is above the tie -> 10000 -> 100.00"
+  },
+  {
+   "id": "rounding-020",
+   "area": "rounding",
+   "fn": "roundToStep",
+   "args": [
+    "0.0049",
+    "0.01"
+   ],
+   "expect": "0.00",
+   "arith": "0.0049 / 0.01 = 0.49 steps; half-even: 0.49 hundredths is below the tie -> 0.00"
+  },
+  {
+   "id": "rounding-021",
+   "area": "rounding",
+   "fn": "roundToStep",
+   "args": [
+    "250",
+    "0.1"
+   ],
+   "expect": "250.0",
+   "arith": "250 / 0.1 = 2500 steps; half-even: already on the grid -> 250.0"
+  },
+  {
+   "id": "rounding-022",
+   "area": "rounding",
+   "fn": "roundToStep",
+   "args": [
+    "1234.5678",
+    "0.1"
+   ],
+   "expect": "1234.6",
+   "arith": "1234.5678 / 0.1 = 12345.678 steps; half-even: 12345.678 tenths -> 12346 -> 1234.6"
+  },
+  {
+   "id": "rounding-023",
+   "area": "rounding",
+   "fn": "roundMoney",
+   "args": [
+    "1.005"
+   ],
+   "expect": "1.00",
+   "arith": "EGP 1.005 at step 0.01 half-even"
+  },
+  {
+   "id": "rounding-024",
+   "area": "rounding",
+   "fn": "roundMoney",
+   "args": [
+    "1.015"
+   ],
+   "expect": "1.02",
+   "arith": "EGP 1.015 at step 0.01 half-even"
+  },
+  {
+   "id": "rounding-025",
+   "area": "rounding",
+   "fn": "roundMoney",
+   "args": [
+    "2.675"
+   ],
+   "expect": "2.68",
+   "arith": "EGP 2.675 at step 0.01 half-even"
+  },
+  {
+   "id": "rounding-026",
+   "area": "rounding",
+   "fn": "roundMoney",
+   "args": [
+    "0.125"
+   ],
+   "expect": "0.12",
+   "arith": "EGP 0.125 at step 0.01 half-even"
+  },
+  {
+   "id": "rounding-027",
+   "area": "rounding",
+   "fn": "roundMoney",
+   "args": [
+    "99.995"
+   ],
+   "expect": "100.00",
+   "arith": "EGP 99.995 at step 0.01 half-even"
+  },
+  {
+   "id": "rounding-028",
+   "area": "rounding",
+   "fn": "roundPercent",
+   "args": [
+    "12.3455"
+   ],
+   "expect": "12.346",
+   "arith": "12.3455 % at step 0.001 half-even"
+  },
+  {
+   "id": "rounding-029",
+   "area": "rounding",
+   "fn": "roundPercent",
+   "args": [
+    "12.3445"
+   ],
+   "expect": "12.344",
+   "arith": "12.3445 % at step 0.001 half-even"
+  },
+  {
+   "id": "rounding-030",
+   "area": "rounding",
+   "fn": "roundPercent",
+   "args": [
+    "33.3335"
+   ],
+   "expect": "33.334",
+   "arith": "33.3335 % at step 0.001 half-even"
+  },
+  {
+   "id": "rounding-031",
+   "area": "rounding",
+   "fn": "roundPercent",
+   "args": [
+    "0.0005"
+   ],
+   "expect": "0.000",
+   "arith": "0.0005 % at step 0.001 half-even"
+  },
+  {
+   "id": "rounding-032",
+   "area": "rounding",
+   "fn": "roundPercent",
+   "args": [
+    "100"
+   ],
+   "expect": "100.000",
+   "arith": "100 % at step 0.001 half-even"
+  },
+  {
+   "id": "rounding-033",
+   "area": "rounding",
+   "fn": "roundMass",
+   "args": [
+    "1.2345",
+    "kg",
+    "0.1"
+   ],
+   "expect": "1234.5",
+   "arith": "1.2345 kg = 1234.5 g, to a 0.1 g scale resolution"
+  },
+  {
+   "id": "rounding-034",
+   "area": "rounding",
+   "fn": "roundMass",
+   "args": [
+    "250.25",
+    "g",
+    "0.1"
+   ],
+   "expect": "250.2",
+   "arith": "250.25 g = 250.25 g, to a 0.1 g scale resolution"
+  },
+  {
+   "id": "rounding-035",
+   "area": "rounding",
+   "fn": "roundMass",
+   "args": [
+    "12.5",
+    "g",
+    "1"
+   ],
+   "expect": "12",
+   "arith": "12.5 g = 12.5 g, to a 1 g scale resolution"
+  },
+  {
+   "id": "rounding-036",
+   "area": "rounding",
+   "fn": "roundMass",
+   "args": [
+    "0.0005",
+    "kg",
+    "0.1"
+   ],
+   "expect": "0.5",
+   "arith": "0.0005 kg = 0.5 g, to a 0.1 g scale resolution"
+  },
+  {
+   "id": "rounding-037",
+   "area": "rounding",
+   "fn": "roundVolume",
+   "args": [
+    "1.2345",
+    "L"
+   ],
+   "expect": "1234",
+   "arith": "1.2345 L = 1234.5 mL, rounded to whole mL half-even"
+  },
+  {
+   "id": "rounding-038",
+   "area": "rounding",
+   "fn": "roundVolume",
+   "args": [
+    "250.5",
+    "mL"
+   ],
+   "expect": "250",
+   "arith": "250.5 mL = 250.5 mL, rounded to whole mL half-even"
+  },
+  {
+   "id": "rounding-039",
+   "area": "rounding",
+   "fn": "roundVolume",
+   "args": [
+    "0.0005",
+    "L"
+   ],
+   "expect": "0",
+   "arith": "0.0005 L = 0.5 mL, rounded to whole mL half-even"
+  },
+  {
+   "id": "rounding-040",
+   "area": "rounding",
+   "fn": "roundingResidual",
+   "args": [
+    [
+     "33.333",
+     "33.333",
+     "33.334"
+    ],
+    "100",
+    "0.01"
+   ],
+   "expect": {
+    "roundedParts": [
+     "33.33",
+     "33.33",
+     "33.33"
+    ],
+    "sumOfRoundedParts": "99.99",
+    "roundedTotal": "100.00",
+    "residual": "0.01",
+    "hasResidual": true
+   },
+   "arith": "each part half-even at 0.01: ['33.33', '33.33', '33.33']; sum 99.99; total 100.00; residual 0.01"
+  },
+  {
+   "id": "rounding-041",
+   "area": "rounding",
+   "fn": "roundingResidual",
+   "args": [
+    [
+     "0.125",
+     "0.125",
+     "0.25"
+    ],
+    "0.5",
+    "0.01"
+   ],
+   "expect": {
+    "roundedParts": [
+     "0.12",
+     "0.12",
+     "0.25"
+    ],
+    "sumOfRoundedParts": "0.49",
+    "roundedTotal": "0.50",
+    "residual": "0.01",
+    "hasResidual": true
+   },
+   "arith": "each part half-even at 0.01: ['0.12', '0.12', '0.25']; sum 0.49; total 0.50; residual 0.01"
+  },
+  {
+   "id": "rounding-042",
+   "area": "rounding",
+   "fn": "roundingResidual",
+   "args": [
+    [
+     "10.005",
+     "10.015"
+    ],
+    "20.02",
+    "0.01"
+   ],
+   "expect": {
+    "roundedParts": [
+     "10.00",
+     "10.02"
+    ],
+    "sumOfRoundedParts": "20.02",
+    "roundedTotal": "20.02",
+    "residual": "0.00",
+    "hasResidual": false
+   },
+   "arith": "each part half-even at 0.01: ['10.00', '10.02']; sum 20.02; total 20.02; residual 0.00"
+  },
+  {
+   "id": "convert-001",
+   "area": "convert",
+   "fn": "convert",
+   "args": [
+    "1",
+    "kg",
+    "g"
+   ],
+   "expect": "1000",
+   "arith": "1 kg x 1000 / 1 = 1000 g"
+  },
+  {
+   "id": "convert-002",
+   "area": "convert",
+   "fn": "convert",
+   "args": [
+    "2.5",
+    "kg",
+    "g"
+   ],
+   "expect": "2500",
+   "arith": "2.5 kg x 1000 / 1 = 2500 g"
+  },
+  {
+   "id": "convert-003",
+   "area": "convert",
+   "fn": "convert",
+   "args": [
+    "250",
+    "g",
+    "kg"
+   ],
+   "expect": "0.25",
+   "arith": "250 g x 1 / 1000 = 0.25 kg"
+  },
+  {
+   "id": "convert-004",
+   "area": "convert",
+   "fn": "convert",
+   "args": [
+    "500",
+    "mg",
+    "g"
+   ],
+   "expect": "0.5",
+   "arith": "500 mg x 0.001 / 1 = 0.5 g"
+  },
+  {
+   "id": "convert-005",
+   "area": "convert",
+   "fn": "convert",
+   "args": [
+    "1500",
+    "mg",
+    "kg"
+   ],
+   "expect": "0.0015",
+   "arith": "1500 mg x 0.001 / 1000 = 0.0015 kg"
+  },
+  {
+   "id": "convert-006",
+   "area": "convert",
+   "fn": "convert",
+   "args": [
+    "0.75",
+    "kg",
+    "mg"
+   ],
+   "expect": "750000",
+   "arith": "0.75 kg x 1000 / 0.001 = 750000 mg"
+  },
+  {
+   "id": "convert-007",
+   "area": "convert",
+   "fn": "convert",
+   "args": [
+    "1",
+    "L",
+    "mL"
+   ],
+   "expect": "1000",
+   "arith": "1 L x 1000 / 1 = 1000 mL"
+  },
+  {
+   "id": "convert-008",
+   "area": "convert",
+   "fn": "convert",
+   "args": [
+    "0.25",
+    "L",
+    "mL"
+   ],
+   "expect": "250",
+   "arith": "0.25 L x 1000 / 1 = 250 mL"
+  },
+  {
+   "id": "convert-009",
+   "area": "convert",
+   "fn": "convert",
+   "args": [
+    "750",
+    "mL",
+    "L"
+   ],
+   "expect": "0.75",
+   "arith": "750 mL x 1 / 1000 = 0.75 L"
+  },
+  {
+   "id": "convert-010",
+   "area": "convert",
+   "fn": "convert",
+   "args": [
+    "12.5",
+    "L",
+    "mL"
+   ],
+   "expect": "12500",
+   "arith": "12.5 L x 1000 / 1 = 12500 mL"
+  },
+  {
+   "id": "convert-011",
+   "area": "convert",
+   "fn": "convert",
+   "args": [
+    "5",
+    "g",
+    "mg"
+   ],
+   "expect": "5000",
+   "arith": "5 g x 1 / 0.001 = 5000 mg"
+  },
+  {
+   "id": "convert-012",
+   "area": "convert",
+   "fn": "convert",
+   "args": [
+    "0.001",
+    "kg",
+    "g"
+   ],
+   "expect": "1",
+   "arith": "0.001 kg x 1000 / 1 = 1 g"
+  },
+  {
+   "id": "convert-013",
+   "area": "convert",
+   "fn": "convert",
+   "args": [
+    "1000",
+    "mL",
+    "L"
+   ],
+   "expect": "1",
+   "arith": "1000 mL x 1 / 1000 = 1 L"
+  },
+  {
+   "id": "convert-014",
+   "area": "convert",
+   "fn": "convert",
+   "args": [
+    "3",
+    "kg",
+    "kg"
+   ],
+   "expect": "3",
+   "arith": "3 kg x 1000 / 1000 = 3 kg"
+  },
+  {
+   "id": "convert-015",
+   "area": "convert",
+   "fn": "massToVolume",
+   "args": [
+    "1000",
+    "g",
+    "0.8",
+    "g/mL",
+    "mL"
+   ],
+   "expect": "1250",
+   "arith": "1000 g / 0.8 g/mL = 1250 mL"
+  },
+  {
+   "id": "convert-016",
+   "area": "convert",
+   "fn": "massToVolume",
+   "args": [
+    "500",
+    "g",
+    "1.25",
+    "g/mL",
+    "mL"
+   ],
+   "expect": "400",
+   "arith": "500 g / 1.25 g/mL = 400 mL"
+  },
+  {
+   "id": "convert-017",
+   "area": "convert",
+   "fn": "massToVolume",
+   "args": [
+    "90",
+    "g",
+    "0.9",
+    "g/mL",
+    "mL"
+   ],
+   "expect": "100",
+   "arith": "90 g / 0.9 g/mL = 100 mL"
+  },
+  {
+   "id": "convert-018",
+   "area": "convert",
+   "fn": "massToVolume",
+   "args": [
+    "1",
+    "g",
+    "0.5",
+    "g/mL",
+    "L"
+   ],
+   "expect": "0.002",
+   "arith": "1 g / 0.5 g/mL = 2 mL = 0.002 L"
+  },
+  {
+   "id": "convert-019",
+   "area": "convert",
+   "fn": "massToVolume",
+   "args": [
+    "2",
+    "g",
+    "0.8",
+    "g/mL",
+    "L"
+   ],
+   "expect": "0.0025",
+   "arith": "2 g / 0.8 g/mL = 2.5 mL = 0.0025 L"
+  },
+  {
+   "id": "convert-020",
+   "area": "convert",
+   "fn": "massToVolume",
+   "args": [
+    "375",
+    "g",
+    "1.5",
+    "g/mL",
+    "mL"
+   ],
+   "expect": "250",
+   "arith": "375 g / 1.5 g/mL = 250 mL"
+  },
+  {
+   "id": "convert-021",
+   "area": "convert",
+   "fn": "volumeToMass",
+   "args": [
+    "2500",
+    "mL",
+    "1.04",
+    "g/mL",
+    "g"
+   ],
+   "expect": "2600",
+   "arith": "2500 mL x 1.04 g/mL = 2600 g"
+  },
+  {
+   "id": "convert-022",
+   "area": "convert",
+   "fn": "volumeToMass",
+   "args": [
+    "100",
+    "mL",
+    "0.9",
+    "g/mL",
+    "g"
+   ],
+   "expect": "90",
+   "arith": "100 mL x 0.9 g/mL = 90 g"
+  },
+  {
+   "id": "convert-023",
+   "area": "convert",
+   "fn": "volumeToMass",
+   "args": [
+    "1",
+    "mL",
+    "1.2",
+    "g/mL",
+    "kg"
+   ],
+   "expect": "0.0012",
+   "arith": "1 mL x 1.2 g/mL = 1.2 g = 0.0012 kg"
+  },
+  {
+   "id": "convert-024",
+   "area": "convert",
+   "fn": "volumeToMass",
+   "args": [
+    "250",
+    "mL",
+    "0.8",
+    "g/mL",
+    "kg"
+   ],
+   "expect": "0.2",
+   "arith": "250 mL x 0.8 g/mL = 200 g = 0.2 kg"
+  },
+  {
+   "id": "convert-025",
+   "area": "convert",
+   "fn": "volumeToMass",
+   "args": [
+    "1500",
+    "mL",
+    "0.8",
+    "g/mL",
+    "g"
+   ],
+   "expect": "1200",
+   "arith": "1500 mL x 0.8 g/mL = 1200 g"
+  },
+  {
+   "id": "convert-026",
+   "area": "convert",
+   "fn": "massToVolumeNoDensity",
+   "args": [
+    "1000",
+    "g"
+   ],
+   "expect": {
+    "missing": [
+     "density"
+    ]
+   },
+   "arith": "no density given: the conversion is missing, never assumed 1 g/mL"
+  },
+  {
+   "id": "convert-027",
+   "area": "convert",
+   "fn": "massToVolumeNoDensity",
+   "args": [
+    "1",
+    "kg"
+   ],
+   "expect": {
+    "missing": [
+     "density"
+    ]
+   },
+   "arith": "no density given (kg input): missing"
+  },
+  {
+   "id": "dosage-001",
+   "area": "dosage",
+   "fn": "percentFromWeight",
+   "args": [
+    "250",
+    "g",
+    "2",
+    "kg"
+   ],
+   "expect": "12.5",
+   "arith": "250 g = 250 g; batch 2 kg = 2000 g; 250 x 100 / 2000 = 12.5 %"
+  },
+  {
+   "id": "dosage-002",
+   "area": "dosage",
+   "fn": "percentFromWeight",
+   "args": [
+    "50",
+    "g",
+    "1",
+    "kg"
+   ],
+   "expect": "5",
+   "arith": "50 g = 50 g; batch 1 kg = 1000 g; 50 x 100 / 1000 = 5 %"
+  },
+  {
+   "id": "dosage-003",
+   "area": "dosage",
+   "fn": "percentFromWeight",
+   "args": [
+    "1",
+    "kg",
+    "8",
+    "kg"
+   ],
+   "expect": "12.5",
+   "arith": "1 kg = 1000 g; batch 8 kg = 8000 g; 1000 x 100 / 8000 = 12.5 %"
+  },
+  {
+   "id": "dosage-004",
+   "area": "dosage",
+   "fn": "percentFromWeight",
+   "args": [
+    "37.5",
+    "g",
+    "250",
+    "g"
+   ],
+   "expect": "15",
+   "arith": "37.5 g = 37.5 g; batch 250 g = 250 g; 37.5 x 100 / 250 = 15 %"
+  },
+  {
+   "id": "dosage-005",
+   "area": "dosage",
+   "fn": "percentFromWeight",
+   "args": [
+    "5",
+    "g",
+    "20",
+    "kg"
+   ],
+   "expect": "0.025",
+   "arith": "5 g = 5 g; batch 20 kg = 20000 g; 5 x 100 / 20000 = 0.025 %"
+  },
+  {
+   "id": "dosage-006",
+   "area": "dosage",
+   "fn": "percentFromWeight",
+   "args": [
+    "100",
+    "mg",
+    "50",
+    "g"
+   ],
+   "expect": "0.2",
+   "arith": "100 mg = 0.1 g; batch 50 g = 50 g; 0.1 x 100 / 50 = 0.2 %"
+  },
+  {
+   "id": "dosage-007",
+   "area": "dosage",
+   "fn": "percentFromWeight",
+   "args": [
+    "10",
+    "g",
+    "0",
+    "kg"
+   ],
+   "expect": {
+    "missing": [
+     "batchSize"
+    ]
+   },
+   "arith": "a batch of 0 is refused (division by zero is never 0 %)"
+  },
+  {
+   "id": "dosage-008",
+   "area": "dosage",
+   "fn": "percentFromWeight",
+   "args": [
+    "-1",
+    "g",
+    "1",
+    "kg"
+   ],
+   "expect": {
+    "missing": [
+     "amount"
+    ]
+   },
+   "arith": "a negative amount is refused"
+  },
+  {
+   "id": "normalise-001",
+   "area": "normalise",
+   "fn": "scaleFormula",
+   "args": [
+    [
+     "62.5",
+     "37.5"
+    ],
+    "8",
+    "kg"
+   ],
+   "expect": {
+    "masses": [
+     "5",
+     "3"
+    ],
+    "total": "8",
+    "residual": "0"
+   },
+   "arith": "mass = batch x p / 100: 8 x 62.5 / 100 = 5; 8 x 37.5 / 100 = 3"
+  },
+  {
+   "id": "normalise-002",
+   "area": "normalise",
+   "fn": "scaleFormula",
+   "args": [
+    [
+     "50",
+     "30",
+     "20"
+    ],
+    "1000",
+    "g"
+   ],
+   "expect": {
+    "masses": [
+     "500",
+     "300",
+     "200"
+    ],
+    "total": "1000",
+    "residual": "0"
+   },
+   "arith": "mass = batch x p / 100: 1000 x 50 / 100 = 500; 1000 x 30 / 100 = 300; 1000 x 20 / 100 = 200"
+  },
+  {
+   "id": "normalise-003",
+   "area": "normalise",
+   "fn": "scaleFormula",
+   "args": [
+    [
+     "33.3",
+     "33.3",
+     "33.4"
+    ],
+    "300",
+    "kg"
+   ],
+   "expect": {
+    "masses": [
+     "99.9",
+     "99.9",
+     "100.2"
+    ],
+    "total": "300",
+    "residual": "0"
+   },
+   "arith": "mass = batch x p / 100: 300 x 33.3 / 100 = 99.9; 300 x 33.3 / 100 = 99.9; 300 x 33.4 / 100 = 100.2"
+  },
+  {
+   "id": "normalise-004",
+   "area": "normalise",
+   "fn": "scaleFormula",
+   "args": [
+    [
+     "99",
+     "1"
+    ],
+    "2.5",
+    "kg"
+   ],
+   "expect": {
+    "masses": [
+     "2.475",
+     "0.025"
+    ],
+    "total": "2.5",
+    "residual": "0"
+   },
+   "arith": "mass = batch x p / 100: 2.5 x 99 / 100 = 2.475; 2.5 x 1 / 100 = 0.025"
+  },
+  {
+   "id": "normalise-005",
+   "area": "normalise",
+   "fn": "scaleFormula",
+   "args": [
+    [
+     "12.5",
+     "12.5",
+     "75"
+    ],
+    "16",
+    "kg"
+   ],
+   "expect": {
+    "masses": [
+     "2",
+     "2",
+     "12"
+    ],
+    "total": "16",
+    "residual": "0"
+   },
+   "arith": "mass = batch x p / 100: 16 x 12.5 / 100 = 2; 16 x 12.5 / 100 = 2; 16 x 75 / 100 = 12"
+  },
+  {
+   "id": "normalise-006",
+   "area": "normalise",
+   "fn": "scaleFormula",
+   "args": [
+    [
+     "0.5",
+     "99.5"
+    ],
+    "200",
+    "g"
+   ],
+   "expect": {
+    "masses": [
+     "1",
+     "199"
+    ],
+    "total": "200",
+    "residual": "0"
+   },
+   "arith": "mass = batch x p / 100: 200 x 0.5 / 100 = 1; 200 x 99.5 / 100 = 199"
+  },
+  {
+   "id": "normalise-007",
+   "area": "normalise",
+   "fn": "balanceQs",
+   "args": [
+    [
+     "12.5",
+     "3.25"
+    ]
+   ],
+   "expect": "84.25",
+   "arith": "q.s. = 100 - (12.5 + 3.25) = 84.25 %"
+  },
+  {
+   "id": "normalise-008",
+   "area": "normalise",
+   "fn": "balanceQs",
+   "args": [
+    [
+     "20",
+     "5",
+     "0.5"
+    ]
+   ],
+   "expect": "74.5",
+   "arith": "q.s. = 100 - (20 + 5 + 0.5) = 74.5 %"
+  },
+  {
+   "id": "normalise-009",
+   "area": "normalise",
+   "fn": "balanceQs",
+   "args": [
+    [
+     "45"
+    ]
+   ],
+   "expect": "55",
+   "arith": "q.s. = 100 - (45) = 55 %"
+  },
+  {
+   "id": "normalise-010",
+   "area": "normalise",
+   "fn": "balanceQs",
+   "args": [
+    [
+     "0.1"
+    ]
+   ],
+   "expect": "99.9",
+   "arith": "q.s. = 100 - (0.1) = 99.9 %"
+  },
+  {
+   "id": "normalise-011",
+   "area": "normalise",
+   "fn": "balanceQs",
+   "args": [
+    [
+     "10",
+     "10",
+     "10",
+     "10"
+    ]
+   ],
+   "expect": "60",
+   "arith": "q.s. = 100 - (10 + 10 + 10 + 10) = 60 %"
+  },
+  {
+   "id": "normalise-012",
+   "area": "normalise",
+   "fn": "balanceQs",
+   "args": [
+    [
+     "60",
+     "40"
+    ]
+   ],
+   "expect": {
+    "fail": [
+     "QS_NON_POSITIVE_BALANCE"
+    ]
+   },
+   "arith": "100 - 100 = 0: a q.s. line with nothing left is refused"
+  },
+  {
+   "id": "normalise-013",
+   "area": "normalise",
+   "fn": "balanceQs",
+   "args": [
+    [
+     "70",
+     "40"
+    ]
+   ],
+   "expect": {
+    "fail": [
+     "QS_NON_POSITIVE_BALANCE"
+    ]
+   },
+   "arith": "100 - 110 = -10: refused"
+  },
+  {
+   "id": "normalise-014",
+   "area": "normalise",
+   "fn": "validateFormula",
+   "args": [
+    [
+     "33.3",
+     "33.3",
+     "33.4"
+    ]
+   ],
+   "expect": {
+    "ok": true,
+    "sum": "100",
+    "deviation": "0"
+   },
+   "arith": "sum 100, deviation 0, tolerance +-0.001 -> accepted"
+  },
+  {
+   "id": "normalise-015",
+   "area": "normalise",
+   "fn": "validateFormula",
+   "args": [
+    [
+     "50",
+     "49.9995"
+    ]
+   ],
+   "expect": {
+    "ok": true,
+    "sum": "99.9995",
+    "deviation": "-0.0005"
+   },
+   "arith": "sum 99.9995, deviation -0.0005, tolerance +-0.001 -> accepted"
+  },
+  {
+   "id": "normalise-016",
+   "area": "normalise",
+   "fn": "validateFormula",
+   "args": [
+    [
+     "50",
+     "50.001"
+    ]
+   ],
+   "expect": {
+    "ok": true,
+    "sum": "100.001",
+    "deviation": "0.001"
+   },
+   "arith": "sum 100.001, deviation 0.001, tolerance +-0.001 -> accepted"
+  },
+  {
+   "id": "normalise-017",
+   "area": "normalise",
+   "fn": "validateFormula",
+   "args": [
+    [
+     "50",
+     "49.998"
+    ]
+   ],
+   "expect": {
+    "ok": false,
+    "codes": [
+     "SUM_NOT_100"
+    ]
+   },
+   "arith": "sum 99.998, deviation -0.002, tolerance +-0.001 -> rejected"
+  },
+  {
+   "id": "normalise-018",
+   "area": "normalise",
+   "fn": "validateFormula",
+   "args": [
+    [
+     "50",
+     "50.002"
+    ]
+   ],
+   "expect": {
+    "ok": false,
+    "codes": [
+     "SUM_NOT_100"
+    ]
+   },
+   "arith": "sum 100.002, deviation 0.002, tolerance +-0.001 -> rejected"
+  },
+  {
+   "id": "normalise-019",
+   "area": "normalise",
+   "fn": "validateFormula",
+   "args": [
+    [
+     "25",
+     "25",
+     "25",
+     "25"
+    ]
+   ],
+   "expect": {
+    "ok": true,
+    "sum": "100",
+    "deviation": "0"
+   },
+   "arith": "sum 100, deviation 0, tolerance +-0.001 -> accepted"
+  },
+  {
+   "id": "normalise-020",
+   "area": "normalise",
+   "fn": "validateFormula",
+   "args": [
+    [
+     "99.9",
+     "0.1"
+    ]
+   ],
+   "expect": {
+    "ok": true,
+    "sum": "100",
+    "deviation": "0"
+   },
+   "arith": "sum 100, deviation 0, tolerance +-0.001 -> accepted"
+  },
+  {
+   "id": "normalise-021",
+   "area": "normalise",
+   "fn": "validateFormula",
+   "args": [
+    [
+     "60",
+     "39"
+    ]
+   ],
+   "expect": {
+    "ok": false,
+    "codes": [
+     "SUM_NOT_100"
+    ]
+   },
+   "arith": "sum 99, deviation -1, tolerance +-0.001 -> rejected"
+  },
+  {
+   "id": "hlb-001",
+   "area": "hlb",
+   "fn": "requiredHLB",
+   "args": [
+    [
+     [
+      "30",
+      "10"
+     ],
+     [
+      "20",
+      "15"
+     ]
+    ]
+   ],
+   "expect": "12",
+   "arith": "(30 x 10 + 20 x 15) / (30 + 20) = 600 / 50 = 12"
+  },
+  {
+   "id": "hlb-002",
+   "area": "hlb",
+   "fn": "requiredHLB",
+   "args": [
+    [
+     [
+      "50",
+      "8"
+     ],
+     [
+      "50",
+      "12"
+     ]
+    ]
+   ],
+   "expect": "10",
+   "arith": "(50 x 8 + 50 x 12) / (50 + 50) = 1000 / 100 = 10"
+  },
+  {
+   "id": "hlb-003",
+   "area": "hlb",
+   "fn": "requiredHLB",
+   "args": [
+    [
+     [
+      "10",
+      "7"
+     ],
+     [
+      "30",
+      "11"
+     ]
+    ]
+   ],
+   "expect": "10",
+   "arith": "(10 x 7 + 30 x 11) / (10 + 30) = 400 / 40 = 10"
+  },
+  {
+   "id": "hlb-004",
+   "area": "hlb",
+   "fn": "requiredHLB",
+   "args": [
+    [
+     [
+      "25",
+      "9"
+     ],
+     [
+      "25",
+      "9"
+     ]
+    ]
+   ],
+   "expect": "9",
+   "arith": "(25 x 9 + 25 x 9) / (25 + 25) = 450 / 50 = 9"
+  },
+  {
+   "id": "hlb-005",
+   "area": "hlb",
+   "fn": "requiredHLB",
+   "args": [
+    [
+     [
+      "40",
+      "10"
+     ]
+    ]
+   ],
+   "expect": "10",
+   "arith": "(40 x 10) / (40) = 400 / 40 = 10"
+  },
+  {
+   "id": "hlb-006",
+   "area": "hlb",
+   "fn": "griffinHLB",
+   "args": [
+    "40",
+    "100"
+   ],
+   "expect": "8",
+   "arith": "20 x 40 / 100 = 8"
+  },
+  {
+   "id": "hlb-007",
+   "area": "hlb",
+   "fn": "griffinHLB",
+   "args": [
+    "25",
+    "100"
+   ],
+   "expect": "5",
+   "arith": "20 x 25 / 100 = 5"
+  },
+  {
+   "id": "hlb-008",
+   "area": "hlb",
+   "fn": "griffinHLB",
+   "args": [
+    "10",
+    "50"
+   ],
+   "expect": "4",
+   "arith": "20 x 10 / 50 = 4"
+  },
+  {
+   "id": "hlb-009",
+   "area": "hlb",
+   "fn": "griffinHLB",
+   "args": [
+    "30",
+    "40"
+   ],
+   "expect": "15",
+   "arith": "20 x 30 / 40 = 15"
+  },
+  {
+   "id": "hlb-010",
+   "area": "hlb",
+   "fn": "griffinHLB",
+   "args": [
+    "5",
+    "100"
+   ],
+   "expect": "1",
+   "arith": "20 x 5 / 100 = 1"
+  },
+  {
+   "id": "hlb-011",
+   "area": "hlb",
+   "fn": "blendEmulsifiers",
+   "args": [
+    "10",
+    "4",
+    "14",
+    "100"
+   ],
+   "expect": {
+    "fractionHigh": "0.6",
+    "fractionLow": "0.4",
+    "highMass": "60",
+    "lowMass": "40"
+   },
+   "arith": "f_high = (10 - 4) / (14 - 4) = 0.6; high 60 g, low 40 g of 100 g"
+  },
+  {
+   "id": "hlb-012",
+   "area": "hlb",
+   "fn": "blendEmulsifiers",
+   "args": [
+    "12",
+    "6",
+    "14",
+    "200"
+   ],
+   "expect": {
+    "fractionHigh": "0.75",
+    "fractionLow": "0.25",
+    "highMass": "150",
+    "lowMass": "50"
+   },
+   "arith": "f_high = (12 - 6) / (14 - 6) = 0.75; high 150 g, low 50 g of 200 g"
+  },
+  {
+   "id": "hlb-013",
+   "area": "hlb",
+   "fn": "blendEmulsifiers",
+   "args": [
+    "8",
+    "4",
+    "12",
+    "50"
+   ],
+   "expect": {
+    "fractionHigh": "0.5",
+    "fractionLow": "0.5",
+    "highMass": "25",
+    "lowMass": "25"
+   },
+   "arith": "f_high = (8 - 4) / (12 - 4) = 0.5; high 25 g, low 25 g of 50 g"
+  },
+  {
+   "id": "hlb-014",
+   "area": "hlb",
+   "fn": "blendEmulsifiers",
+   "args": [
+    "9",
+    "5",
+    "13",
+    "100"
+   ],
+   "expect": {
+    "fractionHigh": "0.5",
+    "fractionLow": "0.5",
+    "highMass": "50",
+    "lowMass": "50"
+   },
+   "arith": "f_high = (9 - 5) / (13 - 5) = 0.5; high 50 g, low 50 g of 100 g"
+  },
+  {
+   "id": "hlb-015",
+   "area": "hlb",
+   "fn": "blendEmulsifiers",
+   "args": [
+    "10",
+    "5",
+    "15",
+    "40"
+   ],
+   "expect": {
+    "fractionHigh": "0.5",
+    "fractionLow": "0.5",
+    "highMass": "20",
+    "lowMass": "20"
+   },
+   "arith": "f_high = (10 - 5) / (15 - 5) = 0.5; high 20 g, low 20 g of 40 g"
+  },
+  {
+   "id": "hlb-016",
+   "area": "hlb",
+   "fn": "daviesHLB",
+   "args": [
+    [
+     [
+      "2.4",
+      "1"
+     ],
+     [
+      "1.9",
+      "2"
+     ]
+    ]
+   ],
+   "expect": "11.775",
+   "arith": "7 + 6.2 - 0.475 x 3 = 11.775"
+  },
+  {
+   "id": "hlb-017",
+   "area": "hlb",
+   "fn": "daviesHLB",
+   "args": [
+    [
+     [
+      "3.0",
+      "2"
+     ]
+    ]
+   ],
+   "expect": "12.05",
+   "arith": "7 + 6 - 0.475 x 2 = 12.05"
+  },
+  {
+   "id": "hlb-018",
+   "area": "hlb",
+   "fn": "daviesHLB",
+   "args": [
+    [
+     [
+      "1.5",
+      "4"
+     ],
+     [
+      "0.5",
+      "1"
+     ]
+    ]
+   ],
+   "expect": "11.125",
+   "arith": "7 + 6.5 - 0.475 x 5 = 11.125"
+  },
+  {
+   "id": "hlb-019",
+   "area": "hlb",
+   "fn": "blendOutsideRange",
+   "args": [
+    "20",
+    "4",
+    "14",
+    "100"
+   ],
+   "expect": {
+    "missing": [
+     "targetHLB"
+    ]
+   },
+   "arith": "target 20 is above the high emulsifier (14): no blend of the two can reach it, refused"
+  },
+  {
+   "id": "hlb-020",
+   "area": "hlb",
+   "fn": "blendOutsideRange",
+   "args": [
+    "14",
+    "4",
+    "14",
+    "100"
+   ],
+   "expect": {
+    "missing": [
+     "targetHLB"
+    ]
+   },
+   "arith": "target equal to the high emulsifier HLB is on the edge: engine contract needs low < target < high strictly (single-emulsifier case is not a blend), refused"
+  },
+  {
+   "id": "hlb-021",
+   "area": "hlb",
+   "fn": "blendOutsideRange",
+   "args": [
+    "4",
+    "4",
+    "14",
+    "100"
+   ],
+   "expect": {
+    "missing": [
+     "targetHLB"
+    ]
+   },
+   "arith": "target equal to the low emulsifier HLB: same strict-inequality contract, refused"
+  },
+  {
+   "id": "active-001",
+   "area": "active",
+   "fn": "activeMatterOfBlend",
+   "args": [
+    [
+     [
+      "300",
+      "70"
+     ],
+     [
+      "50",
+      "100"
+     ],
+     [
+      "650",
+      "0"
+     ]
+    ]
+   ],
+   "expect": {
+    "activeMass": "260",
+    "totalMass": "1000",
+    "pct": "26"
+   },
+   "arith": "active = 300 x 70/100 + 50 x 100/100 + 650 x 0/100 = 260 g; total 1000 g; 260 x 100 / 1000 = 26 %"
+  },
+  {
+   "id": "active-002",
+   "area": "active",
+   "fn": "activeMatterOfBlend",
+   "args": [
+    [
+     [
+      "500",
+      "50"
+     ],
+     [
+      "500",
+      "0"
+     ]
+    ]
+   ],
+   "expect": {
+    "activeMass": "250",
+    "totalMass": "1000",
+    "pct": "25"
+   },
+   "arith": "active = 500 x 50/100 + 500 x 0/100 = 250 g; total 1000 g; 250 x 100 / 1000 = 25 %"
+  },
+  {
+   "id": "active-003",
+   "area": "active",
+   "fn": "activeMatterOfBlend",
+   "args": [
+    [
+     [
+      "200",
+      "30"
+     ],
+     [
+      "100",
+      "60"
+     ],
+     [
+      "700",
+      "0"
+     ]
+    ]
+   ],
+   "expect": {
+    "activeMass": "120",
+    "totalMass": "1000",
+    "pct": "12"
+   },
+   "arith": "active = 200 x 30/100 + 100 x 60/100 + 700 x 0/100 = 120 g; total 1000 g; 120 x 100 / 1000 = 12 %"
+  },
+  {
+   "id": "active-004",
+   "area": "active",
+   "fn": "activeMatterOfBlend",
+   "args": [
+    [
+     [
+      "1000",
+      "25"
+     ]
+    ]
+   ],
+   "expect": {
+    "activeMass": "250",
+    "totalMass": "1000",
+    "pct": "25"
+   },
+   "arith": "active = 1000 x 25/100 = 250 g; total 1000 g; 250 x 100 / 1000 = 25 %"
+  },
+  {
+   "id": "active-005",
+   "area": "active",
+   "fn": "activeMatterOfBlend",
+   "args": [
+    [
+     [
+      "250",
+      "80"
+     ],
+     [
+      "750",
+      "20"
+     ]
+    ]
+   ],
+   "expect": {
+    "activeMass": "350",
+    "totalMass": "1000",
+    "pct": "35"
+   },
+   "arith": "active = 250 x 80/100 + 750 x 20/100 = 350 g; total 1000 g; 350 x 100 / 1000 = 35 %"
+  },
+  {
+   "id": "active-006",
+   "area": "active",
+   "fn": "rawMassForTarget",
+   "args": [
+    "5000",
+    "12",
+    "60"
+   ],
+   "expect": {
+    "rawMass": "1000",
+    "diluent": "4000"
+   },
+   "arith": "5000 x 12 / 60 = 1000 g raw; diluent 5000 - 1000 = 4000 g"
+  },
+  {
+   "id": "active-007",
+   "area": "active",
+   "fn": "rawMassForTarget",
+   "args": [
+    "1000",
+    "10",
+    "50"
+   ],
+   "expect": {
+    "rawMass": "200",
+    "diluent": "800"
+   },
+   "arith": "1000 x 10 / 50 = 200 g raw; diluent 1000 - 200 = 800 g"
+  },
+  {
+   "id": "active-008",
+   "area": "active",
+   "fn": "rawMassForTarget",
+   "args": [
+    "2000",
+    "15",
+    "30"
+   ],
+   "expect": {
+    "rawMass": "1000",
+    "diluent": "1000"
+   },
+   "arith": "2000 x 15 / 30 = 1000 g raw; diluent 2000 - 1000 = 1000 g"
+  },
+  {
+   "id": "active-009",
+   "area": "active",
+   "fn": "rawMassForTarget",
+   "args": [
+    "800",
+    "5",
+    "40"
+   ],
+   "expect": {
+    "rawMass": "100",
+    "diluent": "700"
+   },
+   "arith": "800 x 5 / 40 = 100 g raw; diluent 800 - 100 = 700 g"
+  },
+  {
+   "id": "active-010",
+   "area": "active",
+   "fn": "rawMassForTarget",
+   "args": [
+    "1200",
+    "25",
+    "75"
+   ],
+   "expect": {
+    "rawMass": "400",
+    "diluent": "800"
+   },
+   "arith": "1200 x 25 / 75 = 400 g raw; diluent 1200 - 400 = 800 g"
+  },
+  {
+   "id": "active-011",
+   "area": "active",
+   "fn": "waterToReachTarget",
+   "args": [
+    "2000",
+    "30",
+    "12"
+   ],
+   "expect": {
+    "water": "3000",
+    "final": "5000"
+   },
+   "arith": "2000 x (30/12 - 1) = 3000 g water; final 5000 g"
+  },
+  {
+   "id": "active-012",
+   "area": "active",
+   "fn": "waterToReachTarget",
+   "args": [
+    "1000",
+    "26",
+    "13"
+   ],
+   "expect": {
+    "water": "1000",
+    "final": "2000"
+   },
+   "arith": "1000 x (26/13 - 1) = 1000 g water; final 2000 g"
+  },
+  {
+   "id": "active-013",
+   "area": "active",
+   "fn": "waterToReachTarget",
+   "args": [
+    "500",
+    "40",
+    "10"
+   ],
+   "expect": {
+    "water": "1500",
+    "final": "2000"
+   },
+   "arith": "500 x (40/10 - 1) = 1500 g water; final 2000 g"
+  },
+  {
+   "id": "active-014",
+   "area": "active",
+   "fn": "waterToReachTarget",
+   "args": [
+    "750",
+    "20",
+    "16"
+   ],
+   "expect": {
+    "water": "187.5",
+    "final": "937.5"
+   },
+   "arith": "750 x (20/16 - 1) = 187.5 g water; final 937.5 g"
+  },
+  {
+   "id": "active-015",
+   "area": "active",
+   "fn": "waterToReachTarget",
+   "args": [
+    "300",
+    "50",
+    "25"
+   ],
+   "expect": {
+    "water": "300",
+    "final": "600"
+   },
+   "arith": "300 x (50/25 - 1) = 300 g water; final 600 g"
+  },
+  {
+   "id": "active-016",
+   "area": "active",
+   "fn": "rawMassTargetAboveRaw",
+   "args": [
+    "100",
+    "70",
+    "60"
+   ],
+   "expect": {
+    "missing": [
+     "active.target_exceeds_raw"
+    ]
+   },
+   "arith": "target 70 % cannot be reached from a 60 % grade by dilution"
+  },
+  {
+   "id": "active-017",
+   "area": "active",
+   "fn": "chlorineSameBasis",
+   "args": [
+    "3000",
+    "3.6",
+    "12"
+   ],
+   "expect": {
+    "rawMass": "900",
+    "diluent": "2100"
+   },
+   "arith": "3000 x 3.6 / 12 = 900 g raw; diluent 2100 g"
+  },
+  {
+   "id": "active-018",
+   "area": "active",
+   "fn": "chlorineSameBasis",
+   "args": [
+    "1000",
+    "5",
+    "10"
+   ],
+   "expect": {
+    "rawMass": "500",
+    "diluent": "500"
+   },
+   "arith": "1000 x 5 / 10 = 500 g raw; diluent 500 g"
+  },
+  {
+   "id": "active-019",
+   "area": "active",
+   "fn": "chlorineSameBasis",
+   "args": [
+    "2400",
+    "2",
+    "8"
+   ],
+   "expect": {
+    "rawMass": "600",
+    "diluent": "1800"
+   },
+   "arith": "2400 x 2 / 8 = 600 g raw; diluent 1800 g"
+  },
+  {
+   "id": "saponification-001",
+   "area": "saponification",
+   "fn": "soapLyeNaOH",
+   "args": [
+    [
+     [
+      "1000",
+      "0.14"
+     ]
+    ],
+    "5",
+    "100"
+   ],
+   "expect": "133",
+   "arith": "sum(m x SAP) = 140 g; x (1 - 5/100) = 133; / (100/100) = 133 g NaOH"
+  },
+  {
+   "id": "saponification-002",
+   "area": "saponification",
+   "fn": "soapLyeNaOH",
+   "args": [
+    [
+     [
+      "500",
+      "0.14"
+     ],
+     [
+      "500",
+      "0.128"
+     ]
+    ],
+    "0",
+    "100"
+   ],
+   "expect": "134",
+   "arith": "sum(m x SAP) = 134 g; x (1 - 0/100) = 134; / (100/100) = 134 g NaOH"
+  },
+  {
+   "id": "saponification-003",
+   "area": "saponification",
+   "fn": "soapLyeNaOH",
+   "args": [
+    [
+     [
+      "800",
+      "0.135"
+     ]
+    ],
+    "10",
+    "100"
+   ],
+   "expect": "97.2",
+   "arith": "sum(m x SAP) = 108 g; x (1 - 10/100) = 97.2; / (100/100) = 97.2 g NaOH"
+  },
+  {
+   "id": "saponification-004",
+   "area": "saponification",
+   "fn": "soapLyeNaOH",
+   "args": [
+    [
+     [
+      "1000",
+      "0.14"
+     ]
+    ],
+    "0",
+    "50"
+   ],
+   "expect": "280",
+   "arith": "sum(m x SAP) = 140 g; x (1 - 0/100) = 140; / (50/100) = 280 g NaOH"
+  },
+  {
+   "id": "saponification-005",
+   "area": "saponification",
+   "fn": "soapLyeNaOH",
+   "args": [
+    [
+     [
+      "250",
+      "0.2"
+     ],
+     [
+      "750",
+      "0.1"
+     ]
+    ],
+    "4",
+    "100"
+   ],
+   "expect": "120",
+   "arith": "sum(m x SAP) = 125 g; x (1 - 4/100) = 120; / (100/100) = 120 g NaOH"
+  },
+  {
+   "id": "saponification-006",
+   "area": "saponification",
+   "fn": "soapLyeNaOH",
+   "args": [
+    [
+     [
+      "400",
+      "0.14"
+     ]
+    ],
+    "5",
+    "95"
+   ],
+   "expect": "56",
+   "arith": "sum(m x SAP) = 56 g; x (1 - 5/100) = 53.2; / (95/100) = 56 g NaOH"
+  },
+  {
+   "id": "saponification-007",
+   "area": "saponification",
+   "fn": "soapLyeNaOH",
+   "args": [
+    [
+     [
+      "1000",
+      "0.14"
+     ]
+    ],
+    "50",
+    "100"
+   ],
+   "expect": "70",
+   "arith": "sum(m x SAP) = 140 g; x (1 - 50/100) = 70; / (100/100) = 70 g NaOH"
+  },
+  {
+   "id": "saponification-008",
+   "area": "saponification",
+   "fn": "soapLyeKOH",
+   "args": [
+    [
+     [
+      "800",
+      "190"
+     ]
+    ],
+    "8",
+    "100"
+   ],
+   "expect": "139.84",
+   "arith": "sum(m x SAP/1000) = 152 g KOH; x (1 - 8/100) = 139.84"
+  },
+  {
+   "id": "saponification-009",
+   "area": "saponification",
+   "fn": "soapLyeKOH",
+   "args": [
+    [
+     [
+      "1000",
+      "200"
+     ]
+    ],
+    "0",
+    "100"
+   ],
+   "expect": "200",
+   "arith": "sum(m x SAP/1000) = 200 g KOH; x (1 - 0/100) = 200"
+  },
+  {
+   "id": "saponification-010",
+   "area": "saponification",
+   "fn": "soapLyeKOH",
+   "args": [
+    [
+     [
+      "500",
+      "250"
+     ],
+     [
+      "500",
+      "180"
+     ]
+    ],
+    "5",
+    "100"
+   ],
+   "expect": "204.25",
+   "arith": "sum(m x SAP/1000) = 215 g KOH; x (1 - 5/100) = 204.25"
+  },
+  {
+   "id": "saponification-011",
+   "area": "saponification",
+   "fn": "neutralizeKOHsolid",
+   "args": [
+    "1000",
+    "200",
+    "80"
+   ],
+   "expect": {
+    "pure": "200",
+    "reagent": "250"
+   },
+   "arith": "1000 x 200/1000 = 200 g pure KOH; / 80% = 250 g reagent"
+  },
+  {
+   "id": "saponification-012",
+   "area": "saponification",
+   "fn": "neutralizeKOHsolid",
+   "args": [
+    "500",
+    "150",
+    "100"
+   ],
+   "expect": {
+    "pure": "75",
+    "reagent": "75"
+   },
+   "arith": "500 x 150/1000 = 75 g pure KOH; / 100% = 75 g reagent"
+  },
+  {
+   "id": "saponification-013",
+   "area": "saponification",
+   "fn": "neutralizeKOHsolid",
+   "args": [
+    "2000",
+    "40",
+    "50"
+   ],
+   "expect": {
+    "pure": "80",
+    "reagent": "160"
+   },
+   "arith": "2000 x 40/1000 = 80 g pure KOH; / 50% = 160 g reagent"
+  },
+  {
+   "id": "saponification-014",
+   "area": "saponification",
+   "fn": "neutralizeKOHsolid",
+   "args": [
+    "250",
+    "120",
+    "80"
+   ],
+   "expect": {
+    "pure": "30",
+    "reagent": "37.5"
+   },
+   "arith": "250 x 120/1000 = 30 g pure KOH; / 80% = 37.5 g reagent"
+  },
+  {
+   "id": "ph-001",
+   "area": "ph",
+   "fn": "reagentForTargetPH",
+   "args": [
+    [
+     [
+      "0",
+      "9"
+     ],
+     [
+      "1",
+      "8"
+     ],
+     [
+      "2",
+      "7"
+     ]
+    ],
+    "7.5",
+    "2000",
+    "pctWW"
+   ],
+   "expect": {
+    "added": "1.5",
+    "amountG": "30"
+   },
+   "arith": "added = a1 + (pH - p1)(a2 - a1)/(p2 - p1) = 1.5 (% w/w); grams = 30 for 2000 g"
+  },
+  {
+   "id": "ph-002",
+   "area": "ph",
+   "fn": "reagentForTargetPH",
+   "args": [
+    [
+     [
+      "0",
+      "9"
+     ],
+     [
+      "1",
+      "8"
+     ],
+     [
+      "2",
+      "7"
+     ]
+    ],
+    "8.5",
+    "1000",
+    "pctWW"
+   ],
+   "expect": {
+    "added": "0.5",
+    "amountG": "5"
+   },
+   "arith": "added = a1 + (pH - p1)(a2 - a1)/(p2 - p1) = 0.5 (% w/w); grams = 5 for 1000 g"
+  },
+  {
+   "id": "ph-003",
+   "area": "ph",
+   "fn": "reagentForTargetPH",
+   "args": [
+    [
+     [
+      "0",
+      "10"
+     ],
+     [
+      "2",
+      "8"
+     ],
+     [
+      "6",
+      "6"
+     ]
+    ],
+    "7",
+    "500",
+    "pctWW"
+   ],
+   "expect": {
+    "added": "4",
+    "amountG": "20"
+   },
+   "arith": "added = a1 + (pH - p1)(a2 - a1)/(p2 - p1) = 4 (% w/w); grams = 20 for 500 g"
+  },
+  {
+   "id": "ph-004",
+   "area": "ph",
+   "fn": "reagentForTargetPH",
+   "args": [
+    [
+     [
+      "0",
+      "10"
+     ],
+     [
+      "2",
+      "8"
+     ],
+     [
+      "6",
+      "6"
+     ]
+    ],
+    "9",
+    "4000",
+    "gPerKg"
+   ],
+   "expect": {
+    "added": "1",
+    "amountG": "4"
+   },
+   "arith": "added = a1 + (pH - p1)(a2 - a1)/(p2 - p1) = 1 (g/kg); grams = 4 for 4000 g"
+  },
+  {
+   "id": "ph-005",
+   "area": "ph",
+   "fn": "reagentForTargetPH",
+   "args": [
+    [
+     [
+      "0",
+      "9"
+     ],
+     [
+      "1",
+      "8"
+     ],
+     [
+      "2",
+      "7"
+     ]
+    ],
+    "6",
+    null,
+    "pctWW"
+   ],
+   "expect": {
+    "missing": [
+     "targetPH"
+    ]
+   },
+   "arith": "pH 6 lies outside the measured 7..9: never extrapolated"
+  },
+  {
+   "id": "cost-001",
+   "area": "cost",
+   "fn": "costPerNetKg",
+   "args": [
+    "28.1",
+    "20"
+   ],
+   "expect": "35.125",
+   "arith": "28.1 / (1 - 20/100) = 28.1 / 0.8 = 35.125 EGP/kg net"
+  },
+  {
+   "id": "cost-002",
+   "area": "cost",
+   "fn": "costPerNetKg",
+   "args": [
+    "40",
+    "20"
+   ],
+   "expect": "50",
+   "arith": "40 / (1 - 20/100) = 40 / 0.8 = 50 EGP/kg net"
+  },
+  {
+   "id": "cost-003",
+   "area": "cost",
+   "fn": "costPerNetKg",
+   "args": [
+    "30",
+    "25"
+   ],
+   "expect": "40",
+   "arith": "30 / (1 - 25/100) = 30 / 0.75 = 40 EGP/kg net"
+  },
+  {
+   "id": "cost-004",
+   "area": "cost",
+   "fn": "costPerNetKg",
+   "args": [
+    "12",
+    "50"
+   ],
+   "expect": "24",
+   "arith": "12 / (1 - 50/100) = 12 / 0.5 = 24 EGP/kg net"
+  },
+  {
+   "id": "cost-005",
+   "area": "cost",
+   "fn": "costPerNetKg",
+   "args": [
+    "10",
+    "0"
+   ],
+   "expect": "10",
+   "arith": "10 / (1 - 0/100) = 10 / 1 = 10 EGP/kg net"
+  },
+  {
+   "id": "cost-006",
+   "area": "cost",
+   "fn": "costPerNetKg",
+   "args": [
+    "90",
+    "10"
+   ],
+   "expect": "100",
+   "arith": "90 / (1 - 10/100) = 90 / 0.9 = 100 EGP/kg net"
+  },
+  {
+   "id": "cost-007",
+   "area": "cost",
+   "fn": "costPerNetKg",
+   "args": [
+    "27",
+    "10"
+   ],
+   "expect": "30",
+   "arith": "27 / (1 - 10/100) = 27 / 0.9 = 30 EGP/kg net"
+  },
+  {
+   "id": "cost-008",
+   "area": "cost",
+   "fn": "costPerNetKg",
+   "args": [
+    "10",
+    "100"
+   ],
+   "expect": {
+    "missing": true
+   },
+   "arith": "wastage 100 % leaves nothing to sell: refused, not a division by zero"
+  },
+  {
+   "id": "cost-009",
+   "area": "cost",
+   "fn": "costPerLitre",
+   "args": [
+    "12.5",
+    "1.04"
+   ],
+   "expect": "13",
+   "arith": "12.5 EGP/kg x 1.04 kg/L = 13 EGP/L"
+  },
+  {
+   "id": "cost-010",
+   "area": "cost",
+   "fn": "costPerLitre",
+   "args": [
+    "35.125",
+    "1.25"
+   ],
+   "expect": "43.90625",
+   "arith": "35.125 EGP/kg x 1.25 kg/L = 43.90625 EGP/L"
+  },
+  {
+   "id": "cost-011",
+   "area": "cost",
+   "fn": "costPerLitre",
+   "args": [
+    "20",
+    "0.9"
+   ],
+   "expect": "18",
+   "arith": "20 EGP/kg x 0.9 kg/L = 18 EGP/L"
+  },
+  {
+   "id": "cost-012",
+   "area": "cost",
+   "fn": "costPerLitre",
+   "args": [
+    "8",
+    "1.5"
+   ],
+   "expect": "12",
+   "arith": "8 EGP/kg x 1.5 kg/L = 12 EGP/L"
+  },
+  {
+   "id": "cost-013",
+   "area": "cost",
+   "fn": "costPerPack",
+   "args": [
+    "35.125",
+    "0.4",
+    "1.2"
+   ],
+   "expect": "15.25",
+   "arith": "35.125 x 0.4 + 1.2 = 15.25 EGP/pack"
+  },
+  {
+   "id": "cost-014",
+   "area": "cost",
+   "fn": "costPerPack",
+   "args": [
+    "20",
+    "0.5",
+    "3"
+   ],
+   "expect": "13",
+   "arith": "20 x 0.5 + 3 = 13 EGP/pack"
+  },
+  {
+   "id": "cost-015",
+   "area": "cost",
+   "fn": "costPerPack",
+   "args": [
+    "12",
+    "1",
+    "0"
+   ],
+   "expect": "12",
+   "arith": "12 x 1 + 0 = 12 EGP/pack"
+  },
+  {
+   "id": "cost-016",
+   "area": "cost",
+   "fn": "costPerPack",
+   "args": [
+    "8",
+    "0.25",
+    "1.5"
+   ],
+   "expect": "3.5",
+   "arith": "8 x 0.25 + 1.5 = 3.5 EGP/pack"
+  },
+  {
+   "id": "cost-017",
+   "area": "cost",
+   "fn": "materialCostPerKg",
+   "args": [
+    [
+     [
+      "A",
+      "50"
+     ],
+     [
+      "B",
+      "30"
+     ],
+     [
+      "C",
+      "20"
+     ]
+    ],
+    {
+     "A": "20",
+     "B": "60",
+     "C": "0.5"
+    }
+   ],
+   "expect": "28.1",
+   "arith": "sum(p/100 x price) = 50/100 x 20 + 30/100 x 60 + 20/100 x 0.5 = 28.1 EGP/kg"
+  },
+  {
+   "id": "cost-018",
+   "area": "cost",
+   "fn": "materialCostPerKg",
+   "args": [
+    [
+     [
+      "A",
+      "70"
+     ],
+     [
+      "B",
+      "30"
+     ]
+    ],
+    {
+     "A": "8",
+     "B": "80"
+    }
+   ],
+   "expect": "29.6",
+   "arith": "sum(p/100 x price) = 70/100 x 8 + 30/100 x 80 = 29.6 EGP/kg"
+  },
+  {
+   "id": "cost-019",
+   "area": "cost",
+   "fn": "materialCostPerKg",
+   "args": [
+    [
+     [
+      "A",
+      "100"
+     ]
+    ],
+    {
+     "A": "12.5"
+    }
+   ],
+   "expect": "12.5",
+   "arith": "sum(p/100 x price) = 100/100 x 12.5 = 12.5 EGP/kg"
+  },
+  {
+   "id": "cost-020",
+   "area": "cost",
+   "fn": "materialCostPerKg",
+   "args": [
+    [
+     [
+      "A",
+      "25"
+     ],
+     [
+      "B",
+      "75"
+     ]
+    ],
+    {
+     "A": "40",
+     "B": "4"
+    }
+   ],
+   "expect": "13",
+   "arith": "sum(p/100 x price) = 25/100 x 40 + 75/100 x 4 = 13 EGP/kg"
+  },
+  {
+   "id": "cost-021",
+   "area": "cost",
+   "fn": "materialCostPerKgGap",
+   "args": [
+    [
+     [
+      "A",
+      "60"
+     ],
+     [
+      "B",
+      "40"
+     ]
+    ],
+    {
+     "A": "10"
+    }
+   ],
+   "expect": {
+    "missing": [
+     "B"
+    ]
+   },
+   "arith": "B has no price: the material cost is missing, not 6 EGP/kg"
+  },
+  {
+   "id": "cost-022",
+   "area": "cost",
+   "fn": "priceByMargin",
+   "args": [
+    "20",
+    "20"
+   ],
+   "expect": "25",
+   "arith": "20 / (1 - 20/100) = 25"
+  },
+  {
+   "id": "cost-023",
+   "area": "cost",
+   "fn": "priceByMargin",
+   "args": [
+    "30",
+    "25"
+   ],
+   "expect": "40",
+   "arith": "30 / (1 - 25/100) = 40"
+  },
+  {
+   "id": "cost-024",
+   "area": "cost",
+   "fn": "priceByMargin",
+   "args": [
+    "15",
+    "50"
+   ],
+   "expect": "30",
+   "arith": "15 / (1 - 50/100) = 30"
+  },
+  {
+   "id": "cost-025",
+   "area": "cost",
+   "fn": "priceByMargin",
+   "args": [
+    "45",
+    "10"
+   ],
+   "expect": "50",
+   "arith": "45 / (1 - 10/100) = 50"
+  },
+  {
+   "id": "cost-026",
+   "area": "cost",
+   "fn": "priceByMargin",
+   "args": [
+    "40",
+    "20"
+   ],
+   "expect": "50",
+   "arith": "40 / (1 - 20/100) = 50"
+  },
+  {
+   "id": "cost-027",
+   "area": "cost",
+   "fn": "priceByMargin",
+   "args": [
+    "30",
+    "40"
+   ],
+   "expect": "50",
+   "arith": "30 / (1 - 40/100) = 50"
+  },
+  {
+   "id": "cost-028",
+   "area": "cost",
+   "fn": "priceByMargin",
+   "args": [
+    "36",
+    "75"
+   ],
+   "expect": "144",
+   "arith": "36 / (1 - 75/100) = 144"
+  },
+  {
+   "id": "cost-029",
+   "area": "cost",
+   "fn": "priceByMargin",
+   "args": [
+    "9",
+    "0"
+   ],
+   "expect": "9",
+   "arith": "9 / (1 - 0/100) = 9"
+  },
+  {
+   "id": "cost-030",
+   "area": "cost",
+   "fn": "priceByMargin",
+   "args": [
+    "10",
+    "100"
+   ],
+   "expect": {
+    "missing": [
+     "cost.margin_must_be_below_100"
+    ]
+   },
+   "arith": "a 100 % margin on price has no finite price"
+  },
+  {
+   "id": "cost-031",
+   "area": "cost",
+   "fn": "priceByMargin",
+   "args": [
+    "10",
+    "-5"
+   ],
+   "expect": {
+    "missing": [
+     "cost.margin_must_be_non_negative"
+    ]
+   },
+   "arith": "a negative margin is refused"
+  },
+  {
+   "id": "pricing-001",
+   "area": "pricing",
+   "fn": "forwardWaterfall",
+   "args": [
+    "40",
+    "markup_on_cost",
+    "25",
+    "4",
+    "10",
+    "20",
+    "14"
+   ],
+   "expect": {
+    "factory": "50",
+    "wholesaler": "54",
+    "retailer": "59.4",
+    "exVat": "71.28",
+    "vat": "9.9792",
+    "shelf": "81.2592"
+   },
+   "arith": "markup_on_cost: factory 50; +dist 4 = 54; wholesaler margin -> 59.4; retailer margin -> 71.28; VAT 14% = 9.9792; shelf 81.2592"
+  },
+  {
+   "id": "pricing-002",
+   "area": "pricing",
+   "fn": "forwardWaterfall",
+   "args": [
+    "24",
+    "margin_on_price",
+    "20",
+    "3",
+    "25",
+    "20",
+    "14"
+   ],
+   "expect": {
+    "factory": "30",
+    "wholesaler": "33",
+    "retailer": "44",
+    "exVat": "55",
+    "vat": "7.7",
+    "shelf": "62.7"
+   },
+   "arith": "margin_on_price: factory 30; +dist 3 = 33; wholesaler margin -> 44; retailer margin -> 55; VAT 14% = 7.7; shelf 62.7"
+  },
+  {
+   "id": "pricing-003",
+   "area": "pricing",
+   "fn": "forwardWaterfall",
+   "args": [
+    "100",
+    "markup_on_cost",
+    "10",
+    "0",
+    "10",
+    "10",
+    "14"
+   ],
+   "expect": {
+    "factory": "110",
+    "wholesaler": "110",
+    "retailer": "121",
+    "exVat": "133.1",
+    "vat": "18.634",
+    "shelf": "151.734"
+   },
+   "arith": "markup_on_cost: factory 110; +dist 0 = 110; wholesaler margin -> 121; retailer margin -> 133.1; VAT 14% = 18.634; shelf 151.734"
+  },
+  {
+   "id": "pricing-004",
+   "area": "pricing",
+   "fn": "forwardWaterfall",
+   "args": [
+    "50",
+    "markup_on_cost",
+    "20",
+    "5",
+    "20",
+    "25",
+    "14"
+   ],
+   "expect": {
+    "factory": "60",
+    "wholesaler": "65",
+    "retailer": "78",
+    "exVat": "97.5",
+    "vat": "13.65",
+    "shelf": "111.15"
+   },
+   "arith": "markup_on_cost: factory 60; +dist 5 = 65; wholesaler margin -> 78; retailer margin -> 97.5; VAT 14% = 13.65; shelf 111.15"
+  },
+  {
+   "id": "pricing-005",
+   "area": "pricing",
+   "fn": "forwardWaterfall",
+   "args": [
+    "30",
+    "margin_on_price",
+    "25",
+    "2",
+    "20",
+    "20",
+    "14"
+   ],
+   "expect": {
+    "factory": "40",
+    "wholesaler": "42",
+    "retailer": "52.5",
+    "exVat": "65.625",
+    "vat": "9.1875",
+    "shelf": "74.8125"
+   },
+   "arith": "margin_on_price: factory 40; +dist 2 = 42; wholesaler margin -> 52.5; retailer margin -> 65.625; VAT 14% = 9.1875; shelf 74.8125"
+  },
+  {
+   "id": "pricing-006",
+   "area": "pricing",
+   "fn": "forwardWaterfall",
+   "args": [
+    "8",
+    "markup_on_cost",
+    "50",
+    "1",
+    "20",
+    "30",
+    "14"
+   ],
+   "expect": {
+    "factory": "12",
+    "wholesaler": "13",
+    "retailer": "15.6",
+    "exVat": "20.28",
+    "vat": "2.8392",
+    "shelf": "23.1192"
+   },
+   "arith": "markup_on_cost: factory 12; +dist 1 = 13; wholesaler margin -> 15.6; retailer margin -> 20.28; VAT 14% = 2.8392; shelf 23.1192"
+  },
+  {
+   "id": "pricing-007",
+   "area": "pricing",
+   "fn": "forwardWaterfall",
+   "args": [
+    "60",
+    "markup_on_cost",
+    "25",
+    "0",
+    "10",
+    "20",
+    null
+   ],
+   "expect": {
+    "factory": "75",
+    "wholesaler": "75",
+    "retailer": "82.5",
+    "exVat": "99",
+    "vat": null,
+    "shelf": null
+   },
+   "arith": "markup_on_cost: factory 75; +dist 0 = 75; wholesaler margin -> 82.5; retailer margin -> 99; no VAT"
+  },
+  {
+   "id": "pricing-008",
+   "area": "pricing",
+   "fn": "forwardWaterfall",
+   "args": [
+    "20",
+    "margin_on_price",
+    "50",
+    "2",
+    "20",
+    "50",
+    null
+   ],
+   "expect": {
+    "factory": "40",
+    "wholesaler": "42",
+    "retailer": "52.5",
+    "exVat": "105",
+    "vat": null,
+    "shelf": null
+   },
+   "arith": "margin_on_price: factory 40; +dist 2 = 42; wholesaler margin -> 52.5; retailer margin -> 105; no VAT"
+  },
+  {
+   "id": "pricing-009",
+   "area": "pricing",
+   "fn": "backwardWaterfall",
+   "args": [
+    "81.2592",
+    "14",
+    "20",
+    "10",
+    "4",
+    "25",
+    "markup_on_cost",
+    "0.5",
+    "3"
+   ],
+   "expect": {
+    "exVat": "71.28",
+    "retailer": "59.4",
+    "wholesaler": "54",
+    "factory": "50",
+    "maxUnit": "40",
+    "maxPerKg": "80",
+    "maxFormulaPerKg": "74"
+   },
+   "arith": "shelf 81.2592 / (1+14/100) = 71.28; undo retailer -> 59.4; undo wholesaler -> 54; - dist 4 = 50; undo factory -> max unit cost 40 (round trip of cost 40)"
+  },
+  {
+   "id": "pricing-010",
+   "area": "pricing",
+   "fn": "backwardWaterfall",
+   "args": [
+    "62.7",
+    "14",
+    "20",
+    "25",
+    "3",
+    "20",
+    "margin_on_price",
+    "0.5",
+    "3"
+   ],
+   "expect": {
+    "exVat": "55",
+    "retailer": "44",
+    "wholesaler": "33",
+    "factory": "30",
+    "maxUnit": "24",
+    "maxPerKg": "48",
+    "maxFormulaPerKg": "42"
+   },
+   "arith": "shelf 62.7 / (1+14/100) = 55; undo retailer -> 44; undo wholesaler -> 33; - dist 3 = 30; undo factory -> max unit cost 24 (round trip of cost 24)"
+  },
+  {
+   "id": "pricing-011",
+   "area": "pricing",
+   "fn": "backwardWaterfall",
+   "args": [
+    "151.734",
+    "14",
+    "10",
+    "10",
+    "0",
+    "10",
+    "markup_on_cost",
+    "0.5",
+    "3"
+   ],
+   "expect": {
+    "exVat": "133.1",
+    "retailer": "121",
+    "wholesaler": "110",
+    "factory": "110",
+    "maxUnit": "100",
+    "maxPerKg": "200",
+    "maxFormulaPerKg": "194"
+   },
+   "arith": "shelf 151.734 / (1+14/100) = 133.1; undo retailer -> 121; undo wholesaler -> 110; - dist 0 = 110; undo factory -> max unit cost 100 (round trip of cost 100)"
+  },
+  {
+   "id": "pricing-012",
+   "area": "pricing",
+   "fn": "backwardWaterfall",
+   "args": [
+    "111.15",
+    "14",
+    "25",
+    "20",
+    "5",
+    "20",
+    "markup_on_cost",
+    "0.5",
+    "3"
+   ],
+   "expect": {
+    "exVat": "97.5",
+    "retailer": "78",
+    "wholesaler": "65",
+    "factory": "60",
+    "maxUnit": "50",
+    "maxPerKg": "100",
+    "maxFormulaPerKg": "94"
+   },
+   "arith": "shelf 111.15 / (1+14/100) = 97.5; undo retailer -> 78; undo wholesaler -> 65; - dist 5 = 60; undo factory -> max unit cost 50 (round trip of cost 50)"
+  },
+  {
+   "id": "pricing-013",
+   "area": "pricing",
+   "fn": "backwardWaterfall",
+   "args": [
+    "74.8125",
+    "14",
+    "20",
+    "20",
+    "2",
+    "25",
+    "margin_on_price",
+    "0.5",
+    "3"
+   ],
+   "expect": {
+    "exVat": "65.625",
+    "retailer": "52.5",
+    "wholesaler": "42",
+    "factory": "40",
+    "maxUnit": "30",
+    "maxPerKg": "60",
+    "maxFormulaPerKg": "54"
+   },
+   "arith": "shelf 74.8125 / (1+14/100) = 65.625; undo retailer -> 52.5; undo wholesaler -> 42; - dist 2 = 40; undo factory -> max unit cost 30 (round trip of cost 30)"
+  },
+  {
+   "id": "pricing-014",
+   "area": "pricing",
+   "fn": "backwardWaterfall",
+   "args": [
+    "23.1192",
+    "14",
+    "30",
+    "20",
+    "1",
+    "50",
+    "markup_on_cost",
+    "0.5",
+    "3"
+   ],
+   "expect": {
+    "exVat": "20.28",
+    "retailer": "15.6",
+    "wholesaler": "13",
+    "factory": "12",
+    "maxUnit": "8",
+    "maxPerKg": "16",
+    "maxFormulaPerKg": "10"
+   },
+   "arith": "shelf 23.1192 / (1+14/100) = 20.28; undo retailer -> 15.6; undo wholesaler -> 13; - dist 1 = 12; undo factory -> max unit cost 8 (round trip of cost 8)"
+  },
+  {
+   "id": "pricing-015",
+   "area": "pricing",
+   "fn": "applyMargin",
+   "args": [
+    "40",
+    "25",
+    "markup_on_cost"
+   ],
+   "expect": "50",
+   "arith": "markup_on_cost: 40 with 25% -> 50"
+  },
+  {
+   "id": "pricing-016",
+   "area": "pricing",
+   "fn": "removeMargin",
+   "args": [
+    "50",
+    "25",
+    "markup_on_cost"
+   ],
+   "expect": "40",
+   "arith": "markup_on_cost: 50 without 25% -> 40 (back to 40)"
+  },
+  {
+   "id": "pricing-017",
+   "area": "pricing",
+   "fn": "applyMargin",
+   "args": [
+    "40",
+    "20",
+    "margin_on_price"
+   ],
+   "expect": "50",
+   "arith": "margin_on_price: 40 with 20% -> 50"
+  },
+  {
+   "id": "pricing-018",
+   "area": "pricing",
+   "fn": "removeMargin",
+   "args": [
+    "50",
+    "20",
+    "margin_on_price"
+   ],
+   "expect": "40",
+   "arith": "margin_on_price: 50 without 20% -> 40 (back to 40)"
+  },
+  {
+   "id": "pricing-019",
+   "area": "pricing",
+   "fn": "applyMargin",
+   "args": [
+    "100",
+    "10",
+    "markup_on_cost"
+   ],
+   "expect": "110",
+   "arith": "markup_on_cost: 100 with 10% -> 110"
+  },
+  {
+   "id": "pricing-020",
+   "area": "pricing",
+   "fn": "removeMargin",
+   "args": [
+    "110",
+    "10",
+    "markup_on_cost"
+   ],
+   "expect": "100",
+   "arith": "markup_on_cost: 110 without 10% -> 100 (back to 100)"
+  },
+  {
+   "id": "pricing-021",
+   "area": "pricing",
+   "fn": "applyMargin",
+   "args": [
+    "90",
+    "25",
+    "margin_on_price"
+   ],
+   "expect": "120",
+   "arith": "margin_on_price: 90 with 25% -> 120"
+  },
+  {
+   "id": "pricing-022",
+   "area": "pricing",
+   "fn": "removeMargin",
+   "args": [
+    "120",
+    "25",
+    "margin_on_price"
+   ],
+   "expect": "90",
+   "arith": "margin_on_price: 120 without 25% -> 90 (back to 90)"
+  },
+  {
+   "id": "pricing-023",
+   "area": "pricing",
+   "fn": "applyMargin",
+   "args": [
+    "12",
+    "50",
+    "margin_on_price"
+   ],
+   "expect": "24",
+   "arith": "margin_on_price: 12 with 50% -> 24"
+  },
+  {
+   "id": "pricing-024",
+   "area": "pricing",
+   "fn": "removeMargin",
+   "args": [
+    "24",
+    "50",
+    "margin_on_price"
+   ],
+   "expect": "12",
+   "arith": "margin_on_price: 24 without 50% -> 12 (back to 12)"
+  },
+  {
+   "id": "pricing-025",
+   "area": "pricing",
+   "fn": "applyMargin",
+   "args": [
+    "200",
+    "0",
+    "markup_on_cost"
+   ],
+   "expect": "200",
+   "arith": "markup_on_cost: 200 with 0% -> 200"
+  },
+  {
+   "id": "pricing-026",
+   "area": "pricing",
+   "fn": "removeMargin",
+   "args": [
+    "200",
+    "0",
+    "markup_on_cost"
+   ],
+   "expect": "200",
+   "arith": "markup_on_cost: 200 without 0% -> 200 (back to 200)"
+  },
+  {
+   "id": "allocate-001",
+   "area": "allocate",
+   "fn": "allocateExact",
+   "args": [
+    "100",
+    [
+     "1",
+     "1",
+     "1"
+    ],
+    2
+   ],
+   "expect": [
+    "33.34",
+    "33.33",
+    "33.33"
+   ],
+   "arith": "largest-remainder split of 100 by weights ['1', '1', '1'] at 2 dp -> ['33.34', '33.33', '33.33']; the parts add back to exactly 100"
+  },
+  {
+   "id": "allocate-002",
+   "area": "allocate",
+   "fn": "allocateExact",
+   "args": [
+    "10",
+    [
+     "1",
+     "1",
+     "1"
+    ],
+    2
+   ],
+   "expect": [
+    "3.34",
+    "3.33",
+    "3.33"
+   ],
+   "arith": "largest-remainder split of 10 by weights ['1', '1', '1'] at 2 dp -> ['3.34', '3.33', '3.33']; the parts add back to exactly 10"
+  },
+  {
+   "id": "allocate-003",
+   "area": "allocate",
+   "fn": "allocateExact",
+   "args": [
+    "1000",
+    [
+     "500",
+     "300",
+     "200"
+    ],
+    2
+   ],
+   "expect": [
+    "500.00",
+    "300.00",
+    "200.00"
+   ],
+   "arith": "largest-remainder split of 1000 by weights ['500', '300', '200'] at 2 dp -> ['500.00', '300.00', '200.00']; the parts add back to exactly 1000"
+  },
+  {
+   "id": "allocate-004",
+   "area": "allocate",
+   "fn": "allocateExact",
+   "args": [
+    "0.05",
+    [
+     "1",
+     "1"
+    ],
+    2
+   ],
+   "expect": [
+    "0.03",
+    "0.02"
+   ],
+   "arith": "largest-remainder split of 0.05 by weights ['1', '1'] at 2 dp -> ['0.03', '0.02']; the parts add back to exactly 0.05"
+  },
+  {
+   "id": "allocate-005",
+   "area": "allocate",
+   "fn": "allocateExact",
+   "args": [
+    "100",
+    [
+     "2",
+     "1"
+    ],
+    2
+   ],
+   "expect": [
+    "66.67",
+    "33.33"
+   ],
+   "arith": "largest-remainder split of 100 by weights ['2', '1'] at 2 dp -> ['66.67', '33.33']; the parts add back to exactly 100"
+  },
+  {
+   "id": "allocate-006",
+   "area": "allocate",
+   "fn": "allocateExact",
+   "args": [
+    "7",
+    [
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    2
+   ],
+   "expect": [
+    "1.75",
+    "1.75",
+    "1.75",
+    "1.75"
+   ],
+   "arith": "largest-remainder split of 7 by weights ['1', '1', '1', '1'] at 2 dp -> ['1.75', '1.75', '1.75', '1.75']; the parts add back to exactly 7"
+  },
+  {
+   "id": "allocate-007",
+   "area": "allocate",
+   "fn": "allocateExact",
+   "args": [
+    "1",
+    [
+     "3",
+     "3",
+     "3"
+    ],
+    3
+   ],
+   "expect": [
+    "0.334",
+    "0.333",
+    "0.333"
+   ],
+   "arith": "largest-remainder split of 1 by weights ['3', '3', '3'] at 3 dp -> ['0.334', '0.333', '0.333']; the parts add back to exactly 1"
+  },
+  {
+   "id": "allocate-008",
+   "area": "allocate",
+   "fn": "allocateExact",
+   "args": [
+    "500",
+    [
+     "120",
+     "80",
+     "300"
+    ],
+    0
+   ],
+   "expect": [
+    "120",
+    "80",
+    "300"
+   ],
+   "arith": "largest-remainder split of 500 by weights ['120', '80', '300'] at 0 dp -> ['120', '80', '300']; the parts add back to exactly 500"
+  },
+  {
+   "id": "allocate-009",
+   "area": "allocate",
+   "fn": "allocateExact",
+   "args": [
+    "12.34",
+    [
+     "10"
+    ],
+    2
+   ],
+   "expect": [
+    "12.34"
+   ],
+   "arith": "largest-remainder split of 12.34 by weights ['10'] at 2 dp -> ['12.34']; the parts add back to exactly 12.34"
+  },
+  {
+   "id": "allocate-010",
+   "area": "allocate",
+   "fn": "allocateExact",
+   "args": [
+    "100",
+    [
+     "0",
+     "1"
+    ],
+    2
+   ],
+   "expect": [
+    "0.00",
+    "100.00"
+   ],
+   "arith": "largest-remainder split of 100 by weights ['0', '1'] at 2 dp -> ['0.00', '100.00']; the parts add back to exactly 100"
+  },
+  {
+   "id": "allocate-011",
+   "area": "allocate",
+   "fn": "allocateExact",
+   "args": [
+    "100",
+    [
+     "0",
+     "0"
+    ],
+    2
+   ],
+   "expect": {
+    "missing": [
+     "landed.allocation_basis_zero"
+    ]
+   },
+   "arith": "all-zero weights: no basis to allocate on, refused"
+  },
+  {
+   "id": "allocate-012",
+   "area": "allocate",
+   "fn": "allocateExact",
+   "args": [
+    "0.005",
+    [
+     "1",
+     "1"
+    ],
+    2
+   ],
+   "expect": {
+    "missing": [
+     "landed.charge_amount_precision"
+    ]
+   },
+   "arith": "a charge finer than one cent is refused, not silently rounded"
+  },
+  {
+   "id": "count-001",
+   "area": "count",
+   "fn": "piecesToCartons",
+   "args": [
+    "1000",
+    {
+     "unitsPerCarton": "12"
+    }
+   ],
+   "expect": {
+    "whole": "83",
+    "remainder": "4"
+   },
+   "arith": "1000 = 83 x 12 + 4"
+  },
+  {
+   "id": "count-002",
+   "area": "count",
+   "fn": "piecesToCartons",
+   "args": [
+    "24",
+    {
+     "unitsPerCarton": "12"
+    }
+   ],
+   "expect": {
+    "whole": "2",
+    "remainder": "0"
+   },
+   "arith": "24 = 2 x 12 + 0"
+  },
+  {
+   "id": "count-003",
+   "area": "count",
+   "fn": "piecesToCartons",
+   "args": [
+    "11",
+    {
+     "unitsPerCarton": "12"
+    }
+   ],
+   "expect": {
+    "whole": "0",
+    "remainder": "11"
+   },
+   "arith": "11 = 0 x 12 + 11"
+  },
+  {
+   "id": "count-004",
+   "area": "count",
+   "fn": "cartonsToPieces",
+   "args": [
+    "7",
+    {
+     "unitsPerCarton": "12"
+    }
+   ],
+   "expect": "84",
+   "arith": "7 x 12 = 84"
+  },
+  {
+   "id": "count-005",
+   "area": "count",
+   "fn": "cartonsToPallets",
+   "args": [
+    "47",
+    {
+     "cartonsPerPallet": "20"
+    }
+   ],
+   "expect": {
+    "whole": "2",
+    "remainder": "7"
+   },
+   "arith": "47 = 2 x 20 + 7"
+  },
+  {
+   "id": "count-006",
+   "area": "count",
+   "fn": "palletsToCartons",
+   "args": [
+    "3",
+    {
+     "cartonsPerPallet": "20"
+    }
+   ],
+   "expect": "60",
+   "arith": "3 x 20 = 60"
+  },
+  {
+   "id": "count-007",
+   "area": "count",
+   "fn": "piecesToPallets",
+   "args": [
+    "1000",
+    {
+     "unitsPerCarton": "12",
+     "cartonsPerPallet": "20"
+    }
+   ],
+   "expect": {
+    "whole": "4",
+    "remainder": "40"
+   },
+   "arith": "per pallet 240; 1000 = 4 x 240 + 40"
+  },
+  {
+   "id": "count-008",
+   "area": "count",
+   "fn": "piecesToPallets",
+   "args": [
+    "480",
+    {
+     "unitsPerCarton": "12",
+     "cartonsPerPallet": "20"
+    }
+   ],
+   "expect": {
+    "whole": "2",
+    "remainder": "0"
+   },
+   "arith": "per pallet 240; 480 = 2 x 240 + 0"
+  },
+  {
+   "id": "count-009",
+   "area": "count",
+   "fn": "palletsToPieces",
+   "args": [
+    "2",
+    {
+     "unitsPerCarton": "6",
+     "cartonsPerPallet": "50"
+    }
+   ],
+   "expect": "600",
+   "arith": "2 x 300 = 600"
+  },
+  {
+   "id": "count-010",
+   "area": "count",
+   "fn": "piecesToCartons",
+   "args": [
+    "100",
+    {}
+   ],
+   "expect": {
+    "missing": [
+     "unitsPerCarton"
+    ]
+   },
+   "arith": "no pieces-per-carton configured: missing, never assumed"
+  },
+  {
+   "id": "count-011",
+   "area": "count",
+   "fn": "piecesToPallets",
+   "args": [
+    "100",
+    {
+     "unitsPerCarton": "12"
+    }
+   ],
+   "expect": {
+    "missing": [
+     "cartonsPerPallet"
+    ]
+   },
+   "arith": "no cartons-per-pallet configured: missing"
+  },
+  {
+   "id": "fill-001",
+   "area": "fill",
+   "fn": "actualFill",
+   "args": [
+    "500",
+    "mL",
+    "2"
+   ],
+   "expect": "510",
+   "arith": "500 + 500 x 2/100 = 510 mL"
+  },
+  {
+   "id": "fill-002",
+   "area": "fill",
+   "fn": "actualFill",
+   "args": [
+    "250",
+    "g",
+    "4"
+   ],
+   "expect": "260",
+   "arith": "250 + 250 x 4/100 = 260 g"
+  },
+  {
+   "id": "fill-003",
+   "area": "fill",
+   "fn": "actualFill",
+   "args": [
+    "1",
+    "kg",
+    "0"
+   ],
+   "expect": "1",
+   "arith": "1 + 1 x 0/100 = 1 kg"
+  },
+  {
+   "id": "fill-004",
+   "area": "fill",
+   "fn": "actualFill",
+   "args": [
+    "750",
+    "mL",
+    "1.5"
+   ],
+   "expect": "761.25",
+   "arith": "750 + 750 x 1.5/100 = 761.25 mL"
+  },
+  {
+   "id": "fill-005",
+   "area": "fill",
+   "fn": "actualFill",
+   "args": [
+    "100",
+    "g",
+    "10"
+   ],
+   "expect": "110",
+   "arith": "100 + 100 x 10/100 = 110 g"
+  },
+  {
+   "id": "fill-006",
+   "area": "fill",
+   "fn": "actualFill",
+   "args": [
+    "500",
+    "mL",
+    null
+   ],
+   "expect": {
+    "missing": [
+     "overfillPct"
+    ]
+   },
+   "arith": "no overfill percentage given: missing, not 0 %"
+  },
+  {
+   "id": "fill-007",
+   "area": "fill",
+   "fn": "fillMassFromVolume",
+   "args": [
+    "500",
+    "0.9"
+   ],
+   "expect": "450",
+   "arith": "500 mL x 0.9 = 450 g"
+  },
+  {
+   "id": "fill-008",
+   "area": "fill",
+   "fn": "fillMassFromVolume",
+   "args": [
+    "250",
+    "1.2"
+   ],
+   "expect": "300",
+   "arith": "250 mL x 1.2 = 300 g"
+  },
+  {
+   "id": "fill-009",
+   "area": "fill",
+   "fn": "volumeFromMass",
+   "args": [
+    "450",
+    "0.9"
+   ],
+   "expect": "500",
+   "arith": "450 g / 0.9 = 500 mL"
+  },
+  {
+   "id": "fill-010",
+   "area": "fill",
+   "fn": "volumeFromMass",
+   "args": [
+    "120",
+    "1.2"
+   ],
+   "expect": "100",
+   "arith": "120 g / 1.2 = 100 mL"
+  },
+  {
+   "id": "packaging-001",
+   "area": "packaging",
+   "fn": "packagingCostPerUnit",
+   "args": [
+    [
+     [
+      "bottle",
+      "4",
+      "1",
+      "20",
+      "unit"
+     ]
+    ],
+    null
+   ],
+   "expect": {
+    "lines": [
+     "5"
+    ],
+    "total": "5"
+   },
+   "arith": "each item: price x qty (/ pieces per level) / (1 - reject/100) = 5; total 5"
+  },
+  {
+   "id": "packaging-002",
+   "area": "packaging",
+   "fn": "packagingCostPerUnit",
+   "args": [
+    [
+     [
+      "jar",
+      "3",
+      "1",
+      "25",
+      "unit"
+     ]
+    ],
+    null
+   ],
+   "expect": {
+    "lines": [
+     "4"
+    ],
+    "total": "4"
+   },
+   "arith": "each item: price x qty (/ pieces per level) / (1 - reject/100) = 4; total 4"
+  },
+  {
+   "id": "packaging-003",
+   "area": "packaging",
+   "fn": "packagingCostPerUnit",
+   "args": [
+    [
+     [
+      "cap",
+      "1",
+      "1",
+      "0",
+      "unit"
+     ],
+     [
+      "label",
+      "0.45",
+      "1",
+      "10",
+      "unit"
+     ]
+    ],
+    null
+   ],
+   "expect": {
+    "lines": [
+     "1",
+     "0.5"
+    ],
+    "total": "1.5"
+   },
+   "arith": "each item: price x qty (/ pieces per level) / (1 - reject/100) = 1, 0.5; total 1.5"
+  },
+  {
+   "id": "packaging-004",
+   "area": "packaging",
+   "fn": "packagingCostPerUnit",
+   "args": [
+    [
+     [
+      "sprayer",
+      "5",
+      "2",
+      "0",
+      "unit"
+     ]
+    ],
+    null
+   ],
+   "expect": {
+    "lines": [
+     "10"
+    ],
+    "total": "10"
+   },
+   "arith": "each item: price x qty (/ pieces per level) / (1 - reject/100) = 10; total 10"
+  },
+  {
+   "id": "packaging-005",
+   "area": "packaging",
+   "fn": "packagingCostPerUnit",
+   "args": [
+    [
+     [
+      "bottle",
+      "4",
+      "1",
+      "20",
+      "unit"
+     ],
+     [
+      "carton",
+      "12",
+      "1",
+      "0",
+      "carton"
+     ]
+    ],
+    {
+     "unitsPerCarton": "12"
+    }
+   ],
+   "expect": {
+    "lines": [
+     "5",
+     "1"
+    ],
+    "total": "6"
+   },
+   "arith": "each item: price x qty (/ pieces per level) / (1 - reject/100) = 5, 1; total 6"
+  },
+  {
+   "id": "packaging-006",
+   "area": "packaging",
+   "fn": "packagingCostPerUnit",
+   "args": [
+    [
+     [
+      "box",
+      "6",
+      "1",
+      "0",
+      "carton"
+     ],
+     [
+      "pallet",
+      "300",
+      "1",
+      "0",
+      "pallet"
+     ]
+    ],
+    {
+     "unitsPerCarton": "12",
+     "cartonsPerPallet": "25"
+    }
+   ],
+   "expect": {
+    "lines": [
+     "0.5",
+     "1"
+    ],
+    "total": "1.5"
+   },
+   "arith": "each item: price x qty (/ pieces per level) / (1 - reject/100) = 0.5, 1; total 1.5"
+  },
+  {
+   "id": "packaging-007",
+   "area": "packaging",
+   "fn": "packagingCostPerUnit",
+   "args": [
+    [
+     [
+      "bottle",
+      "4",
+      "1",
+      "100",
+      "unit"
+     ]
+    ],
+    null
+   ],
+   "expect": {
+    "missing": [
+     "packaging.reject_out_of_range"
+    ]
+   },
+   "arith": "a 100 % reject rate has no finite cost: refused"
+  }
+ ]
+}

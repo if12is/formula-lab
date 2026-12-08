@@ -1,0 +1,192 @@
+{
+ "generator": "tests/excel-crosscheck/python/golden_recompute.py",
+ "reviewStatus": "self_reviewed",
+ "cases": [
+  {
+   "id": "opt-001",
+   "materials": [
+    [
+     "AAA",
+     "60",
+     "40"
+    ],
+    [
+     "WATER",
+     "1",
+     "0"
+    ]
+   ],
+   "activeMin": "20",
+   "forbidden": [],
+   "expect": {
+    "formula": {
+     "WATER": "50.000",
+     "AAA": "50.000"
+    },
+    "cost": "30.5"
+   },
+   "arith": "A 40 % active: x = 20 x 100 / 40 = 50 %; cost = 50 x 60/100 + 50 x 1/100 = 30.5 EGP/kg"
+  },
+  {
+   "id": "opt-002",
+   "materials": [
+    [
+     "AAA",
+     "200",
+     "80"
+    ],
+    [
+     "WATER",
+     "1",
+     "0"
+    ]
+   ],
+   "activeMin": "8",
+   "forbidden": [],
+   "expect": {
+    "formula": {
+     "WATER": "90.000",
+     "AAA": "10.000"
+    },
+    "cost": "20.9"
+   },
+   "arith": "A 80 % active: x = 8 x 100 / 80 = 10 %; cost = 10 x 200/100 + 90 x 1/100 = 20.9 EGP/kg"
+  },
+  {
+   "id": "opt-003",
+   "materials": [
+    [
+     "S1",
+     "80",
+     "40"
+    ],
+    [
+     "S2",
+     "30",
+     "20"
+    ],
+    [
+     "WATER",
+     "1",
+     "0"
+    ]
+   ],
+   "activeMin": "10",
+   "forbidden": [],
+   "expect": {
+    "formula": {
+     "WATER": "50.000",
+     "S2": "50.000"
+    },
+    "cost": "15.5"
+   },
+   "arith": "per active-kg S1 = 80/0.4 = 200, S2 = 30/0.2 = 150: S2 is cheaper, x = 10 x 100 / 20 = 50 % = 15.5 EGP/kg"
+  },
+  {
+   "id": "opt-004",
+   "materials": [
+    [
+     "S1",
+     "80",
+     "40"
+    ],
+    [
+     "S2",
+     "30",
+     "20"
+    ],
+    [
+     "WATER",
+     "1",
+     "0"
+    ]
+   ],
+   "activeMin": "10",
+   "forbidden": [
+    "S2"
+   ],
+   "expect": {
+    "formula": {
+     "WATER": "75.000",
+     "S1": "25.000"
+    },
+    "cost": "20.75"
+   },
+   "arith": "S2 forbidden: S1 only, x = 10 x 100 / 40 = 25 %; cost = 25 x 80/100 + 75 x 1/100 = 20.75 EGP/kg"
+  },
+  {
+   "id": "opt-005",
+   "materials": [
+    [
+     "AAA",
+     "100",
+     "50"
+    ],
+    [
+     "WATER",
+     "1",
+     "0"
+    ]
+   ],
+   "activeMin": "5",
+   "forbidden": [],
+   "expect": {
+    "formula": {
+     "WATER": "90.000",
+     "AAA": "10.000"
+    },
+    "cost": "10.9"
+   },
+   "arith": "A 50 % active: x = 5 x 100 / 50 = 10 %; cost = 10 x 100/100 + 90 x 1/100 = 10.9 EGP/kg"
+  },
+  {
+   "id": "opt-006",
+   "materials": [
+    [
+     "S1",
+     "80",
+     "40"
+    ],
+    [
+     "S2",
+     "20",
+     "20"
+    ],
+    [
+     "WATER",
+     "1",
+     "0"
+    ]
+   ],
+   "activeMin": "6",
+   "forbidden": [],
+   "expect": {
+    "formula": {
+     "WATER": "70.000",
+     "S2": "30.000"
+    },
+    "cost": "6.7"
+   },
+   "arith": "per active-kg S1 200, S2 100 -> S2: x = 6 x 100 / 20 = 30 %; cost = 30 x 20/100 + 70 x 1/100 = 6.7 EGP/kg"
+  },
+  {
+   "id": "opt-007",
+   "materials": [
+    [
+     "AAA",
+     "100",
+     "50"
+    ],
+    [
+     "WATER",
+     "1",
+     "0"
+    ]
+   ],
+   "activeMin": "60",
+   "forbidden": [],
+   "expect": null,
+   "arith": "50 % is the most active matter 100 kg of the only active grade can give; 60 % is infeasible, the optimizer must say so, not return a formula"
+  }
+ ]
+}

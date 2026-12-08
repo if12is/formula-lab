@@ -36,3 +36,5 @@ A golden case is a **hand-computed** expected value. The arithmetic is written i
 - `cost-hand.test.ts`: the 20 F-02 `calculate()` cases (kept as they were).
 - `alkali-active.golden.test.ts`, `hlb-fragrance.golden.test.ts`, `cost-price.golden.test.ts`, `formula-process.golden.test.ts`.
 - `coverage.golden.test.ts`: the convention guard.
+- `extended.test.ts` + `extended-cases.json` (F-11): 254 cases whose expected values come from `tests/excel-crosscheck/python/golden_recompute.py` (independent Python Decimal, no engine import; arithmetic in each title). `self_reviewed`, see `docs/self-review.md`. Never edit the JSON by hand: a test re-runs the script and fails on any difference.
+- Optimizer sanity cases: `packages/optimizer/tests/golden/optimizer.golden.test.ts`.

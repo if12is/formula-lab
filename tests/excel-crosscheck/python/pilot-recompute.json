@@ -1,0 +1,215 @@
+{
+ "generator": "tests/excel-crosscheck/python/pilot_recompute.py",
+ "reviewStatus": "self_reviewed",
+ "specs": {
+  "P4-detergent-margin": {
+   "sheet": "P4-detergent-margin",
+   "name": "P4 detergent: zero wastage, margin on price, VAT 14 %",
+   "batch": 400,
+   "mats": [
+    [
+     10,
+     40
+    ],
+    [
+     20,
+     25
+    ],
+    [
+     70,
+     0.1
+    ]
+   ],
+   "wastage": 0,
+   "fill": 1,
+   "packs": [
+    [
+     "جركن",
+     6,
+     1,
+     20
+    ],
+    [
+     "غطاء",
+     0.5,
+     1,
+     0
+    ],
+    [
+     "ليبل",
+     0.4,
+     1,
+     10
+    ]
+   ],
+   "labour": [
+    0.5,
+    200
+   ],
+   "wf": {
+    "basis": "margin_on_price",
+    "fm": 20,
+    "dist": 0.5,
+    "wm": 20,
+    "rm": 25,
+    "vat": 14
+   }
+  },
+  "P5-concentrate-markup": {
+   "sheet": "P5-concentrate-markup",
+   "name": "P5 high-value concentrate: fractional percentages, energy, markup ladder",
+   "batch": 10,
+   "mats": [
+    [
+     15,
+     900
+    ],
+    [
+     5.5,
+     300
+    ],
+    [
+     0.5,
+     2000
+    ],
+    [
+     79,
+     12
+    ]
+   ],
+   "wastage": 4,
+   "fill": 0.05,
+   "packs": [
+    [
+     "زجاجة",
+     12,
+     1,
+     5
+    ],
+    [
+     "بخاخ",
+     3.5,
+     1,
+     10
+    ],
+    [
+     "علبة",
+     2.4,
+     1,
+     0
+    ],
+    [
+     "ليبل",
+     0.3,
+     1,
+     20
+    ]
+   ],
+   "labour": [
+    0.6,
+    100
+   ],
+   "energy": [
+    2,
+    0.05
+   ],
+   "wf": {
+    "basis": "markup_on_cost",
+    "fm": 40,
+    "dist": 3,
+    "wm": 15,
+    "rm": 30,
+    "vat": 14
+   }
+  }
+ },
+ "values": {
+  "P4-detergent-margin": {
+   "out.formula_total_pct": "100.000",
+   "out.mat.1.mass_kg": "40.0000",
+   "out.mat.2.mass_kg": "80.0000",
+   "out.mat.3.mass_kg": "280.0000",
+   "out.total_mass_kg": "400.0000",
+   "out.cost_per_kg": "9.07",
+   "out.cost_per_net_kg": "9.07",
+   "out.unit.product": "9.07",
+   "out.unit.packaging": "8.44",
+   "out.unit.conversion": "0.25",
+   "out.unit_cost": "17.76",
+   "out.wf.factory_price": "22.21",
+   "out.wf.wholesaler_purchase_price": "22.71",
+   "out.wf.retailer_purchase_price": "28.38",
+   "out.wf.price_ex_vat": "37.84",
+   "out.wf.vat_amount": "5.30",
+   "out.wf.shelf_price": "43.14"
+  },
+  "P5-concentrate-markup": {
+   "out.formula_total_pct": "100.000",
+   "out.mat.1.mass_kg": "1.5000",
+   "out.mat.2.mass_kg": "0.5500",
+   "out.mat.3.mass_kg": "0.0500",
+   "out.mat.4.mass_kg": "7.9000",
+   "out.total_mass_kg": "10.0000",
+   "out.cost_per_kg": "170.98",
+   "out.cost_per_net_kg": "178.10",
+   "out.unit.product": "8.91",
+   "out.unit.packaging": "19.30",
+   "out.unit.conversion": "0.40",
+   "out.unit_cost": "28.60",
+   "out.wf.factory_price": "40.04",
+   "out.wf.wholesaler_purchase_price": "43.04",
+   "out.wf.retailer_purchase_price": "49.50",
+   "out.wf.price_ex_vat": "64.35",
+   "out.wf.vat_amount": "9.01",
+   "out.wf.shelf_price": "73.35"
+  }
+ },
+ "recheck": {
+  "P1-lotion-economy": {
+   "out.formula_total_pct": "100.000",
+   "out.mat.1.mass_kg": "145.0000",
+   "out.mat.2.mass_kg": "40.0000",
+   "out.mat.3.mass_kg": "10.0000",
+   "out.mat.4.mass_kg": "5.0000",
+   "out.total_mass_kg": "200.0000",
+   "out.cost_per_kg": "12.14",
+   "out.cost_per_net_kg": "12.46",
+   "out.unit.product": "6.23",
+   "out.unit.packaging": "6.00",
+   "out.unit.conversion": "0.40",
+   "out.unit_cost": "12.63",
+   "out.wf.factory_price": "15.15",
+   "out.wf.wholesaler_purchase_price": "16.65",
+   "out.wf.retailer_purchase_price": "18.32",
+   "out.wf.price_ex_vat": "22.90",
+   "out.wf.vat_amount": "3.21",
+   "out.wf.shelf_price": "26.10"
+  },
+  "P3-cream-fractional": {
+   "out.formula_total_pct": "100.000",
+   "out.mat.1.mass_kg": "48.4000",
+   "out.mat.2.mass_kg": "31.4000",
+   "out.mat.3.mass_kg": "0.2000",
+   "out.total_mass_kg": "80.0000",
+   "out.cost_per_kg": "11.08",
+   "out.cost_per_net_kg": "11.25",
+   "out.unit.product": "2.81",
+   "out.unit.packaging": "5.26",
+   "out.unit.conversion": "0.12",
+   "out.unit_cost": "8.19"
+  },
+  "P2-margin-on-price": {
+   "out.wf.factory_price": "24.00",
+   "out.wf.wholesaler_purchase_price": "26.00",
+   "out.wf.retailer_purchase_price": "32.50",
+   "out.wf.price_ex_vat": "40.62",
+   "out.wf.vat_amount": "5.69",
+   "out.wf.shelf_price": "46.31",
+   "out.pm.price": "24.00",
+   "out.conv.mass_g": "450.0",
+   "out.conv.volume_ml": "2500",
+   "out.conv.volume_from_mass_ml": "469",
+   "out.conv.mass_from_volume_g": "2400.0"
+  }
+ }
+}

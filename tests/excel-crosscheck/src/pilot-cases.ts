@@ -5,6 +5,8 @@
  * 06-cost-drivers.md §1-8) and plain arithmetic. Nothing here imports or reads engine code. The hand-computed
  * values (`expected`) were derived with exact rational arithmetic and are asserted against BOTH Excel and engine.
  */
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { f, type SpecRow } from './build-case.ts';
 
 export interface PilotCase {
@@ -176,4 +178,74 @@ const p3: PilotCase = {
   },
 };
 
-export const PILOT_CASES: readonly PilotCase[] = [p1, p2, p3];
+/**
+ * Self-review pilots P4 and P5 (F-11/T-03, `self_reviewed`): the same chain built by one generic builder. Their `expected`
+ * values are NOT typed here: they come from python/pilot-recompute.json, produced by python/pilot_recompute.py with exact
+ * Fractions (no engine, no Excel). The test then requires Python == Excel (live formulas, no ROUND) == engine.
+ */
+interface ChainSpec {
+  sheet: string;
+  name: string;
+  batch: number;
+  mats: [number, number][];
+  wastage: number;
+  fill: number;
+  packs: [string, number, number, number][];
+  labour: [number, number];
+  energy?: [number, number];
+  wf: { basis: 'markup_on_cost' | 'margin_on_price'; fm: number; dist: number; wm: number; rm: number; vat: number };
+}
+
+function chain(c: ChainSpec, expected: Record<string, string>): PilotCase {
+  const n = c.mats.length;
+  const packRows = c.packs.flatMap(([label, price, q, rej], i): SpecRow[] => [
+    { key: `in.pack.${i + 1}.price_egp`, label: `${label}: السعر`, value: price },
+    { key: `in.pack.${i + 1}.qty`, label: `${label}: الكمية`, value: q },
+    { key: `in.pack.${i + 1}.reject_pct`, label: `${label}: الرفض %`, value: rej },
+  ]);
+  const packFormula = c.packs.map((_, i) => `{in.pack.${i + 1}.price_egp}*{in.pack.${i + 1}.qty}/(1-{in.pack.${i + 1}.reject_pct}/100)`).join('+');
+  const energyRows: SpecRow[] = c.energy
+    ? [
+        { key: 'in.unit.energy_rate_egp_per_kwh', label: 'سعر الطاقة', value: c.energy[0] },
+        { key: 'in.unit.energy_kwh_per_unit', label: 'طاقة الوحدة', value: c.energy[1] },
+      ]
+    : [];
+  const conv = `{in.unit.labour_rate_egp_per_min}*{in.unit.labour_min_per_batch}/{in.unit.units_per_batch}${c.energy ? '+{in.unit.energy_rate_egp_per_kwh}*{in.unit.energy_kwh_per_unit}' : ''}`;
+  return {
+    sheet: c.sheet,
+    name: c.name,
+    rows: [
+      { key: 'in.batch_mass_kg', label: 'حجم الدفعة كجم', value: c.batch },
+      ...c.mats.flatMap(([pct, price], i) => mat(i + 1, pct, price)),
+      { key: 'out.formula_total_pct', label: 'مجموع النسب', value: f(`=${sumPct(n)}`) },
+      ...massRows(n),
+      { key: 'out.total_mass_kg', label: 'مجموع الأوزان', value: f(`=${sumMass(n)}`) },
+      { key: 'out.cost_per_kg', label: 'تكلفة الخامات/كجم', value: f(`=${sumCost(n)}`) },
+      { key: 'in.wastage_pct', label: 'الهالك %', value: c.wastage },
+      { key: 'out.cost_per_net_kg', label: 'التكلفة/كجم صافي', value: f('={out.cost_per_kg}/(1-{in.wastage_pct}/100)') },
+      { key: 'in.unit.product_cost_per_kg_egp', label: 'تكلفة المنتج/كجم (مربوطة)', value: f('={out.cost_per_net_kg}') },
+      { key: 'in.unit.fill_kg', label: 'التعبئة كجم', value: c.fill },
+      ...packRows,
+      { key: 'in.unit.units_per_batch', label: 'وحدات الدفعة', value: f('={in.batch_mass_kg}/{in.unit.fill_kg}') },
+      { key: 'in.unit.labour_rate_egp_per_min', label: 'أجر العمالة جنيه/دقيقة', value: c.labour[0] },
+      { key: 'in.unit.labour_min_per_batch', label: 'دقائق العمالة للدفعة', value: c.labour[1] },
+      ...energyRows,
+      { key: 'out.unit.product', label: 'تكلفة المنتج/وحدة', value: f('={in.unit.fill_kg}*{in.unit.product_cost_per_kg_egp}') },
+      { key: 'out.unit.packaging', label: 'التغليف/وحدة', value: f(`=${packFormula}`) },
+      { key: 'out.unit.conversion', label: 'التحويل/وحدة', value: f(`=${conv}`) },
+      { key: 'out.unit_cost', label: 'تكلفة الوحدة', value: f('={out.unit.product}+{out.unit.packaging}+{out.unit.conversion}') },
+      ...waterfallRows(c.wf.basis, f('={out.unit_cost}'), c.wf),
+    ],
+    expected,
+  };
+}
+
+const recomputed = JSON.parse(readFileSync(fileURLToPath(new URL('../python/pilot-recompute.json', import.meta.url)), 'utf8')) as {
+  specs: Record<string, ChainSpec>;
+  values: Record<string, Record<string, string>>;
+};
+
+/** P4 / P5: spec and expected both come from the Python recomputation file (see python/pilot_recompute.py). */
+const selfReviewPilots: PilotCase[] = Object.entries(recomputed.specs).map(([sheet, spec]) => chain(spec, recomputed.values[sheet] as Record<string, string>));
+
+export const PILOT_CASES: readonly PilotCase[] = [p1, p2, p3, ...selfReviewPilots];
