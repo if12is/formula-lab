@@ -68,6 +68,15 @@ class ObfImportTest extends TestCase
         $this->assertSame('Aqua, Sodium synthetic sulfate, Glycerin', ObfProduct::query()->where('code', 'SYN-0001')->sole()->ingredients_text);
     }
 
+    public function test_a_record_shaped_like_the_real_dump_keeps_the_array_order_without_ranks_and_the_top_level_only(): void
+    {
+        // The real dump (read 2026-12-08) gives `rank` on only a few entries, percent estimates on all, and nests sub-ingredients; the fixture is SYNTHETIC but has that shape.
+        $this->obf('obf-synthetic-real-shape.jsonl');
+
+        $this->assertSame(['Aqua', 'Synthetic oil', 'Parfum'], $this->order('SYN-REAL-1'), 'array order is the pack order; the nested acid and ester are not top-level entries');
+        $this->assertSame(3, ObfProduct::query()->where('code', 'SYN-REAL-1')->sole()->ingredient_count);
+    }
+
     public function test_a_field_the_dump_does_not_give_is_null_and_a_product_without_ingredients_is_kept_empty(): void
     {
         $this->obf('obf-synthetic-v1.jsonl');

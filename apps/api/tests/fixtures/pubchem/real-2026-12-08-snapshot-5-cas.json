@@ -1,0 +1,102 @@
+{
+  "format": "fl-pubchem-snapshot",
+  "version": 1,
+  "entries": [
+    {
+      "cas": "56-81-5",
+      "properties": [
+        {
+          "CID": 753,
+          "MolecularFormula": "C3H8O3",
+          "MolecularWeight": "92.09",
+          "IUPACName": "propane-1,2,3-triol",
+          "Title": "Glycerol"
+        }
+      ],
+      "synonym_match": {
+        "753": true
+      }
+    },
+    {
+      "cas": "64-17-5",
+      "properties": [
+        {
+          "CID": 702,
+          "MolecularFormula": "C2H6O",
+          "MolecularWeight": "46.07",
+          "IUPACName": "ethanol",
+          "Title": "Ethanol"
+        }
+      ],
+      "synonym_match": {
+        "702": true
+      }
+    },
+    {
+      "cas": "68585-34-2",
+      "properties": null,
+      "synonym_match": []
+    },
+    {
+      "cas": "9004-82-4",
+      "properties": [
+        {
+          "CID": 23665884,
+          "MolecularFormula": "C14H29NaO5S",
+          "MolecularWeight": "332.43",
+          "IUPACName": "sodium 2-dodecoxyethyl sulfate",
+          "Title": "Sodium laureth sulfate"
+        },
+        {
+          "CID": 134813725,
+          "MolecularFormula": "C14H33NNaO5S+",
+          "MolecularWeight": "350.47",
+          "IUPACName": "sodium;azane;2-dodecoxyethyl hydrogen sulfate",
+          "Title": "CID 134813725"
+        },
+        {
+          "CID": 87490204,
+          "MolecularFormula": "C14H30NaO5S",
+          "MolecularWeight": "333.44",
+          "Title": "CID 87490204"
+        },
+        {
+          "CID": 24761,
+          "MolecularFormula": "C14H30O5S",
+          "MolecularWeight": "310.45",
+          "IUPACName": "2-dodecoxyethyl hydrogen sulfate",
+          "Title": "2-Dodecoxyethyl hydrogen sulfate"
+        },
+        {
+          "CID": 155973928,
+          "MolecularFormula": "C14H32NNaO5S",
+          "MolecularWeight": "349.46",
+          "IUPACName": "sodium;azane;2-dodecoxyethyl sulfate",
+          "Title": "Sodium;azane;2-dodecoxyethyl sulfate"
+        }
+      ],
+      "synonym_match": {
+        "23665884": true,
+        "134813725": true,
+        "87490204": true,
+        "24761": true,
+        "155973928": true
+      }
+    },
+    {
+      "cas": "9014-01-1",
+      "properties": [
+        {
+          "CID": 3086051,
+          "MolecularFormula": "C45H68N10O15",
+          "MolecularWeight": "989.1",
+          "IUPACName": "3-[(3R,6R,9S,16S,19R,22S,25S)-3,9-bis(2-amino-2-oxoethyl)-16-[(1R)-1-hydroxyethyl]-19-(hydroxymethyl)-6-[(4-hydroxyphenyl)methyl]-13-octyl-2,5,8,11,15,18,21,24-octaoxo-1,4,7,10,14,17,20,23-octazabicyclo[23.3.0]octacosan-22-yl]propanoic acid",
+          "Title": "Bacillomycin"
+        }
+      ],
+      "synonym_match": {
+        "3086051": true
+      }
+    }
+  ]
+}

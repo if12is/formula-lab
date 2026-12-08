@@ -15,6 +15,7 @@ enum EtlJob: string
     case Did = 'etl:did';
     case FrameFormulations = 'etl:frame-formulations';
     case Obf = 'etl:obf';
+    case Pubchem = 'etl:pubchem';
     case Prices = 'etl:prices';
 
     /** @return list<self> The jobs the scheduler runs (their cadence is in config/reference_data.php). */

@@ -455,6 +455,7 @@ return [
         'etl:did' => 'استيراد قايمة DID',
         'etl:frame-formulations' => 'استيراد frame formulations البريطانية',
         'etl:obf' => 'استيراد Open Beauty Facts',
+        'etl:pubchem' => 'استيراد PubChem',
         'etl:prices' => 'مزامنة الأسعار (سند)',
     ],
     'etl_run_status' => [
@@ -484,6 +485,7 @@ return [
         'did' => 'قايمة DID',
         'frame' => 'frame formulations البريطانية',
         'obf' => 'Open Beauty Facts',
+        'pubchem' => 'PubChem (خواص المواد)',
         'quality' => 'جودة الاستيراد',
         'runs' => 'سجل التشغيل',
         'licences' => 'التراخيص',
@@ -500,6 +502,13 @@ return [
         'did_list' => 'قايمة DID 2023 الجزء A',
         'frame_formulations' => 'frame formulations البريطانية (أقصى % حسب فئة المنتج)',
         'obf_products' => 'منتجات Open Beauty Facts المباعة في مصر (تحليل سوق)',
+        'pubchem_compounds' => 'PubChem: خواص المواد الأساسية بالـ CAS',
+    ],
+    'pubchem_lookup_status' => [
+        'found' => 'لقى مركّب واحد',
+        'not_found' => 'مش لاقيه في PubChem',
+        'ambiguous' => 'أكتر من مركّب',
+        'unverified' => 'مركّب مش مؤكد',
     ],
     'cosing_annex' => [
         'II' => 'الملحق II: ممنوع',
@@ -556,5 +565,19 @@ return [
         'price_unit_mismatch' => 'وحدة السعر مش الوحدة المعتمدة',
         'domain_rule' => 'قاعدة عمل رفضت التغيير',
         'group_rejected' => 'اتحجب لأن باقي مجموعته اترفض',
+    ],
+    'role' => [
+        'owner' => 'مالك',
+        'chemist' => 'كيميائي',
+        'production' => 'إنتاج',
+        'accountant' => 'محاسب',
+    ],
+    'user_event_type' => [
+        'created' => 'إنشاء الحساب',
+        'signed_in' => 'تسجيل دخول',
+        'role_changed' => 'تغيير الدور',
+        'disabled' => 'إيقاف',
+        'enabled' => 'تفعيل',
+        'password_changed' => 'تغيير كلمة المرور',
     ],
 ];

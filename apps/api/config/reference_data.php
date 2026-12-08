@@ -75,6 +75,29 @@ return [
     ],
 
     /*
+    | E-04: PubChem PUG REST. Each base substance is looked up by CAS number (two requests: the properties, then the synonyms that confirm the CAS belongs
+    | to the compound found), one request at a time with a pause between them. The usage policy read on 2026-12-08 asks for no more than 5 requests per
+    | second; the default pause (300 ms) keeps below 4. The values are read from the answers, never typed in.
+    */
+    'pubchem' => [
+        'base_url' => 'https://pubchem.ncbi.nlm.nih.gov/rest/pug',
+        'compound_url' => 'https://pubchem.ncbi.nlm.nih.gov/compound/{cid}',
+        'properties' => ['MolecularFormula', 'MolecularWeight', 'IUPACName', 'Title'],
+        'delay_ms' => (int) env('PUBCHEM_DELAY_MS', 300),
+        /* Wait after a 503 / 429 / dropped connection: this many ms times the attempt number (PubChem blocks a client that keeps pushing). */
+        'retry_backoff_ms' => 2000,
+        /* Extra pause when the throttling header says Yellow (50-75% of the limit) or Red (more than 75%). */
+        'throttle_pause_ms' => ['Yellow' => 1000, 'Red' => 3000],
+        /* Where the base substances are named: the substances table, the usage ranges, and these files of the engine data (every CAS number in them). */
+        'base_substance_files' => [
+            '../../packages/engine/data/starting-points/starting-points.json',
+            '../../packages/engine/data/starting-points/cpdat-picks.json',
+        ],
+        /* A molecular weight we hold differs from PubChem's by more than the rounding of the shorter of the two (PubChem prints 2 decimals). */
+        'mw_decimals' => 2,
+    ],
+
+    /*
     | Licence and attribution, as READ from the publishers' own pages on the retrieval date (E-12). Anything not read is `null`
     | and listed in orchestration/HUMAN-TODO.md; no licence is assumed from memory.
     */
@@ -145,11 +168,25 @@ return [
             'ships_data' => false,
             'ships_note' => 'Kept in the install\'s own database (frame_formulation_limits) only: not in the engine data package, not in any seed or export, and the raw pages are not committed. Permission from OPSS is needed before any redistribution (HUMAN-TODO E-03).',
         ],
+        'pubchem' => [
+            'licence' => null,
+            'statement' => 'Read from the publisher on 2026-12-08 (pubchem.ncbi.nlm.nih.gov/docs, Markdown pages). Programmatic access: "We ask that any user, application, or organization not make more than 5 requests per second". Downloading: "PubChem is a free to use database with most of the data readily available for download. Exceptions may exist in cases where licensing agreements prevent our data contributors from allowing bulk downloads of some data sets." Licence: "The data in PubChem comes from hundreds of data contributors ... A data source may provide explicit data license information. One should check with the PubChem data source for the most current data licensing information." and, on data sources, "licensing and reuse conditions are defined by the source". NOT read: the NCBI Policies and Disclaimers page and the NLM Web Policies page that PubChem points to (www.ncbi.nlm.nih.gov and www.nlm.nih.gov are not open for this environment, 403), so the public-domain / US-government statement is not confirmed here and no licence is recorded.',
+            'attribution' => 'Source: PubChem, National Library of Medicine / NCBI (pubchem.ncbi.nlm.nih.gov), compound record of the CID shown with each value.',
+            'verified' => false,
+            'source' => 'PubChem PUG REST (molecular formula, molecular weight, names by CAS number)',
+            'publisher' => 'National Center for Biotechnology Information (NCBI), National Library of Medicine',
+            'url' => 'https://pubchem.ncbi.nlm.nih.gov/docs/programmatic-access',
+            // L4: a curated database record; for a mixture or polymer the structure it holds is a representative one (the lookup status and the quality report say when a CAS is not a single compound).
+            'confidence' => Confidence::L4RegulatoryDb->value,
+            'share_alike' => null,
+            'ships_data' => false,
+            'ships_note' => 'Kept in the install\'s own database (pubchem_compounds). Only a substance\'s empty molecular weight / formula is filled from it (recorded on the row); not in the engine data package and not in any export until the NCBI/NLM policy pages have been read (HUMAN-TODO E-04).',
+        ],
         'open_beauty_facts' => [
             'licence' => 'ODbL 1.0 (database) and DbCL 1.0 (contents)',
-            'statement' => 'Licence taken from the project plan (plan/00-research/02-interim-data-sources.md): the Open Beauty Facts database is under the Open Database Licence (ODbL) and its individual contents under the Database Contents Licence (DbCL). The licence pages on openbeautyfacts.org were NOT opened: world.openbeautyfacts.org and static.openbeautyfacts.org answered 403 (CONNECT refused by the environment proxy) on 2026-12-06. Product photos are separate (CC BY-SA) and are never imported.',
+            'statement' => 'Read from the publisher on 2026-12-08. world.openbeautyfacts.org/data: "The Open Beauty Facts database is available under the Open Database License (ODbL). The individual contents of the database are available under the Database Contents License (DbCL). Products images are available under the Creative Commons Attribution ShareAlike licence (CC-BY-SA)." Attribute: "You must attribute any public use of the database, or works produced from the database ... (e.g. \"Contains data from Open Beauty Facts, available under the Open Database License\")". Share-Alike: "If you publicly use any adapted version of this database, or works produced from an adapted database, you must also offer that adapted database under the ODbL and share your modifications back." Bulk use: "Use bulk exports for offline, analytical, or caching needs"; the JSONL export (openbeautyfacts-products.jsonl.gz) is the one this importer reads. Terms of use page (world.openbeautyfacts.org/terms-of-use): "Open Food Facts does not guarantee the accuracy of the information and data present on the site and in the database" and "The information and data is provided only for indicative information." Photos are never imported. Not read: the full ODbL/DbCL texts on opendatacommons.org (the host is not opened for this environment, 403), so the statement rests on the publisher\'s own summary.',
             'attribution' => 'Contains information from Open Beauty Facts (world.openbeautyfacts.org), made available under the Open Database Licence (ODbL); individual contents under the Database Contents Licence (DbCL).',
-            'verified' => false,
+            'verified' => true,
             'source' => 'Open Beauty Facts product dump (countries = Egypt)',
             'publisher' => 'Open Beauty Facts contributors',
             'url' => 'https://world.openbeautyfacts.org',
@@ -179,6 +216,7 @@ return [
         'did_list' => 'did',
         'frame_formulations' => 'frame_formulations',
         'obf_products' => 'open_beauty_facts',
+        'pubchem_compounds' => 'pubchem',
     ],
 
     /*

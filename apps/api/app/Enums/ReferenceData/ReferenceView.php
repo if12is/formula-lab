@@ -16,6 +16,7 @@ enum ReferenceView: string
     case Did = 'did';
     case Frame = 'frame';
     case Obf = 'obf';
+    case Pubchem = 'pubchem';
     case Quality = 'quality';
     case Runs = 'runs';
     case Licences = 'licences';
@@ -31,6 +32,7 @@ enum ReferenceView: string
             self::Did => [ReferenceDataset::DidList],
             self::Frame => [ReferenceDataset::FrameFormulations],
             self::Obf => [ReferenceDataset::ObfProducts],
+            self::Pubchem => [ReferenceDataset::PubchemCompounds],
             self::Quality, self::Runs, self::Licences => [],
         };
     }

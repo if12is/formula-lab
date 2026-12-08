@@ -28,7 +28,7 @@ final class WriteImportReportAction
             '- '.__('reference_data.report.version').': '.($import->document_version ?? __('reference_data.report.none')),
             '- '.__('reference_data.report.file').': '.$import->file_name.' ('.$import->file_bytes.' B)',
             '- SHA-256: `'.$import->file_sha256.'`',
-            '- '.__('reference_data.report.confidence').': '.config('reference_data.confidence'),
+            '- '.__('reference_data.report.confidence').': '.$import->dataset->confidence(),
             '',
             '## '.__('reference_data.report.counts'),
             '',

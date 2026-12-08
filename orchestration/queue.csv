@@ -70,12 +70,12 @@
 69,E-01,E,agent,,done,ETL لـ CosIng Annexes II–VI من الـ CSV API (أسبوعيًا)
 70,E-02,E,agent,,partial,"استخراج جداول Codex CXS 210/211 (SAP range, density, iodine, fatty acids) — يدوي + مراجعة"
 71,E-03,E,agent,,partial,استيراد frame formulations (فئات المنتج × الفئة الوظيفية × max %)
-72,E-04,E,agent,E-02,todo,"PubChem لـ ~300 مادة أساسية (MW, CAS, formula)"
+72,E-04,E,agent,E-02,partial,"PubChem لـ ~300 مادة أساسية (MW, CAS, formula)"
 73,E-05,E,agent,,partial,DID-list 2023 Part A (سمية/تحلل) لمكونات المنظفات
 74,E-06,E,agent,,done,CPDat: فلترة فئات المنظفات والتجميل، حساب min/median/max لكل مادة × فئة (reported فقط)
 75,E-07,E,agent,,done,IFRA 51st: حدود حسب الفئة
 76,E-08,E,agent,E-02,todo,soapformulator (ODbL) كـ L6 مع مقارنة آلية بنطاقات Codex وتعليم التعارض
-77,E-09,E,agent,,partial,Open Beauty Facts: المنتجات المتاحة في مصر + ترتيب INCI
+77,E-09,E,agent,,done,Open Beauty Facts: المنتجات المتاحة في مصر + ترتيب INCI
 78,E-10,E,agent,,todo,UN Comtrade: متوسط سعر استيراد مصر لـ HS 3402xx و 1513/1511 (زيوت) بالدولار/كجم
 79,E-11,E,agent,,done,تقرير جودة الداتا بعد كل استيراد (نواقص، تعارضات، تغيّرات)
 80,E-12,E,agent,,partial,الحفاظ على شروط الرخص (ODbL attribution + share-alike للداتابيز المشتقة)

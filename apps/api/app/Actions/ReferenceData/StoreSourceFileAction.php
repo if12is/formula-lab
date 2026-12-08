@@ -32,7 +32,18 @@ final class StoreSourceFileAction
             $path = config('reference_data.storage_dir')."/raw/{$bucket}/{$sha256}".($extension === '' ? '' : ".{$extension}");
 
             if (! $disk->exists($path)) {
-                $disk->put($path, (string) file_get_contents($localPath));
+                // Streamed: a bulk dump (E-09, about 100 MB) is never read into memory whole.
+                $source = fopen($localPath, 'rb');
+
+                if ($source === false) {
+                    throw ReferenceDataFormatException::notAFile($localPath);
+                }
+
+                try {
+                    $disk->writeStream($path, $source);
+                } finally {
+                    fclose($source);
+                }
             }
         }
 

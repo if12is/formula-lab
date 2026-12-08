@@ -69,6 +69,7 @@ return [
         'shipping_document_events',
         'shipping_document_extractions',
         'terms_acceptances',
+        'user_access_events',
         'tested_value_marks',
     ],
 
@@ -105,7 +106,7 @@ return [
     ],
 
     'outside' => [
-        'users' => 'accounts, not quality evidence (RBAC and login are U-01)',
+        'users' => 'accounts (U-01), not quality evidence; every creation, role change, disable and sign-in is in the append-only user_access_events',
         'password_reset_tokens' => 'framework',
         'sessions' => 'framework',
         'cache' => 'framework',
@@ -133,6 +134,7 @@ return [
         'frame_formulation_limits' => 'UK frame-formulation limits read by etl:frame-formulations; every row carries its source page URL, retrieval date, the maximum as printed, the basis as the column header states it and confidence; a vanished row is marked removed, never deleted; the history is in reference_imports',
         'did_entries' => 'DID list entries typed in by etl:did; every row carries its source URL, parameter pages, retrieval date, version, confidence and review flag; a vanished row is marked removed, never deleted; the history is in reference_imports',
         'obf_products' => 'Open Beauty Facts products sold in Egypt, read by etl:obf as a SEPARATE market-analysis dataset (never a compliance source, never joined to the material or usage data); every row carries its product page URL, retrieval date, confidence L6 and the dump\'s own modification day; a vanished row is marked removed, never deleted; the history is in reference_imports',
+        'pubchem_compounds' => 'what PubChem answered for each base substance CAS, read by etl:pubchem; every row carries its compound page URL, CID, retrieval date and confidence L4; a CAS that left the list is marked removed, never deleted; a substance\'s own value is only filled where empty (recorded in applied_fields) and a disagreement is listed in the quality report; the history is in reference_imports',
         'obf_product_ingredients' => 'ingredient order of an Open Beauty Facts product (position 1 is the first on the pack), rewritten with its product by etl:obf; the history is in reference_imports',
         'ifra_categories' => 'IFRA product categories read from the IFRA guidance by etl:ifra, with source, retrieval date and confidence',
         'ifra_product_types' => 'product types the IFRA guidance places in each category, read by etl:ifra, with source, retrieval date and confidence',

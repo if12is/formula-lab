@@ -455,6 +455,7 @@ return [
         'etl:did' => 'DID list import',
         'etl:frame-formulations' => 'UK frame formulations import',
         'etl:obf' => 'Open Beauty Facts import',
+        'etl:pubchem' => 'PubChem import',
         'etl:prices' => 'Price sync (Sanad)',
     ],
     'etl_run_status' => [
@@ -484,6 +485,7 @@ return [
         'did' => 'DID list',
         'frame' => 'UK frame formulations',
         'obf' => 'Open Beauty Facts',
+        'pubchem' => 'PubChem',
         'quality' => 'Import quality',
         'runs' => 'Run history',
         'licences' => 'Licences',
@@ -500,6 +502,13 @@ return [
         'did_list' => 'DID list 2023 Part A',
         'frame_formulations' => 'UK frame formulations (max % by product category)',
         'obf_products' => 'Open Beauty Facts products sold in Egypt (market analysis)',
+        'pubchem_compounds' => 'PubChem: base substance properties by CAS',
+    ],
+    'pubchem_lookup_status' => [
+        'found' => 'Found',
+        'not_found' => 'Not found in PubChem',
+        'ambiguous' => 'Several compounds',
+        'unverified' => 'Not confirmed',
     ],
     'cosing_annex' => [
         'II' => 'Annex II: prohibited',
@@ -556,5 +565,19 @@ return [
         'price_unit_mismatch' => 'The price unit is not the approved unit',
         'domain_rule' => 'A business rule refused the change',
         'group_rejected' => 'Held back because the rest of its group was rejected',
+    ],
+    'role' => [
+        'owner' => 'Owner',
+        'chemist' => 'Chemist',
+        'production' => 'Production',
+        'accountant' => 'Accountant',
+    ],
+    'user_event_type' => [
+        'created' => 'Account created',
+        'signed_in' => 'Signed in',
+        'role_changed' => 'Role changed',
+        'disabled' => 'Disabled',
+        'enabled' => 'Enabled',
+        'password_changed' => 'Password changed',
     ],
 ];

@@ -19,6 +19,7 @@ import DidTable from '../../components/referencedata/DidTable.vue';
 import FrameCoverage from '../../components/referencedata/FrameCoverage.vue';
 import FrameTable from '../../components/referencedata/FrameTable.vue';
 import ObfTable from '../../components/referencedata/ObfTable.vue';
+import PubchemTable from '../../components/referencedata/PubchemTable.vue';
 import EtlRunsTable from '../../components/referencedata/EtlRunsTable.vue';
 import ImportQualityTable from '../../components/referencedata/ImportQualityTable.vue';
 import LicenceRegisterTable from '../../components/referencedata/LicenceRegisterTable.vue';
@@ -195,6 +196,7 @@ function open(row) {
                         <DidTable v-else-if="view === 'did'" :list="list" :query="query" :import-command="importCommand" />
                         <FrameTable v-else-if="view === 'frame'" :list="list" :query="query" :import-command="importCommand" />
                         <ObfTable v-else-if="view === 'obf'" :list="list" :query="query" :import-command="importCommand" />
+                        <PubchemTable v-else-if="view === 'pubchem'" :list="list" :query="query" :import-command="importCommand" />
                         <ImportQualityTable v-else-if="view === 'quality'" :list="list" :query="query" :import-command="importCommand" />
                         <EtlRunsTable v-else-if="view === 'runs'" :list="list" :query="query" :schedule="schedule" :import-command="importCommand" />
                         <LicenceRegisterTable v-else-if="view === 'licences'" :list="list" :query="query" :import-command="importCommand" />

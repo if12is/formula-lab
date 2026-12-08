@@ -12,8 +12,12 @@ use App\Models\IfraCategory;
 use App\Models\IfraStandard;
 use App\Models\IfraStandardLimit;
 use App\Models\ObfProduct;
+use App\Models\PubchemCompound;
 use App\Models\ReferenceImport;
+use App\Models\Substance;
 use App\Support\Clock\Clock;
+use Brick\Math\BigDecimal;
+use Brick\Math\RoundingMode;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
@@ -70,6 +74,7 @@ final class BuildImportQualityAction
             $dataset === ReferenceDataset::CodexOils => $this->countNulls(CodexOilValue::query()->whereNull('removed_at'), ['min_value', 'max_value', 'unit', 'condition_note']),
             $dataset === ReferenceDataset::FrameFormulations => $this->frameNulls(),
             $dataset === ReferenceDataset::ObfProducts => $this->obfNulls(),
+            $dataset === ReferenceDataset::PubchemCompounds => $this->pubchemNulls(),
             default => $this->didNulls(),
         };
     }
@@ -121,6 +126,25 @@ final class BuildImportQualityAction
     {
         [$nulls, $total] = $this->countNulls(ObfProduct::query()->whereNull('removed_at'), ['name', 'brand', 'category', 'ingredients_text']);
         $nulls[] = ['field' => 'ingredients', 'null' => ObfProduct::query()->whereNull('removed_at')->where('ingredient_count', 0)->count(), 'total' => $total];
+
+        return [$nulls, $total];
+    }
+
+    /**
+     * E-04: the lookups that did not end in one confirmed compound (no CID) and, among the confirmed ones, the properties PubChem did not send.
+     *
+     * @return array{0: list<array{field: string, null: int, total: int}>, 1: int}
+     */
+    private function pubchemNulls(): array
+    {
+        $current = PubchemCompound::query()->whereNull('removed_at');
+        $total = (clone $current)->count();
+        $found = (clone $current)->where('lookup_status', 'found');
+        $nulls = [['field' => 'cid', 'null' => (clone $current)->whereNull('cid')->count(), 'total' => $total]];
+
+        foreach (['molecular_formula', 'molecular_weight', 'iupac_name', 'title'] as $field) {
+            $nulls[] = ['field' => $field, 'null' => (clone $found)->whereNull($field)->count(), 'total' => (clone $found)->count()];
+        }
 
         return [$nulls, $total];
     }
@@ -205,11 +229,73 @@ final class BuildImportQualityAction
             }
         }
 
+        if ($dataset === ReferenceDataset::PubchemCompounds) {
+            $conflicts = $this->pubchemConflicts();
+        }
+
         if (in_array($dataset, [ReferenceDataset::CodexOils, ReferenceDataset::DidList, ReferenceDataset::FrameFormulations], true)) {
             $conflicts = [...$conflicts, ...$this->valueChanges($import)];
         }
 
         return $conflicts;
+    }
+
+    /**
+     * E-04: places where PubChem disagrees with a value we hold (a molecular weight beyond the rounding of the shorter of the two, a different formula)
+     * and lookups that need a person (several compounds, or one that does not list the CAS). A value PubChem filled into an empty field is not a
+     * conflict. Nothing is overwritten: the report only says what disagrees.
+     *
+     * @return list<array{kind: string, label: string, detail: string}>
+     */
+    private function pubchemConflicts(): array
+    {
+        $conflicts = [];
+        $substances = Substance::query()->whereNotNull('cas')->get()->keyBy('cas');
+
+        foreach (PubchemCompound::query()->whereNull('removed_at')->orderBy('cas')->get() as $compound) {
+            $label = $compound->title === null ? $compound->cas : "{$compound->cas} {$compound->title}";
+            $status = $compound->lookup_status->value;
+
+            if (in_array($status, ['ambiguous', 'unverified'], true)) {
+                $detail = implode('; ', array_map(fn (array $candidate): string => 'CID '.$candidate['cid'].' '.($candidate['title'] ?? '-').' '.($candidate['molecular_formula'] ?? '-').' '.($candidate['molecular_weight'] ?? '-').($candidate['names_the_cas'] ? ' [names the CAS]' : ''), $compound->candidates));
+                $conflicts[] = ['kind' => "pubchem_{$status}", 'label' => $compound->cas, 'detail' => $detail];
+
+                continue;
+            }
+
+            $substance = $substances->get($compound->cas);
+
+            if ($status !== 'found' || $substance === null) {
+                continue;
+            }
+
+            if ($substance->mw !== null && $compound->molecular_weight !== null && ! in_array('mw', $compound->applied_fields, true) && ! $this->sameWeight($substance->mw, $compound->molecular_weight)) {
+                $conflicts[] = ['kind' => 'pubchem_mw_differs', 'label' => $label, 'detail' => "ours {$substance->mw}, PubChem {$compound->molecular_weight} (CID {$compound->cid})"];
+            }
+
+            if ($substance->formula !== null && $compound->molecular_formula !== null && ! in_array('formula', $compound->applied_fields, true) && ! $this->sameFormula($substance->formula, $compound->molecular_formula)) {
+                $conflicts[] = ['kind' => 'pubchem_formula_differs', 'label' => $label, 'detail' => "ours {$substance->formula}, PubChem {$compound->molecular_formula} (CID {$compound->cid})"];
+            }
+        }
+
+        return $conflicts;
+    }
+
+    /** Equal once both are rounded (half up) to the fewer decimals of the two, so 92.1 and 92.09 agree and 92.1 and 92.5 do not. */
+    private function sameWeight(string $ours, string $theirs): bool
+    {
+        $a = BigDecimal::of($ours);
+        $b = BigDecimal::of($theirs);
+        $scale = min($a->getScale(), $b->getScale());
+
+        return $a->toScale($scale, RoundingMode::HalfUp)->isEqualTo($b->toScale($scale, RoundingMode::HalfUp));
+    }
+
+    private function sameFormula(string $ours, string $theirs): bool
+    {
+        $strip = fn (string $formula): string => strtolower((string) preg_replace('/[\s.·_{}]/u', '', $formula));
+
+        return $strip($ours) === $strip($theirs);
     }
 
     /** Values that differ from what was stored before this import (for a hand-extracted table a changed number is worth a second look). @return list<array{kind: string, label: string, detail: string}> */

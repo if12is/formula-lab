@@ -11,6 +11,7 @@ use App\Models\FrameFormulationLimit;
 use App\Models\IfraProductType;
 use App\Models\IfraStandard;
 use App\Models\ObfProduct;
+use App\Models\PubchemCompound;
 use App\Models\ReferenceImport;
 use Illuminate\Http\Request;
 
@@ -26,6 +27,7 @@ final class ReferenceDataPageService
         private FrameFormulationListService $frame,
         private FrameFormulationCoverageService $frameCoverage,
         private ObfListService $obf,
+        private PubchemListService $pubchem,
         private ImportQualityListService $quality,
         private EtlRunListService $runs,
         private LicenceRegisterService $licences,
@@ -51,6 +53,7 @@ final class ReferenceDataPageService
                 ReferenceView::Did => $this->did->list($request),
                 ReferenceView::Frame => $this->frame->list($request),
                 ReferenceView::Obf => $this->obf->list($request),
+                ReferenceView::Pubchem => $this->pubchem->list($request),
                 ReferenceView::Quality => $this->quality->list($request),
                 ReferenceView::Runs => $this->runs->list($request),
                 ReferenceView::Licences => $this->licences->list($request),
@@ -69,6 +72,7 @@ final class ReferenceDataPageService
                 ReferenceView::Did => 'php artisan etl:did --file=did.csv',
                 ReferenceView::Frame => 'php artisan etl:frame-formulations',
                 ReferenceView::Obf => 'php artisan etl:obf',
+                ReferenceView::Pubchem => 'php artisan etl:pubchem',
                 ReferenceView::Quality => 'php artisan etl:cosing',
                 ReferenceView::Runs => 'php artisan etl:cosing',
                 ReferenceView::Licences => 'php artisan reference:licences',
@@ -86,6 +90,7 @@ final class ReferenceDataPageService
             ReferenceView::Did => DidEntry::query()->whereNull('removed_at')->count(),
             ReferenceView::Frame => FrameFormulationLimit::query()->whereNull('removed_at')->count(),
             ReferenceView::Obf => ObfProduct::query()->whereNull('removed_at')->count(),
+            ReferenceView::Pubchem => PubchemCompound::query()->whereNull('removed_at')->count(),
             ReferenceView::Quality => ReferenceImport::query()->count(),
             ReferenceView::Runs => EtlRun::query()->count(),
             ReferenceView::Licences => count($this->licences->entries()),

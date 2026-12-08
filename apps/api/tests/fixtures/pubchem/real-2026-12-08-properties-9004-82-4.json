@@ -1,0 +1,40 @@
+{
+  "PropertyTable": {
+    "Properties": [
+      {
+        "CID": 23665884,
+        "MolecularFormula": "C14H29NaO5S",
+        "MolecularWeight": "332.43",
+        "IUPACName": "sodium 2-dodecoxyethyl sulfate",
+        "Title": "Sodium laureth sulfate"
+      },
+      {
+        "CID": 134813725,
+        "MolecularFormula": "C14H33NNaO5S+",
+        "MolecularWeight": "350.47",
+        "IUPACName": "sodium;azane;2-dodecoxyethyl hydrogen sulfate",
+        "Title": "CID 134813725"
+      },
+      {
+        "CID": 87490204,
+        "MolecularFormula": "C14H30NaO5S",
+        "MolecularWeight": "333.44",
+        "Title": "CID 87490204"
+      },
+      {
+        "CID": 24761,
+        "MolecularFormula": "C14H30O5S",
+        "MolecularWeight": "310.45",
+        "IUPACName": "2-dodecoxyethyl hydrogen sulfate",
+        "Title": "2-Dodecoxyethyl hydrogen sulfate"
+      },
+      {
+        "CID": 155973928,
+        "MolecularFormula": "C14H32NNaO5S",
+        "MolecularWeight": "349.46",
+        "IUPACName": "sodium;azane;2-dodecoxyethyl sulfate",
+        "Title": "Sodium;azane;2-dodecoxyethyl sulfate"
+      }
+    ]
+  }
+}

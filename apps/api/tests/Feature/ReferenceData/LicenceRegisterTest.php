@@ -67,7 +67,8 @@ class LicenceRegisterTest extends TestCase
         $this->assertTrue($obf['share_alike']);
         $this->assertFalse($obf['ships_data']);
         $this->assertNull(config('reference_data.licences.open_beauty_facts.ships_decision'), 'whether it may ever ship is the owner\'s decision');
-        $this->assertFalse($obf['verified']);
+        $this->assertTrue($obf['verified'], 'the publisher\'s data and terms pages were read on 2026-12-08');
+        $this->assertStringContainsString('Share-Alike', $obf['statement']);
         $this->assertSame('L6_community', $obf['confidence']);
         $this->assertSame('not_imported', $obf['status']);
         $this->assertFalse($entries->has('open_beauty_facts'));
@@ -101,7 +102,7 @@ class LicenceRegisterTest extends TestCase
         $show(['share_alike' => 'unknown'])->assertInertia(fn (Assert $page) => $page->has('list.rows', count(ReferenceDataset::cases()) - 1));
         $show(['ships' => 'yes'])->assertInertia(fn (Assert $page) => $page->has('list.rows', 2)->where('list.rows.0.ships_data', true));
         $show(['search' => 'open beauty'])->assertInertia(fn (Assert $page) => $page->has('list.rows', 1)->where('list.rows.0.key', 'obf_products')->where('list.rows.0.status', 'not_imported'));
-        $show(['verified' => 'yes'])->assertInertia(fn (Assert $page) => $page->has('list.rows', 0));
+        $show(['verified' => 'yes'])->assertInertia(fn (Assert $page) => $page->has('list.rows', 1)->where('list.rows.0.key', 'obf_products'));
         $show(['per' => 10, 'page' => 2])->assertInertia(fn (Assert $page) => $page->has('list.rows', $total - 10));
         $show(['sort' => 'status', 'dir' => 'desc'])->assertInertia(fn (Assert $page) => $page->where('list.rows.0.status', 'planned'));
     }

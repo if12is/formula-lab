@@ -1,0 +1,51 @@
+{
+  "InformationList": {
+    "Information": [
+      {
+        "CID": 23665884,
+        "Synonym": [
+          "Sodium laureth sulfate",
+          "9004-82-4",
+          "15826-16-1",
+          "9004-82-4"
+        ]
+      },
+      {
+        "CID": 134813725,
+        "Synonym": [
+          "Sodium laureth sulfate",
+          "9004-82-4",
+          "C14H33NNaO5S+",
+          "9004-82-4"
+        ]
+      },
+      {
+        "CID": 87490204,
+        "Synonym": [
+          "Sodium laureth sulfate",
+          "9004-82-4",
+          "AKOS040738590",
+          "9004-82-4"
+        ]
+      },
+      {
+        "CID": 24761,
+        "Synonym": [
+          "2-dodecoxyethyl hydrogen sulfate",
+          "50602-06-7",
+          "RefChem:471343",
+          "9004-82-4"
+        ]
+      },
+      {
+        "CID": 155973928,
+        "Synonym": [
+          "9004-82-4",
+          "Sodium;azane;2-dodecoxyethyl sulfate",
+          "Polyoxyethylene lauryl ether sodium sulfate",
+          "9004-82-4"
+        ]
+      }
+    ]
+  }
+}
