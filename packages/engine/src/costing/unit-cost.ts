@@ -20,6 +20,7 @@ import { missing, ok, type Result } from '../core/result';
 import { resolveSourcedNumber } from '../sourced-input';
 import { resolveDensity, type ConfidencePolicy } from '../trace/sourced';
 import { decOf, traced, type Traced } from '../trace/trace';
+import { actualFill } from '../packaging/fill';
 import { packagingCostPerUnit, type PackagingBomInput, type PackagingCost } from '../packaging/bom';
 import { amortizeOneTimeCosts, type AmortizedCost, type OneTimeCostInput } from '../packaging/one-time';
 import { conversionCostPerUnit, type ConversionCost, type ConversionInput } from './conversion';
@@ -51,6 +52,11 @@ export interface UnitCostInput {
   };
   /** Nominal fill + overfill as ONE sourced quantity (mass or volume unit). */
   fillActual?: SourcedValue;
+  /**
+   * H-06 alternative to `fillActual`: the sourced NOMINAL fill and the overfill %; the actual fill is worked out by `actualFill`.
+   * An absent `overfillPct` is a gap (never 0). Giving both this and `fillActual` is a gap: one fill, one way.
+   */
+  fill?: { nominal: SourcedValue; overfillPct?: string };
   /** Measured density, required when `fillActual` is a volume. */
   productDensity?: SourcedValue;
   packaging?: Pick<PackagingBomInput, 'items' | 'packing'>;
@@ -78,11 +84,23 @@ export const UNIT_COST_REASONS = {
   PRODUCT_COST_NOT_EGP: 'costing.product_cost_per_kg_not_egp',
   FILL_MISSING: 'fill.actual_required',
   FILL_INVALID_UNIT: 'fill.actual_must_be_mass_or_volume',
+  FILL_AMBIGUOUS: 'fill.actual_and_nominal_both_given',
 } as const;
 
 function resolveFillKg(input: UnitCostInput): Result<Traced> {
-  const sv = input.fillActual;
   const gap = (reason: string): Result<Traced> => missing([{ property: 'fillActual', reason }]);
+  let sv = input.fillActual;
+  if (input.fill !== undefined) {
+    if (sv !== undefined) {
+      return gap(UNIT_COST_REASONS.FILL_AMBIGUOUS);
+    }
+    const actual = actualFill({ nominal: input.fill.nominal, overfillPct: input.fill.overfillPct });
+    if (!actual.ok) {
+      return actual;
+    }
+    // Same source and confidence as the nominal; only the amount grows by the overfill.
+    sv = { ...input.fill.nominal, value: actual.value.actual.value };
+  }
   if (sv === undefined) {
     return gap(UNIT_COST_REASONS.FILL_MISSING);
   }

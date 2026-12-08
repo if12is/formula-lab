@@ -11,6 +11,8 @@ import ExplainableNum from '../../../components/explain/ExplainableNum.vue';
 import ConfidenceBadge from '../../../components/materials/ConfidenceBadge.vue';
 import Num from '../../../components/Num.vue';
 import BomCostPreview from '../../../components/packaging/BomCostPreview.vue';
+import BomFillCard from '../../../components/packaging/BomFillCard.vue';
+import BomFillFormModal from '../../../components/packaging/BomFillFormModal.vue';
 import BomFormModal from '../../../components/packaging/BomFormModal.vue';
 import BomImagePanel from '../../../components/packaging/BomImagePanel.vue';
 import BomLineFormModal from '../../../components/packaging/BomLineFormModal.vue';
@@ -35,6 +37,7 @@ const { reasonOf } = useEngineText();
 const { confirm } = useConfirm();
 const bomFormOpen = ref(false);
 const lineFormOpen = ref(false);
+const fillFormOpen = ref(false);
 const editingLine = ref(null);
 
 const columns = computed(() => [
@@ -52,6 +55,8 @@ const packing = computed(() => [
 
 // The cost is asked for again whenever a line or the packing changes.
 const signature = computed(() => JSON.stringify([props.bom.units_per_carton, props.bom.cartons_per_pallet, props.lines]));
+// The fill is asked for again when its figures or the lines (the container's capacity) change.
+const fillSignature = computed(() => JSON.stringify([props.bom.fill, props.lines]));
 
 function addLine() {
     editingLine.value = null;
@@ -187,11 +192,13 @@ async function removeBom() {
 
             <div class="flex min-w-0 flex-col gap-6">
                 <BomCostPreview :url="urls.cost" :refresh-key="signature" />
+                <BomFillCard :url="urls.fill" :fill="bom.fill" :refresh-key="fillSignature" @edit="fillFormOpen = true" />
                 <BomImagePanel :bom="bom" :limits="limits" />
             </div>
         </div>
 
         <BomFormModal v-model:open="bomFormOpen" :bom="bom" :sanad-product-options="sanadProductOptions" />
+        <BomFillFormModal v-model:open="fillFormOpen" :bom="bom" :confidence-options="confidenceOptions" :source-kind-options="sourceKindOptions" :urls="urls" />
         <BomLineFormModal
             v-model:open="lineFormOpen"
             :bom-id="bom.id"

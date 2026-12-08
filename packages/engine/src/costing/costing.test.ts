@@ -154,6 +154,24 @@ describe('I-01 full unit cost', () => {
     expect(c.sections.product.value).toBe('10.2');
   });
 
+  it('H-06 case 4: nominal 500 g + 2 % overfill via `fill` = the same 510 g fill as case 3 (product 10.2); 0 % and the plain fillActual keep the old total', () => {
+    const c = fullCost({ fillActual: undefined, fill: { nominal: { ...money('500'), unit: 'g' }, overfillPct: '2' } });
+    expect([c.fillKg.value, c.sections.product.value]).toEqual(['0.51', '10.2']);
+    expect(fullCost({ fillActual: undefined, fill: { nominal: { ...money('500'), unit: 'g' }, overfillPct: '0' } }).total.value).toBe('17.585');
+    expect(fullCost().total.value).toBe('17.585');
+  });
+
+  it('H-06 case 5: a volume nominal + 3 % overfill uses the measured density: 100 mL x 1.03 x 1.02 g/mL = 105.06 g', () => {
+    const c = fullCost({ fillActual: undefined, fill: { nominal: { ...money('100'), unit: 'mL' }, overfillPct: '3' }, productDensity: { ...money('1.02'), unit: 'g/mL' } });
+    expect(c.fillKg.value).toBe('0.10506');
+  });
+
+  it('H-06 case 6: `fill` without overfill %, without density for a volume, or together with `fillActual` is a gap', () => {
+    expect(gaps(computeUnitCost(fullInput({ fillActual: undefined, fill: { nominal: { ...money('500'), unit: 'g' } } })))).toEqual([[undefined, 'overfillPct', 'input.missing']]);
+    expect(gaps(computeUnitCost(fullInput({ fillActual: undefined, fill: { nominal: { ...money('100'), unit: 'mL' }, overfillPct: '3' } })))).toEqual([[undefined, 'productDensity', 'density.required_for_conversion']]);
+    expect(gaps(computeUnitCost(fullInput({ fill: { nominal: { ...money('500'), unit: 'g' }, overfillPct: '2' } })))).toEqual([[undefined, 'fillActual', 'fill.actual_and_nominal_both_given']]);
+  });
+
   it('every line traces down to sourced inputs; the total is Σ of unrounded sections', () => {
     const c = fullCost();
     const leaves = leavesOf(c.total.trace);

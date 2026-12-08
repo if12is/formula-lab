@@ -73,6 +73,12 @@ return [
         'must_be_positive_density_unit' => 'The density must be positive and in a density unit.',
         'required_for_conversion' => 'A density is needed to convert between weight and volume.',
     ],
+    'fill' => [
+        'nominal_must_be_positive_mass_or_volume' => 'The nominal volume or mass must be positive.',
+        'volume_required' => 'Converting to mass needs a positive volume.',
+        'mass_required' => 'Converting to volume needs a positive mass.',
+        'actual_and_nominal_both_given' => 'Both the actual and the nominal fill were given: use one.',
+    ],
     'batch' => [
         'wastage_invalid' => 'The wastage is not a valid number.',
         'wastage_out_of_range' => 'The wastage must be between 0 and 100%.',

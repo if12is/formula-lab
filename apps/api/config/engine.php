@@ -37,6 +37,7 @@ return [
         'production' => 'scripts/production.ts',
         'check-packaging-compat' => 'scripts/check-packaging-compat.ts',
         'packaging-bom-cost' => 'scripts/packaging-bom-cost.ts',
+        'packaging-fill' => 'scripts/packaging-fill.ts',
         'purchase-price' => 'scripts/purchase-price.ts',
         'landed-cost' => 'scripts/landed-cost.ts',
         'delivered-coverage' => 'scripts/delivered-coverage.ts',

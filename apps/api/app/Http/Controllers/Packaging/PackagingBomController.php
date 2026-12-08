@@ -62,6 +62,7 @@ class PackagingBomController extends Controller
                 'sources' => route('sources.search', [], false),
                 'sourceStore' => route('sources.store', [], false),
                 'cost' => route('packaging.boms.cost', $bom, false),
+                'fill' => route('packaging.boms.fill.show', $bom, false),
             ],
         ]);
     }

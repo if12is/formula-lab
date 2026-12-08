@@ -73,6 +73,12 @@ return [
         'must_be_positive_density_unit' => 'يجب أن تكون الكثافة موجبة وبوحدة كثافة.',
         'required_for_conversion' => 'التحويل بين الوزن والحجم يحتاج إلى كثافة.',
     ],
+    'fill' => [
+        'nominal_must_be_positive_mass_or_volume' => 'الحجم أو الوزن الاسمي لازم يكون موجبًا.',
+        'volume_required' => 'التحويل لوزن يحتاج حجمًا موجبًا.',
+        'mass_required' => 'التحويل لحجم يحتاج وزنًا موجبًا.',
+        'actual_and_nominal_both_given' => 'التعبئة الفعلية والاسمية اتدخلوا مع بعض: اختار واحدة.',
+    ],
     'batch' => [
         'wastage_invalid' => 'الهالك ليس رقماً صالحاً.',
         'wastage_out_of_range' => 'يجب أن يكون الهالك بين 0 و100%.',

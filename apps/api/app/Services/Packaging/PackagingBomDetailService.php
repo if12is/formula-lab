@@ -29,6 +29,15 @@ final class PackagingBomDetailService
             'units_per_carton' => $bom->units_per_carton,
             'cartons_per_pallet' => $bom->cartons_per_pallet,
             'note' => $bom->note,
+            'fill' => [
+                'nominal_ml' => $this->number($bom->fill_nominal_ml),
+                'overfill_pct' => $this->number($bom->fill_overfill_pct),
+                'headspace_pct' => $this->number($bom->fill_headspace_pct),
+                'density_g_ml' => $this->number($bom->product_density_g_ml),
+                'density_source_id' => $bom->density_source_id,
+                'density_source_title' => $bom->densitySource?->title,
+                'density_confidence' => $bom->density_confidence?->value,
+            ],
             'image' => $bom->hasImage() ? [
                 'name' => $bom->image_name,
                 'mime' => $bom->image_mime,
@@ -36,6 +45,11 @@ final class PackagingBomDetailService
                 'version' => $bom->updated_at?->getTimestamp(),
             ] : null,
         ];
+    }
+
+    private function number(?string $value): ?string
+    {
+        return $value === null ? null : DecimalNormalizer::normalize($value);
     }
 
     /** @return list<array<string, mixed>> */
