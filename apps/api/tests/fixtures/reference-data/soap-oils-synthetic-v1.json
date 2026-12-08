@@ -1,0 +1,154 @@
+{
+ "name": "SYNTHETIC soapformulator.com oils (made-up numbers, real file shape)",
+ "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+ "source": "https://example.test/synthetic-fixture/oils",
+ "note": "SYNTHETIC fixture in the shape of /data/oils.json.",
+ "records": [
+  {
+   "id": "synthetic-oil-a",
+   "name": "Synthetic oil A",
+   "aliases": [
+    "Synthetic alias of Synthetic oil A"
+   ],
+   "category": "oil",
+   "inci": "Synthetic Inci synthetic-oil-a",
+   "cas": [
+    "0000-00-0"
+   ],
+   "ec": null,
+   "saponifiedInci": null,
+   "sapKohMgPerG": {
+    "min": 100,
+    "max": 110
+   },
+   "iodineValue": {
+    "typical": 50
+   },
+   "fattyAcidsPercent": {
+    "lauric": {
+     "min": 40,
+     "max": 50
+    },
+    "palmitic": {
+     "typical": 10
+    }
+   },
+   "meltingPointC": null,
+   "unsaponifiablePercent": null,
+   "notes": "SYNTHETIC fixture record: every number is made up.",
+   "provenance": {
+    "primary": {
+     "publisher": "Codex Alimentarius Commission (FAO/WHO)",
+     "document": "Synthetic standard A",
+     "url": "https://example.test/synthetic-fixture/Synthetic-standard-A",
+     "documentDate": "2030",
+     "retrieved": "2030-01-01",
+     "note": "SYNTHETIC"
+    },
+    "additional": []
+   }
+  },
+  {
+   "id": "synthetic-oil-b",
+   "name": "Synthetic oil B",
+   "aliases": [
+    "Synthetic alias of Synthetic oil B"
+   ],
+   "category": "oil",
+   "inci": "Synthetic Inci synthetic-oil-b",
+   "cas": [],
+   "ec": null,
+   "saponifiedInci": null,
+   "sapKohMgPerG": {
+    "typical": 150
+   },
+   "iodineValue": null,
+   "fattyAcidsPercent": {},
+   "meltingPointC": null,
+   "unsaponifiablePercent": null,
+   "notes": "SYNTHETIC fixture record: every number is made up.",
+   "provenance": {
+    "primary": {
+     "publisher": "Synthetic Journal of Fats",
+     "document": "Synthetic paper B",
+     "url": "https://example.test/synthetic-fixture/Synthetic-paper-B",
+     "documentDate": "2030",
+     "retrieved": "2030-01-01",
+     "note": "SYNTHETIC"
+    },
+    "additional": []
+   },
+   "disputed": "SYNTHETIC caution: two made-up figures disagree."
+  },
+  {
+   "id": "synthetic-fat-c",
+   "name": "Synthetic fat C",
+   "aliases": [
+    "Synthetic alias of Synthetic fat C"
+   ],
+   "category": "animal-fat",
+   "inci": "Synthetic Inci synthetic-fat-c",
+   "cas": [],
+   "ec": null,
+   "saponifiedInci": null,
+   "sapKohMgPerG": {
+    "min": 200
+   },
+   "iodineValue": {
+    "min": 30,
+    "max": 40
+   },
+   "fattyAcidsPercent": {
+    "stearic": {
+     "min": 10.5,
+     "max": 12.25,
+     "typical": 11.4
+    }
+   },
+   "meltingPointC": null,
+   "unsaponifiablePercent": null,
+   "notes": "SYNTHETIC fixture record: every number is made up.",
+   "provenance": {
+    "primary": {
+     "publisher": "Synthetic Producer Ltd",
+     "document": "Synthetic specification C",
+     "url": "https://example.test/synthetic-fixture/Synthetic-specification-C",
+     "documentDate": "2030",
+     "retrieved": "2030-01-01",
+     "note": "SYNTHETIC"
+    },
+    "additional": []
+   },
+   "notForSoap": "SYNTHETIC reason this record stays out of the calculator."
+  },
+  {
+   "id": "synthetic-wax-d",
+   "name": "Synthetic wax D",
+   "aliases": [
+    "Synthetic alias of Synthetic wax D"
+   ],
+   "category": "wax",
+   "inci": null,
+   "cas": [],
+   "ec": null,
+   "saponifiedInci": null,
+   "sapKohMgPerG": null,
+   "iodineValue": null,
+   "fattyAcidsPercent": {},
+   "meltingPointC": null,
+   "unsaponifiablePercent": null,
+   "notes": "SYNTHETIC fixture record: every number is made up.",
+   "provenance": {
+    "primary": {
+     "publisher": "Synthetic Journal of Fats",
+     "document": "Synthetic paper D",
+     "url": "https://example.test/synthetic-fixture/Synthetic-paper-D",
+     "documentDate": "2030",
+     "retrieved": "2030-01-01",
+     "note": "SYNTHETIC"
+    },
+    "additional": []
+   }
+  }
+ ]
+}

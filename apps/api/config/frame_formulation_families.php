@@ -30,4 +30,15 @@ return [
         'hair_moisturiser' => ['basis' => 'inferred', 'formulations' => ['10.6']],
         'sunscreen' => ['basis' => 'named', 'formulations' => ['9.1']],
     ],
+
+    /*
+    | M-04 (reference only): the four product types the constraint view is asked for, each mapped to the family above whose candidate formulations it
+    | reads. No number is here. A product type whose candidate is not stored shows "not imported", never a guessed range.
+    */
+    'product_types' => [
+        'cream' => 'cream',
+        'lotion' => 'lotion',
+        'gel' => 'moisturising_gel',
+        'butter' => 'body_butter',
+    ],
 ];

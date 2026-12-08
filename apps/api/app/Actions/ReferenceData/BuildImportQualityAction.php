@@ -14,7 +14,9 @@ use App\Models\IfraStandardLimit;
 use App\Models\ObfProduct;
 use App\Models\PubchemCompound;
 use App\Models\ReferenceImport;
+use App\Models\SoapOilRecord;
 use App\Models\Substance;
+use App\Services\ReferenceData\SoapCodexComparisonService;
 use App\Support\Clock\Clock;
 use Brick\Math\BigDecimal;
 use Brick\Math\RoundingMode;
@@ -30,7 +32,7 @@ use Illuminate\Database\Eloquent\Model;
  */
 final class BuildImportQualityAction
 {
-    public function __construct(private Clock $clock) {}
+    public function __construct(private Clock $clock, private SoapCodexComparisonService $soapCodex) {}
 
     /** @return array<string, mixed> */
     public function __invoke(ReferenceImport $import): array
@@ -75,6 +77,7 @@ final class BuildImportQualityAction
             $dataset === ReferenceDataset::FrameFormulations => $this->frameNulls(),
             $dataset === ReferenceDataset::ObfProducts => $this->obfNulls(),
             $dataset === ReferenceDataset::PubchemCompounds => $this->pubchemNulls(),
+            $dataset === ReferenceDataset::SoapOils => $this->soapNulls(),
             default => $this->didNulls(),
         };
     }
@@ -147,6 +150,64 @@ final class BuildImportQualityAction
         }
 
         return [$nulls, $total];
+    }
+
+    /**
+     * E-08: the records that state no saponification value, no iodine value or no fatty acids (a gap is counted, never filled), and those without an INCI
+     * name or CAS number.
+     *
+     * @return array{0: list<array{field: string, null: int, total: int}>, 1: int}
+     */
+    private function soapNulls(): array
+    {
+        $current = SoapOilRecord::query()->whereNull('removed_at');
+        $total = (clone $current)->count();
+        $noSap = (clone $current)->whereNull('sap_min')->whereNull('sap_typical')->whereNull('sap_max')->count();
+        $noIodine = (clone $current)->whereNull('iodine_min')->whereNull('iodine_typical')->whereNull('iodine_max')->count();
+
+        return [[
+            ['field' => 'sap', 'null' => $noSap, 'total' => $total],
+            ['field' => 'iodine', 'null' => $noIodine, 'total' => $total],
+            ['field' => 'fatty_acids', 'null' => (clone $current)->whereRaw("fatty_acids in ('{}'::jsonb, '[]'::jsonb)")->count(), 'total' => $total],
+            ['field' => 'inci', 'null' => (clone $current)->whereNull('inci')->count(), 'total' => $total],
+            ['field' => 'cas', 'null' => (clone $current)->whereRaw("cas = '[]'::jsonb")->count(), 'total' => $total],
+        ], $total];
+    }
+
+    /**
+     * E-08: where the soapformulator.com values disagree with a Codex range read from the standard: ranges that share no value (a conflict) and ranges that
+     * overlap but reach outside Codex's (partial). A property with no Codex row is not listed (it is not compared). Nothing is changed: a person decides.
+     *
+     * @return list<array{kind: string, label: string, detail: string}>
+     */
+    private function soapCodexConflicts(): array
+    {
+        $conflicts = [];
+
+        foreach ($this->soapCodex->compareAll() as $oilKey => $comparison) {
+            foreach ($comparison['items'] as $item) {
+                if (! in_array($item['verdict']->value, ['conflict', 'partial'], true)) {
+                    continue;
+                }
+
+                $codex = $item['codex'];
+                $conflicts[] = [
+                    'kind' => 'soap_codex_'.$item['verdict']->value,
+                    'label' => "{$oilKey} {$item['property']}",
+                    'detail' => 'soapformulator '.$this->range($item['soap']).'; Codex '.mb_strtoupper(str_replace('_', ' ', (string) $codex['standard'])).' '.$this->range($codex).($codex['unit'] === null ? '' : " {$codex['unit']}").($codex['page'] === null ? '' : " ({$codex['page']})"),
+                ];
+            }
+        }
+
+        return $conflicts;
+    }
+
+    /** @param  array<string, mixed>  $range */
+    private function range(array $range): string
+    {
+        $text = ($range['min'] ?? null) === null && ($range['max'] ?? null) === null ? '-' : (($range['min'] ?? '-').' to '.($range['max'] ?? '-'));
+
+        return ($range['typical'] ?? null) === null ? $text : ($text === '-' ? '' : $text.', ')."typical {$range['typical']}";
     }
 
     /** @return array{0: list<array{field: string, null: int, total: int}>, 1: int} */
@@ -233,7 +294,11 @@ final class BuildImportQualityAction
             $conflicts = $this->pubchemConflicts();
         }
 
-        if (in_array($dataset, [ReferenceDataset::CodexOils, ReferenceDataset::DidList, ReferenceDataset::FrameFormulations], true)) {
+        if ($dataset === ReferenceDataset::SoapOils) {
+            $conflicts = $this->soapCodexConflicts();
+        }
+
+        if (in_array($dataset, [ReferenceDataset::CodexOils, ReferenceDataset::DidList, ReferenceDataset::FrameFormulations, ReferenceDataset::SoapOils], true)) {
             $conflicts = [...$conflicts, ...$this->valueChanges($import)];
         }
 
@@ -304,7 +369,7 @@ final class BuildImportQualityAction
         $changes = [];
 
         foreach (($import->report['changed']['listed'] ?? []) as $item) {
-            $moved = array_intersect_key($item['changes'] ?? [], array_flip(['min_value', 'max_value', 'max_percent', 'parameters']));
+            $moved = array_intersect_key($item['changes'] ?? [], array_flip(['min_value', 'max_value', 'max_percent', 'parameters', 'sap_min', 'sap_typical', 'sap_max', 'iodine_min', 'iodine_typical', 'iodine_max']));
 
             foreach ($moved as $field => $change) {
                 $changes[] = ['kind' => 'value_changed', 'label' => $item['label'], 'detail' => "{$field}: ".($change['old'] ?? 'null').' -> '.($change['new'] ?? 'null')];

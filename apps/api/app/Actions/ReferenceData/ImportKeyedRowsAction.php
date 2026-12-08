@@ -74,7 +74,7 @@ final class ImportKeyedRowsAction
                 continue;
             }
 
-            $differences = ReferenceDiff::changes($existing->getAttributes(), $attributes, $compareFields);
+            $differences = ReferenceDiff::changes($existing->attributesToArray(), $attributes, $compareFields);
             $existing->fill($attributes + ['removed_at' => null])->save();
             $changed[] = ['label' => $row['label'], 'changes' => $differences];
         }

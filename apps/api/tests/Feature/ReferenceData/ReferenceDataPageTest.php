@@ -4,6 +4,7 @@ namespace Tests\Feature\ReferenceData;
 
 use App\Enums\ReferenceData\CosingAnnex;
 use App\Enums\ReferenceData\IfraLimitKind;
+use App\Enums\ReferenceData\ReferenceView;
 use App\Models\CosingEntry;
 use App\Models\IfraCategory;
 use App\Models\IfraProductType;
@@ -34,7 +35,7 @@ class ReferenceDataPageTest extends TestCase
         $this->get(route('reference-data.show', ['view' => 'cosing']))->assertInertia(fn (Assert $page) => $page
             ->component('ReferenceData/Index')
             ->where('view', 'cosing')
-            ->has('tabs', 11)
+            ->has('tabs', count(ReferenceView::cases()))
             ->where('tabs.0.count', 0)
             ->has('list.rows', 0)
             ->has('licence')

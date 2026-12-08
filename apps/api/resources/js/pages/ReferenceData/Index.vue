@@ -17,14 +17,17 @@ import CodexTable from '../../components/referencedata/CodexTable.vue';
 import CosingEntryDrawer from '../../components/referencedata/CosingEntryDrawer.vue';
 import DidTable from '../../components/referencedata/DidTable.vue';
 import FrameCoverage from '../../components/referencedata/FrameCoverage.vue';
+import FrameConstraints from '../../components/referencedata/FrameConstraints.vue';
 import FrameTable from '../../components/referencedata/FrameTable.vue';
 import ObfTable from '../../components/referencedata/ObfTable.vue';
 import PubchemTable from '../../components/referencedata/PubchemTable.vue';
+import SoapCodexReport from '../../components/referencedata/SoapCodexReport.vue';
+import SoapTable from '../../components/referencedata/SoapTable.vue';
 import EtlRunsTable from '../../components/referencedata/EtlRunsTable.vue';
+import ReferenceWatchTable from '../../components/referencedata/ReferenceWatchTable.vue';
 import ImportQualityTable from '../../components/referencedata/ImportQualityTable.vue';
 import LicenceRegisterTable from '../../components/referencedata/LicenceRegisterTable.vue';
 import IfraLimitValue from '../../components/referencedata/IfraLimitValue.vue';
-import ReferenceWatchTable from '../../components/referencedata/ReferenceWatchTable.vue';
 import IfraStandardDrawer from '../../components/referencedata/IfraStandardDrawer.vue';
 import ReferenceSourcePanel from '../../components/referencedata/ReferenceSourcePanel.vue';
 import { useI18n } from '../../composables/useI18n';
@@ -37,15 +40,17 @@ const props = defineProps({
     categories: { type: Array, required: true },
     tableCategories: { type: Array, required: true },
     coverage: { type: Object, default: null },
+    constraints: { type: Array, default: null },
+    comparison: { type: Object, default: null },
     sources: { type: Array, required: true },
     licence: { type: Object, default: null },
     schedule: { type: Array, default: () => [] },
+    watch: { type: Object, default: null },
     importCommand: { type: String, required: true },
 });
 
 const { t } = useI18n();
 const query = useListQuery(props.list.schema);
-    watch: { type: Object, default: null },
 const drawerOpen = ref(false);
 const selected = ref(null);
 
@@ -120,6 +125,8 @@ function open(row) {
                         </Card>
 
                         <FrameCoverage v-if="view === 'frame' && coverage" :coverage="coverage" />
+                        <FrameConstraints v-if="view === 'frame' && constraints" :constraints="constraints" />
+                        <SoapCodexReport v-if="view === 'soap' && comparison" :comparison="comparison" />
 
                         <ListFilters :query="query" />
 
@@ -199,8 +206,10 @@ function open(row) {
                         <FrameTable v-else-if="view === 'frame'" :list="list" :query="query" :import-command="importCommand" />
                         <ObfTable v-else-if="view === 'obf'" :list="list" :query="query" :import-command="importCommand" />
                         <PubchemTable v-else-if="view === 'pubchem'" :list="list" :query="query" :import-command="importCommand" />
+                        <SoapTable v-else-if="view === 'soap'" :list="list" :query="query" :import-command="importCommand" />
                         <ImportQualityTable v-else-if="view === 'quality'" :list="list" :query="query" :import-command="importCommand" />
                         <EtlRunsTable v-else-if="view === 'runs'" :list="list" :query="query" :schedule="schedule" :import-command="importCommand" />
+                        <ReferenceWatchTable v-else-if="view === 'watch' && watch" :list="list" :query="query" :watch="watch" :import-command="importCommand" />
                         <LicenceRegisterTable v-else-if="view === 'licences'" :list="list" :query="query" :import-command="importCommand" />
 
                         <template v-else>
@@ -209,7 +218,6 @@ function open(row) {
                                 :rows="list.rows"
                                 row-key="id"
                                 :mobile-columns="['category', 'product']"
-                        <ReferenceWatchTable v-else-if="view === 'watch' && watch" :list="list" :query="query" :watch="watch" :import-command="importCommand" />
                                 v-model:sort="query.sort.value"
                                 :busy="query.busy.value"
                                 :title="t('reference_data.categories.title')"

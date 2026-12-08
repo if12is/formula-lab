@@ -456,6 +456,7 @@ return [
         'etl:frame-formulations' => 'استيراد frame formulations البريطانية',
         'etl:obf' => 'استيراد Open Beauty Facts',
         'etl:pubchem' => 'استيراد PubChem',
+        'etl:soap-oils' => 'استيراد زيوت soapformulator.com',
         'etl:prices' => 'مزامنة الأسعار (سند)',
     ],
     'etl_run_status' => [
@@ -486,13 +487,12 @@ return [
         'frame' => 'frame formulations البريطانية',
         'obf' => 'Open Beauty Facts',
         'pubchem' => 'PubChem (خواص المواد)',
+        'soap' => 'soapformulator.com (زيوت)',
         'quality' => 'جودة الاستيراد',
         'runs' => 'سجل التشغيل',
+        'watch' => 'متابعة الإعلانات',
         'licences' => 'التراخيص',
     ],
-        'watch' => 'متابعة الإعلانات',
-    'reference_dataset' => [
-        'cosing_annex_ii' => 'CosIng الملحق II (مواد ممنوعة)',
     'reference_watch_source' => [
         'cosing_page' => 'صفحة CosIng (المفوضية الأوروبية)',
         'ifra_amendments' => 'صفحة وثائق معايير IFRA (التعديلات)',
@@ -506,6 +506,8 @@ return [
         'unreachable' => 'الصفحة ما اتقرتش',
         'not_configured' => 'مفيش عنوان متظبط',
     ],
+    'reference_dataset' => [
+        'cosing_annex_ii' => 'CosIng الملحق II (مواد ممنوعة)',
         'cosing_annex_iii' => 'CosIng الملحق III (مواد مقيّدة)',
         'cosing_annex_iv' => 'CosIng الملحق IV (ملوّنات)',
         'cosing_annex_v' => 'CosIng الملحق V (مواد حافظة)',
@@ -517,6 +519,21 @@ return [
         'frame_formulations' => 'frame formulations البريطانية (أقصى % حسب فئة المنتج)',
         'obf_products' => 'منتجات Open Beauty Facts المباعة في مصر (تحليل سوق)',
         'pubchem_compounds' => 'PubChem: خواص المواد الأساسية بالـ CAS',
+        'soap_oils' => 'قاعدة زيوت soapformulator.com المفتوحة (تصبن، رقم يود، أحماض دهنية)',
+    ],
+    'soap_oil_category' => [
+        'oil' => 'زيت',
+        'animal-fat' => 'دهن حيواني',
+        'butter' => 'زبدة',
+        'fatty-acid' => 'حمض دهني',
+        'wax' => 'شمع',
+        'other' => 'أخرى',
+    ],
+    'soap_codex_verdict' => [
+        'conflict' => 'تعارض مع Codex',
+        'partial' => 'جزء منه بره Codex',
+        'consistent' => 'متسق مع Codex',
+        'no_codex' => 'ما اتقارنتش',
     ],
     'pubchem_lookup_status' => [
         'found' => 'لقى مركّب واحد',

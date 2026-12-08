@@ -98,6 +98,27 @@ return [
     ],
 
     /*
+    | E-08: the open oil database of soapformulator.com (ODbL), one JSON file read once per import (never page by page). The importer refuses a file whose
+    | own `license` field no longer names ODbL. `fatty_acid_codes` is nomenclature, not data: the publisher's acid name -> the Codex template's `fa:` code (a
+    | name with a chain-length ambiguity, such as the two linolenic acids, is left out and so is never compared). Only the acids named here are compared
+    | with the Codex fatty-acid ranges; the oil key is the same lowercase-hyphen text on both sides.
+    */
+    'soap_oils' => [
+        'data_url' => 'https://soapformulator.com/data/oils.json',
+        'page_url' => 'https://soapformulator.com/oils',
+        'record_url' => 'https://soapformulator.com/oils/{key}',
+        'terms_url' => 'https://soapformulator.com/terms',
+        'licence_marker' => 'odbl',
+        'publisher' => 'soapformulator.com',
+        'codex_publisher_marker' => 'codex alimentarius',
+        'fatty_acid_codes' => [
+            'caproic' => 'C6:0', 'caprylic' => 'C8:0', 'capric' => 'C10:0', 'lauric' => 'C12:0', 'myristic' => 'C14:0', 'palmitic' => 'C16:0',
+            'palmitoleic' => 'C16:1', 'stearic' => 'C18:0', 'oleic' => 'C18:1', 'linoleic' => 'C18:2', 'linolenic' => 'C18:3', 'arachidic' => 'C20:0',
+            'gadoleic' => 'C20:1', 'behenic' => 'C22:0', 'erucic' => 'C22:1', 'lignoceric' => 'C24:0',
+        ],
+    ],
+
+    /*
     | Licence and attribution, as READ from the publishers' own pages on the retrieval date (E-12). Anything not read is `null`
     | and listed in orchestration/HUMAN-TODO.md; no licence is assumed from memory.
     */
@@ -198,6 +219,22 @@ return [
             'ships_decision' => null,
             'ships_note' => 'Kept in the install\'s own database (obf_products, obf_product_ingredients) as a separate market-analysis dataset: not in the engine data package, not in any seed or export, never joined to the material, usage or compliance data. Share-alike (ODbL) would apply to any database derived from it; whether it may ever ship is the owner\'s decision, still open (HUMAN-TODO E-09).',
         ],
+        'soapformulator' => [
+            'licence' => 'ODbL 1.0',
+            'statement' => 'Read from the publisher on 2026-12-08 (soapformulator.com, plain pages and the data file). /oils: "Download the database as CSV or JSON, free to reuse under the ODbL." and "The dataset is open (ODbL) and built only from primary documents: Codex Alimentarius standards, pharmacopoeia monographs, peer-reviewed papers, USDA FoodData Central, PlantFAdb and producers\' own specification sheets. Nothing was copied from another calculator, a reseller or a forum. A value that could not be sourced cleanly is left blank and the gap is noted on the oil\'s page." /about: "The ingredient database is licensed ODbL and built only from primary documents. The formula library is MIT. If you run a blog, a supply shop or another tool, you may use both, with attribution." Footer: "Open ingredient database - ODbL". The data file /data/oils.json names its licence: "license":"https://opendatacommons.org/licenses/odbl/1-0/". /terms (last changed 2026-11-16) has no clause on the data, none against automated reading, and robots.txt allows every path (User-agent: * / Allow: /); the file is read once per import with the generic user agent. The records themselves say they are the publisher\'s reading of other documents (Codex, pharmacopoeias, papers, producers\' sheets); where a record\'s primary document is a Codex standard, the Codex comparison is a check of two readings of the same document. Not read: the ODbL text on opendatacommons.org (the host is not opened for this environment), so the statement rests on the publisher\'s own pages.',
+            'attribution' => 'Contains information from the soapformulator.com open ingredient database (https://soapformulator.com/oils), made available under the Open Database Licence (ODbL) 1.0.',
+            'verified' => true,
+            'source' => 'soapformulator.com open oil database (saponification and iodine values, fatty acids)',
+            'publisher' => 'soapformulator.com (Flexible web Solutions)',
+            'url' => 'https://soapformulator.com/oils',
+            // L6 by the owner\'s decision (plan task E-08): the publisher\'s own reading of primary documents, not audited by us. A reference to compare with the Codex ranges, never a limit.
+            'confidence' => Confidence::L6Community->value,
+            'share_alike' => true,
+            // Internal only (owner decision 16, 2026-12-07): the data is not shipped. Whether a derived database may ever ship is the owner\'s decision (null = undecided).
+            'ships_data' => false,
+            'ships_decision' => null,
+            'ships_note' => 'Kept in the install\'s own database (soap_oil_records) as a reference to compare with the Codex ranges: not in the engine data package, not in any seed or export, never used as a calculation input. Share-alike (ODbL) would apply to any database derived from it; whether it may ever ship is the owner\'s decision, still open (HUMAN-TODO E-08).',
+        ],
     ],
 
     /*
@@ -217,28 +254,14 @@ return [
         'frame_formulations' => 'frame_formulations',
         'obf_products' => 'open_beauty_facts',
         'pubchem_compounds' => 'pubchem',
+        'soap_oils' => 'soapformulator',
     ],
 
     /*
-    | Sources the plan names but that have no importer yet (E-08). Listed so the obligations are known before the first byte is imported.
-    | The licence is the one the plan's research note records; its text has NOT been read from the publisher (verified = false).
+    | Sources the plan names but that have no importer yet. Listed so the obligations are known before the first byte is imported (an entry has the same
+    | fields as one of `licences`, plus `task`). Empty now: soapformulator.com (E-08) has its importer and its own entry above.
     */
-    'planned_licences' => [
-        'soapformulator' => [
-            'task' => 'E-08',
-            'source' => 'soapformulator.com oil data',
-            'publisher' => 'soapformulator.com',
-            'url' => 'https://soapformulator.com/oils',
-            'licence' => 'ODbL',
-            'attribution' => 'Attribution to the source database is required (ODbL), as the plan records it (plan/00-research/02-interim-data-sources.md).',
-            'share_alike' => true,
-            'ships_data' => false,
-            'ships_note' => 'Not imported. Share-alike would apply to any database derived from it, so it must stay out of shipped data unless the owner accepts that (HUMAN-TODO E-12).',
-            'statement' => 'Licence taken from the project plan; the publisher\'s licence page was not opened.',
-            'confidence' => Confidence::L6Community->value,
-            'verified' => false,
-        ],
-    ],
+    'planned_licences' => [],
 
     /*
     | V-03: when the scheduler runs the imports, and how old the newest successful run may be before the monitoring self-check warns.
@@ -255,7 +278,6 @@ return [
     'quality' => [
         'conflict_list_limit' => 100,
     ],
-];
 
     /*
     | X-02 / X-03: the watch (`reference:watch`) over the public pages where amendments and notices are announced. It fingerprints what a reader sees, keeps the
@@ -276,3 +298,4 @@ return [
             'egypt_standards' => ['url' => env('WATCH_EGYPT_STANDARDS_URL'), 'extractor' => 'page_text', 'confidence' => Confidence::L4RegulatoryDb->value, 'publisher' => 'Egyptian Organization for Standardization'],
         ],
     ],
+];

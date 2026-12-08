@@ -36,10 +36,27 @@ final class ReferenceDiff
         }
 
         if (is_array($value)) {
-            return json_encode($value, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
+            // Postgres keeps a jsonb object's keys in its own order: compare the content, not the order the keys came back in.
+            return json_encode(self::sorted($value), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
         }
 
         return $value instanceof \DateTimeInterface ? $value->format('Y-m-d') : (string) $value;
+    }
+
+    /** @param  array<array-key, mixed>  $value */
+    private static function sorted(array $value): array
+    {
+        foreach ($value as $key => $member) {
+            if (is_array($member)) {
+                $value[$key] = self::sorted($member);
+            }
+        }
+
+        if (! array_is_list($value)) {
+            ksort($value);
+        }
+
+        return $value;
     }
 
     private static function cut(?string $text): ?string

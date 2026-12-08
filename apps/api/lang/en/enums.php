@@ -456,6 +456,7 @@ return [
         'etl:frame-formulations' => 'UK frame formulations import',
         'etl:obf' => 'Open Beauty Facts import',
         'etl:pubchem' => 'PubChem import',
+        'etl:soap-oils' => 'soapformulator.com oils import',
         'etl:prices' => 'Price sync (Sanad)',
     ],
     'etl_run_status' => [
@@ -486,13 +487,12 @@ return [
         'frame' => 'UK frame formulations',
         'obf' => 'Open Beauty Facts',
         'pubchem' => 'PubChem',
+        'soap' => 'soapformulator.com (oils)',
         'quality' => 'Import quality',
         'runs' => 'Run history',
+        'watch' => 'Announcement watch',
         'licences' => 'Licences',
     ],
-        'watch' => 'Announcement watch',
-    'reference_dataset' => [
-        'cosing_annex_ii' => 'CosIng Annex II (prohibited substances)',
     'reference_watch_source' => [
         'cosing_page' => 'CosIng page (European Commission)',
         'ifra_amendments' => 'IFRA standards documentation page (amendments)',
@@ -506,6 +506,8 @@ return [
         'unreachable' => 'Page could not be read',
         'not_configured' => 'No address configured',
     ],
+    'reference_dataset' => [
+        'cosing_annex_ii' => 'CosIng Annex II (prohibited substances)',
         'cosing_annex_iii' => 'CosIng Annex III (restricted substances)',
         'cosing_annex_iv' => 'CosIng Annex IV (colourants)',
         'cosing_annex_v' => 'CosIng Annex V (preservatives)',
@@ -517,6 +519,21 @@ return [
         'frame_formulations' => 'UK frame formulations (max % by product category)',
         'obf_products' => 'Open Beauty Facts products sold in Egypt (market analysis)',
         'pubchem_compounds' => 'PubChem: base substance properties by CAS',
+        'soap_oils' => 'soapformulator.com open oil database (SAP, iodine value, fatty acids)',
+    ],
+    'soap_oil_category' => [
+        'oil' => 'Oil',
+        'animal-fat' => 'Animal fat',
+        'butter' => 'Butter',
+        'fatty-acid' => 'Fatty acid',
+        'wax' => 'Wax',
+        'other' => 'Other',
+    ],
+    'soap_codex_verdict' => [
+        'conflict' => 'Conflict with Codex',
+        'partial' => 'Partly outside Codex',
+        'consistent' => 'Consistent with Codex',
+        'no_codex' => 'Not compared',
     ],
     'pubchem_lookup_status' => [
         'found' => 'Found',

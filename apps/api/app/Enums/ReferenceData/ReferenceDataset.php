@@ -21,6 +21,7 @@ enum ReferenceDataset: string
     case FrameFormulations = 'frame_formulations';
     case ObfProducts = 'obf_products';
     case PubchemCompounds = 'pubchem_compounds';
+    case SoapOils = 'soap_oils';
 
     public static function forAnnex(CosingAnnex $annex): self
     {

@@ -1,0 +1,69 @@
+{
+ "name": "SYNTHETIC soapformulator.com oils (made-up numbers, real file shape)",
+ "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+ "source": "https://example.test/synthetic-fixture/oils",
+ "note": "SYNTHETIC fixture in the shape of /data/oils.json.",
+ "records": [
+  {
+   "id": "synthetic-bad-min-above-max",
+   "name": "Synthetic bad",
+   "aliases": [
+    "Synthetic alias of Synthetic bad"
+   ],
+   "category": "oil",
+   "inci": "Synthetic Inci synthetic-bad-min-above-max",
+   "cas": [],
+   "ec": null,
+   "saponifiedInci": null,
+   "sapKohMgPerG": {
+    "min": 120,
+    "max": 110
+   },
+   "iodineValue": null,
+   "fattyAcidsPercent": {},
+   "meltingPointC": null,
+   "unsaponifiablePercent": null,
+   "notes": "SYNTHETIC fixture record: every number is made up.",
+   "provenance": {
+    "primary": {
+     "publisher": "Synthetic Journal",
+     "document": "Synthetic paper",
+     "url": "https://example.test/synthetic-fixture/Synthetic-paper",
+     "documentDate": "2030",
+     "retrieved": "2030-01-01",
+     "note": "SYNTHETIC"
+    },
+    "additional": []
+   }
+  },
+  {
+   "id": "Bad Key!",
+   "name": "Synthetic bad key",
+   "aliases": [
+    "Synthetic alias of Synthetic bad key"
+   ],
+   "category": "oil",
+   "inci": "Synthetic Inci Bad Key!",
+   "cas": [],
+   "ec": null,
+   "saponifiedInci": null,
+   "sapKohMgPerG": null,
+   "iodineValue": null,
+   "fattyAcidsPercent": {},
+   "meltingPointC": null,
+   "unsaponifiablePercent": null,
+   "notes": "SYNTHETIC fixture record: every number is made up.",
+   "provenance": {
+    "primary": {
+     "publisher": "Synthetic Journal",
+     "document": "Synthetic paper",
+     "url": "https://example.test/synthetic-fixture/Synthetic-paper",
+     "documentDate": "2030",
+     "retrieved": "2030-01-01",
+     "note": "SYNTHETIC"
+    },
+    "additional": []
+   }
+  }
+ ]
+}

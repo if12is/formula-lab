@@ -53,6 +53,11 @@ class ReferenceDataFormatException extends BusinessRuleViolationException
         return new self(__('reference_data.exceptions.invalid_rows', ['file' => $file, 'count' => count($problems), 'problems' => implode('; ', $shown).(count($problems) > count($shown) ? '; ...' : '')]));
     }
 
+    public static function licenceNotRecognised(string $file, string $found, string $expected): self
+    {
+        return new self(__('reference_data.exceptions.licence_not_recognised', ['file' => $file, 'found' => $found, 'expected' => $expected]));
+    }
+
     public static function manualSourceRequired(string $dataset, string $source, string $command): self
     {
         return new self(__('reference_data.exceptions.manual_source_required', ['dataset' => $dataset, 'source' => $source, 'command' => $command]));

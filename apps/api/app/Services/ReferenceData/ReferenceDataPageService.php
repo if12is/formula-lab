@@ -14,6 +14,7 @@ use App\Models\ObfProduct;
 use App\Models\PubchemCompound;
 use App\Models\ReferenceImport;
 use App\Models\ReferenceWatchCheck;
+use App\Models\SoapOilRecord;
 use Illuminate\Http\Request;
 
 /** The reference-data screen: the tab asked for, its list (filters kept in the URL), where its rows came from, the licence note, the import quality reports, the run history and the licence register. */
@@ -27,8 +28,11 @@ final class ReferenceDataPageService
         private DidListService $did,
         private FrameFormulationListService $frame,
         private FrameFormulationCoverageService $frameCoverage,
+        private FrameConstraintService $frameConstraints,
         private ObfListService $obf,
         private PubchemListService $pubchem,
+        private SoapOilListService $soap,
+        private SoapCodexComparisonService $soapCodex,
         private ImportQualityListService $quality,
         private EtlRunListService $runs,
         private ReferenceWatchListService $watchList,
@@ -57,6 +61,7 @@ final class ReferenceDataPageService
                 ReferenceView::Frame => $this->frame->list($request),
                 ReferenceView::Obf => $this->obf->list($request),
                 ReferenceView::Pubchem => $this->pubchem->list($request),
+                ReferenceView::Soap => $this->soap->list($request),
                 ReferenceView::Quality => $this->quality->list($request),
                 ReferenceView::Runs => $this->runs->list($request),
                 ReferenceView::Watch => $this->watchList->list($request),
@@ -65,6 +70,8 @@ final class ReferenceDataPageService
             'categories' => $view === ReferenceView::Categories ? $this->productTypes->categories() : [],
             'tableCategories' => IfraStandardListService::TABLE_CATEGORIES,
             'coverage' => $view === ReferenceView::Frame ? $this->frameCoverage->coverage() : null,
+            'constraints' => $view === ReferenceView::Frame ? $this->frameConstraints->constraints() : null,
+            'comparison' => $view === ReferenceView::Soap ? $this->soapCodex->summary() : null,
             'sources' => $this->sources->sources($view),
             'licence' => $this->sources->licence($view),
             'schedule' => $view === ReferenceView::Runs ? $this->runs->schedule() : [],
@@ -78,6 +85,7 @@ final class ReferenceDataPageService
                 ReferenceView::Frame => 'php artisan etl:frame-formulations',
                 ReferenceView::Obf => 'php artisan etl:obf',
                 ReferenceView::Pubchem => 'php artisan etl:pubchem',
+                ReferenceView::Soap => 'php artisan etl:soap-oils',
                 ReferenceView::Quality => 'php artisan etl:cosing',
                 ReferenceView::Runs => 'php artisan etl:cosing',
                 ReferenceView::Watch => 'php artisan reference:watch',
@@ -97,6 +105,7 @@ final class ReferenceDataPageService
             ReferenceView::Frame => FrameFormulationLimit::query()->whereNull('removed_at')->count(),
             ReferenceView::Obf => ObfProduct::query()->whereNull('removed_at')->count(),
             ReferenceView::Pubchem => PubchemCompound::query()->whereNull('removed_at')->count(),
+            ReferenceView::Soap => SoapOilRecord::query()->whereNull('removed_at')->count(),
             ReferenceView::Quality => ReferenceImport::query()->count(),
             ReferenceView::Runs => EtlRun::query()->count(),
             ReferenceView::Watch => ReferenceWatchCheck::query()->count(),
