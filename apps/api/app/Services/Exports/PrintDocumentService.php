@@ -4,6 +4,7 @@ namespace App\Services\Exports;
 
 use App\Enums\ExportKind;
 use App\Enums\PrintWatermark;
+use App\Models\BatchReport;
 use App\Models\Formula;
 use App\Models\FormulaVersion;
 use App\Models\ProductionOrder;
@@ -41,6 +42,21 @@ final class PrintDocumentService
             subjectLabel: "{$order->code} · {$version->formula->code} v{$version->version}",
             hash: $order->formula_hash,
             watermark: $version->isApproved() ? PrintWatermark::Approved : PrintWatermark::Unapproved,
+            logUrl: route('exports.store', [], false),
+        );
+    }
+
+    /** The signed batch report: stamped with its own report hash; a draft (or one of a version that is not approved) prints as unapproved. */
+    public function forBatchReport(BatchReport $report): PrintDocument
+    {
+        $report->loadMissing('formulaVersion.formula', 'batch');
+
+        return new PrintDocument(
+            kind: ExportKind::BatchReport,
+            subjectId: $report->getKey(),
+            subjectLabel: "{$report->batch->batch_number} · {$report->formulaVersion->formula->code} v{$report->formulaVersion->version}",
+            hash: $report->report_hash,
+            watermark: ! $report->draft && $report->formulaVersion->isApproved() ? PrintWatermark::Approved : PrintWatermark::Unapproved,
             logUrl: route('exports.store', [], false),
         );
     }

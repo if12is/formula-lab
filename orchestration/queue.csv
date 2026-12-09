@@ -37,7 +37,7 @@
 36,F-09,F,agent,,done,Salt curve: interpolation خطي على قياسات المستخدم فقط، وبرة المدى = خطأ
 37,F-10,F,agent,F-01,done,Explain trace: كل رقم ناتج معاه شجرة حسابه ومصادر مدخلاته
 38,F-11,F,agent,A-08,done,200+ golden test (حالات حقيقية من Phase A محسوبة يدويًا وموقعة من الكيميائي)
-39,F-12,F,agent,F-10,partial,تقرير دفعة PDF موقّع بـ hash (التركيبة + نسخة الداتا + نسخة المحرك)
+39,F-12,F,agent,F-10,done,تقرير دفعة PDF موقّع بـ hash (التركيبة + نسخة الداتا + نسخة المحرك)
 40,F-13,F,agent,G-07,done,ربط المحرك بتكلفة landed بدل سعر المورد الخام
 41,F-14,F,agent,F-01,done,مكوّن موازنة معلن (q.s.) واحد للتركيبة يمتص الفرق لـ 100% بدل 'كمّل لأي سطر'، ويتسجل في التاريخ
 42,F-15,F,agent,C-03,done,حاسبة النسبة من وزن المادة وحجم التشغيلة بوحدات صريحة (جم/كجم/مل بكثافة)
@@ -194,7 +194,7 @@
 193,T-01,T,agent,,done,Golden tests (من F-11) + توسيعها مع كل منتج جديد
 194,T-02,T,agent,,done,Property-based tests للمحرك (scaling لا يغير النسب، Σ=100 دايمًا…)
 195,T-03,T,agent,,partial,Cross-check: نفس الحسابات في Excel مستقل يحضّره الكيميائي ومقارنة آلية
-196,T-04,T,agent,,partial,Determinism test: نفس المدخلات على ويب/Electron/Node ⇒ نفس الـ hash
+196,T-04,T,agent,,done,Determinism test: نفس المدخلات على ويب/Electron/Node ⇒ نفس الـ hash
 197,T-05,T,agent,,done,Playwright e2e للرحلات الأساسية (تركيبة ⇒ فئة ⇒ مطابقة ⇒ دفعة ⇒ PDF)
 198,T-06,T,agent,,partial,AI evals (J-09) في CI
 199,U-01,U,human,,done,RBAC: مالك، كيميائي، إنتاج (يشوف أوزان بس من غير نسب)، محاسب (تكلفة بس)

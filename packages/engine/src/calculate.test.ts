@@ -173,3 +173,21 @@ describe('F-03 lint: no ceil in engine source', () => {
     expect(offenders).toEqual([]);
   });
 });
+
+describe('calculate without a pack size', () => {
+  it('plans mass and cost per net kg only: 50 kg net, 10% wastage => gross 55555.55.. g, 16.20/0.9 = 18.00 per kg; no pack cost and no packaging gap', () => {
+    const price = (value: string): SourcedValue => ({ value, unit: 'EGP', sourceId: 'S', confidence: 'L2_supplier_tds', validFrom: '2026-01-01' });
+    const out = calculate({
+      engineVersion: ENGINE_VERSION,
+      datasetVersion: 'ds',
+      formula: { lines: [{ materialId: 'A', percentWW: '60' }, { materialId: 'B', percentWW: '40' }], productDensity: { value: '1.25', unit: 'g/mL', sourceId: 'S', confidence: 'L1_coa_batch', validFrom: '2026-01-01' } },
+      batch: { size: { value: '50', unit: 'kg' }, wastagePct: '10' },
+      prices: { A: price('10.00'), B: price('25.50') },
+      policy: { rounding: 'default' },
+    });
+    expect(out.ok).toBe(true);
+    expect(out.results['cost.perKg']?.value).toBe('18');
+    expect(out.results['cost.perPack']).toBeUndefined();
+    expect(out.results['batch.fullPacks']).toBeUndefined();
+  });
+});

@@ -302,6 +302,7 @@ return [
         'cost_report' => 'تقرير التكلفة',
         'weighing_sheet' => 'ورقة الوزن',
         'lot_trace' => 'تتبع اللوط',
+        'batch_report' => 'تقرير الدفعة الموقّع',
     ],
     'print_watermark' => [
         'approved' => 'نسخة مطبوعة',

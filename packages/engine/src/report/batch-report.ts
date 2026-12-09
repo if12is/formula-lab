@@ -103,7 +103,8 @@ function normaliseSizes(input: EngineInput): EngineInput {
     return input;
   }
   const q = (v: Quantity | { value: string; unit: Unit }): { value: string; unit: Unit } => (v instanceof Quantity ? v.toJSON() : v);
-  return { ...input, batch: { ...input.batch, size: q(input.batch.size), packSize: q(input.batch.packSize) } };
+  const { packSize } = input.batch;
+  return { ...input, batch: { ...input.batch, size: q(input.batch.size), ...(packSize === undefined ? {} : { packSize: q(packSize) }) } };
 }
 
 function gap(property: string, reason: string): MissingData {

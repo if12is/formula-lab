@@ -8,6 +8,7 @@ use App\Models\AssistantConsentEvent;
 use App\Models\AssistantDisclosure;
 use App\Models\AuditLog;
 use App\Models\BackupRun;
+use App\Models\BatchReport;
 use App\Models\CalcRun;
 use App\Models\CoaExtraction;
 use App\Models\CoaExtractionEvent;
@@ -85,6 +86,7 @@ class QualityTablesTest extends TestCase
         'performance_measurements' => PerformanceMeasurement::class,
         'production_batch_checks' => ProductionBatchCheck::class,
         'production_batch_cost_snapshots' => ProductionBatchCostSnapshot::class,
+        'batch_reports' => BatchReport::class,
         'terms_acceptances' => TermsAcceptance::class,
         'tested_value_marks' => TestedValueMark::class,
         'user_access_events' => UserAccessEvent::class,

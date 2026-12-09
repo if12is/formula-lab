@@ -42,7 +42,8 @@ const previewing = ref(props.document !== null && new URLSearchParams(window.loc
 const busy = ref(false);
 const printed = ref(null);
 
-const hashLabel = computed(() => t(props.document?.kind === 'lot_trace' ? 'print.hash_label_trace' : 'print.hash_label_version'));
+const HASH_LABELS = { lot_trace: 'print.hash_label_trace', batch_report: 'print.hash_label_report' };
+const hashLabel = computed(() => t(HASH_LABELS[props.document?.kind] ?? 'print.hash_label_version'));
 const watermarkText = computed(() => t(`print.watermark.${props.document?.watermark ?? 'neutral'}`));
 const paperNote = computed(() => {
     if (printed.value) {

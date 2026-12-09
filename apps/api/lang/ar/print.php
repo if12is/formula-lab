@@ -18,6 +18,7 @@ return [
     'hash' => 'البصمة',
     'hash_label_version' => 'بصمة نسخة التركيبة',
     'hash_label_trace' => 'بصمة المحتوى',
+    'hash_label_report' => 'بصمة التقرير',
     'printed_at' => 'تاريخ الطباعة',
     'reference' => 'مرجع التصدير',
     'not_printed_yet' => 'لسه ما اتطبعتش: المرجع والوقت بيتضافوا وقت الطباعة.',

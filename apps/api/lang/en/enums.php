@@ -302,6 +302,7 @@ return [
         'cost_report' => 'Cost report',
         'weighing_sheet' => 'Weighing sheet',
         'lot_trace' => 'Lot trace',
+        'batch_report' => 'Signed batch report',
     ],
     'print_watermark' => [
         'approved' => 'Printed copy',

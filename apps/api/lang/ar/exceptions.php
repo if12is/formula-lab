@@ -99,6 +99,8 @@ return [
     'production_sanad_step_refused' => 'سند لم يقبل :step للأمر :order: :reason',
     'production_batch_closed' => 'الدفعة :batch مكتملة: لا يمكن تغيير سجلها.',
     'production_cost_batch_not_closed' => 'الدفعة :batch لم تُغلق بعد: أرقامها ما زالت تتغير، فلا تُسجَّل تكلفتها الفعلية قبل الإغلاق.',
+    'production_report_batch_not_closed' => 'الدفعة :batch لم تُغلق بعد: لا يُصدر تقرير موقّع لأرقام ما زالت تتغير.',
+    'production_report_has_gaps' => 'تعذر إصدار التقرير الموقّع: :gaps. يمكن إصداره كمسودة معلَّمة.',
     'production_batch_already_started' => 'بدأت دفعة الأمر :order بالفعل.',
     'production_line_not_in_batch' => 'هذا السطر لا يخص هذه الدفعة.',
     'production_check_not_in_batch' => 'نقطة الفحص :check من الخطوة :step غير موجودة في لقطة الدفعة.',

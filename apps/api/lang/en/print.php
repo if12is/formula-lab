@@ -18,6 +18,7 @@ return [
     'hash' => 'Hash',
     'hash_label_version' => 'Formula-version hash',
     'hash_label_trace' => 'Content hash',
+    'hash_label_report' => 'Report hash',
     'printed_at' => 'Printed on',
     'reference' => 'Export reference',
     'not_printed_yet' => 'Not printed yet: the reference and time are added when you print.',

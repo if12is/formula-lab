@@ -68,6 +68,7 @@ return [
         'reference_watch_checks',
         'production_batch_checks',
         'production_batch_cost_snapshots',
+        'batch_reports',
         'shipping_document_events',
         'shipping_document_extractions',
         'terms_acceptances',

@@ -39,19 +39,18 @@ final class CostReportEngineService
     }
 
     /**
-     * The same report for lines that are not (yet) a saved version, such as a what-if the assistant asks about.
-     *
-     * The materials are costed with their stored price quotes unless the caller asks for the delivered cost (G-07): then each material's quotes
-     * are the delivered unit costs of the shipments that carry it, and a material with none is a gap, never a fallback to its quote.
+     * The price side of an engine input for these lines: each material's quotes (for the screen) and as engine candidates, with the dated
+     * exchange rates they need. Shared by the cost report and the batch report, so both cost a line from the same quotes.
      *
      * @param  list<FormulaLine>  $lines  Lines with their trade material loaded.
      * @return array{
-     *     report: array<string, mixed>,
      *     materials: array<string, TradeMaterial>,
-     *     quotes: array<string, list<array<string, mixed>>>
+     *     quotes: array<string, list<array<string, mixed>>>,
+     *     candidates: array<string, list<array<string, mixed>>>,
+     *     fxRates: list<array<string, mixed>>
      * }
      */
-    public function forLines(array $lines, PriceBasis $basis = PriceBasis::Quote, ?string $from = null, ?string $to = null): array
+    public function quoteInputs(array $lines, PriceBasis $basis = PriceBasis::Quote, ?string $from = null, ?string $to = null): array
     {
         $lines = collect($lines);
         $materials = $lines->mapWithKeys(fn (FormulaLine $line): array => [$line->trade_material_id => $line->tradeMaterial])->all();
@@ -87,6 +86,27 @@ final class CostReportEngineService
                 }
             }
         }
+
+        return ['materials' => $materials, 'quotes' => $quotes, 'candidates' => $candidates, 'fxRates' => $fxRates];
+    }
+
+    /**
+     * The same report for lines that are not (yet) a saved version, such as a what-if the assistant asks about.
+     *
+     * The materials are costed with their stored price quotes unless the caller asks for the delivered cost (G-07): then each material's quotes
+     * are the delivered unit costs of the shipments that carry it, and a material with none is a gap, never a fallback to its quote.
+     *
+     * @param  list<FormulaLine>  $lines  Lines with their trade material loaded.
+     * @return array{
+     *     report: array<string, mixed>,
+     *     materials: array<string, TradeMaterial>,
+     *     quotes: array<string, list<array<string, mixed>>>
+     * }
+     */
+    public function forLines(array $lines, PriceBasis $basis = PriceBasis::Quote, ?string $from = null, ?string $to = null): array
+    {
+        $lines = collect($lines);
+        ['materials' => $materials, 'quotes' => $quotes, 'candidates' => $candidates, 'fxRates' => $fxRates] = $this->quoteInputs($lines->all(), $basis, $from, $to);
 
         $report = $this->engine->run('cost-report', [
             'datasetVersion' => DatasetVersion::query()->latest('created_at')->value('id') ?? config('formula.unpublished_dataset_version'),

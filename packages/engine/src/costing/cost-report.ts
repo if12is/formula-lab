@@ -5,7 +5,7 @@
  * all read off the calculation trace (never recomputed here). A line with no usable price is a gap, never a zero.
  */
 import { calculate } from '../calculate';
-import { ENGINE_VERSION, type MissingData, type TraceNode } from '../contract';
+import { ENGINE_VERSION, type EngineInput, type MissingData, type TraceNode } from '../contract';
 import type { FxRate } from '../core/fx';
 import { sourcedEgp } from '../cost/money';
 import { resolveValue, type Candidate } from '../data/resolve';
@@ -57,7 +57,23 @@ export interface CostReport {
   datasetVersion: string;
 }
 
-export function buildCostReport(input: CostReportInput): CostReport {
+export interface ResolvedLine {
+  line: CostReportLineInput;
+  chosen: Candidate | undefined;
+  quoteIndex: number;
+  rejected: { quoteIndex: number; reason: string; detail: string }[];
+  /** The share used (the balanced share for a q.s. line). */
+  percent: string | undefined;
+}
+
+export interface ResolvedPrices {
+  resolved: ResolvedLine[];
+  /** The chosen quote of each material, as the engine's `prices`. */
+  prices: EngineInput['prices'];
+}
+
+/** Balances the q.s. line and picks each line's quote by the engine's own rule (`resolveValue`): shared by the cost report and the batch report. */
+export function resolveLinePrices(input: Pick<CostReportInput, 'lines' | 'quotes'>): ResolvedPrices {
   const qsInputs: QsLine[] = input.lines.map((l) => ({ materialId: l.materialId, percentWW: l.percentWW, qs: l.qs }));
   const needsBalance = input.lines.some((l) => l.qs === true && (l.percentWW === undefined || l.percentWW === ''));
   const balanced = needsBalance ? balanceQs(qsInputs) : undefined;
@@ -83,6 +99,11 @@ export function buildCostReport(input: CostReportInput): CostReport {
       prices[r.line.materialId] = { value: r.chosen.value, unit: r.chosen.unit, sourceId: r.chosen.sourceId, confidence: r.chosen.confidence, validFrom: r.chosen.validFrom };
     }
   }
+  return { resolved, prices };
+}
+
+export function buildCostReport(input: CostReportInput): CostReport {
+  const { resolved, prices } = resolveLinePrices(input);
   const fxRates = input.fxRates ?? [];
   const output = calculate({
     engineVersion: ENGINE_VERSION,

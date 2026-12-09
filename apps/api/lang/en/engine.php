@@ -85,6 +85,12 @@ return [
         'unit_must_be_mass_or_volume' => 'The batch size must be a weight or a volume.',
         'size_not_positive' => 'The batch size must be above zero.',
     ],
+    'report' => [
+        'meta_required' => 'The report details are incomplete (formula code, version, version hash or batch number).',
+        'output_hash_mismatch' => 'The calculation result does not match its own hash, so the report is not issued.',
+        'input_output_mismatch' => 'The calculation result does not belong to these inputs, so the report is not issued.',
+        'output_not_ok' => 'The calculation is incomplete: what is missing is listed under it.',
+    ],
     'engine' => [
         'version_mismatch' => 'The calculation engine version differs from the one this request names.',
     ],

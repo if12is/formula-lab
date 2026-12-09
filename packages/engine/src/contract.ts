@@ -65,7 +65,8 @@ export interface EngineInput {
     /** kg or L */
     size: QuantityJSON | Quantity;
     wastagePct: string;
-    packSize: QuantityJSON | Quantity;
+    /** Omit to plan the batch by mass/volume only (no pack split, no per-pack cost); the report of a production batch does not know the pack. */
+    packSize?: QuantityJSON | Quantity;
   };
   /** materialId -> dated EGP/kg price. */
   prices: Record<string, SourcedValue>;

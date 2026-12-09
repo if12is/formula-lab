@@ -45,6 +45,12 @@ jobs:
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
+      # T-04: the browser bundle of the engine corpus must give the pinned digests in a stock Chromium (Node and Electron are covered by pnpm test).
+      - name: Determinism in a plain Chromium
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          pnpm --filter @fl/desktop exec node scripts/build.mjs --no-renderer
+          pnpm --filter @fl/desktop exec playwright test -c playwright.config.ts tests/electron/determinism-browser.spec.ts
       # U-06: production dependencies must have no known advisory (dev tooling advisories are not gated here).
       - name: pnpm audit (production dependencies)
         run: pnpm audit --prod

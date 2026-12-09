@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\AssistantRequest;
+use App\Models\BatchReport;
 use App\Models\CalcRun;
 use App\Models\CoaExtraction;
 use App\Models\CoaExtractionEvent;
@@ -105,6 +106,7 @@ return [
         'production_batches' => ProductionBatch::class,
         'production_batch_cost_snapshots' => ProductionBatchCostSnapshot::class,
         'formula_publications' => FormulaPublication::class,
+        'batch_reports' => BatchReport::class,
         'formula_cost_approvals' => FormulaCostApproval::class,
         'tier_profiles' => TierProfile::class,
         'export_logs' => ExportLog::class,

@@ -27,7 +27,7 @@ function hashableInput(input: EngineInput): EngineInput {
     return input;
   }
   const { size, packSize } = input.batch;
-  return { ...input, batch: { ...input.batch, size: toQuantity(size).toJSON(), packSize: toQuantity(packSize).toJSON() } };
+  return { ...input, batch: { ...input.batch, size: toQuantity(size).toJSON(), ...(packSize === undefined ? {} : { packSize: toQuantity(packSize).toJSON() }) } };
 }
 
 /** Records a step: warnings always, the traced value under `key` when ok, gaps when not. */
@@ -90,7 +90,7 @@ function compute(input: EngineInput): Outcome {
   const plan = planBatch({
     size: toQuantity(input.batch.size),
     wastagePct,
-    packSize: toQuantity(input.batch.packSize),
+    packSize: input.batch.packSize === undefined ? undefined : toQuantity(input.batch.packSize),
     productDensity: input.formula.productDensity,
     policy,
   });
@@ -102,6 +102,11 @@ function compute(input: EngineInput): Outcome {
   const density = resolveDensity(undefined, 'productDensity', input.formula.productDensity, policy, 'Product density (measured)');
   if (perKg && density.ok) {
     out.results['cost.perL'] = costPerLitre(perKg, density.value.leaf);
+  }
+  if (input.batch.packSize === undefined) {
+    // No pack split: the packaging cost per pack is not asked for, so its absence is not a gap.
+    addPricing(out, input);
+    return out;
   }
   const packaging = record(out, packagingCost(input, policy), 'cost.packaging');
   const packMass = out.results['batch.packMass'];

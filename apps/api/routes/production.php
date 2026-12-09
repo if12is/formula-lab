@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Formula\FormulaProcessController;
+use App\Http\Controllers\Production\BatchReportController;
 use App\Http\Controllers\Production\ProductionBatchController;
 use App\Http\Controllers\Production\ProductionBatchCostController;
 use App\Http\Controllers\Production\ProductionDeviationController;
@@ -24,6 +25,8 @@ Route::prefix('production')->name('production.')->group(function (): void {
     Route::get('packaging/search', [ProductionOrderController::class, 'packagingSearch'])->name('packaging.search');
     Route::get('trace', [ProductionTraceController::class, 'index'])->name('trace');
     Route::get('batch-costs', [ProductionBatchCostController::class, 'index'])->name('batch-costs.index');
+    Route::get('batch-reports/verify', [BatchReportController::class, 'verify'])->name('batch-reports.verify');
+    Route::get('batch-reports/{report}', [BatchReportController::class, 'show'])->whereUuid('report')->name('batch-reports.show');
 
     Route::prefix('orders')->name('orders.')->group(function (): void {
         Route::get('/', [ProductionOrderController::class, 'index'])->name('index');
@@ -47,6 +50,7 @@ Route::prefix('production')->name('production.')->group(function (): void {
         Route::put('results', [ProductionBatchController::class, 'updateResults'])->name('results.update');
         Route::post('complete', [ProductionBatchController::class, 'complete'])->name('complete');
         Route::post('actual-cost', [ProductionBatchCostController::class, 'store'])->name('actual-cost.store');
+        Route::post('report', [BatchReportController::class, 'store'])->name('report.store');
     });
 
     Route::post('deviations/{deviation}/decide', [ProductionDeviationController::class, 'decide'])->whereUuid('deviation')->name('deviations.decide');

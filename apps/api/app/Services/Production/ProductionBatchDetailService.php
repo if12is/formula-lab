@@ -25,6 +25,7 @@ final class ProductionBatchDetailService
         private readonly BatchAlkaliService $alkali,
         private readonly BatchCostService $cost,
         private readonly BatchActualCostService $actualCost,
+        private readonly BatchReportService $reports,
         private readonly ProductionTraceService $trace,
         private readonly ProductionAudience $audience,
     ) {}
@@ -150,6 +151,9 @@ final class ProductionBatchDetailService
         if ($seesPrices) {
             $props['cost'] = $this->cost->forBatch($batch);
             $props['actual_cost'] = $this->actualCost->forPage($batch);
+        }
+        if ($seesPrices && $props['audience']['sees_percentages']) {
+            $props['batch_report'] = $this->reports->forBatchPage($batch);
         }
 
         return $props;

@@ -98,4 +98,14 @@ class ProductionException extends BusinessRuleViolationException
     {
         return new self(__('exceptions.production_cost_batch_not_closed', ['batch' => $batch]));
     }
+
+    public static function reportBatchNotClosed(string $batch): self
+    {
+        return new self(__('exceptions.production_report_batch_not_closed', ['batch' => $batch]));
+    }
+
+    public static function reportHasGaps(string $gaps): self
+    {
+        return new self(__('exceptions.production_report_has_gaps', ['gaps' => $gaps]));
+    }
 }

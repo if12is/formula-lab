@@ -13,4 +13,5 @@ enum ExportKind: string
     case CostReport = 'cost_report';
     case WeighingSheet = 'weighing_sheet';
     case LotTrace = 'lot_trace';
+    case BatchReport = 'batch_report';
 }

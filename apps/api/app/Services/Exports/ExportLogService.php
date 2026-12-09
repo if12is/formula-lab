@@ -5,6 +5,7 @@ namespace App\Services\Exports;
 use App\Actions\Exports\RecordExportAction;
 use App\Actions\Tenancy\EnsureDefaultTenantAction;
 use App\Enums\ExportKind;
+use App\Models\BatchReport;
 use App\Models\ExportLog;
 use App\Models\FormulaVersion;
 use App\Models\ProductionOrder;
@@ -30,6 +31,7 @@ final class ExportLogService
         return match ($data['kind']) {
             ExportKind::FormulaLabel, ExportKind::CostReport => $this->recordVersion($data['kind'], (string) $data['subject_id'], $user),
             ExportKind::WeighingSheet => $this->recordOrder((string) $data['subject_id'], $user),
+            ExportKind::BatchReport => $this->recordBatchReport((string) $data['subject_id'], $user),
             ExportKind::LotTrace => $this->recordTrace((string) $data['lot'], $data['material_id'] ?? null, $user),
         };
     }
@@ -57,6 +59,19 @@ final class ExportLogService
             $user,
             $order->formulaVersion->formula_id,
             $order->formula_version_id,
+        );
+    }
+
+    private function recordBatchReport(string $reportId, ?User $user): ExportLog
+    {
+        $report = BatchReport::query()->with('formulaVersion.formula', 'batch')->findOrFail($reportId);
+
+        return ($this->recordExport)(
+            $this->documents->forBatchReport($report),
+            $report->tenant_id,
+            $user,
+            $report->formula_id,
+            $report->formula_version_id,
         );
     }
 

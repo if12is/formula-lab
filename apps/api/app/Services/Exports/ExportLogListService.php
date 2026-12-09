@@ -61,6 +61,7 @@ final class ExportLogListService
             ExportKind::FormulaLabel => $log->formula_id && $number ? route('formulas.versions.label', [$log->formula_id, $number], false) : null,
             ExportKind::CostReport => $log->formula_id && $number ? route('formulas.cost-report', ['formula' => $log->formula_id, 'version' => $number], false) : null,
             ExportKind::WeighingSheet => $log->subject_id ? route('production.orders.weighing', $log->subject_id, false) : null,
+            ExportKind::BatchReport => $log->subject_id ? route('production.batch-reports.show', $log->subject_id, false) : null,
             ExportKind::LotTrace => route('production.trace', ['lot' => $log->subject_label], false),
         };
     }

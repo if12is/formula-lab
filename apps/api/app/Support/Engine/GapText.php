@@ -48,4 +48,20 @@ final class GapText
     {
         return array_map(fn (array $gap): array => self::present($gap, $names, $subjects), $gaps);
     }
+
+    /**
+     * One gap as a sentence ("subject: reason") for a message that cannot show the structured list: the reason is the engine's lang key
+     * (`engine.<reason>`) when there is one, and the subject the material's name or the property.
+     *
+     * @param  array<string, mixed>  $gap
+     * @param  array<string, string>  $names  Material names by id.
+     */
+    public static function sentence(array $gap, array $names = []): string
+    {
+        $reason = (string) $gap['reason'];
+        $key = 'engine.'.explode(':', $reason)[0];
+        $subject = isset($gap['materialId']) ? ($names[(string) $gap['materialId']] ?? (string) $gap['materialId']) : (string) $gap['property'];
+
+        return $subject.': '.(Lang::has($key) ? __($key) : $reason);
+    }
 }
