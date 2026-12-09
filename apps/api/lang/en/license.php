@@ -16,6 +16,7 @@ return [
         'expired' => 'The license has expired',
         'wrong_tenant' => 'The license belongs to another customer',
         'wrong_device' => 'The license is bound to another device',
+        'clock_rolled_back' => 'The device clock was set back; verify the license online to continue',
     ],
 
     'plans' => [

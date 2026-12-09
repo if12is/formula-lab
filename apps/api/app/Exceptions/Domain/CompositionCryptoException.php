@@ -39,4 +39,9 @@ class CompositionCryptoException extends BusinessRuleViolationException
     {
         return new self(__('exceptions.crypto_verification_failed', ['version' => $versionId]));
     }
+
+    public static function storedCopyFailed(string $where): self
+    {
+        return new self(__('exceptions.crypto_stored_copy_failed', ['where' => $where]));
+    }
 }

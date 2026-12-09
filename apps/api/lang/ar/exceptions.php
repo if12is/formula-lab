@@ -144,6 +144,7 @@ return [
     'crypto_decrypt_failed' => 'تعذّر فك تشفير :column: البيانات اتغيّرت أو متشفرة بمفتاح عميل تاني أو المفتاح غلط. مفيش قيمة بديلة بتتعرض.',
     'crypto_not_encrypted' => 'القيمة المخزنة في :column مش مشفرة. شغّل crypto:encrypt-compositions (أو راجع الداتا)، ومفيش قراءة من غير تشفير.',
     'crypto_verification_failed' => 'تحقق البصمة بعد التشفير فشل للنسخة :version، فالتشفير اتلغى ليها والداتا زي ما كانت.',
+    'crypto_stored_copy_failed' => 'نسخة مخزّنة (:where) ما اتحولتش وفحصها فشل، فالتغيير كله اترجّع والداتا زي ما هي.',
     'assistant_eval_file_missing' => 'ملف تقييم المساعد غير موجود: :path',
     'assistant_eval_invalid_file' => 'ملف تقييم المساعد غير صالح (JSON أو بنية غير متوقعة): :path',
     'assistant_eval_invalid_case' => 'حالة التقييم :case غير صالحة: :detail',

@@ -27,6 +27,11 @@ abstract class TestCase extends BaseTestCase
         // Views render without the Vite manifest, so tests do not depend on a frontend build.
         $this->withoutVite();
 
+        // U-09: the licence clock guard keeps a high-water mark on disk; every test gets its own so none inherits another test's "latest time seen".
+        $highWater = sys_get_temp_dir().'/fl-license-hw-'.bin2hex(random_bytes(6)).'.txt';
+        config(['license.high_water_path' => $highWater]);
+        $this->beforeApplicationDestroyed(fn () => @unlink($highWater));
+
         if ($this->signedInAsOwner && $this->usesDatabase()) {
             $this->actingAs(User::factory()->owner()->create());
         }

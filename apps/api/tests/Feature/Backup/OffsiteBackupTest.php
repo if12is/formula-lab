@@ -17,6 +17,7 @@ use Carbon\CarbonImmutable;
 use Illuminate\Contracts\Filesystem\Filesystem;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
+use League\Flysystem\AwsS3V3\AwsS3V3Adapter;
 use Mockery;
 use Tests\Concerns\FakeDatabaseDriver;
 use Tests\Concerns\PreparesBackups;
@@ -204,5 +205,19 @@ class OffsiteBackupTest extends TestCase
         $manifest = app(BackupService::class)->run()['manifest'];
 
         $this->assertSame('fl-backups/'.$manifest->file, app(CopyBackupOffsiteAction::class)($this->backupDirectory.'/'.$manifest->file), 'a second copy of the same file is an idempotent overwrite');
+    }
+
+    public function test_the_offsite_disk_builds_the_s3_adapter_from_env_driven_config_without_credentials_in_the_repo(): void
+    {
+        $this->assertSame('s3', config('filesystems.disks.backup_offsite.driver'));
+        $this->assertTrue(class_exists(AwsS3V3Adapter::class));
+        $this->assertFalse((bool) config('backup.offsite_enabled', false));
+
+        config(['filesystems.disks.backup_offsite.key' => 'test-key', 'filesystems.disks.backup_offsite.secret' => 'test-secret',
+            'filesystems.disks.backup_offsite.region' => 'us-east-1', 'filesystems.disks.backup_offsite.bucket' => 'test-bucket',
+            'filesystems.disks.backup_offsite.endpoint' => 'http://127.0.0.1:9']);
+        Storage::forgetDisk('backup_offsite');
+
+        $this->assertInstanceOf(AwsS3V3Adapter::class, Storage::disk('backup_offsite')->getAdapter());
     }
 }

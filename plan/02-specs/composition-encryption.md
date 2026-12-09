@@ -24,6 +24,20 @@
 3. **قيد 0..100 على `percent_ww` في القاعدة اتشال** (نص مشفر). الفورم ريكويست (`percent_over_100`) هو اللي بيفرضه. قيد «السطر غير q.s. لازم له نسبة» (`formula_lines_percent_check`) لسه شغال (NULL = NULL).
 4. القيمة `NULL` مبتتشفرش: بتبان إن سطر q.s. ملوش نسبة، وإن سطر ملوش حرارة إضافة (ده كمان ظاهر من `is_qs`).
 
+## النسخ المخزّنة من التركيبة (متابعة U-02، قرار المالك 23)
+نفس الـ cipher ونفس مفتاح العميل (`CompositionCipher` + `TenantKeyring`)، من غير آلية تانية. الأعمدة فضلت بنفس النوع: عمود jsonb بيخزّن نص واحد `"enc:v1:..."` (JSON string)، وعمود text بيخزّن `enc:v1:...`؛ الـ casts: `EncryptedJson` وكمان `EncryptedComposition::TEXT`، والـ trait `HasEncryptedComposition` بيشفّر قبل الحفظ. ملحوظة: مفاتيح الكائن بترجع بالترتيب اللي اتحفظت بيه (jsonb كان بيرتبها الأقصر أولًا؛ الصفوف القديمة المرحّلة بتفضل بترتيبها، والجديدة بترتيب الإدخال) ومفيش حاجة بتتحسب منه؛ البصمات أعمدة لوحدها (`formula_hash`, `decision_hash`) فما اتغيرتش.
+
+| الجدول.العمود | العميل بييجي من |
+| --- | --- |
+| `production_orders.snapshot`, `production_batches.snapshot`, `formula_cost_approvals.material_prices`, `formula_publications.details/decision`, `lab_trials.notes` | `tenant_id` في الصف |
+| `sanad_outbox.payload` | `sanad_devices.tenant_id` |
+| `lab_measurements.note` | `lab_trials.tenant_id` |
+| `formula_process_steps.note` | `formulas.tenant_id` عن طريق النسخة |
+
+**ترحيل الصفوف الموجودة:** الـ migration `2026_12_09_200000_encrypt_stored_formulation_copies` (و`crypto:encrypt-stored-copies [--dry-run] [--tenant=] [--open]`) بتستدعي `RewriteStoredCopiesAction`: idempotent، كل قيمة بتتفحص في الذاكرة (seal ثم open = الأصل) قبل الكتابة، كله في transaction واحدة، ومحارس الجدول (append-only، السجل المقفول) بتتوقف جوه الـ transaction دي بس للجدول المعني وبترجع (`alter table ... disable/enable trigger user`)، والكتابة بالـ query builder فمفيش سجل تدقيق ولا تغيير `updated_at`. من غير `APP_MASTER_KEY` ومعاها صفوف بتقف برسالة مترجمة وما بتغيّرش حاجة؛ قاعدة فاضية ما بتحتاجش مفتاح. `down()` بتفك كل القيم بنفس المفتاح.
+
+**لسه صريح:** أعمدة الأرقام (حرارة/سرعة/مدة خطوات العملية، `lab_trials.batch_size`، `lab_measurements.value`)، `production_batch_lines`/`production_batch_checks` و`production_batch_cost_snapshots`: محتاجين تغيير نوع العمود وSQL بيقرا منهم (تتبع اللوط والتكلفة).
+
 ## مفتاح ناقص = خطأ مترجم، مش plaintext
 - مفيش `APP_MASTER_KEY`، أو مش 32 بايت، أو مش هو اللي لفّ مفتاح العميل ⇒ `CompositionCryptoException` برسالة من `lang/{ar,en}/exceptions.php` (`crypto_*`) عند القراءة والكتابة. الحفظ بيفشل والـ transaction بتتلغي. **ما فيش fallback للـ plaintext أبدًا.**
 - قيمة متخزنة مش مشفرة (حد كتب في القاعدة مباشرة) بتترفض بـ `crypto_not_encrypted` (وتخلي `verifyHash()` يرجع false). الاستثناء الوحيد `CRYPTO_ALLOW_LEGACY_PLAINTEXT=true` في نافذة الترحيل تحت.

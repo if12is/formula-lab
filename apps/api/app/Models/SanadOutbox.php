@@ -2,18 +2,22 @@
 
 namespace App\Models;
 
+use App\Casts\EncryptedJson;
+use App\Concerns\HasEncryptedComposition;
 use App\Enums\Sanad\SanadOutboxKind;
 use App\Enums\Sanad\SanadOutboxStatus;
+use App\Models\Contracts\EncryptsComposition;
+use App\Services\Crypto\TenantKeyring;
 use Database\Factories\SanadOutboxFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /** Work waiting for (or already acked by) Sanad. id is "ob_" + ULID: id order is creation order. */
-class SanadOutbox extends Model
+class SanadOutbox extends Model implements EncryptsComposition
 {
     /** @use HasFactory<SanadOutboxFactory> */
-    use HasFactory;
+    use HasEncryptedComposition, HasFactory;
 
     protected $table = 'sanad_outbox';
 
@@ -34,7 +38,7 @@ class SanadOutbox extends Model
         return [
             'kind' => SanadOutboxKind::class,
             'status' => SanadOutboxStatus::class,
-            'payload' => 'array',
+            'payload' => EncryptedJson::class,
             'result' => 'array',
             'last_error' => 'array',
             'failures' => 'integer',
@@ -66,5 +70,16 @@ class SanadOutbox extends Model
         }
 
         return $current;
+    }
+
+    public function compositionTenantId(): string
+    {
+        return app(TenantKeyring::class)->tenantIdForRow('sanad_devices', (string) ($this->getAttributes()['device_id'] ?? ''));
+    }
+
+    /** @return list<string> */
+    public function encryptedColumns(): array
+    {
+        return ['payload'];
     }
 }

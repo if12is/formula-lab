@@ -3,9 +3,13 @@
 namespace App\Models;
 
 use App\Casts\DecimalString;
+use App\Casts\EncryptedComposition;
 use App\Concerns\Auditable;
 use App\Concerns\BelongsToTenantThrough;
+use App\Concerns\HasEncryptedComposition;
 use App\Enums\Production\ProcessStepKind;
+use App\Models\Contracts\EncryptsComposition;
+use App\Services\Crypto\TenantKeyring;
 use App\Support\DecimalNormalizer;
 use Database\Factories\FormulaProcessStepFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -15,10 +19,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /** One manufacturing step of a formula version (Q-10). Part of the version's hash; immutable once the version is approved (trigger). */
-class FormulaProcessStep extends Model
+class FormulaProcessStep extends Model implements EncryptsComposition
 {
     /** @use HasFactory<FormulaProcessStepFactory> */
-    use Auditable, BelongsToTenantThrough, HasFactory, HasUuids;
+    use Auditable, BelongsToTenantThrough, HasEncryptedComposition, HasFactory, HasUuids;
 
     public $timestamps = false;
 
@@ -33,6 +37,7 @@ class FormulaProcessStep extends Model
             'temperature_c' => DecimalString::class,
             'mixing_speed_rpm' => DecimalString::class,
             'duration_minutes' => DecimalString::class,
+            'note' => EncryptedComposition::class.':'.EncryptedComposition::TEXT,
         ];
     }
 
@@ -87,5 +92,16 @@ class FormulaProcessStep extends Model
     public static function tenantParent(): array
     {
         return ['formula_version_id', FormulaVersion::class];
+    }
+
+    public function compositionTenantId(): string
+    {
+        return app(TenantKeyring::class)->tenantIdForVersion((string) ($this->getAttributes()['formula_version_id'] ?? ''));
+    }
+
+    /** @return list<string> */
+    public function encryptedColumns(): array
+    {
+        return ['note'];
     }
 }

@@ -8,7 +8,7 @@ import { createPublicKey, verify } from 'node:crypto';
 
 export type LicenseStatus =
   | 'valid' | 'missing' | 'no_public_key' | 'unreadable' | 'bad_signature' | 'unknown_plan'
-  | 'not_yet_valid' | 'expired' | 'wrong_tenant' | 'wrong_device';
+  | 'not_yet_valid' | 'expired' | 'wrong_tenant' | 'wrong_device' | 'clock_rolled_back';
 
 export interface LicenseClaims {
   tenant: string;
@@ -32,7 +32,14 @@ export interface VerifyOptions {
   knownPlans: readonly string[];
   expectedTenant?: string | null;
   deviceId?: string | null;
+  /** The latest time this install has seen (U-09 clock guard, kept by the caller); null = none yet. */
+  highWater?: Date | null;
+  /** Hours of clock set-back tolerated below `highWater`; default CLOCK_TOLERANCE_HOURS. */
+  clockToleranceHours?: number;
 }
+
+/** Provisional owner default (OWNER-DECISIONS 24): a clock set back by more than this invalidates an offline licence until it is verified online. Mirrors config/license.php. */
+export const CLOCK_TOLERANCE_HOURS = 24;
 
 const FORMAT = 'fl-license';
 const VERSION = 1;
@@ -138,6 +145,8 @@ export function verifyLicense(o: VerifyOptions): LicenseCheck {
     status = 'not_yet_valid';
   } else if (t >= expires.getTime()) {
     status = 'expired';
+  } else if (o.highWater != null && t < o.highWater.getTime() - (o.clockToleranceHours ?? CLOCK_TOLERANCE_HOURS) * 3_600_000) {
+    status = 'clock_rolled_back';
   }
   return { status, license };
 }

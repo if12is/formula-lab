@@ -34,6 +34,18 @@ describe('license verification (fixtures issued by PHP)', () => {
     expect(verifyLicense({ ...base, contents: fx('expired.lic') }).status).toBe('expired');
   });
 
+  it('highWater: 0h, 23h and exactly 24h back are tolerated, 25h back is clock_rolled_back (default margin 24h, configurable)', () => {
+    const c = fx('valid.lic');
+    const mark = new Date('2026-12-05T12:00:00Z');
+    const at = (iso: string, extra: object = {}) => verifyLicense({ ...base, contents: c, now: new Date(iso), highWater: mark, ...extra }).status;
+    expect(at('2026-12-05T12:00:00Z')).toBe('valid');
+    expect(at('2026-12-04T13:00:00Z')).toBe('valid');
+    expect(at('2026-12-04T12:00:00Z')).toBe('valid');
+    expect(at('2026-12-04T11:00:00Z')).toBe('clock_rolled_back');
+    expect(at('2026-12-05T10:59:00Z', { clockToleranceHours: 1 })).toBe('clock_rolled_back');
+    expect(at('2026-12-05T11:00:00Z', { clockToleranceHours: 1 })).toBe('valid');
+  });
+
   it('tenant and device bindings', () => {
     expect(verifyLicense({ ...base, contents: fx('valid.lic'), expectedTenant: 'Test Tenant' }).status).toBe('valid');
     expect(verifyLicense({ ...base, contents: fx('valid.lic'), expectedTenant: 'Other' }).status).toBe('wrong_tenant');

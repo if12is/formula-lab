@@ -3,21 +3,25 @@
 namespace App\Models;
 
 use App\Casts\DecimalString;
+use App\Casts\EncryptedComposition;
 use App\Concerns\Auditable;
 use App\Concerns\BelongsToTenantThrough;
+use App\Concerns\HasEncryptedComposition;
 use App\Enums\Confidence;
 use App\Enums\LabProperty;
 use App\Exceptions\Domain\ImmutableRecordException;
+use App\Models\Contracts\EncryptsComposition;
+use App\Services\Crypto\TenantKeyring;
 use Database\Factories\LabMeasurementFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /** A sourced measured value of a trial (value, unit, method, instrument, time, confidence). Append-only, also by trigger. */
-class LabMeasurement extends Model
+class LabMeasurement extends Model implements EncryptsComposition
 {
     /** @use HasFactory<LabMeasurementFactory> */
-    use Auditable, BelongsToTenantThrough, HasFactory;
+    use Auditable, BelongsToTenantThrough, HasEncryptedComposition, HasFactory;
 
     public const UPDATED_AT = null;
 
@@ -41,6 +45,7 @@ class LabMeasurement extends Model
             'confidence' => Confidence::class,
             'measured_at' => 'datetime',
             'created_at' => 'datetime',
+            'note' => EncryptedComposition::class.':'.EncryptedComposition::TEXT,
         ];
     }
 
@@ -60,5 +65,16 @@ class LabMeasurement extends Model
     public static function tenantParent(): array
     {
         return ['lab_trial_id', LabTrial::class];
+    }
+
+    public function compositionTenantId(): string
+    {
+        return app(TenantKeyring::class)->tenantIdForRow('lab_trials', (string) ($this->getAttributes()['lab_trial_id'] ?? ''));
+    }
+
+    /** @return list<string> */
+    public function encryptedColumns(): array
+    {
+        return ['note'];
     }
 }

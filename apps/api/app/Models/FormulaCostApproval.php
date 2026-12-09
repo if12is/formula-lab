@@ -3,9 +3,12 @@
 namespace App\Models;
 
 use App\Casts\DecimalString;
+use App\Casts\EncryptedJson;
 use App\Concerns\BelongsToTenant;
+use App\Concerns\HasEncryptedComposition;
 use App\Enums\Confidence;
 use App\Exceptions\Domain\ImmutableRecordException;
+use App\Models\Contracts\EncryptsComposition;
 use Database\Factories\FormulaCostApprovalFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -13,10 +16,10 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /** A signed approval of a product's unit cost on one approved formula version. Append-only: a new approval is a new row. */
-class FormulaCostApproval extends Model
+class FormulaCostApproval extends Model implements EncryptsComposition
 {
     /** @use HasFactory<FormulaCostApprovalFactory> */
-    use BelongsToTenant, HasFactory, HasUuids;
+    use BelongsToTenant, HasEncryptedComposition, HasFactory, HasUuids;
 
     public $timestamps = false;
 
@@ -37,7 +40,7 @@ class FormulaCostApproval extends Model
         return [
             'unit_cost' => DecimalString::class,
             'unit_cost_confidence' => Confidence::class,
-            'material_prices' => 'array',
+            'material_prices' => EncryptedJson::class,
             'approved_at' => 'datetime',
         ];
     }
@@ -64,5 +67,16 @@ class FormulaCostApproval extends Model
     public function approver(): BelongsTo
     {
         return $this->belongsTo(User::class, 'approved_by');
+    }
+
+    public function compositionTenantId(): string
+    {
+        return $this->ownCompositionTenantId();
+    }
+
+    /** @return list<string> */
+    public function encryptedColumns(): array
+    {
+        return ['material_prices'];
     }
 }

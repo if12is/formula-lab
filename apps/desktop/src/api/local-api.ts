@@ -4,7 +4,7 @@
  * No method opens a network connection: pull and push work on FILES the user picks (see plan/02-specs/desktop-offline.md).
  */
 import { weighingSheet } from '@fl/engine';
-import { getMeta, type Db } from '../db/database';
+import { getMeta, setMeta, type Db } from '../db/database';
 import { offlineCostReport, type OfflineCostReport } from '../offline/cost';
 import {
   addDraftVersion, addPrice, createFormula, formulaDetail, listFormulas, replaceDraftLines,
@@ -14,7 +14,7 @@ import { openConflicts, resolveConflict } from '../sync/conflicts';
 import { applyPushResults, buildPushBatch, ensureDeviceId, type ApplyReport } from '../sync/outbox';
 import { applyPull, type PullReport } from '../sync/pull';
 import type { ConflictRecord, PushBatch, PushItemResult } from '../sync/types';
-import { verifyLicense, type LicenseCheck } from '../license/verify';
+import { parseLicenseDate, verifyLicense, type LicenseCheck } from '../license/verify';
 
 export interface AppConfig {
   /** Server public key for licenses (base64). Not a secret. */
@@ -24,6 +24,8 @@ export interface AppConfig {
   readLicense: () => string | null;
   /** Set only when the license is bound to a device (U-09 --device). */
   deviceId?: string | null;
+  /** Hours of clock set-back tolerated (U-09); default is CLOCK_TOLERANCE_HOURS (24). */
+  clockToleranceHours?: number;
 }
 
 export interface AppStatus {
@@ -64,11 +66,34 @@ export class LocalApi {
     };
   }
 
+  /** Verifies the license against the injected clock and the high-water mark (the latest time this install has seen, kept in sync_meta). */
   license(): LicenseCheck {
+    const now = new Date(this.clock.now());
+    const stored = getMeta(this.db, 'license_high_water');
+    const highWater = stored === null ? null : parseLicenseDate(stored);
+    const check = this.verifyAt(now, highWater);
+    // the mark only moves forward, and never while the clock is rolled back
+    if (check.status !== 'clock_rolled_back' && (highWater === null || now.getTime() > highWater.getTime())) {
+      setMeta(this.db, 'license_high_water', now.toISOString().replace(/\.\d{3}Z$/, 'Z'));
+    }
+    return check;
+  }
+
+  /** After an online verification gave a trusted time: it becomes the mark, which is the only way a rolled-back clock is cleared. */
+  confirmOnlineTime(trustedNow: string): void {
+    if (parseLicenseDate(trustedNow) === null) {
+      throw new Error(`confirmOnlineTime needs a Y-m-dTH:i:sZ UTC time, got ${trustedNow}`);
+    }
+    setMeta(this.db, 'license_high_water', trustedNow);
+  }
+
+  private verifyAt(now: Date, highWater: Date | null): LicenseCheck {
     return verifyLicense({
       contents: this.config.readLicense(),
       publicKeyBase64: this.config.licensePublicKey,
-      now: new Date(this.clock.now()),
+      now,
+      highWater,
+      clockToleranceHours: this.config.clockToleranceHours,
       knownPlans: this.config.knownPlans,
       // the license's tenant claim is the tenant NAME (the server compares it with LICENSE_TENANT the same way)
       expectedTenant: this.tenantName(),

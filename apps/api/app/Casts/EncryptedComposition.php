@@ -12,7 +12,7 @@ use InvalidArgumentException;
 
 /**
  * A composition value kept encrypted at rest (U-02) and always a plain string in PHP: a decimal ("decimal", like DecimalString,
- * floats refused) or a row id ("uuid"). Assigning keeps the plaintext in memory until the model is saved (HasEncryptedComposition seals it);
+ * floats refused) a row id ("uuid") or a free-text note ("text"). Assigning keeps the plaintext in memory until the model is saved (HasEncryptedComposition seals it);
  * a stored value that is not sealed is refused, never read as plaintext (unless config crypto.allow_legacy_plaintext is on during the migration window).
  *
  * @implements CastsAttributes<string|null, string|int|null>
@@ -22,6 +22,9 @@ class EncryptedComposition implements CastsAttributes
     public const DECIMAL = 'decimal';
 
     public const UUID = 'uuid';
+
+    /** Free text (a note): any string. */
+    public const TEXT = 'text';
 
     public function __construct(private string $kind = self::DECIMAL) {}
 
@@ -54,6 +57,9 @@ class EncryptedComposition implements CastsAttributes
     {
         if ($value === null) {
             return null;
+        }
+        if ($this->kind === self::TEXT) {
+            return (string) $value;
         }
         if ($this->kind === self::UUID) {
             if (! is_string($value) || $value === '') {

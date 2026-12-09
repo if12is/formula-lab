@@ -144,6 +144,7 @@ return [
     'crypto_decrypt_failed' => 'Could not decrypt :column: the data was altered, was encrypted with another tenant\'s key, or the key is wrong. No fallback value is shown.',
     'crypto_not_encrypted' => 'The value stored in :column is not encrypted. Run crypto:encrypt-compositions (or check the data); nothing is read without encryption.',
     'crypto_verification_failed' => 'The hash check after encryption failed for version :version, so its encryption was rolled back and the data is unchanged.',
+    'crypto_stored_copy_failed' => 'A stored copy (:where) could not be converted and its check failed, so the whole change was rolled back and the data is unchanged.',
     'assistant_eval_file_missing' => 'The assistant eval file does not exist: :path',
     'assistant_eval_invalid_file' => 'The assistant eval file is not valid (bad JSON or unexpected structure): :path',
     'assistant_eval_invalid_case' => 'Eval case :case is not valid: :detail',

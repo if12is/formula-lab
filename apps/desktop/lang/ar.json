@@ -56,6 +56,7 @@
   "license.status.expired": "الترخيص منتهي",
   "license.status.wrong_tenant": "الترخيص لعميل تاني",
   "license.status.wrong_device": "الترخيص مربوط بجهاز تاني",
+  "license.status.clock_rolled_back": "ساعة الجهاز اتأخرت لورا؛ لازم تتحقق من الترخيص أونلاين عشان تكمل",
   "materials.title": "الخامات",
   "materials.description": "الخامات اللي اتسحبت من السيرفر. للقراءة بس: التعديل بيتم على السيرفر.",
   "materials.columns.trade_name": "الاسم التجاري",

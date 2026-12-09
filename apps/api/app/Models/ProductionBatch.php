@@ -3,9 +3,12 @@
 namespace App\Models;
 
 use App\Casts\DecimalString;
+use App\Casts\EncryptedJson;
 use App\Concerns\Auditable;
 use App\Concerns\BelongsToTenant;
+use App\Concerns\HasEncryptedComposition;
 use App\Enums\Production\ProductionBatchStatus;
+use App\Models\Contracts\EncryptsComposition;
 use Database\Factories\ProductionBatchFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -14,10 +17,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /** A batch made from a production order: a snapshot of the approved version, with what was weighed, which lots and what deviated (Q-11). */
-class ProductionBatch extends Model
+class ProductionBatch extends Model implements EncryptsComposition
 {
     /** @use HasFactory<ProductionBatchFactory> */
-    use Auditable, BelongsToTenant, HasFactory, HasUuids;
+    use Auditable, BelongsToTenant, HasEncryptedComposition, HasFactory, HasUuids;
 
     protected $fillable = [
         'tenant_id', 'production_order_id', 'batch_number', 'status', 'formula_version_id', 'formula_hash', 'snapshot', 'operator', 'started_at',
@@ -29,7 +32,7 @@ class ProductionBatch extends Model
     {
         return [
             'status' => ProductionBatchStatus::class,
-            'snapshot' => 'array',
+            'snapshot' => EncryptedJson::class,
             'started_at' => 'datetime',
             'completed_at' => 'datetime',
             'planned_waste_pct' => DecimalString::class,
@@ -72,5 +75,16 @@ class ProductionBatch extends Model
     public function isOpen(): bool
     {
         return $this->status === ProductionBatchStatus::InProgress;
+    }
+
+    public function compositionTenantId(): string
+    {
+        return $this->ownCompositionTenantId();
+    }
+
+    /** @return list<string> */
+    public function encryptedColumns(): array
+    {
+        return ['snapshot'];
     }
 }

@@ -18,8 +18,10 @@ final class LicenseVerifier
      * @param  string|null  $expectedTenant  the tenant this install belongs to, or null to skip the check
      * @param  string|null  $deviceId  the id of this device, or null when it has none
      * @param  string|null  $expectedTenantId  the stable id of this install's tenant; checked against a licence that carries `tenant_id` (which then needs no name match)
+     * @param  CarbonImmutable|null  $highWater  the latest time this install has seen (stored by the caller); a `now` more than $clockToleranceHours before it means the clock was set back
+     * @param  int  $clockToleranceHours  hours of set-back tolerated below $highWater
      */
-    public function verify(?string $contents, ?string $publicKeyBase64, CarbonImmutable $now, array $knownPlans, ?string $expectedTenant = null, ?string $deviceId = null, ?string $expectedTenantId = null): LicenseCheck
+    public function verify(?string $contents, ?string $publicKeyBase64, CarbonImmutable $now, array $knownPlans, ?string $expectedTenant = null, ?string $deviceId = null, ?string $expectedTenantId = null, ?CarbonImmutable $highWater = null, int $clockToleranceHours = 24): LicenseCheck
     {
         if ($contents === null || trim($contents) === '') {
             return new LicenseCheck(LicenseStatus::Missing);
@@ -55,11 +57,11 @@ final class LicenseVerifier
             return new LicenseCheck(LicenseStatus::Unreadable);
         }
 
-        return new LicenseCheck($this->statusOf($license, $now, $knownPlans, $expectedTenant, $deviceId, $expectedTenantId), $license);
+        return new LicenseCheck($this->statusOf($license, $now, $knownPlans, $expectedTenant, $deviceId, $expectedTenantId, $highWater, $clockToleranceHours), $license);
     }
 
     /** @param  list<string>  $knownPlans */
-    private function statusOf(License $license, CarbonImmutable $now, array $knownPlans, ?string $expectedTenant, ?string $deviceId, ?string $expectedTenantId): LicenseStatus
+    private function statusOf(License $license, CarbonImmutable $now, array $knownPlans, ?string $expectedTenant, ?string $deviceId, ?string $expectedTenantId, ?CarbonImmutable $highWater, int $clockToleranceHours): LicenseStatus
     {
         return match (true) {
             ! in_array($license->plan, $knownPlans, true) => LicenseStatus::UnknownPlan,
@@ -68,6 +70,7 @@ final class LicenseVerifier
             $license->device !== null && $license->device !== $deviceId => LicenseStatus::WrongDevice,
             $now->lt($license->issuedAt) => LicenseStatus::NotYetValid,
             $now->gte($license->expiresAt) => LicenseStatus::Expired,
+            $highWater !== null && $now->lt($highWater->subHours($clockToleranceHours)) => LicenseStatus::ClockRolledBack,
             default => LicenseStatus::Valid,
         };
     }

@@ -3,10 +3,13 @@
 namespace App\Models;
 
 use App\Casts\DecimalString;
+use App\Casts\EncryptedJson;
 use App\Concerns\Auditable;
 use App\Concerns\BelongsToTenant;
+use App\Concerns\HasEncryptedComposition;
 use App\Enums\Production\ProductionOrderStatus;
 use App\Enums\Sanad\SanadOutboxKind;
+use App\Models\Contracts\EncryptsComposition;
 use Database\Factories\ProductionOrderFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -15,10 +18,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
 /** An approved formula version made into an order with a batch size, holding a snapshot of what will be made (Q-01). */
-class ProductionOrder extends Model
+class ProductionOrder extends Model implements EncryptsComposition
 {
     /** @use HasFactory<ProductionOrderFactory> */
-    use Auditable, BelongsToTenant, HasFactory, HasUuids;
+    use Auditable, BelongsToTenant, HasEncryptedComposition, HasFactory, HasUuids;
 
     protected $fillable = [
         'tenant_id', 'code', 'batch_number', 'formula_version_id', 'formula_hash', 'snapshot', 'batch_size', 'batch_unit', 'scale_resolution_g', 'units_count',
@@ -30,7 +33,7 @@ class ProductionOrder extends Model
     {
         return [
             'status' => ProductionOrderStatus::class,
-            'snapshot' => 'array',
+            'snapshot' => EncryptedJson::class,
             'sanad_sync' => 'array',
             'batch_size' => DecimalString::class,
             'scale_resolution_g' => DecimalString::class,
@@ -82,5 +85,16 @@ class ProductionOrder extends Model
     public function batch(): HasOne
     {
         return $this->hasOne(ProductionBatch::class);
+    }
+
+    public function compositionTenantId(): string
+    {
+        return $this->ownCompositionTenantId();
+    }
+
+    /** @return list<string> */
+    public function encryptedColumns(): array
+    {
+        return ['snapshot'];
     }
 }

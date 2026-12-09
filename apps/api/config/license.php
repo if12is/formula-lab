@@ -36,6 +36,16 @@ return [
     /* A license bound to a device is valid only on the device with this id; null means this install has no device id (a bound license is then refused). */
     'device_id' => env('LICENSE_DEVICE_ID'),
 
+    /*
+    | Offline clock guard (U-09, OWNER-DECISIONS 24). The install remembers the latest time it has seen (a high-water mark). A clock set back by MORE than this
+    | many hours below that mark invalidates the licence (status clock_rolled_back) until it is verified online; up to this many hours is tolerated (NTP, a time-zone
+    | or DST fix). The owner has not chosen a margin: 24 is the provisional default and can be changed on request.
+    */
+    'clock_tolerance_hours' => (int) env('LICENSE_CLOCK_TOLERANCE_HOURS', 24),
+
+    /* Where the high-water mark is kept (relative paths are under storage/app). */
+    'high_water_path' => env('LICENSE_HIGH_WATER_PATH', 'license/high-water.txt'),
+
     /* Owner side only: path of the file holding the base64 Ed25519 secret key. Used by `license:issue`; never read by the web app. */
     'private_key_path' => env('LICENSE_PRIVATE_KEY_PATH'),
 ];

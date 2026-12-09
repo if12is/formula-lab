@@ -2,10 +2,13 @@
 
 namespace App\Services\License;
 
+use App\Enums\License\LicenseStatus;
 use App\Support\Clock\Clock;
 use App\Support\License\LicenseCheck;
+use App\Support\License\LicenseHighWaterMark;
 use App\Support\License\LicenseVerifier;
 use App\Support\License\PlanAccess;
+use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Storage;
 
 /**
@@ -20,18 +23,40 @@ final class LicenseService
         private readonly Clock $clock,
     ) {}
 
-    /** Verifies the installed file (or the given text) now. */
+    /** Verifies the installed file (or the given text) now, against the high-water mark of the latest time this install has seen (U-09 clock guard). */
     public function check(?string $contents = null): LicenseCheck
     {
-        return $this->verifier->verify(
+        $now = $this->clock->now();
+        $mark = $this->highWaterMark();
+        $check = $this->verifier->verify(
             $contents ?? $this->installedContents(),
             config('license.public_key'),
-            $this->clock->now(),
+            $now,
             $this->catalog->planKeys(),
             config('license.tenant'),
             config('license.device_id'),
             config('license.tenant_id'),
+            $mark->read(),
+            (int) config('license.clock_tolerance_hours'),
         );
+        if ($check->status !== LicenseStatus::ClockRolledBack) {
+            $mark->advance($now);
+        }
+
+        return $check;
+    }
+
+    /** Clears a clock set-back after the time was confirmed online: the mark becomes that trusted time. */
+    public function confirmOnlineTime(CarbonImmutable $trustedNow): void
+    {
+        $this->highWaterMark()->reset($trustedNow);
+    }
+
+    private function highWaterMark(): LicenseHighWaterMark
+    {
+        $path = (string) config('license.high_water_path');
+
+        return new LicenseHighWaterMark(str_starts_with($path, '/') ? $path : Storage::disk('local')->path($path));
     }
 
     public function access(): PlanAccess

@@ -15,6 +15,7 @@ enum LicenseStatus: string
     case Expired = 'expired';
     case WrongTenant = 'wrong_tenant';
     case WrongDevice = 'wrong_device';
+    case ClockRolledBack = 'clock_rolled_back';
 
     public function label(): string
     {

@@ -7,7 +7,11 @@ use App\Actions\Backup\RestoreBackupAction;
 use App\Actions\Backup\VerifyBackupAction;
 use App\Exceptions\Domain\CompositionCryptoException;
 use App\Models\Formula;
+use App\Models\FormulaCostApproval;
 use App\Models\FormulaLine;
+use App\Models\LabTrial;
+use App\Models\ProductionOrder;
+use App\Models\SanadOutbox;
 use App\Models\Tenant;
 use App\Models\TradeMaterial;
 use App\Services\Crypto\CompositionCipher;
@@ -140,5 +144,45 @@ class EncryptedCompositionRestoreTest extends TestCase
         config(['crypto.master_key' => 'base64:'.base64_encode(random_bytes(32))]);
         app(TenantKeyring::class)->flush();
         $this->assertThrowsException(CompositionCryptoException::class, fn () => FormulaLine::query()->where('formula_version_id', $version->id)->firstOrFail()->percent_ww);
+    }
+
+    public function test_stored_copies_of_a_formulation_stay_ciphertext_through_backup_and_restore(): void
+    {
+        $marker = 'Zephyrine-Snapshot-Marker-9931';
+        $order = ProductionOrder::factory()->approved()->create(['snapshot' => ['lines' => [['material' => $marker, 'percent' => '17.250']]]]);
+        $outbox = SanadOutbox::factory()->create(['payload' => ['lines' => [['material' => $marker]]]]);
+        $approval = FormulaCostApproval::factory()->create(['material_prices' => ['m-9' => ['egp_per_kg' => '88.125', 'name' => $marker]]]);
+        $trial = LabTrial::factory()->create(['notes' => $marker]);
+
+        $manifest = app(CreateBackupAction::class)($this->source);
+        $path = $this->directory.'/'.$manifest->file;
+        app(VerifyBackupAction::class)($path);
+        $file = (string) file_get_contents($path);
+        foreach ([$marker, '17.250', '88.125'] as $needle) {
+            $this->assertStringNotContainsString($needle, $file);
+        }
+
+        $this->target = 'fl_u02_restored_'.bin2hex(random_bytes(3));
+        $this->assertTrue(app(RestoreBackupAction::class)($path, $this->target)->allMatch());
+
+        // In the restored database each stored copy is still ciphertext (a jsonb column holds one JSON string)...
+        $pdo = $this->pdo($this->target);
+        foreach ([['production_orders', 'snapshot', $order->id], ['sanad_outbox', 'payload', $outbox->id], ['formula_cost_approvals', 'material_prices', $approval->id], ['lab_trials', 'notes', $trial->id]] as [$table, $column, $id]) {
+            $raw = (string) $pdo->query("select {$column}::text from {$table} where id = '{$id}'")->fetchColumn();
+            $this->assertStringNotContainsString($marker, $raw, "{$table}.{$column}");
+            $this->assertStringContainsString(CompositionCipher::PREFIX, $raw, "{$table}.{$column}");
+        }
+
+        // ...and they open with the master key to exactly what was saved.
+        $this->useDatabase($this->target);
+        $this->assertSame([['material' => $marker, 'percent' => '17.250']], ProductionOrder::query()->findOrFail($order->id)->snapshot['lines']);
+        $this->assertSame($marker, SanadOutbox::query()->findOrFail($outbox->id)->payload['lines'][0]['material']);
+        $this->assertSame('88.125', FormulaCostApproval::query()->findOrFail($approval->id)->material_prices['m-9']['egp_per_kg']);
+        $this->assertSame($marker, LabTrial::query()->findOrFail($trial->id)->notes);
+
+        // A stolen backup with its backup key but without APP_MASTER_KEY stays shut.
+        config(['crypto.master_key' => 'base64:'.base64_encode(random_bytes(32))]);
+        app(TenantKeyring::class)->flush();
+        $this->assertThrowsException(CompositionCryptoException::class, fn () => ProductionOrder::query()->findOrFail($order->id)->snapshot);
     }
 }

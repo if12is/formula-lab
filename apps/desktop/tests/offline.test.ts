@@ -206,6 +206,31 @@ describe('S-09 LocalApi', () => {
     expect(on('device-2').status().license.status).toBe('wrong_device');
   });
 
+  it('clock guard (U-09): a clock set back 0h / 23h / 24h is tolerated, 25h invalidates the offline license until online time is confirmed', () => {
+    const fixture = (name: string): string => readFileSync(new URL(`./fixtures/license/${name}`, import.meta.url), 'utf8');
+    const publicKey = fixture('public-key.txt').trim();
+    const plans = (JSON.parse(readFileSync(new URL('../db/plans.json', import.meta.url), 'utf8')) as { plans: string[] }).plans;
+    const db = dbWith(costingRows());
+    db.prepare('UPDATE tenants SET name = ?').run('Test Tenant');
+    let iso = '2026-12-05T12:00:00Z';
+    const clock = { ...testClock(), now: () => iso };
+    const api = new LocalApi(db, clock, { licensePublicKey: publicKey, knownPlans: plans, readLicense: () => fixture('valid.lic') });
+    const at = (time: string): string => {
+      iso = time;
+      return api.license().status;
+    };
+
+    expect(at('2026-12-05T12:00:00Z')).toBe('valid'); // first sighting: the mark is now 12-05 12:00
+    expect(at('2026-12-05T12:00:00Z')).toBe('valid'); // 0h
+    expect(at('2026-12-04T13:00:00Z')).toBe('valid'); // 23h back
+    expect(at('2026-12-04T12:00:00Z')).toBe('valid'); // exactly 24h back
+    expect(at('2026-12-04T11:00:00Z')).toBe('clock_rolled_back'); // 25h back
+    expect(at('2026-12-02T00:00:00Z')).toBe('clock_rolled_back'); // days back stays blocked
+    api.confirmOnlineTime('2026-12-02T00:00:00Z');
+    expect(at('2026-12-02T00:00:00Z')).toBe('valid'); // cleared by online time
+    expect(() => api.confirmOnlineTime('not a time')).toThrow();
+  });
+
   it('status reports counts, the pending changes and the license state without any network', () => {
     const db = dbWith(costingRows());
     const api = new LocalApi(db, testClock(), { licensePublicKey: null, knownPlans: ['free'], readLicense: () => null });

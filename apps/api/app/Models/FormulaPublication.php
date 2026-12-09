@@ -2,8 +2,11 @@
 
 namespace App\Models;
 
+use App\Casts\EncryptedJson;
 use App\Concerns\BelongsToTenant;
+use App\Concerns\HasEncryptedComposition;
 use App\Exceptions\Domain\ImmutableRecordException;
+use App\Models\Contracts\EncryptsComposition;
 use Database\Factories\FormulaPublicationFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -11,10 +14,10 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /** One push of a finished good to Sanad: the details sent, the hashed decision that allowed it and where it went. Append-only. */
-class FormulaPublication extends Model
+class FormulaPublication extends Model implements EncryptsComposition
 {
     /** @use HasFactory<FormulaPublicationFactory> */
-    use BelongsToTenant, HasFactory, HasUuids;
+    use BelongsToTenant, HasEncryptedComposition, HasFactory, HasUuids;
 
     public $timestamps = false;
 
@@ -31,7 +34,7 @@ class FormulaPublication extends Model
     /** @return array<string, string> */
     protected function casts(): array
     {
-        return ['details' => 'array', 'decision' => 'array', 'published_at' => 'datetime'];
+        return ['details' => EncryptedJson::class, 'decision' => EncryptedJson::class, 'published_at' => 'datetime'];
     }
 
     /** @return BelongsTo<Formula, $this> */
@@ -44,5 +47,16 @@ class FormulaPublication extends Model
     public function costApproval(): BelongsTo
     {
         return $this->belongsTo(FormulaCostApproval::class, 'cost_approval_id');
+    }
+
+    public function compositionTenantId(): string
+    {
+        return $this->ownCompositionTenantId();
+    }
+
+    /** @return list<string> */
+    public function encryptedColumns(): array
+    {
+        return ['details', 'decision'];
     }
 }

@@ -17,6 +17,9 @@ final class TenantKeyring
     /** @var array<string, string> */
     private array $versionTenants = [];
 
+    /** @var array<string, string> */
+    private array $rowTenants = [];
+
     public function __construct(
         private EnsureTenantDataKeyAction $ensureDataKey,
         private KeyWrapper $wrapper,
@@ -55,10 +58,29 @@ final class TenantKeyring
         return $this->versionTenants[$versionId] = $tenantId;
     }
 
+    /**
+     * The tenant of a row of a table that has its own tenant_id (a lab trial, a Sanad device), for a child row that has none.
+     *
+     * @throws CompositionCryptoException When the row does not exist.
+     */
+    public function tenantIdForRow(string $table, string $id): string
+    {
+        if (isset($this->rowTenants[$table.':'.$id])) {
+            return $this->rowTenants[$table.':'.$id];
+        }
+        $tenantId = DB::table($table)->where('id', $id)->value('tenant_id');
+        if (! is_string($tenantId)) {
+            throw CompositionCryptoException::tenantUnknown($id);
+        }
+
+        return $this->rowTenants[$table.':'.$id] = $tenantId;
+    }
+
     /** Forget every cached key (after a re-wrap, or when the master key configuration changes). */
     public function flush(): void
     {
         $this->dataKeys = [];
         $this->versionTenants = [];
+        $this->rowTenants = [];
     }
 }
