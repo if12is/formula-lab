@@ -3,8 +3,8 @@
 namespace App\Actions\ReferenceData;
 
 use App\Exceptions\Domain\ReferenceDataFormatException;
+use App\Support\Security\GuardedHttp;
 use Illuminate\Http\Client\ConnectionException;
-use Illuminate\Support\Facades\Http;
 
 /** Downloads one source file to a local path (over the environment's proxy) and checks it is the kind of file expected, not an error page. */
 final class DownloadSourceFileAction
@@ -19,7 +19,7 @@ final class DownloadSourceFileAction
         $http = config('reference_data.http');
 
         try {
-            $response = Http::withUserAgent($http['user_agent'])
+            $response = GuardedHttp::referenceData()->withUserAgent($http['user_agent'])
                 ->timeout($http['timeout_seconds'])
                 ->retry($http['retries'], $http['retry_sleep_ms'], throw: false)
                 ->get($url);

@@ -1,6 +1,7 @@
 <?php
 
 use App\Exceptions\Domain\SanadLinkException;
+use App\Exceptions\Domain\TenantIsolationException;
 use App\Http\Middleware\ApplyFieldVisibility;
 use App\Http\Middleware\AssignRequestId;
 use App\Http\Middleware\AuthenticateMockSanad;
@@ -15,6 +16,7 @@ use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\RequireTermsAcceptance;
 use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\SetLocale;
+use App\Support\Access\ForbiddenResponse;
 use App\Support\Monitoring\ErrorReporter;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
@@ -97,6 +99,11 @@ return Application::configure(basePath: dirname(__DIR__))
         });
 
         $exceptions->shouldRenderJsonWhen(fn (Request $request): bool => $request->is('api/*', '__mock/*') || $request->expectsJson());
+
+        // U-06: a write that reaches another tenant's row, or a shared catalogue row, is a refusal (403), never a server error.
+        $exceptions->render(function (TenantIsolationException $exception, Request $request) {
+            return ForbiddenResponse::make($request, $exception->getMessage());
+        });
 
         $exceptions->render(function (SanadLinkException $exception, Request $request) {
             if ($request->is('api/*')) {

@@ -2,8 +2,10 @@
 
 namespace App\Services\Backup;
 
+use App\Actions\Backup\CopyBackupOffsiteAction;
 use App\Actions\Backup\CreateBackupAction;
 use App\Actions\Backup\PruneBackupsAction;
+use App\Actions\Backup\PruneOffsiteBackupsAction;
 use App\Actions\Backup\RecordBackupRunAction;
 use App\Actions\Backup\RestoreBackupAction;
 use App\Actions\Backup\VerifyBackupAction;
@@ -12,6 +14,7 @@ use App\Enums\Backup\BackupRunStatus;
 use App\Exceptions\Domain\BackupException;
 use App\Support\Backup\BackupStore;
 use App\Support\Backup\DatabaseDriver;
+use App\Support\Backup\OffsiteStore;
 use App\Support\Clock\Clock;
 use App\Support\DTOs\BackupManifest;
 use App\Support\DTOs\RestoreReport;
@@ -31,16 +34,20 @@ final class BackupService
         private readonly RestoreBackupAction $restore,
         private readonly PruneBackupsAction $prune,
         private readonly RecordBackupRunAction $record,
+        private readonly OffsiteStore $offsite,
+        private readonly CopyBackupOffsiteAction $copyOffsite,
+        private readonly PruneOffsiteBackupsAction $pruneOffsite,
     ) {}
 
     /**
-     * @return array{manifest: BackupManifest, pruned: int}
+     * @return array{manifest: BackupManifest, pruned: int, offsite: array{copied: bool, pruned: int}}
      *
      * @throws BackupException
      */
     public function run(): array
     {
         $startedAt = $this->clock->now();
+        $offsite = ['copied' => false, 'pruned' => 0];
 
         try {
             $manifest = ($this->create)();
@@ -50,12 +57,23 @@ final class BackupService
             throw $exception;
         }
 
+        if ($this->offsite->enabled()) {
+            try {
+                ($this->copyOffsite)($this->store->pathFor($manifest->file));
+                $offsite = ['copied' => true, 'pruned' => ($this->pruneOffsite)()];
+            } catch (Throwable $exception) {
+                // The local backup exists and stays; the run is recorded as failed so the readiness check and the owner hear that the off-site copy is missing.
+                $this->recordFailure(BackupRunKind::Backup, $startedAt, $exception, $manifest->file);
+                throw $exception;
+            }
+        }
+
         ($this->record)(
             BackupRunKind::Backup, BackupRunStatus::Succeeded, $startedAt, $manifest->file, $manifest->sha256,
-            $manifest->encryptedBytes, $manifest->plainBytes, null, null, ['tables' => $manifest->tables, 'pruned' => $pruned],
+            $manifest->encryptedBytes, $manifest->plainBytes, null, null, ['tables' => $manifest->tables, 'pruned' => $pruned, 'offsite' => $offsite],
         );
 
-        return ['manifest' => $manifest, 'pruned' => $pruned];
+        return ['manifest' => $manifest, 'pruned' => $pruned, 'offsite' => $offsite];
     }
 
     /** @throws BackupException */

@@ -170,4 +170,8 @@ return [
     'tenant_foreign_row' => 'You cannot change a record that belongs to another tenant (:table).',
     'tenant_shared_row' => 'This record is part of the shared catalogue and only the platform owner may change it (:table).',
     'tenant_move_row' => 'A record cannot be moved from one tenant to another (:table).',
+    'backup_offsite_failed' => 'The off-site copy failed: :detail',
+    'backup_offsite_mismatch' => 'The off-site copy of :file arrived different from the original (size or SHA-256 does not match) and was removed.',
+    'backup_offsite_none_found' => 'There is no backup on the off-site disk yet.',
+    'backup_local_exists' => 'The file :file already exists locally and will not be overwritten.',
 ];

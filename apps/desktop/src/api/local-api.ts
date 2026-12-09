@@ -72,7 +72,9 @@ export class LocalApi {
       knownPlans: this.config.knownPlans,
       // the license's tenant claim is the tenant NAME (the server compares it with LICENSE_TENANT the same way)
       expectedTenant: this.tenantName(),
-      deviceId: this.config.deviceId ?? null,
+      // a license bound to a device (U-09 --device) is checked against the id this install already keeps for sync (sync_meta.device_id), so the owner reads the id from the
+      // status screen and binds to it; an explicit config value (tests, a future hardware id) wins
+      deviceId: this.config.deviceId ?? (getMeta(this.db, 'device_id') as string | null),
     });
   }
 

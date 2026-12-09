@@ -317,17 +317,32 @@ class SecurityArchitectureTest extends TestCase
         $this->assertGreaterThanOrEqual(3, $sanad);
     }
 
+    public function test_the_desktop_sync_routes_keep_their_throttle_in_front_of_the_licence_check(): void
+    {
+        $sync = 0;
+        foreach (app(Router::class)->getRoutes()->getRoutes() as $route) {
+            if (str_starts_with($route->uri(), 'api/sync/')) {
+                $sync++;
+                $middleware = $this->middlewareOf($route);
+                $this->assertContains('throttle:sync', $middleware, '/'.$route->uri());
+                $this->assertLessThan(array_search('sync.licence', $middleware, true), array_search('throttle:sync', $middleware, true), '/'.$route->uri().': throttle runs after the licence check');
+            }
+        }
+
+        $this->assertGreaterThanOrEqual(2, $sync);
+    }
+
     public function test_every_outbound_http_call_goes_through_the_ssrf_guard(): void
     {
         $seen = 0;
         foreach ($this->appFiles() as $path) {
             $relative = str_replace('\\', '/', substr($path, strlen(app_path()) + 1));
             $source = (string) file_get_contents($path);
-            if (preg_match('/\bHttp::(withHeaders|withToken|baseUrl|timeout|acceptJson|asJson|get|post|put|patch|delete|send|pool)\b|curl_init\s*\(|file_get_contents\s*\(\s*[\'"]https?:/', $source) !== 1) {
+            if (preg_match('/\bHttp::(withHeaders|withToken|baseUrl|timeout|acceptJson|asJson|withUserAgent|withOptions|retry|get|post|put|patch|delete|send|pool)\b|curl_init\s*\(|file_get_contents\s*\(\s*[\'"]https?:/', $source) !== 1) {
                 continue;
             }
             $seen++;
-            $this->assertStringContainsString('OutboundUrlGuard', $source, "{$relative} calls an outbound URL without App\\Support\\Security\\OutboundUrlGuard.");
+            $this->assertMatchesRegularExpression('/OutboundUrlGuard|GuardedHttp/', $source, "{$relative} calls an outbound URL without App\\Support\\Security\\OutboundUrlGuard or GuardedHttp.");
         }
 
         $this->assertGreaterThanOrEqual(2, $seen);
@@ -343,7 +358,7 @@ class SecurityArchitectureTest extends TestCase
 
     public function test_the_named_limiters_are_registered(): void
     {
-        foreach (['uploads', 'assistant', 'sanad'] as $name) {
+        foreach (['uploads', 'assistant', 'sanad', 'sync'] as $name) {
             $this->assertNotNull(RateLimiter::limiter($name), "Rate limiter {$name} is not registered.");
         }
     }

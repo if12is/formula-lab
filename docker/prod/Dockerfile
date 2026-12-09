@@ -90,6 +90,8 @@ FROM php:${PHP_VERSION}-fpm-bookworm AS php-base
 ARG POSTGRES_CLIENT_MAJOR
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 # sodium (backup + crypto) and mbstring are compiled into the official image; the rest is built here, build tools purged after.
+# apt versions follow the pinned Debian/PGDG release; $PHPIZE_DEPS is a list that must be word-split.
+# hadolint ignore=DL3008,SC2086
 RUN set -eux; \
     apt-get update; \
     apt-get install -y --no-install-recommends ca-certificates curl gnupg; \
@@ -145,6 +147,8 @@ RUN set -eux; \
     chown -R root:root bootstrap/cache; chmod -R a+rX bootstrap/cache
 # Smoke test through the app's own EngineRunner (Node + resolver hook + engine + optimizer + HiGHS WASM): a missing piece fails the
 # build, not the first request. The optimizer answers an empty problem with ok:false, so only a crash or an unreadable answer fails.
+# The single quotes keep $r from being expanded by the shell: it is PHP.
+# hadolint ignore=SC2016
 RUN APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= APP_ENV=production \
     php artisan tinker --execute='$r = app(App\Support\Engine\EngineRunner::class)->run("optimize-tier", ["profile" => [], "materials" => []]); echo "engine runner ok: ".json_encode(array_keys($r)).PHP_EOL;'
 

@@ -3,8 +3,8 @@
 namespace App\Support\ReferenceWatch;
 
 use App\Exceptions\Domain\ReferenceWatchException;
+use App\Support\Security\GuardedHttp;
 use Illuminate\Http\Client\ConnectionException;
-use Illuminate\Support\Facades\Http;
 
 /** Reads one public page with the install's generic downloader identity (config/reference_data.php `http`), nothing about the install is sent. */
 final class ReferenceWatchFetcher
@@ -13,7 +13,7 @@ final class ReferenceWatchFetcher
     public function fetch(string $url): WatchPage
     {
         try {
-            $response = Http::withUserAgent((string) config('reference_data.http.user_agent'))
+            $response = GuardedHttp::referenceData()->withUserAgent((string) config('reference_data.http.user_agent'))
                 ->timeout((int) config('reference_data.watch.timeout_seconds'))
                 ->get($url);
         } catch (ConnectionException $exception) {

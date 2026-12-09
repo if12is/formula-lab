@@ -14,7 +14,7 @@ The Laravel scheduler must be running (`* * * * * php artisan schedule:run` in c
 1. Generate the key: `php -r 'echo base64_encode(random_bytes(32));'` and put it in `.env` as `BACKUP_ENCRYPTION_KEY`.
 2. **Keep a copy of that key somewhere else** (password manager, printed in a safe). Without it every backup is unreadable. It is never committed. Keep it separate from `APP_MASTER_KEY` (U-02), and keep a copy of `APP_MASTER_KEY` too: a restored database holds the formula composition encrypted with it.
 3. Optional: `BACKUP_PATH` (default `storage/app/backups`). Put it on a different disk than the database. The PostgreSQL role needs CREATEDB (for the restore test); `pg_dump` and `pg_restore` must be on the PATH (or set `BACKUP_PG_DUMP_BINARY` / `BACKUP_PG_RESTORE_BINARY`).
-4. Copy the backup directory off the server regularly. The owner chose an S3-compatible off-site copy; only the disk definition (`backup_offsite`, `BACKUP_S3_*`) exists, the upload is NOT built until the owner supplies the bucket and keys and approves the flysystem S3 package (HUMAN-TODO CL-2). A backup on the same machine does not survive losing the machine.
+4. **Off-site copy** (owner decision 2026-12-07: S3-compatible). `BACKUP_OFFSITE_ENABLED=true` makes every `backup:run` copy the encrypted file and then its manifest to the disk `backup_offsite` (`BACKUP_S3_*`; AWS S3, Backblaze B2, Cloudflare R2 or MinIO with `BACKUP_S3_ENDPOINT` and path style), compare size and SHA-256 of what arrived, and apply the same 14/8/12 retention there. A copy that arrives different is deleted and the run is recorded as FAILED (the local backup stays), so the readiness check and `backup_runs` tell you. The bucket only ever holds ciphertext; give it a key that can write and list but not delete if the provider allows (retention then needs a second credential or the provider's lifecycle rule). It is OFF by default because the bucket, the keys and the `league/flysystem-aws-s3-v3` package (a dependency the owner has not approved yet) do not exist. The code was tested against a faked disk, never against a real bucket: do one `backup:run` by hand after switching it on and look at the bucket. A backup on the same machine does not survive losing the machine.
 
 ## Check a backup
 `php artisan backup:verify [file]` (default newest): manifest signature (HMAC with the key), SHA-256 of the file against it, then a full authenticated decryption. A changed byte, a cut file, a wrong key or a missing manifest each fail with a clear message.
@@ -31,7 +31,14 @@ The commands deliberately do not overwrite the live database. After a trial rest
 2. Rename the broken database aside and the scratch one into its place, in `psql` on the `postgres` database: `ALTER DATABASE formula_lab RENAME TO formula_lab_broken;` then `ALTER DATABASE <scratch_db> RENAME TO formula_lab;` (disconnect sessions first).
 3. Start the app, open a few formulas, check the latest `audit_log` entries. Keep `formula_lab_broken` until you are sure.
 
+## Recovery on a new server (the machine and its disk are gone)
+You need three things from your password manager: `BACKUP_ENCRYPTION_KEY`, `APP_MASTER_KEY` (the restored composition is sealed with it) and the bucket keys.
+1. Install the app, set the three values in `.env`, `BACKUP_OFFSITE_ENABLED=true`.
+2. `php artisan backup:fetch-offsite` (the newest, or a name) copies the file and manifest into `BACKUP_PATH`; it never overwrites a local file and never decrypts.
+3. `php artisan backup:verify` then `php artisan backup:restore --into=<new_db>` and go live as above. Proved end to end in `tests/Feature/Backup/EncryptedCompositionRestoreTest.php` (real `pg_dump`/`pg_restore`, test keys): the restored composition opens with the master key and stays shut without it.
+
 ## When something fails
 - `BACKUP_ENCRYPTION_KEY` missing/invalid: set it (see above); the failed run is already in `backup_runs`.
 - `pg_dump failed: ...`: the message carries the tool's own error (credentials, version mismatch, server down). Use a `pg_dump` at least as new as the server.
+- Off-site copy failed (`backup_runs` row of kind backup, status failed, reason names the file): the disk is unreachable or the bucket/keys are wrong; the local backup is fine. Fix and run `backup:run` again.
 - Counts differ after a restore: a real problem, do not rely on that backup; run `backup:run` again and test again.

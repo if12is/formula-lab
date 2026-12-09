@@ -70,4 +70,14 @@ class RateLimitTest extends TestCase
         $this->getJson('/api/sanad/v1/outbox')->assertUnauthorized();
         $this->getJson('/api/sanad/v1/outbox')->assertStatus(429)->assertJson(['message' => __('sanad.throttled')]);
     }
+
+    public function test_the_desktop_sync_endpoints_answer_429_after_the_limit_before_any_licence_work(): void
+    {
+        RateLimiter::clear('sync');
+        config(['security.rate_limits.sync_per_minute' => 2]);
+
+        $this->postJson(route('api.sync.push'), [])->assertStatus(401);
+        $this->getJson(route('api.sync.pull'))->assertStatus(401);
+        $this->getJson(route('api.sync.pull'))->assertStatus(429)->assertJson(['message' => __('security.sync_throttled')]);
+    }
 }

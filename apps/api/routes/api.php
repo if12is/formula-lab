@@ -35,7 +35,7 @@ Route::prefix('assistant')->name('assistant.')->middleware(['assistant.enabled',
 });
 
 // The desktop sync (V-07, plan/02-specs/desktop-offline.md): signed-licence authenticated (U-09), no session, no CSRF.
-Route::prefix('sync')->name('api.sync.')->middleware('sync.licence')->group(function () {
+Route::prefix('sync')->name('api.sync.')->middleware(['throttle:sync', 'sync.licence'])->group(function () {
     Route::post('push', SyncPushController::class)->name('push');
     Route::get('pull', SyncPullController::class)->name('pull');
 });

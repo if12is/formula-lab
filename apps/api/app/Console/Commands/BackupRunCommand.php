@@ -26,6 +26,10 @@ class BackupRunCommand extends Command
         $this->components->info(__('backup.command.created', ['file' => $manifest->file, 'bytes' => $manifest->encryptedBytes]));
         $this->line(__('backup.command.sha256', ['hash' => $manifest->sha256]));
         $this->line(__('backup.command.pruned', ['count' => $result['pruned']]));
+        if ($result['offsite']['copied']) {
+            $this->line(__('backup.command.offsite_copied'));
+            $this->line(__('backup.command.offsite_pruned', ['count' => $result['offsite']['pruned']]));
+        }
 
         return self::SUCCESS;
     }

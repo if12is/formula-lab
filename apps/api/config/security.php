@@ -47,6 +47,8 @@ return [
     'rate_limits' => [
         /* File uploads (certificates of analysis, pack images, EDA documents): requests per minute per client (per user once accounts exist, U-01). */
         'uploads_per_minute' => (int) env('SECURITY_UPLOADS_PER_MINUTE', 20),
+        /* Desktop sync (/api/sync/*): requests per minute per device or, before the device header is read, per IP. An operating limit, not a business number. */
+        'sync_per_minute' => (int) env('SECURITY_SYNC_PER_MINUTE', 120),
     ],
 
     /*

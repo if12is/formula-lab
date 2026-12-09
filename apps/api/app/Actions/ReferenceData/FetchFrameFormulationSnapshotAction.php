@@ -5,8 +5,8 @@ namespace App\Actions\ReferenceData;
 use App\Exceptions\Domain\ReferenceDataFormatException;
 use App\Support\ReferenceData\FrameFormulationParser;
 use App\Support\ReferenceData\FrameFormulationSnapshot;
+use App\Support\Security\GuardedHttp;
 use Illuminate\Http\Client\ConnectionException;
-use Illuminate\Support\Facades\Http;
 
 /**
  * Reads the public frame formulation pages (the index, then every formulation of the requested product categories, one request at a time with a
@@ -60,7 +60,7 @@ final class FetchFrameFormulationSnapshotAction
         $http = config('reference_data.http');
 
         try {
-            $response = Http::withUserAgent($http['user_agent'])->timeout($http['timeout_seconds'])->retry($http['retries'], $http['retry_sleep_ms'], throw: false)->get($url);
+            $response = GuardedHttp::referenceData()->withUserAgent($http['user_agent'])->timeout($http['timeout_seconds'])->retry($http['retries'], $http['retry_sleep_ms'], throw: false)->get($url);
         } catch (ConnectionException $exception) {
             throw ReferenceDataFormatException::downloadFailed($url, $exception->getMessage());
         }

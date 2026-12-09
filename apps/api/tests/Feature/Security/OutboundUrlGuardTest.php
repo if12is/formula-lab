@@ -6,7 +6,12 @@ use App\Exceptions\Domain\OutboundUrlRejectedException;
 use App\Exceptions\Domain\SanadIntegrationException;
 use App\Integrations\Anthropic\HttpMessagesClient;
 use App\Integrations\Sanad\SanadClient;
+use App\Support\Security\GuardedHttp;
 use App\Support\Security\OutboundUrlGuard;
+use GuzzleHttp\Psr7\Request as GuzzleRequest;
+use GuzzleHttp\Psr7\Response as GuzzleResponse;
+use GuzzleHttp\Psr7\Uri;
+use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Support\Facades\Http;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
@@ -161,5 +166,31 @@ class OutboundUrlGuardTest extends TestCase
         } catch (SanadIntegrationException $exception) {
             $this->fail('Unexpected '.$exception->getMessage());
         }
+    }
+
+    public function test_the_reference_data_client_refuses_a_forbidden_address_before_any_request_is_sent(): void
+    {
+        $this->inProduction();
+        Http::preventStrayRequests();
+
+        $this->expectException(OutboundUrlRejectedException::class);
+
+        GuardedHttp::referenceData()->get('https://169.254.169.254/latest/meta-data');
+    }
+
+    public function test_the_reference_data_client_checks_every_redirect_hop_and_follows_at_most_five(): void
+    {
+        $this->inProduction();
+        $options = (new \ReflectionProperty(PendingRequest::class, 'options'))->getValue(GuardedHttp::referenceData());
+        $redirects = $options['allow_redirects'];
+
+        $this->assertSame(5, $redirects['max']);
+        $request = new GuzzleRequest('GET', 'https://static.example.org/file');
+        $response = new GuzzleResponse(302, ['Location' => 'http://169.254.169.254/']);
+
+        // A public host answering with a redirect to the metadata address is refused; a redirect to another public host is not.
+        $this->assertThrows(fn () => $redirects['on_redirect']($request, $response, new Uri('http://169.254.169.254/')), OutboundUrlRejectedException::class);
+        $redirects['on_redirect']($request, $response, new Uri('https://cdn.example.org/file'));
+        $this->addToAssertionCount(1);
     }
 }

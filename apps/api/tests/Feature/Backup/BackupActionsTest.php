@@ -283,8 +283,9 @@ class BackupActionsTest extends TestCase
         $shipped = (require config_path('backup.php'))['retention'];
 
         $this->assertSame(['daily' => 14, 'weekly' => 8, 'monthly' => 12], $shipped);
-        $this->assertSame('backup_offsite', (require config_path('backup.php'))['offsite_disk']);
+        $this->assertSame('backup_offsite', (require config_path('backup.php'))['offsite']['disk']);
         $this->assertSame('s3', (require config_path('filesystems.php'))['disks']['backup_offsite']['driver']);
+        $this->assertFalse((require config_path('backup.php'))['offsite']['enabled'], 'the off-site copy is off until the owner supplies a bucket and the S3 package');
     }
 
     public function test_the_store_resolves_the_newest_backup_by_default_and_complains_when_there_is_none(): void

@@ -189,6 +189,23 @@ describe('S-09 LocalApi', () => {
     expect(none.ok).toBe(false);
   });
 
+  it('a license bound to a device is checked against the id the install keeps for sync: valid on that device, wrong_device on another (U-09)', () => {
+    const fixture = (name: string): string => readFileSync(new URL(`./fixtures/license/${name}`, import.meta.url), 'utf8');
+    const publicKey = fixture('public-key.txt').trim();
+    const plans = (JSON.parse(readFileSync(new URL('../db/plans.json', import.meta.url), 'utf8')) as { plans: string[] }).plans;
+    const clock = testClock();
+    const on = (deviceId: string) => {
+      const db = dbWith(costingRows());
+      db.prepare("UPDATE sync_meta SET value = ? WHERE key = 'device_id'").run(deviceId);
+      db.prepare('UPDATE tenants SET name = ?').run('Test Tenant');
+
+      return new LocalApi(db, clock, { licensePublicKey: publicKey, knownPlans: plans, readLicense: () => fixture('device.lic') });
+    };
+    // device.lic: issued for device-1 with a throwaway key, valid 2026-12-01 .. 2027-12-01; the test clock says 2026-12-02
+    expect(on('device-1').status().license.status).toBe('valid');
+    expect(on('device-2').status().license.status).toBe('wrong_device');
+  });
+
   it('status reports counts, the pending changes and the license state without any network', () => {
     const db = dbWith(costingRows());
     const api = new LocalApi(db, testClock(), { licensePublicKey: null, knownPlans: ['free'], readLicense: () => null });

@@ -64,4 +64,24 @@ class BackupException extends BusinessRuleViolationException
     {
         return new self(__('exceptions.backup_tool_failed', ['tool' => $tool, 'detail' => $detail]));
     }
+
+    public static function offsiteFailed(string $detail): self
+    {
+        return new self(__('exceptions.backup_offsite_failed', ['detail' => $detail]));
+    }
+
+    public static function offsiteMismatch(string $file): self
+    {
+        return new self(__('exceptions.backup_offsite_mismatch', ['file' => $file]));
+    }
+
+    public static function offsiteNoneFound(): self
+    {
+        return new self(__('exceptions.backup_offsite_none_found'));
+    }
+
+    public static function localExists(string $file): self
+    {
+        return new self(__('exceptions.backup_local_exists', ['file' => $file]));
+    }
 }

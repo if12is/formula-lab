@@ -130,13 +130,13 @@ importers:
       '@capacitor/android':
         specifier: ^7.6.11
         version: 7.6.11(@capacitor/core@7.6.11)
-      '@capacitor/cli':
-        specifier: ^7.6.11
-        version: 7.6.11
       '@capacitor/core':
         specifier: ^7.6.11
         version: 7.6.11
     devDependencies:
+      '@capacitor/cli':
+        specifier: ^7.6.11
+        version: 7.6.11
       '@types/node':
         specifier: ^22.0.0
         version: 22.20.5

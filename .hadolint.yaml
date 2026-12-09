@@ -1,0 +1,6 @@
+# Hadolint settings for docker/prod/Dockerfile and docker/dev/php.Dockerfile.
+# DL3025: the only shell-form commands are HEALTHCHECK probes, which need a pipe or grep; every CMD/ENTRYPOINT is in JSON form.
+# DL3008: apt packages follow the pinned Debian/PGDG release of the base image instead of per-package versions (the base tag is pinned).
+ignored:
+  - DL3025
+  - DL3008

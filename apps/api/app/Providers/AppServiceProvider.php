@@ -68,6 +68,7 @@ class AppServiceProvider extends ServiceProvider
         $this->registerSanadRateLimiter();
         $this->registerAssistantRateLimiter();
         $this->registerUploadRateLimiter();
+        $this->registerSyncRateLimiter();
 
         $this->registerAreaGates();
 
@@ -117,6 +118,14 @@ class AppServiceProvider extends ServiceProvider
             ->response(fn (Request $request, array $headers) => $request->expectsJson()
                 ? response()->json(['message' => __('security.throttled')], 429, $headers)
                 : response(__('security.throttled'), 429, $headers)));
+    }
+
+    /** U-06: limit for the desktop sync endpoints, per client IP (the licence check is cheap but not free: a flood must not reach it unbounded; a header the client chooses would be no key). */
+    private function registerSyncRateLimiter(): void
+    {
+        RateLimiter::for('sync', fn (Request $request): Limit => Limit::perMinute((int) config('security.rate_limits.sync_per_minute'))
+            ->by((string) $request->ip())
+            ->response(fn (Request $request, array $headers) => response()->json(['message' => __('security.sync_throttled')], 429, $headers)));
     }
 
     /** U-01: one Gate per area ability in config/rbac.php (`formulas.view`, `costs.manage`...), so a route group and a FormRequest ask the same question. */

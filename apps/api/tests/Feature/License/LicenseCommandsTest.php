@@ -7,6 +7,7 @@ use App\Enums\License\LicenseStatus;
 use App\Exceptions\Domain\LicenseException;
 use App\Services\License\LicenseService;
 use Carbon\CarbonImmutable;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 /** U-09: the owner-side commands and the verify command, end to end with throwaway keys in a temp directory. */
@@ -74,7 +75,7 @@ class LicenseCommandsTest extends TestCase
 
     private function deprecation(): string
     {
-        return \Illuminate\Support\Str::before(__('license.command.name_only_deprecated'), ':');
+        return Str::before(__('license.command.name_only_deprecated'), ':');
     }
 
     public function test_issue_with_a_tenant_id_signs_it_and_without_one_warns_of_the_deprecation(): void

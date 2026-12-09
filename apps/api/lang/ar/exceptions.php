@@ -170,4 +170,8 @@ return [
     'tenant_foreign_row' => 'لا يمكنك تعديل سجل يخص جهة أخرى (:table).',
     'tenant_shared_row' => 'هذا السجل من الكتالوج المشترك ولا يعدّله إلا مالك المنصة (:table).',
     'tenant_move_row' => 'لا يمكن نقل سجل من جهة إلى أخرى (:table).',
+    'backup_offsite_failed' => 'النسخة الخارجية فشلت: :detail',
+    'backup_offsite_mismatch' => 'النسخة الخارجية :file وصلت مختلفة عن الأصل (الحجم أو SHA-256 مش مطابق)، واتمسحت.',
+    'backup_offsite_none_found' => 'مفيش أي نسخة احتياطية على القرص الخارجي لسه.',
+    'backup_local_exists' => 'الملف :file موجود محليًا بالفعل، ومش هنكتب فوقه.',
 ];

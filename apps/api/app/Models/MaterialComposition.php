@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Casts\DecimalString;
 use App\Concerns\Auditable;
+use App\Concerns\BelongsToTenantThrough;
 use App\Enums\Confidence;
 use Database\Factories\MaterialCompositionFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -15,9 +16,15 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class MaterialComposition extends Model
 {
     /** @use HasFactory<MaterialCompositionFactory> */
-    use Auditable, HasFactory, HasUuids;
+    use Auditable, BelongsToTenantThrough, HasFactory, HasUuids;
 
     protected $fillable = ['trade_material_id', 'cas', 'inci', 'pct_ww', 'source_id', 'confidence', 'valid_from', 'created_by'];
+
+    /** @return array{0: string, 1: class-string<Model>} U-06: a component belongs to the tenant of its material (the shared catalogue's are read-only for tenants). */
+    public static function tenantParent(): array
+    {
+        return ['trade_material_id', TradeMaterial::class];
+    }
 
     /** @return array<string, string> */
     protected function casts(): array

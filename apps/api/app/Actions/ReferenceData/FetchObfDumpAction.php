@@ -3,8 +3,8 @@
 namespace App\Actions\ReferenceData;
 
 use App\Exceptions\Domain\ReferenceDataFormatException;
+use App\Support\Security\GuardedHttp;
 use Illuminate\Http\Client\ConnectionException;
-use Illuminate\Support\Facades\Http;
 
 /**
  * E-09: downloads the Open Beauty Facts bulk dump (one gzip file, streamed to disk because it is large) over the environment's proxy and checks it is a
@@ -17,7 +17,7 @@ final class FetchObfDumpAction
         $http = config('reference_data.http');
 
         try {
-            $response = Http::withUserAgent($http['user_agent'])
+            $response = GuardedHttp::referenceData()->withUserAgent($http['user_agent'])
                 ->timeout($http['timeout_seconds'] * 10)
                 ->retry($http['retries'], $http['retry_sleep_ms'], throw: false)
                 ->withOptions(['sink' => $targetPath])

@@ -26,6 +26,7 @@ use App\Models\FormulaVersionTransition;
 use App\Models\IfraCertificate;
 use App\Models\LabMeasurement;
 use App\Models\LabTrial;
+use App\Models\MaterialComposition;
 use App\Models\PackagingBom;
 use App\Models\PackagingBomLine;
 use App\Models\PackagingCompatibility;
@@ -105,8 +106,8 @@ return [
         'production_orders' => ProductionOrder::class,
         'production_batches' => ProductionBatch::class,
         'production_batch_cost_snapshots' => ProductionBatchCostSnapshot::class,
-        'formula_publications' => FormulaPublication::class,
         'batch_reports' => BatchReport::class,
+        'formula_publications' => FormulaPublication::class,
         'formula_cost_approvals' => FormulaCostApproval::class,
         'tier_profiles' => TierProfile::class,
         'export_logs' => ExportLog::class,
@@ -167,11 +168,12 @@ return [
         'shipping_document_events' => ShippingDocumentEvent::class,
         'sync_conflict_decisions' => SyncConflictDecision::class,
         'data_quality_uses' => DataQualityUse::class,
+        // U-06: the components of a trade material (its own or the shared catalogue's) follow the material; a shared material's are changed only by the platform tenant.
+        'material_compositions' => MaterialComposition::class,
     ],
 
     'global' => [
         'substances' => 'reference data of substances (CAS, INCI), the same for every tenant',
-        'material_compositions' => 'composition of a base substance: reference data keyed by substance',
         'cosing_entries' => 'regulatory reference data (CosIng)',
         'ifra_standards' => 'regulatory reference data (IFRA)',
         'ifra_standard_limits' => 'regulatory reference data (IFRA)',

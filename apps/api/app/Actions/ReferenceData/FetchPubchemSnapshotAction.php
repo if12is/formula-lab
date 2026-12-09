@@ -4,9 +4,9 @@ namespace App\Actions\ReferenceData;
 
 use App\Exceptions\Domain\ReferenceDataFormatException;
 use App\Support\ReferenceData\PubchemSnapshot;
+use App\Support\Security\GuardedHttp;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\Response;
-use Illuminate\Support\Facades\Http;
 
 /**
  * E-04: looks each CAS number up in PubChem PUG REST, one request at a time with a pause between them (the usage policy allows 5 requests per second at
@@ -78,7 +78,7 @@ final class FetchPubchemSnapshotAction
             usleep($pause * 1000);
 
             try {
-                $response = Http::withUserAgent($http['user_agent'])->timeout($http['timeout_seconds'])->get($url);
+                $response = GuardedHttp::referenceData()->withUserAgent($http['user_agent'])->timeout($http['timeout_seconds'])->get($url);
             } catch (ConnectionException $exception) {
                 $failure = $exception->getMessage();
                 usleep($attempt * (int) config('reference_data.pubchem.retry_backoff_ms') * 1000);

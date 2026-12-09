@@ -23,11 +23,16 @@ return [
     ],
 
     /*
-    | Off-site copy (OWNER-DECISIONS item 10: S3-compatible). Only the DISK is defined here (config/filesystems.php, `backup_offsite`, read from
-    | BACKUP_S3_*): no upload is built, and none can run until the owner supplies the bucket and keys (HUMAN-TODO CL-2) and approves adding the
-    | league/flysystem-aws-s3-v3 dependency. Nothing is ever uploaded by this setting alone.
+    | Off-site copy (OWNER-DECISIONS item 10: S3-compatible). After each `backup:run` the encrypted file and its manifest are copied to this disk (config/filesystems.php,
+    | `backup_offsite`, read from BACKUP_S3_*), checked by size and SHA-256, and the same 14/8/12 retention is applied there. It is OFF until BACKUP_OFFSITE_ENABLED=true:
+    | it needs the owner's bucket and keys (HUMAN-TODO CL-2) and the league/flysystem-aws-s3-v3 package, which the owner has not yet approved adding. The code only uses the
+    | filesystem contract, so it is tested against a fake disk. The bucket only ever holds ciphertext; the key never leaves the server and the owner's password manager.
     */
-    'offsite_disk' => env('BACKUP_OFFSITE_DISK', 'backup_offsite'),
+    'offsite' => [
+        'enabled' => (bool) env('BACKUP_OFFSITE_ENABLED', false),
+        'disk' => env('BACKUP_OFFSITE_DISK', 'backup_offsite'),
+        'prefix' => env('BACKUP_OFFSITE_PREFIX', 'fl-backups'),
+    ],
 
     /* Tables whose row counts are written into each manifest and compared after a restore. A name that does not exist is skipped. */
     'key_tables' => [
