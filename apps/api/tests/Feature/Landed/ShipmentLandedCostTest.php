@@ -16,6 +16,7 @@ use App\Models\TradeMaterial;
 use App\Services\Costing\CostReportService;
 use App\Services\Landed\ShipmentCostService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Process;
 use Tests\Concerns\BuildsCostedFormulas;
 use Tests\TestCase;
 
@@ -216,6 +217,21 @@ class ShipmentLandedCostTest extends TestCase
 
         $this->assertFalse($delivered['ok']);
         $this->assertSame('Material A', $delivered['missing'][0]['material']);
+    }
+
+    public function test_several_shipments_are_costed_in_one_engine_process_with_the_same_figures_as_one_by_one(): void
+    {
+        $first = $this->deliveredShipment(TradeMaterial::factory()->create(['trade_name' => 'Batch A']), '10', '100', 'BATCH-A');
+        $second = $this->deliveredShipment(TradeMaterial::factory()->create(['trade_name' => 'Batch B']), '25', '200', 'BATCH-B');
+        $service = app(ShipmentCostService::class);
+
+        $reports = $service->reports([$first->fresh(), $second->fresh()]);
+        Process::preventStrayProcesses();
+
+        $this->assertSame([(string) $first->id, (string) $second->id], array_keys($reports));
+        $this->assertSame('11', $reports[(string) $first->id]['lines'][0]['deliveredUnitCostPerKg']['value']);
+        $this->assertSame('27', $reports[(string) $second->id]['lines'][0]['deliveredUnitCostPerKg']['value']);
+        $this->assertSame($reports[(string) $first->id], $service->report($first->fresh()), 'an answered shipment is not sent again');
     }
 
     /** A complete shipment of 100 kg of the material at `price` EGP per kg plus `freight` EGP of freight: delivered = price + freight / 100. */

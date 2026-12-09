@@ -20,6 +20,9 @@ final class ShipmentCostService
     /** The lang group that names what a gap is about (quantity, price, fx, tax, charge ...). */
     private const GAP_SUBJECTS = 'landed.gap_subjects';
 
+    /** Shipments sent to the engine in one Node process. */
+    private const BATCH = 25;
+
     /** @var array<string, array<string, mixed>> The engine's answer per shipment id and state, for the rest of the request. */
     private array $memo = [];
 
@@ -37,10 +40,37 @@ final class ShipmentCostService
      */
     public function report(Shipment $shipment): array
     {
-        $payload = $this->input->build($shipment);
-        $key = $shipment->getKey().'|'.md5((string) json_encode($payload));
+        return $this->reports([$shipment])[(string) $shipment->getKey()];
+    }
 
-        return $this->memo[$key] ??= $this->engine->run('landed-cost', $payload);
+    /**
+     * The engine's reports of several shipments, worked out in one Node process (not one each), keyed by shipment id. A shipment already
+     * answered in this request, in the same state, is not sent again.
+     *
+     * @param  iterable<Shipment>  $shipments
+     * @return array<string, array<string, mixed>>
+     *
+     * @throws EngineException When the engine cannot answer.
+     */
+    public function reports(iterable $shipments): array
+    {
+        $keys = [];
+        $pending = [];
+        foreach ($shipments as $shipment) {
+            $payload = $this->input->build($shipment);
+            $keys[(string) $shipment->getKey()] = $key = $shipment->getKey().'|'.md5((string) json_encode($payload));
+            if (! isset($this->memo[$key])) {
+                $pending[$key] = $payload;
+            }
+        }
+
+        foreach (array_chunk($pending, self::BATCH, true) as $batch) {
+            foreach (array_combine(array_keys($batch), $this->engine->runLines('landed-cost', array_values($batch))) as $key => $report) {
+                $this->memo[$key] = $report;
+            }
+        }
+
+        return array_map(fn (string $key): array => $this->memo[$key], $keys);
     }
 
     /**

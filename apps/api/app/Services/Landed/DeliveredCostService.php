@@ -36,8 +36,10 @@ final class DeliveredCostService
             ->orderByDesc('shipment_date')->orderByDesc('created_at')->orderBy('id')
             ->get();
 
+        $reports = $this->costs->reports($shipments);
+
         foreach ($shipments as $shipment) {
-            $report = $this->costs->report($shipment);
+            $report = $reports[(string) $shipment->getKey()];
             if (($report['ok'] ?? false) !== true) {
                 continue;
             }
