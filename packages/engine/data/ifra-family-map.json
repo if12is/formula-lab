@@ -1,12 +1,12 @@
 {
   "id": "ifra-family-map",
-  "version": "0.1.0",
-  "status": "draft",
-  "purpose": "Which IFRA product category each product family falls under, decided from the product types the IFRA 51st Amendment guidance (Table 12) lists. A family the guidance does not name stays unmapped (null), never guessed. basis: named = the family is the guidance product type; inferred = the family is assumed to fall under a named generic entry (review); unmapped = the guidance does not settle it.",
+  "version": "0.2.0",
+  "status": "self_reviewed",
+  "purpose": "Which IFRA product category each product family falls under, decided from the product types the IFRA 51st Amendment guidance (Table 12) lists. Every family has a category (E-13, owner decision 2026-12-07 item 2): where the guidance does not name the family, the candidate categories the guidance offers are compared on the imported IFRA 51st limits and the stricter one is taken (basis inferred, resolution strictest_candidate); a family with no candidate is inferred from the guidance text and says so. basis: named = the family is the guidance product type; inferred = the family is assumed to fall under a named generic entry (review); unmapped = the guidance does not settle it.",
   "source": {
     "document": "ifra-categories.json (IFRA 51st Amendment guidance, Table 12)",
     "confidence": "L4_regulatory_db",
-    "review": "pending: a regulatory reviewer must confirm every inferred row"
+    "review": "self_reviewed by Claude (Sonnet 5.5), an AI agent, not a regulatory expert, on 2026-12-09. Every row cites a product type that is listed under its category in the imported guidance; the strictness evidence counts come from the imported IFRA 51st standards (limit rows with a number, 171 standards). A regulatory reviewer may still overrule any inferred row."
   },
   "mappings": [
     {
@@ -22,7 +22,8 @@
       "otherCandidates": [],
       "familyFileCategory": "10A",
       "agreesWithFamilyFile": true,
-      "note": ""
+      "note": "",
+      "previousFamilyFileCategory": "10A"
     },
     {
       "familyCode": "laundry_powder",
@@ -39,7 +40,8 @@
       ],
       "familyFileCategory": "10A",
       "agreesWithFamilyFile": true,
-      "note": "The guidance puts machine detergents with minimal skin contact (pods, tabs) in category 12; powders are named only under the skin-contact entry."
+      "note": "The guidance puts machine detergents with minimal skin contact (pods, tabs) in category 12; powders are named only under the skin-contact entry.",
+      "previousFamilyFileCategory": "10A"
     },
     {
       "familyCode": "laundry_liquid",
@@ -56,7 +58,8 @@
       ],
       "familyFileCategory": "10A",
       "agreesWithFamilyFile": true,
-      "note": "Same as laundry_powder: liquid tabs and pods are category 12 in the guidance."
+      "note": "Same as laundry_powder: liquid tabs and pods are category 12 in the guidance.",
+      "previousFamilyFileCategory": "10A"
     },
     {
       "familyCode": "floor_cleaner",
@@ -71,7 +74,8 @@
       "otherCandidates": [],
       "familyFileCategory": "10A",
       "agreesWithFamilyFile": true,
-      "note": "Floor cleaner assumed to be a hard surface cleaner (the entry says \"of all types\"); floor wax is a separate 10A entry."
+      "note": "Floor cleaner assumed to be a hard surface cleaner (the entry says \"of all types\"); floor wax is a separate 10A entry.",
+      "previousFamilyFileCategory": "10A"
     },
     {
       "familyCode": "glass_cleaner",
@@ -86,9 +90,11 @@
       "otherCandidates": [
         "10B"
       ],
-      "familyFileCategory": "10B",
-      "agreesWithFamilyFile": false,
-      "note": "Assumed a hard surface cleaner. A spray glass cleaner could be argued as 10B; the guidance names only insecticide, air freshener and animal sprays under 10B."
+      "familyFileCategory": "10A",
+      "agreesWithFamilyFile": true,
+      "note": "Assumed a hard surface cleaner. A spray glass cleaner could be argued as 10B; the guidance names only insecticide, air freshener and animal sprays under 10B. The family registry said 10B (an unverified research default, L7); the guidance names no spray glass cleaner under 10B and 10A is the stricter (10A has the lower limit in 82 standards, 10B in 6 (72 equal)), so the guidance wins.",
+      "previousFamilyFileCategory": "10B",
+      "resolution": "guidance_over_registry"
     },
     {
       "familyCode": "bathroom_cleaner",
@@ -103,7 +109,8 @@
       "otherCandidates": [],
       "familyFileCategory": "10A",
       "agreesWithFamilyFile": true,
-      "note": ""
+      "note": "",
+      "previousFamilyFileCategory": "10A"
     },
     {
       "familyCode": "degreaser",
@@ -118,7 +125,8 @@
       "otherCandidates": [],
       "familyFileCategory": "10A",
       "agreesWithFamilyFile": true,
-      "note": "Kitchen degreaser assumed to be a hard surface cleaner."
+      "note": "Kitchen degreaser assumed to be a hard surface cleaner.",
+      "previousFamilyFileCategory": "10A"
     },
     {
       "familyCode": "fabric_softener",
@@ -133,20 +141,28 @@
       "otherCandidates": [],
       "familyFileCategory": "10A",
       "agreesWithFamilyFile": true,
-      "note": "Fabric softener sheets are category 12 and are not this family."
+      "note": "Fabric softener sheets are category 12 and are not this family.",
+      "previousFamilyFileCategory": "10A"
     },
     {
       "familyCode": "laundry_fragrance",
-      "ifraCategory": null,
-      "basis": "unmapped",
-      "guidanceProductTypes": [],
+      "ifraCategory": "10A",
+      "basis": "inferred",
+      "guidanceProductTypes": [
+        {
+          "category": "10A",
+          "productType": "Machine laundry detergents with skin contact (e.g., liquids, powders) including concentrates"
+        }
+      ],
       "otherCandidates": [
-        "10A",
         "12"
       ],
       "familyFileCategory": "10A",
-      "agreesWithFamilyFile": false,
-      "note": "A laundry booster is not named in the guidance; it could fall under textile treatment products (10A) or a dryer or deodorizer entry (12)."
+      "agreesWithFamilyFile": true,
+      "note": "A laundry booster is not named in the guidance. Candidates 10A (machine laundry with skin contact) and 12 (minimal skin contact): the stricter one is taken, 10A.",
+      "previousFamilyFileCategory": "10A",
+      "resolution": "strictest_candidate",
+      "strictnessEvidence": "10A has the lower limit in 38 standards, 12 in 1 (1 equal)"
     },
     {
       "familyCode": "shampoo",
@@ -161,7 +177,8 @@
       "otherCandidates": [],
       "familyFileCategory": "9",
       "agreesWithFamilyFile": true,
-      "note": "Dry (waterless) shampoo is 7B and is not this family."
+      "note": "Dry (waterless) shampoo is 7B and is not this family.",
+      "previousFamilyFileCategory": "9"
     },
     {
       "familyCode": "conditioner",
@@ -176,7 +193,8 @@
       "otherCandidates": [],
       "familyFileCategory": "9",
       "agreesWithFamilyFile": true,
-      "note": "Leave-on conditioners are 7B."
+      "note": "Leave-on conditioners are 7B.",
+      "previousFamilyFileCategory": "9"
     },
     {
       "familyCode": "hand_soap",
@@ -191,7 +209,8 @@
       "otherCandidates": [],
       "familyFileCategory": "9",
       "agreesWithFamilyFile": true,
-      "note": ""
+      "note": "",
+      "previousFamilyFileCategory": "9"
     },
     {
       "familyCode": "shower_gel",
@@ -206,7 +225,8 @@
       "otherCandidates": [],
       "familyFileCategory": "9",
       "agreesWithFamilyFile": true,
-      "note": ""
+      "note": "",
+      "previousFamilyFileCategory": "9"
     },
     {
       "familyCode": "bar_soap",
@@ -221,7 +241,8 @@
       "otherCandidates": [],
       "familyFileCategory": "9",
       "agreesWithFamilyFile": true,
-      "note": ""
+      "note": "",
+      "previousFamilyFileCategory": "9"
     },
     {
       "familyCode": "face_wash",
@@ -236,32 +257,45 @@
       "otherCandidates": [],
       "familyFileCategory": "9",
       "agreesWithFamilyFile": true,
-      "note": ""
+      "note": "",
+      "previousFamilyFileCategory": "9"
     },
     {
       "familyCode": "alcohol_disinfectant",
-      "ifraCategory": null,
-      "basis": "unmapped",
-      "guidanceProductTypes": [],
+      "ifraCategory": "5C",
+      "basis": "inferred",
+      "guidanceProductTypes": [
+        {
+          "category": "5C",
+          "productType": "Hand sanitizers"
+        }
+      ],
       "otherCandidates": [
-        "5C",
         "10A"
       ],
-      "familyFileCategory": null,
+      "familyFileCategory": "5C",
       "agreesWithFamilyFile": true,
-      "note": "Depends on use: hand sanitizers are 5C, surface disinfectants fall under hard surface cleaners (10A). The family does not say which."
+      "note": "Use not stated. Candidates 5C (hand sanitizers) and 10A (hard surface cleaners): the stricter one is taken, 5C. A purely surface product would be 10A.",
+      "previousFamilyFileCategory": null,
+      "resolution": "strictest_candidate",
+      "strictnessEvidence": "5C has the lower limit in 150 standards, 10A in 6 (4 equal)"
     },
     {
       "familyCode": "quat_disinfectant",
-      "ifraCategory": null,
-      "basis": "unmapped",
-      "guidanceProductTypes": [],
-      "otherCandidates": [
-        "10A"
+      "ifraCategory": "10A",
+      "basis": "inferred",
+      "guidanceProductTypes": [
+        {
+          "category": "10A",
+          "productType": "Hard surface cleaners of all types (bathroom and kitchen cleansers, furniture polish, etc.)"
+        }
       ],
-      "familyFileCategory": null,
+      "otherCandidates": [],
+      "familyFileCategory": "10A",
       "agreesWithFamilyFile": true,
-      "note": "Surface use would be hard surface cleaners (10A); the family does not say which use it covers."
+      "note": "Surface use assumed (the only candidate the guidance gives is hard surface cleaners, 10A). A skin-contact use would need another category.",
+      "previousFamilyFileCategory": null,
+      "resolution": "only_candidate"
     },
     {
       "familyCode": "room_spray",
@@ -276,7 +310,8 @@
       "otherCandidates": [],
       "familyFileCategory": "10B",
       "agreesWithFamilyFile": true,
-      "note": "Pillow spray is 11B and is not this family."
+      "note": "Pillow spray is 11B and is not this family.",
+      "previousFamilyFileCategory": "10B"
     },
     {
       "familyCode": "aerosol_air_freshener",
@@ -291,7 +326,8 @@
       "otherCandidates": [],
       "familyFileCategory": "10B",
       "agreesWithFamilyFile": true,
-      "note": "The entry includes aerosol and pump."
+      "note": "The entry includes aerosol and pump.",
+      "previousFamilyFileCategory": "10B"
     },
     {
       "familyCode": "reed_diffuser",
@@ -306,7 +342,8 @@
       "otherCandidates": [],
       "familyFileCategory": "10A",
       "agreesWithFamilyFile": true,
-      "note": ""
+      "note": "",
+      "previousFamilyFileCategory": "10A"
     },
     {
       "familyCode": "candle_wax_melt",
@@ -321,27 +358,42 @@
       "otherCandidates": [],
       "familyFileCategory": "12",
       "agreesWithFamilyFile": true,
-      "note": "Candles are named; wax melts are not named and are assumed to follow the automated air freshener entries, also 12."
+      "note": "Candles are named; wax melts are not named and are assumed to follow the automated air freshener entries, also 12.",
+      "previousFamilyFileCategory": "12"
     },
     {
       "familyCode": "gel_air_freshener",
-      "ifraCategory": null,
-      "basis": "unmapped",
-      "guidanceProductTypes": [],
+      "ifraCategory": "12",
+      "basis": "inferred",
+      "guidanceProductTypes": [
+        {
+          "category": "12",
+          "productType": "Automated air fresheners and fragrancing of all types (concentrated aerosol with metered doses (range 0.05-0.5mL/spray), plug-ins, closed systems, solid substrate, membrane delivery, electrical, powders, fragrancing sachets, incense, liquid refills (cartridge), air freshening crystals)"
+        }
+      ],
       "otherCandidates": [],
-      "familyFileCategory": null,
+      "familyFileCategory": "12",
       "agreesWithFamilyFile": true,
-      "note": "Not named in the guidance."
+      "note": "The guidance names no gel air freshener. Its automated and fragrancing entry lists solid substrate and membrane delivery, and toilet gel is also category 12, so a gel air freshener is taken as 12. Manual sprays are 10B and are not this family.",
+      "previousFamilyFileCategory": null,
+      "resolution": "guidance_text_inferred"
     },
     {
       "familyCode": "car_air_freshener",
-      "ifraCategory": null,
-      "basis": "unmapped",
-      "guidanceProductTypes": [],
+      "ifraCategory": "12",
+      "basis": "inferred",
+      "guidanceProductTypes": [
+        {
+          "category": "12",
+          "productType": "Automated air fresheners and fragrancing of all types (concentrated aerosol with metered doses (range 0.05-0.5mL/spray), plug-ins, closed systems, solid substrate, membrane delivery, electrical, powders, fragrancing sachets, incense, liquid refills (cartridge), air freshening crystals)"
+        }
+      ],
       "otherCandidates": [],
-      "familyFileCategory": null,
+      "familyFileCategory": "12",
       "agreesWithFamilyFile": true,
-      "note": "Not named in the guidance."
+      "note": "The guidance names no car air freshener. It is a closed, passive or solid-substrate delivery, which the automated and fragrancing entry (category 12) lists. A pump or aerosol spray would be 10B.",
+      "previousFamilyFileCategory": null,
+      "resolution": "guidance_text_inferred"
     },
     {
       "familyCode": "fabric_air_freshener",
@@ -356,9 +408,11 @@
       "otherCandidates": [
         "11B"
       ],
-      "familyFileCategory": "10B",
-      "agreesWithFamilyFile": false,
-      "note": "Fabric enhancing sprays are listed under 10A \"other types\". Pillow spray is a separate 11B entry."
+      "familyFileCategory": "10A",
+      "agreesWithFamilyFile": true,
+      "note": "Fabric enhancing sprays are listed under 10A \"other types\". Pillow spray is a separate 11B entry. The family registry said 10B (an unverified research default, L7); the guidance names no spray glass cleaner under 10B and 10A is the stricter (10A has the lower limit in 82 standards, 10B in 6 (72 equal)), so the guidance wins.",
+      "previousFamilyFileCategory": "10B",
+      "resolution": "guidance_over_registry"
     },
     {
       "familyCode": "lotion",
@@ -373,21 +427,29 @@
       "otherCandidates": [],
       "familyFileCategory": "5A",
       "agreesWithFamilyFile": true,
-      "note": ""
+      "note": "",
+      "previousFamilyFileCategory": "5A"
     },
     {
       "familyCode": "cream",
-      "ifraCategory": null,
-      "basis": "unmapped",
-      "guidanceProductTypes": [],
+      "ifraCategory": "5B",
+      "basis": "inferred",
+      "guidanceProductTypes": [
+        {
+          "category": "5B",
+          "productType": "Facial moisturizers and creams (including care products for beard and mustache)"
+        }
+      ],
       "otherCandidates": [
         "5A",
-        "5B",
         "5C"
       ],
-      "familyFileCategory": null,
+      "familyFileCategory": "5B",
       "agreesWithFamilyFile": true,
-      "note": "A generic cream is body (5A), facial (5B) or hand (5C) in the guidance."
+      "note": "A generic cream is body (5A), facial (5B) or hand (5C) in the guidance. The facial entry is the stricter, so 5B is taken.",
+      "previousFamilyFileCategory": null,
+      "resolution": "strictest_candidate",
+      "strictnessEvidence": "5B has the lower limit in 45 standards, 5A in 0 (126 equal); 5B has the lower limit in 28 standards, 5C in 8 (135 equal)"
     },
     {
       "familyCode": "face_cream",
@@ -402,7 +464,8 @@
       "otherCandidates": [],
       "familyFileCategory": "5B",
       "agreesWithFamilyFile": true,
-      "note": ""
+      "note": "",
+      "previousFamilyFileCategory": "5B"
     },
     {
       "familyCode": "body_butter",
@@ -417,20 +480,28 @@
       "otherCandidates": [],
       "familyFileCategory": "5A",
       "agreesWithFamilyFile": true,
-      "note": "Body butter assumed to be a body cream."
+      "note": "Body butter assumed to be a body cream.",
+      "previousFamilyFileCategory": "5A"
     },
     {
       "familyCode": "moisturising_gel",
-      "ifraCategory": null,
-      "basis": "unmapped",
-      "guidanceProductTypes": [],
-      "otherCandidates": [
-        "5A",
-        "5B"
+      "ifraCategory": "5B",
+      "basis": "inferred",
+      "guidanceProductTypes": [
+        {
+          "category": "5B",
+          "productType": "Facial moisturizers and creams (including care products for beard and mustache)"
+        }
       ],
-      "familyFileCategory": null,
+      "otherCandidates": [
+        "5A"
+      ],
+      "familyFileCategory": "5B",
       "agreesWithFamilyFile": true,
-      "note": "Body or facial use not stated."
+      "note": "Body (5A) or facial (5B) use not stated. 5B is the stricter, so 5B is taken.",
+      "previousFamilyFileCategory": null,
+      "resolution": "strictest_candidate",
+      "strictnessEvidence": "5B has the lower limit in 45 standards, 5A in 0 (126 equal)"
     },
     {
       "familyCode": "hand_cream",
@@ -443,9 +514,10 @@
         }
       ],
       "otherCandidates": [],
-      "familyFileCategory": null,
-      "agreesWithFamilyFile": false,
-      "note": ""
+      "familyFileCategory": "5C",
+      "agreesWithFamilyFile": true,
+      "note": "",
+      "previousFamilyFileCategory": null
     },
     {
       "familyCode": "hair_moisturiser",
@@ -458,19 +530,30 @@
         }
       ],
       "otherCandidates": [],
-      "familyFileCategory": null,
-      "agreesWithFamilyFile": false,
-      "note": "Assumed a leave-on conditioner (named under hair styling aids)."
+      "familyFileCategory": "7B",
+      "agreesWithFamilyFile": true,
+      "note": "Assumed a leave-on conditioner (named under hair styling aids).",
+      "previousFamilyFileCategory": null
     },
     {
       "familyCode": "sunscreen",
-      "ifraCategory": null,
-      "basis": "unmapped",
-      "guidanceProductTypes": [],
-      "otherCandidates": [],
-      "familyFileCategory": null,
+      "ifraCategory": "5B",
+      "basis": "inferred",
+      "guidanceProductTypes": [
+        {
+          "category": "5B",
+          "productType": "Facial moisturizers and creams (including care products for beard and mustache)"
+        }
+      ],
+      "otherCandidates": [
+        "5A"
+      ],
+      "familyFileCategory": "5B",
       "agreesWithFamilyFile": true,
-      "note": "Not named in the guidance."
+      "note": "The guidance names no sunscreen. A body sunscreen would be 5A (body lotions of all types) and a face one 5B; 5B is the stricter, so 5B is taken.",
+      "previousFamilyFileCategory": null,
+      "resolution": "strictest_candidate",
+      "strictnessEvidence": "5B has the lower limit in 45 standards, 5A in 0 (126 equal)"
     },
     {
       "familyCode": "mask",
@@ -483,22 +566,30 @@
         }
       ],
       "otherCandidates": [],
-      "familyFileCategory": null,
-      "agreesWithFamilyFile": false,
-      "note": "Paper and protective masks are 11B and are not this family."
+      "familyFileCategory": "3",
+      "agreesWithFamilyFile": true,
+      "note": "Paper and protective masks are 11B and are not this family.",
+      "previousFamilyFileCategory": null
     },
     {
       "familyCode": "cleansing_cream",
-      "ifraCategory": null,
-      "basis": "unmapped",
-      "guidanceProductTypes": [],
+      "ifraCategory": "3",
+      "basis": "inferred",
+      "guidanceProductTypes": [
+        {
+          "category": "3",
+          "productType": "Make-up remover for face and eyes"
+        }
+      ],
       "otherCandidates": [
-        "3",
         "9"
       ],
-      "familyFileCategory": null,
+      "familyFileCategory": "3",
       "agreesWithFamilyFile": true,
-      "note": "Make-up remover is 3, rinse-off face cleanser is 9; the family does not say which."
+      "note": "Make-up remover is 3, rinse-off face cleanser is 9, and the family does not say which. 3 is the stricter, so 3 is taken.",
+      "previousFamilyFileCategory": null,
+      "resolution": "strictest_candidate",
+      "strictnessEvidence": "3 has the lower limit in 155 standards, 9 in 1 (4 equal)"
     },
     {
       "familyCode": "cleansing_foam",
@@ -511,9 +602,10 @@
         }
       ],
       "otherCandidates": [],
-      "familyFileCategory": null,
-      "agreesWithFamilyFile": false,
-      "note": "Assumed rinse-off."
+      "familyFileCategory": "9",
+      "agreesWithFamilyFile": true,
+      "note": "Assumed rinse-off.",
+      "previousFamilyFileCategory": null
     },
     {
       "familyCode": "chlorine_bleach",
@@ -528,7 +620,9 @@
       "otherCandidates": [],
       "familyFileCategory": "10A",
       "agreesWithFamilyFile": true,
-      "note": "The guidance does not name bleach. Assumed a hard surface cleaner (the entry says \"of all types\"), which also matches plan/00-research/05; a regulatory reviewer must confirm, and a laundry bleach is not named either."
+      "note": "The guidance does not name bleach. Assumed a hard surface cleaner (the entry says \"of all types\"), which also matches plan/00-research/05; a regulatory reviewer must confirm, and a laundry bleach is not named either.",
+      "previousFamilyFileCategory": "10A"
     }
-  ]
+  ],
+  "resolutionRule": "strictest_candidate: among the categories the guidance offers for an unspecified use, take the one whose numeric limit is lower in more standards (counted on the imported rows). A person can still set another category on the formula; this map only suggests."
 }

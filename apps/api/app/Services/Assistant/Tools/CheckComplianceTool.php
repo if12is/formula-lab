@@ -5,10 +5,12 @@ namespace App\Services\Assistant\Tools;
 use App\Enums\Assistant\AssistantDataCategory;
 use App\Models\FormulaVersion;
 use App\Models\TradeMaterial;
+use App\Services\Compliance\ReferenceRowsService;
 use App\Services\Material\MaterialCompositionService;
 use App\Support\Assistant\AssistantTool;
 use App\Support\Assistant\Concerns\BuildsToolAnswers;
 use App\Support\Assistant\ToolContext;
+use App\Support\Compliance\ReferenceSettings;
 use App\Support\Compliance\RuleSetAssembler;
 use App\Support\Engine\EngineRunner;
 use Illuminate\Validation\Rule;
@@ -25,6 +27,8 @@ final class CheckComplianceTool implements AssistantTool
         private readonly EngineRunner $engine,
         private readonly MaterialCompositionService $compositions,
         private readonly RuleSetAssembler $assembler,
+        private readonly ReferenceRowsService $referenceRows,
+        private readonly ReferenceSettings $referenceSettings,
     ) {}
 
     public function name(): string
@@ -83,6 +87,7 @@ final class CheckComplianceTool implements AssistantTool
             )),
             'ruleSets' => $this->assembler->forProductType($productType),
             'context' => $context,
+            'reference' => $this->reference($formula->productFamily?->group, $formula->ifra_category, $compositions),
         ]]);
 
         if (($answer['ok'] ?? false) !== true) {
@@ -90,7 +95,10 @@ final class CheckComplianceTool implements AssistantTool
         }
 
         $value = (array) $answer['value'];
-        $missing = array_merge(...array_map(fn (array $report): array => (array) ($report['missing'] ?? []), (array) $value['reports']));
+        $missing = array_merge(
+            ...array_map(fn (array $report): array => (array) ($report['missing'] ?? []), (array) $value['reports']),
+            ...[(array) ($value['reference']['missing'] ?? [])],
+        );
 
         $data = ['market' => $valid['market'] ?? self::MARKETS[0], 'productType' => $productType, ...$value];
 
@@ -98,5 +106,29 @@ final class CheckComplianceTool implements AssistantTool
         return $missing === []
             ? $this->answer($data, (array) ($answer['warnings'] ?? []))
             : $this->missing($missing, $data, (array) ($answer['warnings'] ?? []));
+    }
+
+    /**
+     * The imported CosIng (Annex II, III, V, VI) and IFRA rows of the CAS numbers in the formula's materials, with the decisions that make them
+     * comparable (percent bases, which families CosIng covers): the engine screens them as rules (M-05, N-03, N-10). The assistant never reads a limit.
+     *
+     * @param  array<string, array{components: list<array<string, string>>}|null>  $compositions
+     * @return array<string, mixed>
+     */
+    private function reference(?string $familyGroup, ?string $ifraCategory, array $compositions): array
+    {
+        $cas = collect($compositions)->filter()->flatMap(fn (array $composition): array => array_column($composition['components'], 'cas'))->filter()->unique()->values()->all();
+        $answer = $this->referenceRows->forCas($cas);
+
+        return [
+            'rows' => $answer['rows'],
+            'ifraCategories' => $answer['ifraCategories'],
+            'options' => [
+                'cosingApplies' => $familyGroup !== null && in_array($familyGroup, $this->referenceSettings->cosingFamilyGroups(), true),
+                'cosingPercentBasis' => $answer['options']['cosingPercentBasis'],
+                'ifraPercentBasis' => $answer['options']['ifraPercentBasis'],
+            ],
+            ...array_filter(['ifraCategory' => $ifraCategory], fn (?string $value): bool => $value !== null && $value !== ''),
+        ];
     }
 }

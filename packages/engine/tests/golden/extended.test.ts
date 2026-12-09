@@ -192,6 +192,19 @@ const RUN: Record<string, Runner> = {
     const r = neutralize({ acidMass: qty(S(m), 'g'), acidValue: fixture(S(av), 'mgKOH/g', 'L1_coa_batch'), base: 'KOH', form: 'solid', strength: fixture(S(strength), '%w/w', 'L1_coa_batch'), policy: {} });
     return r.ok ? { pure: r.value.pureBaseMass.value, reagent: r.value.reagentMass.value } : gaps(r);
   },
+  neutralizeNaOH: ([m, av, strength, form]) => {
+    const r = neutralize({
+      acidMass: qty(S(m), 'g'),
+      acidValue: av === null ? (undefined as never) : fixture(S(av), 'mgKOH/g', 'L1_coa_batch'),
+      base: 'NaOH',
+      form: form as 'solid' | 'solution',
+      strength: strength === null ? (undefined as never) : fixture(S(strength), '%w/w', 'L1_coa_batch'),
+      policy: {},
+    });
+    return r.ok
+      ? { pure: r.value.pureBaseMass.value, reagent: r.value.reagentMass.value, ...(r.value.waterInReagent === undefined ? {} : { water: r.value.waterInReagent.value }) }
+      : gaps(r);
+  },
 
   reagentForTargetPH: ([pts, tgt, batch, unit]) => {
     const points = (pts as string[][]).map(([added, pH]) => ({ added: added as string, pH: pH as string, sourceId: 'LAB-GOLDEN', confidence: 'L1_coa_batch' as const }));

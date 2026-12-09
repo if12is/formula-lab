@@ -20,4 +20,10 @@ class TemplateUseRejectedException extends BusinessRuleViolationException
     {
         return new self(__('exceptions.template_use_rejected', ['count' => count($gaps)]), $gaps);
     }
+
+    /** @param  list<string>  $reasons What stopped the compliance check from deciding (owner decision 18: that blocks the use). */
+    public static function undecided(array $reasons): self
+    {
+        return new self(__('templates.use_blocked_unknown', ['reasons' => implode(' ', $reasons)]));
+    }
 }

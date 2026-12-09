@@ -62,7 +62,7 @@ class FamilyPagesTest extends TestCase
         $this->get(route('families.index', ['group' => 'detergents']))->assertInertia(fn (Assert $page) => $page->where('list.meta.total', 10));
         $this->get(route('families.index', ['group' => 'air_care']))->assertInertia(fn (Assert $page) => $page->where('list.meta.total', 7));
         $this->get(route('families.index', ['ifra_category' => '10B']))->assertInertia(fn (Assert $page) => $page
-            ->where('list.meta.total', 4)->where('list.rows.0.code', 'glass_cleaner'));
+            ->where('list.meta.total', 2)->where('list.rows.0.code', 'room_spray'));
         $this->get(route('families.index', ['regulator' => 'EOS', 'search' => 'floor']))->assertInertia(fn (Assert $page) => $page->where('list.meta.total', 1));
     }
 

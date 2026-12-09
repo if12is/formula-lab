@@ -2258,6 +2258,102 @@
    "arith": "250 x 120/1000 = 30 g pure KOH; / 80% = 37.5 g reagent"
   },
   {
+   "id": "saponification-015",
+   "area": "saponification",
+   "fn": "neutralizeNaOH",
+   "args": [
+    "1000",
+    "180",
+    "99",
+    "solid"
+   ],
+   "expect": {
+    "pure": "128.3188963747192813602823227462303",
+    "reagent": "129.6150468431507892528104270163942"
+   },
+   "arith": "1000 x 180/1000 x (39.997/56.106) = 128.3188963747192813602823227462303 g pure NaOH; / 99% = 129.6150468431507892528104270163942 g solid"
+  },
+  {
+   "id": "saponification-016",
+   "area": "saponification",
+   "fn": "neutralizeNaOH",
+   "args": [
+    "500",
+    "250",
+    "100",
+    "solid"
+   ],
+   "expect": {
+    "pure": "89.11034470466616761130716857377108",
+    "reagent": "89.11034470466616761130716857377108"
+   },
+   "arith": "500 x 250/1000 x (39.997/56.106) = 89.11034470466616761130716857377108 g pure NaOH; / 100% = 89.11034470466616761130716857377108 g solid"
+  },
+  {
+   "id": "saponification-017",
+   "area": "saponification",
+   "fn": "neutralizeNaOH",
+   "args": [
+    "2000",
+    "200",
+    "50",
+    "solution"
+   ],
+   "expect": {
+    "pure": "285.1531030549317363561829394360674",
+    "reagent": "570.3062061098634727123658788721348",
+    "water": "285.1531030549317363561829394360674"
+   },
+   "arith": "2000 x 200/1000 x (39.997/56.106) = 285.1531030549317363561829394360674 g pure NaOH; / 50% = 570.3062061098634727123658788721348 g solution; water = 570.3062061098634727123658788721348 - 285.1531030549317363561829394360674 = 285.1531030549317363561829394360674 g"
+  },
+  {
+   "id": "saponification-018",
+   "area": "saponification",
+   "fn": "neutralizeNaOH",
+   "args": [
+    "250",
+    "120",
+    "32",
+    "solution"
+   ],
+   "expect": {
+    "pure": "21.38648272911988022671372045770506",
+    "reagent": "66.83275852849962570848037643032831",
+    "water": "45.44627579937974548176665597262325"
+   },
+   "arith": "250 x 120/1000 x (39.997/56.106) = 21.38648272911988022671372045770506 g pure NaOH; / 32% = 66.83275852849962570848037643032831 g solution; water = 66.83275852849962570848037643032831 - 21.38648272911988022671372045770506 = 45.44627579937974548176665597262325 g"
+  },
+  {
+   "id": "saponification-019",
+   "area": "saponification",
+   "fn": "neutralizeNaOH",
+   "args": [
+    "1000",
+    null,
+    "99",
+    "solid"
+   ],
+   "expect": {
+    "missing": true
+   },
+   "arith": "no acid value from the COA: refused, never read as 0"
+  },
+  {
+   "id": "saponification-020",
+   "area": "saponification",
+   "fn": "neutralizeNaOH",
+   "args": [
+    "1000",
+    "180",
+    null,
+    "solution"
+   ],
+   "expect": {
+    "missing": true
+   },
+   "arith": "no reagent concentration: refused, never read as 100 %"
+  },
+  {
    "id": "ph-001",
    "area": "ph",
    "fn": "reagentForTargetPH",

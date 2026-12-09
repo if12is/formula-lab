@@ -40,7 +40,7 @@ const outcome = computed(() => runSoapProperties(props.state, chosen.value?.map,
 const propertyNames = computed(() => (chosen.value ? Object.keys(chosen.value.map.properties) : []));
 const acidLabel = (acid) => t(`calculators.soap_properties.acids.${acid}`);
 const propertyLabel = (name) => t(`calculators.soap_properties.properties.${name}`);
-const termsOf = (name) => chosen.value.map.properties[name].terms.map((term) => acidLabel(term.acid)).join(' + ');
+const termsOf = (name) => chosen.value.map.properties[name].terms.map((term) => (term.coef === '1' ? acidLabel(term.acid) : `${acidLabel(term.acid)} × ${term.coef}`)).join(' + ');
 const notMappedText = computed(() => chosen.value?.notMapped.map((name) => t(`calculators.soap_properties.properties.${name}`)).join(' / ') ?? '');
 
 function reasonText(gap) {
@@ -77,6 +77,7 @@ function pickedSource(line, option) {
                         <span class="font-semibold text-ink">{{ chosen.label }}</span>
                         <ConfidenceBadge :confidence="chosen.confidence" />
                         <Badge v-if="chosen.pendingVerification" tone="warning" size="sm" icon="ph:hourglass" data-testid="soap-map-pending">{{ t('calculators.soap_properties.pending_badge') }}</Badge>
+                        <Badge v-if="chosen.reviewStatus === 'self_reviewed'" tone="info" size="sm" icon="ph:magnifying-glass" data-testid="soap-map-self-reviewed">{{ t('calculators.soap_properties.self_reviewed_badge') }}</Badge>
                     </div>
                     <p class="text-label text-ink-3">{{ chosen.description }}</p>
                     <p class="text-label text-ink-2">{{ t('calculators.soap_properties.source_is') }} <span class="font-semibold">{{ chosen.sourceTitle }}</span></p>
@@ -84,6 +85,7 @@ function pickedSource(line, option) {
                         <li v-for="name in propertyNames" :key="name"><span class="font-semibold">{{ propertyLabel(name) }}</span> = {{ termsOf(name) }}</li>
                     </ul>
                     <Alert v-if="chosen.pendingVerification" tone="warning" icon="ph:warning">{{ t('calculators.soap_properties.pending_note') }}</Alert>
+                    <Alert v-else-if="chosen.reviewStatus === 'self_reviewed'" tone="info" icon="ph:info" data-testid="soap-map-self-reviewed-note">{{ t('calculators.soap_properties.self_reviewed_note') }}</Alert>
                     <p v-if="chosen.notMapped.length" class="text-label text-ink-3" data-testid="soap-not-mapped">{{ t('calculators.soap_properties.not_mapped', { names: notMappedText }) }}</p>
                 </div>
 

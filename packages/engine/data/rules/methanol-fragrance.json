@@ -1,19 +1,22 @@
 {
   "id": "methanol-fragrance",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "draft",
   "rules": [
     {
-      "id": "methanol-forbidden-alcoholic-fragrance",
-      "version": "0.1.0",
-      "scope": { "productTypes": ["fine_fragrance", "air_freshener"] },
+      "id": "methanol-cosing-annex-iii-52",
+      "version": "0.2.0",
+      "scope": { "productTypes": ["fine_fragrance"] },
       "target": { "substanceCas": "67-56-1" },
-      "operator": "forbidden",
-      "limit": null,
+      "operator": "<=",
+      "limit": "5",
       "unit": "%w/w",
-      "source": null,
-      "pendingSource": true,
-      "messageKey": "compliance.methanol.forbidden"
+      "source": {
+        "sourceId": "cosing-annex-iii-52",
+        "title": "CosIng Annex III (Regulation (EC) No 1223/2009), entry 52 Methanol (CAS 67-56-1): denaturant for ethanol and isopropyl alcohol",
+        "ref": "Maximum concentration as read: 5% (as a % of ethanol and isopropyl alcohol). Imported 2026-12-04 from the CosIng export, document version 13/11/2026, confidence L4. Owner decision 2026-12-07 item 17: this 5% is used as the limit, as % w/w of the finished product; the CosIng basis (a share of the ethanol and isopropyl alcohol) is not applied."
+      },
+      "messageKey": "compliance.methanol.limit"
     }
   ]
 }

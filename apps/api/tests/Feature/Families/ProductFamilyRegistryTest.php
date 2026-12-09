@@ -59,7 +59,7 @@ class ProductFamilyRegistryTest extends TestCase
         $this->assertSame(['fragrance', 'aerosol_fill'], $family('aerosol_air_freshener')->required_calculations);
         $this->assertSame('aerosol_filling_line', $family('aerosol_air_freshener')->notes_key);
         foreach (['gel_air_freshener', 'car_air_freshener'] as $code) {
-            $this->assertNull($family($code)->ifra_category, "{$code}: the research says 12 or by type, so none is stated");
+            $this->assertSame('12', $family($code)->ifra_category, "{$code}: E-13 self-reviewed map resolves it to 12");
             $this->assertSame('ifra_12_or_by_type', $family($code)->notes_key);
         }
         $this->assertSame(7, ProductFamily::query()->where('group', 'air_care')->count());
@@ -75,7 +75,8 @@ class ProductFamilyRegistryTest extends TestCase
             $this->assertSame(DataVerification::Pending, $family->verification, "{$family->code} claims a check nobody made");
         }
 
-        $this->assertSame('10B', ProductFamily::query()->where('code', 'glass_cleaner')->value('ifra_category'));
+        // E-13: the IFRA guidance puts hard surface cleaners (so the glass cleaner) in 10A; the research default 10B was overruled.
+        $this->assertSame('10A', ProductFamily::query()->where('code', 'glass_cleaner')->value('ifra_category'));
         $this->assertSame('9', ProductFamily::query()->where('code', 'shampoo')->value('ifra_category'));
     }
 

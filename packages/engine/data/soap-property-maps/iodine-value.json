@@ -1,0 +1,22 @@
+{
+  "id": "iodine-value",
+  "version": "1.0.0",
+  "sourceId": "iodine-value-iso3961-profile",
+  "sourceTitle": "Iodine value from the fatty-acid profile (ISO 3961 annex / AOCS Cd 1c-85 calculation)",
+  "confidence": "L6_community",
+  "pendingVerification": false,
+  "reviewStatus": "self_reviewed",
+  "review": {
+    "by": "Claude (Sonnet 5.5), an AI agent, not a chemist: owner decision 2026-12-07 item 2",
+    "on": "2026-12-09",
+    "method": "The per-acid contributions to the iodine value of a triglyceride (percent of the oil's fatty acids times the factor) were read from soapformulator.com/learn/iodine-value-and-ins, which says ISO 3961 gives the same calculation in an annex taken from AOCS Cd 1c-85: 0.860 oleic, 1.732 linoleic, 2.616 linolenic, 0.950 palmitoleic, 0.816 ricinoleic. The ISO and AOCS documents themselves were not opened (paid standards). The factors are consistent with the double-bond count (triolein 86.0, trilinolein 173.2, trilinolenin 261.6 as the page states), and the page's worked olive oil example (69 % oleic, 12.3 % linoleic, 0.6 % linolenic, 1.9 % palmitoleic = about 84) is a test case.",
+    "sourceUrl": "https://soapformulator.com/learn/iodine-value-and-ins",
+    "limits": "Saturated acids contribute 0. An acid the oil does not report (e.g. palmitoleic) is a gap, never 0. INS (SAP minus iodine value) needs the saponification value of each oil, so it is not in this map."
+  },
+  "properties": {
+    "iodine": {
+      "terms": [{ "acid": "oleic", "coef": "0.860" }, { "acid": "linoleic", "coef": "1.732" }, { "acid": "linolenic", "coef": "2.616" }, { "acid": "palmitoleic", "coef": "0.950" }, { "acid": "ricinoleic", "coef": "0.816" }]
+    }
+  },
+  "notMapped": ["ins"]
+}

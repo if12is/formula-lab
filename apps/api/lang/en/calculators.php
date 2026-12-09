@@ -678,6 +678,8 @@ return [
         'none' => 'None (no indicators)',
         'source_is' => 'Source:',
         'pending_badge' => 'Table not verified yet',
+        'self_reviewed_badge' => 'Compared with an opened source (self-reviewed)',
+        'self_reviewed_note' => 'An AI agent, not a chemist, compared this table with the text of a published source it actually opened. It is a community convention, not a standard or a measurement, so it stays an indicative indicator with community confidence.',
         'pending_note' => 'The table of this map has not been compared with the original source yet, so the indicators stay indicative with community confidence.',
         'not_mapped' => 'Not defined in this map and left without a value: {names}.',
         'profile_title' => 'Fatty acid profile of the oils',
@@ -691,6 +693,10 @@ return [
             'soapcalc' => [
                 'title' => 'SoapCalc convention',
                 'description' => 'Which fatty acids count toward each indicator (hardness, cleansing, conditioning, bubbly, creamy), as in the widely used SoapCalc convention.',
+            ],
+            'iodine-value' => [
+                'title' => 'Iodine value from the fatty-acid profile',
+                'description' => 'Iodine value = sum of (percent of each unsaturated acid x its factor), the ISO 3961 annex / AOCS Cd 1c-85 calculation as quoted by the opened source. Saturated acids count 0, and an acid that is not entered is a gap, not 0.',
             ],
         ],
         'properties' => [
@@ -711,6 +717,7 @@ return [
             'linoleic' => 'Linoleic',
             'linolenic' => 'Linolenic',
             'ricinoleic' => 'Ricinoleic',
+            'palmitoleic' => 'Palmitoleic',
         ],
         'gaps' => [
             'missing_fatty_acid_percent' => 'The acid share is not entered, or the source and confidence of the profile are not chosen.',

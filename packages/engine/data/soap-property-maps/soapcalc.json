@@ -4,13 +4,31 @@
   "sourceId": "soapcalc-convention",
   "sourceTitle": "SoapCalc soap-quality convention",
   "confidence": "L6_community",
-  "pendingVerification": true,
+  "pendingVerification": false,
   "properties": {
-    "hardness": { "terms": [{ "acid": "lauric", "coef": "1" }, { "acid": "myristic", "coef": "1" }, { "acid": "palmitic", "coef": "1" }, { "acid": "stearic", "coef": "1" }] },
-    "cleansing": { "terms": [{ "acid": "lauric", "coef": "1" }, { "acid": "myristic", "coef": "1" }] },
-    "conditioning": { "terms": [{ "acid": "oleic", "coef": "1" }, { "acid": "ricinoleic", "coef": "1" }, { "acid": "linoleic", "coef": "1" }, { "acid": "linolenic", "coef": "1" }] },
-    "bubbly": { "terms": [{ "acid": "lauric", "coef": "1" }, { "acid": "myristic", "coef": "1" }, { "acid": "ricinoleic", "coef": "1" }] },
-    "creamy": { "terms": [{ "acid": "palmitic", "coef": "1" }, { "acid": "stearic", "coef": "1" }, { "acid": "ricinoleic", "coef": "1" }] }
+    "hardness": {
+      "terms": [{ "acid": "lauric", "coef": "1" }, { "acid": "myristic", "coef": "1" }, { "acid": "palmitic", "coef": "1" }, { "acid": "stearic", "coef": "1" }]
+    },
+    "cleansing": {
+      "terms": [{ "acid": "lauric", "coef": "1" }, { "acid": "myristic", "coef": "1" }]
+    },
+    "conditioning": {
+      "terms": [{ "acid": "oleic", "coef": "1" }, { "acid": "ricinoleic", "coef": "1" }, { "acid": "linoleic", "coef": "1" }, { "acid": "linolenic", "coef": "1" }]
+    },
+    "bubbly": {
+      "terms": [{ "acid": "lauric", "coef": "1" }, { "acid": "myristic", "coef": "1" }, { "acid": "ricinoleic", "coef": "1" }]
+    },
+    "creamy": {
+      "terms": [{ "acid": "palmitic", "coef": "1" }, { "acid": "stearic", "coef": "1" }, { "acid": "ricinoleic", "coef": "1" }]
+    }
   },
-  "notMapped": ["iodine", "ins"]
+  "notMapped": ["iodine", "ins"],
+  "reviewStatus": "self_reviewed",
+  "review": {
+    "by": "Claude (Sonnet 5.5), an AI agent, not a chemist: owner decision 2026-12-07 item 2 (orchestration/OWNER-DECISIONS.md)",
+    "on": "2026-12-09",
+    "method": "The five acid sets were compared term by term with the published text of soapformulator.com/learn/fatty-acids-and-soap-qualities (section 'How the five numbers are made') and /learn/choosing-oils-for-your-first-soap: hardness = lauric + myristic + palmitic + stearic; cleansing = lauric + myristic; conditioning = oleic + linoleic + linolenic + ricinoleic; bubbly = lauric + myristic + ricinoleic; creamy = palmitic + stearic + ricinoleic. All five agree with this file.",
+    "sourceUrl": "https://soapformulator.com/learn/fatty-acids-and-soap-qualities",
+    "limits": "That page states the qualities are a community convention, not a measurement or a standard, with no published study behind the usual ranges. So the confidence stays L6 and the output stays an indicator. The ranges are not shipped as limits."
+  }
 }

@@ -32,6 +32,8 @@ class TemplateUseTest extends TestCase
 
         foreach (['water', 'surfactant', 'salt', 'acid', 'preservative', 'perfume'] as $name) {
             $this->materials[$name] = TradeMaterial::factory()->create(['trade_name' => "Test {$name}", 'composition_complete' => true]);
+            // A material with no composition makes the compliance check UNKNOWN, which blocks the use (owner decision 18): every test material says what it holds.
+            MaterialComposition::factory()->create(['trade_material_id' => $this->materials[$name]->id, 'cas' => "TEST-BASE-{$name}", 'pct_ww' => '100']);
         }
     }
 
@@ -78,9 +80,22 @@ class TemplateUseTest extends TestCase
         $this->assertSame(['85.8', '12', '1.5', '0.2', '0.5'], array_column($report['instance']['lines'], 'percentWW'));
         $this->assertSame('100', $report['instance']['sum']);
         $this->assertSame('0', $report['instance']['deviation']);
-        // No rule set applies, but the regulatory screening (K-09 on N-03/N-10) ran and could not decide: these materials have no composition. Not a pass.
-        $this->assertSame('UNKNOWN', $report['overall']);
-        $this->assertSame('UNKNOWN', $report['reference']['overall']);
+        // No rule set applies and the regulatory screening (K-09 on N-03/N-10) found nothing to compare in these compositions.
+        $this->assertSame('PASS', $report['overall']);
+        $this->assertSame('PASS', $report['reference']['overall']);
+    }
+
+    /** Owner decision 18 (2026-12-07): UNKNOWN blocks the use and says why. */
+    public function test_a_material_with_no_composition_makes_the_check_unknown_and_blocks_the_use_with_the_reason(): void
+    {
+        MaterialComposition::query()->where('trade_material_id', $this->materials['surfactant']->id)->delete();
+
+        $response = $this->use();
+
+        $response->assertSessionHasErrors('template');
+        $this->assertStringContainsString('Test surfactant', session('errors')->first('template'));
+        $this->assertStringContainsString(__('engine.compliance.composition_missing'), session('errors')->first('template'));
+        $this->assertSame(0, Formula::query()->count());
     }
 
     public function test_an_optional_line_with_a_material_is_kept_and_balances_the_water(): void
@@ -132,11 +147,18 @@ class TemplateUseTest extends TestCase
         $this->use(['fill' => $fill])->assertSessionHasErrors(['template' => __('engine.formula.duplicate_material')]);
     }
 
+    /** The surfactant holds 10 % TEST-0001 and 90 % of its base, so its composition still adds up to 100. */
+    private function surfactantHoldsTestSubstance(): void
+    {
+        MaterialComposition::query()->where('trade_material_id', $this->materials['surfactant']->id)->update(['pct_ww' => '90']);
+        MaterialComposition::factory()->create(['trade_material_id' => $this->materials['surfactant']->id, 'cas' => 'TEST-0001', 'pct_ww' => '10']);
+    }
+
     private function limitRule(string $limit): void
     {
         $ruleSet = RuleSet::factory()->create(['code' => 'dish-set', 'name' => 'Dish rules']);
         $this->addRule($ruleSet, $this->rule(['scope' => ['productTypes' => ['dish_liquid']], 'limit' => $limit]));
-        MaterialComposition::factory()->create(['trade_material_id' => $this->materials['surfactant']->id, 'cas' => 'TEST-0001', 'pct_ww' => '10']);
+        $this->surfactantHoldsTestSubstance();
     }
 
     public function test_a_compliance_fail_blocks_the_use_and_creates_nothing(): void
@@ -160,7 +182,7 @@ class TemplateUseTest extends TestCase
     {
         $ruleSet = RuleSet::factory()->create();
         $this->addRule($ruleSet, $this->rule(['scope' => ['productTypes' => ['shampoo']], 'limit' => '0.01']));
-        MaterialComposition::factory()->create(['trade_material_id' => $this->materials['surfactant']->id, 'cas' => 'TEST-0001', 'pct_ww' => '10']);
+        $this->surfactantHoldsTestSubstance();
 
         $this->use()->assertRedirect();
     }

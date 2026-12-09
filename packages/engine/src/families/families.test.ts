@@ -34,7 +34,8 @@ describe('the shipped registry (K-01)', () => {
       expect(f.verification).toBe('pending');
       expect(f.confidence).toBe('L7_estimate');
     }
-    expect(familyByCode(registry, 'glass_cleaner')?.ifraCategory).toBe('10B');
+    // E-13: the IFRA guidance puts hard surface cleaners (so a glass cleaner) in 10A; the research default 10B was overruled.
+    expect(familyByCode(registry, 'glass_cleaner')?.ifraCategory).toBe('10A');
     expect(familyByCode(registry, 'shampoo')?.ifraCategory).toBe('9');
   });
 
@@ -299,12 +300,12 @@ describe('K-04 / K-05 presets (what plan/00-research/05 states, nothing more)', 
     expect([f?.regulator, f?.ifraCategory, f?.measuredProperties]).toEqual(['EOS', '10A', []]);
   });
 
-  it('disinfectants: EDA, no IFRA category stated (null), and the active-concentration calculation (the EDA path notice comes from the disinfectant flag, not a per-family note)', () => {
+  it('disinfectants: EDA, the E-13 inferred IFRA category (5C hand use is the stricter of 5C / 10A; surface quat 10A), and the active-concentration calculation (the EDA path notice comes from the disinfectant flag, not a per-family note)', () => {
     for (const code of ['alcohol_disinfectant', 'quat_disinfectant']) {
       const f = familyByCode(registry, code);
       expect(f?.group).toBe('disinfectants');
       expect(f?.regulator).toBe('EDA');
-      expect(f?.ifraCategory).toBeNull();
+      expect(f?.ifraCategory).toBe(code === 'alcohol_disinfectant' ? '5C' : '10A');
       expect(f?.requiredCalculations).toContain('disinfectant_active');
       expect(f?.notes).toBeUndefined();
     }
@@ -333,16 +334,16 @@ describe('L-06 to L-08 air-care presets (plan/00-research/05 section 6, nothing 
     ['aerosol_air_freshener', '10B'],
     ['reed_diffuser', '10A'],
     ['candle_wax_melt', '12'],
-    ['fabric_air_freshener', '10B'],
+    ['fabric_air_freshener', '10A'],
   ])('%s: EOS, IFRA %s, no measurement named by the research', (code, ifra) => {
     const f = familyByCode(registry, code);
     expect([f?.group, f?.regulator, f?.ifraCategory, f?.measuredProperties]).toEqual(['air_care', 'EOS', ifra, []]);
   });
 
-  it('gel and car freshener: the research says "12 or by type", so no single IFRA category is stated (null + note)', () => {
+  it('gel and car freshener: the research says "12 or by type"; E-13 infers 12 from the guidance entry for solid substrate and membrane delivery (the note stays)', () => {
     for (const code of ['gel_air_freshener', 'car_air_freshener']) {
       const f = familyByCode(registry, code);
-      expect([f?.ifraCategory, f?.notes]).toEqual([null, 'ifra_12_or_by_type']);
+      expect([f?.ifraCategory, f?.notes]).toEqual(['12', 'ifra_12_or_by_type']);
     }
   });
 
@@ -376,11 +377,11 @@ describe('M-06 / M-09 skincare presets (plan/00-research/05 section 4, nothing m
     }
   });
 
-  it('IFRA is only what the research states: 5A body leave-on (lotion, body butter), 5B face (face cream), null everywhere else', () => {
+  it('IFRA: 5A body leave-on (lotion, body butter), 5B face and the stricter-candidate generics (E-13), 5C hand, 7B leave-on hair, 3 mask, 9 rinse-off foam', () => {
     const ifra = Object.fromEntries(skincare().map((f) => [f.code, f.ifraCategory]));
     expect(ifra).toEqual({
-      lotion: '5A', cream: null, face_cream: '5B', body_butter: '5A', moisturising_gel: null, hand_cream: null, hair_moisturiser: null,
-      sunscreen: null, mask: null, cleansing_cream: null, cleansing_foam: null,
+      lotion: '5A', cream: '5B', face_cream: '5B', body_butter: '5A', moisturising_gel: '5B', hand_cream: '5C', hair_moisturiser: '7B',
+      sunscreen: '5B', mask: '3', cleansing_cream: '3', cleansing_foam: '9',
     });
   });
 
@@ -400,6 +401,7 @@ describe('M-06 / M-09 skincare presets (plan/00-research/05 section 4, nothing m
     const recordable = registry.vocabulary.measuredProperties.filter((p) => ['centrifuge_separation', 'thermal_cycle_separation', 'stability_4w'].includes(p.id));
     expect(recordable.every((p) => p.labProperty === p.id)).toBe(true);
     expect(registry.vocabulary.measuredProperties.find((p) => p.id === 'preservative_challenge')?.labProperty).toBeNull();
+    // M-05: the Annex limits are screened by the reference check (check_compliance), but there is no standalone golden-covered calculator, so it stays planned.
     expect(registry.vocabulary.calculations.find((c) => c.id === 'preservative_limit')?.status).toBe('planned');
   });
 

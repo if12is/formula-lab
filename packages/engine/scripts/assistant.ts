@@ -5,7 +5,8 @@
  *
  * stdin : JSON `{ "op": "convert-units" | "check-compliance" | "air-care-blend" | "formula-phases", "input": { ... } }`
  *   convert-units   : { value, from, to, density?: { value, unit, sourceId, confidence }, fxRate?: FxRate }
- *   check-compliance: { lines: [{ materialId, percentWW }], materials: [composition], ruleSets: [RuleSet], context: ProductContext }
+ *   check-compliance: { lines: [{ materialId, percentWW }], materials: [composition], ruleSets: [RuleSet], context: ProductContext, reference?: { rows, ifraCategories, options, ifraCategory? } }
+ *                     `reference` (M-05, N-03, N-10) = the imported CosIng / IFRA rows of the CAS numbers in the formula: the engine screens them as rules too
  *   air-care-blend  : { fragranceId?, fragranceOilPct, otherPct?, batchMassG, ifraLimitPct?: SourcedScalar }
  *   formula-phases  : { lines: [{ materialId, percentWW?, qs?, phase?, additionTempC? }] }
  * stdout: JSON `{ ok: true, value, warnings }` or `{ ok: false, missing, warnings }`
@@ -18,7 +19,7 @@ import { convertFromEgp, convertMoney, type FxRate } from '../src/core/fx';
 import { massToVolume, volumeToMass, type DensityRef } from '../src/core/convert';
 import { currencyOf, dimensionOf, isUnit, Quantity, type Currency, type Unit } from '../src/core/quantity';
 import { missing, ok, type Result } from '../src/core/result';
-import { evaluateCompliance, overallStatus, type FormulaComposition, type ProductContext } from '../src/compliance';
+import { evaluateCompliance, evaluateReferenceCompliance, overallStatus, type FormulaComposition, type ProductContext, type ReferenceCheckInput } from '../src/compliance';
 import type { RuleSet } from '../src/compliance';
 import { airCareBlend, type AirCareBlendInput } from '../src/fragrance';
 import { balanceQs, phaseSummary, validatePhases, type PhasedLine } from '../src/formula';
@@ -119,6 +120,46 @@ interface ComplianceInput {
   materials: FormulaComposition['materials'];
   ruleSets: RuleSet[];
   context: ProductContext;
+  reference?: Pick<ReferenceCheckInput, 'rows' | 'ifraCategories' | 'options'> & { ifraCategory?: string };
+}
+
+/** The imported CosIng / IFRA rows screened as rules (M-05): the preservative and restricted-active limits of Annex III / V / VI, the Annex II bans, the IFRA limits. Rows that cannot be compared are named, never passed. */
+function checkReference(input: ComplianceInput): { overall: 'PASS' | 'FAIL' | 'UNKNOWN'; ifraCategory: string | null; cannotEvaluate: number; verdicts: unknown[]; missing: unknown[] } | null {
+  if (input.reference === undefined) {
+    return null;
+  }
+  const screened = evaluateReferenceCompliance({
+    formula: { lines: input.lines, materials: input.materials },
+    rows: input.reference.rows,
+    productType: input.context.productType,
+    ...(input.reference.ifraCategory !== undefined && { ifraCategory: input.reference.ifraCategory }),
+    ifraCategories: input.reference.ifraCategories,
+    options: input.reference.options,
+    ...(input.context.policy !== undefined && { policy: input.context.policy }),
+  });
+  if (!screened.ok) {
+    // The screening could not run: not a pass, UNKNOWN with what stopped it.
+    return { overall: 'UNKNOWN', ifraCategory: null, cannotEvaluate: 0, verdicts: [], missing: screened.missing };
+  }
+  const report = screened.value;
+  return {
+    overall: report.overall,
+    ifraCategory: report.ifraCategory,
+    cannotEvaluate: report.screened.cannotEvaluate,
+    verdicts: report.verdicts.map((v) => ({
+      id: v.id,
+      kind: v.kind,
+      status: v.status,
+      cas: v.cas,
+      value: v.value === undefined ? null : v.value.value,
+      valueComplete: v.valueComplete,
+      limit: v.limit,
+      cannotEvaluate: v.cannotEvaluate,
+      messageKey: v.messageKey,
+      missing: v.missing,
+    })),
+    missing: report.missing,
+  };
 }
 
 /** One line per rule: the status, the value with its unit, the limit, and where the rule comes from (the trace tree stays in the engine). */
@@ -151,8 +192,9 @@ function checkCompliance(input: ComplianceInput): Result<unknown> {
       missing: report.missing,
     };
   });
-  const statuses = reports.map((r) => r.overall);
-  return ok({ overall: statuses.length === 0 ? 'NOT_APPLICABLE' : overallStatus(statuses), reports });
+  const reference = checkReference(input);
+  const statuses = [...reports.map((r) => r.overall), ...(reference === null ? [] : [reference.overall])];
+  return ok({ overall: statuses.length === 0 ? 'NOT_APPLICABLE' : overallStatus(statuses), reports, ...(reference === null ? {} : { reference }) });
 }
 
 interface BlendRequest {

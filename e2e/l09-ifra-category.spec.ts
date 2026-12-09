@@ -10,7 +10,7 @@ import { expectRtlAndFits, seedFormulationDemo, setTheme, settle } from './suppo
  *   category 5A ("Cat 5a" is read as 5A)  limit 2,  oil 2 %  -> PASS, margin 2 - 2 = 0
  *   category 10A                           limit 10, oil 2 %  -> PASS, margin 10 - 2 = 8
  *   category 4                             no limit on the certificate -> UNKNOWN, never PASS
- * Families (IFRA guidance, E-13): lotion = named 5A; glass_cleaner = inferred 10A (10B possible, the registry says 10B); sunscreen = unmapped.
+ * Families (IFRA guidance, E-13): lotion = named 5A; glass_cleaner = inferred 10A (10B possible; the registry carries 10A since E-13); sunscreen = not named, inferred 5B as the stricter of 5A / 5B (E-13 self-review).
  * Screenshots (light and dark, desktop and 390 px, RTL) go to orchestration/evidence/CL1/.
  */
 const OUT = 'orchestration/evidence/CL1';
@@ -84,18 +84,21 @@ test.describe('choosing the IFRA category', () => {
     await expect(category(page)).toHaveValue('5B');
   });
 
-  test('an inferred family shows its basis, the other candidates and where the project registry disagrees; an unmapped one only says so', async ({ page }) => {
+  test('an inferred family shows its basis and the other candidates; the registry agrees with the map since E-13, and a family the guidance does not name gets the stricter candidate as an inferred hint', async ({ page }) => {
     await openFormula(page, 'L09-GLASS');
     const hint = page.getByTestId('ifra-suggestion');
     await expect(hint).toHaveAttribute('data-basis', 'inferred');
     await expect(hint).toContainText('10A');
     await expect(hint).toContainText('10B');
-    await expect(page.getByTestId('ifra-suggestion-disagrees')).toBeVisible();
+    await expect(page.getByTestId('ifra-suggestion-disagrees')).toHaveCount(0);
     await expect(page.getByTestId('ifra-use-suggestion')).toBeVisible();
 
     await openFormula(page, 'L09-SUNSCREEN');
-    await expect(page.getByTestId('ifra-suggestion')).toHaveAttribute('data-basis', 'unmapped');
-    await expect(page.getByTestId('ifra-use-suggestion')).toHaveCount(0);
+    const sunscreen = page.getByTestId('ifra-suggestion');
+    await expect(sunscreen).toHaveAttribute('data-basis', 'inferred');
+    await expect(sunscreen).toContainText('5B');
+    await expect(sunscreen).toContainText('5A');
+    await expect(page.getByTestId('ifra-use-suggestion')).toBeVisible();
   });
 });
 

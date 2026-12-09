@@ -221,6 +221,27 @@ for m, av, strength in [("1000", "200", "80"), ("500", "150", "100"), ("2000", "
     reag = pure * 100 / D(strength)
     add("saponification", "neutralizeKOHsolid", [m, av, strength], {"pure": norm(pure), "reagent": norm(reag)}, f"{m} x {av}/1000 = {norm(pure)} g pure KOH; / {strength}% = {norm(reag)} g reagent")
 
+# F-05: LABSA neutralisation with NaOH. 1 mol KOH neutralises the same acid as 1 mol NaOH, so the NaOH mass is the KOH mass x M_NaOH / M_KOH.
+# Molar masses are the PubChem values (NaOH 39.997, KOH 56.106). The engine divides at 34 significant digits, so this block does too (same order of operations).
+from decimal import localcontext
+
+M_NAOH, M_KOH = "39.997", "56.106"
+for m, av, strength, form in [("1000", "180", "99", "solid"), ("500", "250", "100", "solid"), ("2000", "200", "50", "solution"), ("250", "120", "32", "solution")]:
+    with localcontext() as ctx:
+        ctx.prec = 34
+        factor = D(M_NAOH) / D(M_KOH)
+        pure = D(m) * D(av) / D(1000) * factor
+        reag = pure / D(strength) * D(100)
+        water = reag - pure
+    expect = {"pure": norm(pure), "reagent": norm(reag)}
+    arith = f"{m} x {av}/1000 x ({M_NAOH}/{M_KOH}) = {norm(pure)} g pure NaOH; / {strength}% = {norm(reag)} g {form}"
+    if form == "solution":
+        expect["water"] = norm(water)
+        arith += f"; water = {norm(reag)} - {norm(pure)} = {norm(water)} g"
+    add("saponification", "neutralizeNaOH", [m, av, strength, form], expect, arith)
+add("saponification", "neutralizeNaOH", ["1000", None, "99", "solid"], {"missing": True}, "no acid value from the COA: refused, never read as 0")
+add("saponification", "neutralizeNaOH", ["1000", "180", None, "solution"], {"missing": True}, "no reagent concentration: refused, never read as 100 %")
+
 # ---------------------------------------------------------------- pH titration (linear interpolation on the measured curve)
 CURVES = [
     ([("0", "9"), ("1", "8"), ("2", "7")], "7.5", "2000", "pctWW"),

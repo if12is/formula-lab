@@ -313,7 +313,7 @@
         "en": "Glass cleaner"
       },
       "regulator": "EOS",
-      "ifraCategory": "10B",
+      "ifraCategory": "10A",
       "requiredCalculations": [
         "solvent_evaporation"
       ],
@@ -551,7 +551,7 @@
         "en": "Alcohol disinfectant"
       },
       "regulator": "EDA",
-      "ifraCategory": null,
+      "ifraCategory": "5C",
       "requiredCalculations": [
         "disinfectant_active",
         "alcohol_dilution"
@@ -572,7 +572,7 @@
         "en": "Quaternary ammonium disinfectant"
       },
       "regulator": "EDA",
-      "ifraCategory": null,
+      "ifraCategory": "10A",
       "requiredCalculations": [
         "disinfectant_active",
         "dilution"
@@ -669,7 +669,7 @@
         "en": "Gel air freshener"
       },
       "regulator": "EOS",
-      "ifraCategory": null,
+      "ifraCategory": "12",
       "requiredCalculations": [
         "fragrance"
       ],
@@ -688,7 +688,7 @@
         "en": "Car air freshener"
       },
       "regulator": "EOS",
-      "ifraCategory": null,
+      "ifraCategory": "12",
       "requiredCalculations": [
         "fragrance"
       ],
@@ -707,7 +707,7 @@
         "en": "Fabric and linen freshener"
       },
       "regulator": "EOS",
-      "ifraCategory": "10B",
+      "ifraCategory": "10A",
       "requiredCalculations": [
         "fragrance"
       ],
@@ -752,7 +752,7 @@
         "en": "Cream"
       },
       "regulator": "EDA",
-      "ifraCategory": null,
+      "ifraCategory": "5B",
       "requiredCalculations": [
         "phase_balance",
         "hlb",
@@ -832,7 +832,7 @@
         "en": "Moisturising gel"
       },
       "regulator": "EDA",
-      "ifraCategory": null,
+      "ifraCategory": "5B",
       "requiredCalculations": [
         "phase_balance",
         "hlb",
@@ -858,7 +858,7 @@
         "en": "Hand cream"
       },
       "regulator": "EDA",
-      "ifraCategory": null,
+      "ifraCategory": "5C",
       "requiredCalculations": [
         "phase_balance",
         "hlb",
@@ -884,7 +884,7 @@
         "en": "Hair moisturiser"
       },
       "regulator": "EDA",
-      "ifraCategory": null,
+      "ifraCategory": "7B",
       "requiredCalculations": [
         "phase_balance",
         "hlb",
@@ -910,7 +910,7 @@
         "en": "Sunscreen"
       },
       "regulator": "EDA",
-      "ifraCategory": null,
+      "ifraCategory": "5B",
       "requiredCalculations": [],
       "measuredProperties": [],
       "taxRegime": null,
@@ -927,7 +927,7 @@
         "en": "Mask"
       },
       "regulator": "EDA",
-      "ifraCategory": null,
+      "ifraCategory": "3",
       "requiredCalculations": [],
       "measuredProperties": [],
       "taxRegime": null,
@@ -944,7 +944,7 @@
         "en": "Cleansing cream"
       },
       "regulator": "EDA",
-      "ifraCategory": null,
+      "ifraCategory": "3",
       "requiredCalculations": [],
       "measuredProperties": [],
       "taxRegime": null,
@@ -961,7 +961,7 @@
         "en": "Cleansing foam"
       },
       "regulator": "EDA",
-      "ifraCategory": null,
+      "ifraCategory": "9",
       "requiredCalculations": [],
       "measuredProperties": [],
       "taxRegime": null,

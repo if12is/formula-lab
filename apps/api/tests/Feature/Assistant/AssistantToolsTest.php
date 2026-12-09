@@ -3,11 +3,14 @@
 namespace Tests\Feature\Assistant;
 
 use App\Enums\Confidence;
+use App\Enums\ReferenceData\CosingAnnex;
 use App\Exceptions\Domain\AssistantException;
+use App\Models\CosingEntry;
 use App\Models\ExchangeRate;
 use App\Models\Formula;
 use App\Models\MaterialComposition;
 use App\Models\Price;
+use App\Models\ProductFamily;
 use App\Models\PropertyValue;
 use App\Models\RuleSet;
 use App\Models\Source;
@@ -184,6 +187,38 @@ class AssistantToolsTest extends TestCase
 
         $this->addRule(RuleSet::query()->where('code', 'shampoo-set')->firstOrFail(), $this->rule(['id' => 'test-0001-strict', 'limit' => '0.4']), 2);
         $failing = $this->tool('check_compliance', ['formulaVersionId' => $version->id]);
+        $this->assertSame('FAIL', $failing['data']['overall']);
+    }
+
+    /** M-05: the imported CosIng limits (here a FICTIONAL Annex V preservative, CAS TEST-R010, 0.5 %) are screened for the assistant too, by the engine. */
+    public function test_check_compliance_screens_the_imported_cosing_limits_and_fails_above_them(): void
+    {
+        config(['compliance_reference.cosing_percent_basis' => 'w/w', 'compliance_reference.cosing_percent_basis_reference' => 'TEST decision']);
+        CosingEntry::factory()->create([
+            'annex' => CosingAnnex::V, 'cas_numbers' => ['TEST-R010'], 'cas_raw' => 'TEST-R010', 'chemical_name' => 'Fictional preservative',
+            'max_concentration_raw' => '0.5 %', 'max_percent' => '0.5',
+        ]);
+        $family = ProductFamily::factory()->create(['code' => 'lotion', 'group' => 'skincare']);
+        $source = Source::factory()->create();
+        $preservative = TradeMaterial::factory()->create(['trade_name' => 'Preservative 50', 'composition_complete' => true]);
+        $water = TradeMaterial::factory()->create(['trade_name' => 'Water']);
+        MaterialComposition::factory()->create(['trade_material_id' => $preservative->id, 'cas' => 'TEST-R010', 'pct_ww' => '50', 'source_id' => $source->id]);
+        MaterialComposition::factory()->create(['trade_material_id' => $water->id, 'cas' => '7732-18-5', 'pct_ww' => '100', 'source_id' => $source->id]);
+        $water->update(['composition_complete' => true]);
+        $formula = Formula::factory()->create(['product_type' => 'lotion', 'product_family_id' => $family->id]);
+
+        // 0.8 % of a 50 % grade = 0.4 % <= 0.5 %: PASS. 1.4 % of it = 0.7 % > 0.5 %: FAIL.
+        $within = app(FormulaVersionService::class)->createVersion($formula, [['trade_material_id' => $preservative->id, 'percent_ww' => '0.8'], ['trade_material_id' => $water->id, 'percent_ww' => '99.2']], null);
+        $above = app(FormulaVersionService::class)->createVersion($formula, [['trade_material_id' => $preservative->id, 'percent_ww' => '1.4'], ['trade_material_id' => $water->id, 'percent_ww' => '98.6']], 'test');
+
+        $passing = $this->tool('check_compliance', ['formulaVersionId' => $within->id]);
+        $verdict = collect($passing['data']['reference']['verdicts'])->firstWhere('cas', ['TEST-R010']);
+        $this->assertSame(['PASS', '0.4', '0.5'], [$verdict['status'], $verdict['value'], $verdict['limit']]);
+        $this->assertSame('PASS', $passing['data']['overall']);
+
+        $failing = $this->tool('check_compliance', ['formulaVersionId' => $above->id]);
+        $verdict = collect($failing['data']['reference']['verdicts'])->firstWhere('cas', ['TEST-R010']);
+        $this->assertSame(['FAIL', '0.7'], [$verdict['status'], $verdict['value']]);
         $this->assertSame('FAIL', $failing['data']['overall']);
     }
 

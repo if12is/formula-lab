@@ -27,13 +27,9 @@ describe('ifra-family-map (E-13)', () => {
     }
   });
 
-  it('cites, for every mapped family, a product type that really is listed under that category in the guidance', () => {
+  it('E-13 acceptance: every family has an IFRA category, and each cites a product type really listed under that category in the guidance', () => {
     for (const m of mapJson.mappings) {
-      if (m.ifraCategory === null) {
-        expect(m.basis).toBe('unmapped');
-        expect(m.guidanceProductTypes).toEqual([]);
-        continue;
-      }
+      expect(m.ifraCategory, m.familyCode).not.toBeNull();
       expect(['named', 'inferred']).toContain(m.basis);
       expect(m.guidanceProductTypes.length).toBeGreaterThan(0);
       for (const g of m.guidanceProductTypes) {
@@ -43,15 +39,39 @@ describe('ifra-family-map (E-13)', () => {
     }
   });
 
-  it('records faithfully what the family registry says today, and where it disagrees', () => {
+  it('the family registry carries the map category (one source of truth), so nothing disagrees any more', () => {
     for (const m of mapJson.mappings) {
       const family = families.find((f) => f.code === m.familyCode);
+      expect(family?.ifraCategory, m.familyCode).toBe(m.ifraCategory);
       expect(m.familyFileCategory).toBe(family?.ifraCategory);
-      expect(m.agreesWithFamilyFile).toBe(family?.ifraCategory === m.ifraCategory);
+      expect(m.agreesWithFamilyFile).toBe(true);
     }
   });
 
-  it('explains every inferred or unmapped family', () => {
+  it('is self reviewed (not a regulatory expert) and every resolved family says how it was resolved', () => {
+    expect(mapJson.status).toBe('self_reviewed');
+    expect(mapJson.source.review).toContain('not a regulatory expert');
+    const resolved = mapJson.mappings.filter((m) => 'resolution' in m) as Array<{ familyCode: string; resolution: string; strictnessEvidence?: string; otherCandidates: string[]; ifraCategory: string }>;
+    // the nine families the guidance did not settle, plus the two whose registry value was overruled by the guidance
+    expect(resolved.map((m) => m.familyCode).sort()).toEqual(
+      ['alcohol_disinfectant', 'car_air_freshener', 'cleansing_cream', 'cream', 'fabric_air_freshener', 'gel_air_freshener', 'glass_cleaner', 'laundry_fragrance', 'moisturising_gel', 'quat_disinfectant', 'sunscreen'],
+    );
+    for (const m of resolved.filter((r) => r.resolution === 'strictest_candidate')) {
+      expect(m.strictnessEvidence, m.familyCode).toMatch(/lower limit in \d+ standards/);
+    }
+  });
+
+  it('hand-checked cases of the strictest-candidate rule: laundry_fragrance 10A (not 12), alcohol_disinfectant 5C (not 10A), cream 5B (not 5A or 5C), cleansing_cream 3 (not 9)', () => {
+    const cat = (code: string) => mapJson.mappings.find((m) => m.familyCode === code)?.ifraCategory;
+    expect(cat('laundry_fragrance')).toBe('10A');
+    expect(cat('alcohol_disinfectant')).toBe('5C');
+    expect(cat('cream')).toBe('5B');
+    expect(cat('cleansing_cream')).toBe('3');
+    // a family with no candidate in the guidance is inferred from its text and still has a category
+    expect(cat('gel_air_freshener')).toBe('12');
+  });
+
+  it('explains every inferred family', () => {
     for (const m of mapJson.mappings) if (m.basis !== 'named') expect(m.note.length).toBeGreaterThan(10);
   });
 });

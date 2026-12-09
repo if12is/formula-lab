@@ -384,7 +384,7 @@ return [
         ],
     ],
     'seed' => [
-        'methanol_name' => 'Methanol in fragrances and air fresheners (draft)',
-        'methanol_notes' => 'A draft with no source: the regulatory reference is still required (see the owner to-do list). It never gives a pass.',
+        'methanol_name' => 'Methanol in fine fragrance (CosIng limit, draft)',
+        'methanol_notes' => 'The 5% limit of CosIng Annex III entry 52 as read (confidence L4), taken as a w/w limit of the product by owner decision. The CosIng basis is a share of the ethanol and isopropyl alcohol and is not applied. There is no automatic ban without a regulation text that was read. Air fresheners are not cosmetics, so they are outside this rule.',
     ],
 ];

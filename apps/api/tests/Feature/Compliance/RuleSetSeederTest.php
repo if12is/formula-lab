@@ -14,7 +14,7 @@ class RuleSetSeederTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_it_seeds_the_methanol_rule_as_a_draft_that_is_pending_a_source(): void
+    public function test_it_seeds_the_methanol_rule_as_a_draft_with_the_cosing_limit_and_its_source(): void
     {
         $this->seed(ComplianceRuleSetSeeder::class);
 
@@ -23,12 +23,14 @@ class RuleSetSeederTest extends TestCase
 
         $this->assertSame(RuleSetStatus::Draft, $ruleSet->status);
         $this->assertNull($ruleSet->hash);
-        $this->assertSame('forbidden', $rule->rule['operator']);
+        // Owner decision 17: the CosIng 5% is the limit; no automatic ban without a regulation text that was read.
+        $this->assertSame('<=', $rule->rule['operator']);
+        $this->assertSame('5', $rule->rule['limit']);
         $this->assertSame('67-56-1', $rule->rule['target']['substanceCas']);
-        $this->assertSame(['fine_fragrance', 'air_freshener'], $rule->rule['scope']['productTypes']);
-        $this->assertNull($rule->rule['source']);
-        $this->assertTrue($rule->rule['pendingSource']);
-        $this->assertTrue($rule->pending_source);
+        $this->assertSame(['fine_fragrance'], $rule->rule['scope']['productTypes']);
+        $this->assertSame('cosing-annex-iii-52', $rule->rule['source']['sourceId']);
+        $this->assertArrayNotHasKey('pendingSource', $rule->rule);
+        $this->assertFalse((bool) $rule->pending_source);
     }
 
     public function test_it_is_safe_to_run_again(): void
@@ -40,14 +42,13 @@ class RuleSetSeederTest extends TestCase
         $this->assertSame(1, RuleSet::query()->where('code', 'methanol-fragrance')->firstOrFail()->rules()->count());
     }
 
-    public function test_the_seeded_draft_can_never_be_published_while_the_source_is_pending(): void
+    public function test_the_seeded_draft_stays_a_draft_until_a_person_publishes_it(): void
     {
         $this->seed(ComplianceRuleSetSeeder::class);
         $ruleSet = RuleSet::query()->where('code', 'methanol-fragrance')->firstOrFail();
 
-        $this->post("/compliance/{$ruleSet->getKey()}/publish")->assertSessionHas('error');
-
-        $this->assertSame(RuleSetStatus::Draft, $ruleSet->fresh()->status);
+        $this->assertSame(RuleSetStatus::Draft, $ruleSet->status);
+        $this->assertSame(1, $ruleSet->rules()->count());
     }
 
     public function test_the_shipped_file_is_listed_with_its_wording_on_the_list_page(): void
@@ -58,7 +59,7 @@ class RuleSetSeederTest extends TestCase
             ->where('list.meta.total', 1)
             ->where('list.rows.0.status', 'draft')
             ->where('list.rows.0.rules_count', 1)
-            ->where('list.rows.0.product_types', ['air_freshener', 'fine_fragrance']));
+            ->where('list.rows.0.product_types', ['fine_fragrance']));
     }
 
     /** The PHP enums mirror the engine's DSL vocabulary; this fails if the engine's lists change. */

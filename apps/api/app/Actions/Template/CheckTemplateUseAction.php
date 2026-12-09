@@ -11,6 +11,7 @@ use App\Services\Compliance\ReferenceRowsService;
 use App\Services\Material\MaterialCompositionService;
 use App\Support\Compliance\RuleSetAssembler;
 use App\Support\Engine\EngineRunner;
+use App\Support\Families\EngineReasonText;
 use App\Support\Families\FamilyData;
 use Illuminate\Database\Eloquent\Collection;
 
@@ -62,7 +63,7 @@ final class CheckTemplateUseAction
             )),
             'ruleSets' => $this->assembler->forProductType($family->code),
             // The rinse-off nature of the family is unverified research, so it is not given to the rules: a rule that needs it stays
-            // UNKNOWN instead of being decided on a guess. The IFRA category is given only where the IFRA guidance names the family outright.
+            // UNKNOWN instead of being decided on a guess. The IFRA category is the one the E-13 map gives the family.
             'context' => array_filter(['productType' => $family->code, 'ifraCategory' => $this->namedIfraCategory($family->code)], fn (?string $value): bool => $value !== null),
             'reference' => $this->reference($family, $compositions),
         ]);
@@ -71,15 +72,46 @@ final class CheckTemplateUseAction
             throw TemplateUseRejectedException::fromEngine($answer['missing'] ?? []);
         }
 
-        return $answer['report'];
+        $report = $answer['report'];
+
+        // Owner decision 18 (2026-12-07): a check that could not decide (UNKNOWN: a material with no composition, a limit that cannot be compared) blocks the use and says why.
+        if (($report['overall'] ?? null) === 'UNKNOWN') {
+            throw TemplateUseRejectedException::undecided($this->undecidedReasons($report));
+        }
+
+        return $report;
     }
 
-    /** The IFRA category of the family when the guidance settles it by naming the family's product (E-13 basis `named`); an inferred or unmapped one is never given. */
+    /**
+     * What stopped the compliance check from deciding, one line per material or substance, in words.
+     *
+     * @param  array<string, mixed>  $report
+     * @return list<string>
+     */
+    private function undecidedReasons(array $report): array
+    {
+        $gaps = array_merge(
+            ...array_map(fn (array $set): array => (array) ($set['missing'] ?? []), (array) ($report['compliance'] ?? [])),
+            ...[(array) ($report['reference']['missing'] ?? [])],
+        );
+        $names = TradeMaterial::query()->whereIn('id', array_filter(array_column($gaps, 'materialId')))->pluck('trade_name', 'id');
+        $lines = [];
+
+        foreach ($gaps as $gap) {
+            $subject = isset($gap['materialId']) ? (string) ($names[$gap['materialId']] ?? $gap['materialId']) : (string) $gap['property'];
+            $lines[$subject.'|'.$gap['reason']] = $subject.': '.EngineReasonText::of((string) $gap['reason']);
+        }
+
+        return array_values($lines);
+    }
+
+    /**
+     * The IFRA category the E-13 map gives the family: named by the guidance, or inferred (self-reviewed, the stricter of the candidates the guidance offers),
+     * so an IFRA limit is compared under the stricter reading instead of leaving every limited substance undecided.
+     */
     private function namedIfraCategory(string $familyCode): ?string
     {
-        $mapping = $this->familyData->ifraMappingFor($familyCode);
-
-        return $mapping !== null && $mapping['basis'] === 'named' ? $mapping['ifraCategory'] : null;
+        return $this->familyData->ifraMappingFor($familyCode)['ifraCategory'] ?? null;
     }
 
     /**

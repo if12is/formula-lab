@@ -54,7 +54,8 @@ for (const theme of ['light', 'dark'] as const) {
 
         await page.goto('/compliance?search=methanol');
         await page.getByText('methanol-fragrance').first().click();
-        await expect(page.getByTestId('pending-source-alert')).toBeVisible();
+        // N-09: the draft set now carries the CosIng 5 % limit with its source, so no pending-source alert.
+        await expect(page.locator('[data-rule="methanol-cosing-annex-iii-52"]')).toBeVisible();
         await shot('rule-set-detail-draft');
 
         await openFormula(page, 'CMPL-PASS');

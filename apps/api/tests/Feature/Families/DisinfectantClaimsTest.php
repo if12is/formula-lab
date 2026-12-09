@@ -41,7 +41,7 @@ class DisinfectantClaimsTest extends TestCase
         $this->assertSame('10A', $fragrance->ifra_category);
         $this->assertSame('disinfectants', $alcohol->group);
         $this->assertSame('EDA', $alcohol->regulator->value);
-        $this->assertNull($alcohol->ifra_category);
+        $this->assertSame('5C', $alcohol->ifra_category); // E-13 self-reviewed map
         $this->assertSame(['disinfectant_active', 'alcohol_dilution'], $alcohol->required_calculations);
         $this->assertSame(['disinfectant_active', 'dilution'], $quat->required_calculations);
     }

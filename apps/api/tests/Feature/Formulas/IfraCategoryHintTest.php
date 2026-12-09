@@ -42,21 +42,27 @@ class IfraCategoryHintTest extends TestCase
             ->where('formula.ifra_hints.categories.0', ['code' => '10A', 'description' => 'Household care']));
     }
 
-    public function test_an_inferred_family_shows_its_basis_the_other_candidates_and_where_the_registry_disagrees(): void
+    public function test_an_inferred_family_shows_its_basis_the_other_candidates_and_the_registry_that_now_agrees(): void
     {
+        // E-13 (self-reviewed): the registry carries the map's category, so nothing disagrees any more; the other candidate stays visible.
         $this->editorFor('glass_cleaner')->assertInertia(fn (Assert $page) => $page
             ->where('formula.ifra_hints.suggestion.category', '10A')
             ->where('formula.ifra_hints.suggestion.basis', 'inferred')
             ->where('formula.ifra_hints.suggestion.candidates', ['10B'])
-            ->where('formula.ifra_hints.suggestion.registry_category', '10B')
-            ->where('formula.ifra_hints.suggestion.agrees_with_registry', false));
+            ->where('formula.ifra_hints.suggestion.registry_category', '10A')
+            ->where('formula.ifra_hints.suggestion.agrees_with_registry', true));
     }
 
-    public function test_a_family_the_guidance_does_not_settle_gets_an_unmapped_hint_with_no_category(): void
+    public function test_a_family_the_guidance_does_not_name_gets_the_stricter_candidate_as_an_inferred_hint(): void
     {
+        // sunscreen is not named in the guidance: 5B (face) is the stricter of 5A / 5B on the imported limits, so it is suggested, as inferred, with 5A as the other candidate.
+        IfraCategory::factory()->create(['code' => '5A', 'position' => 1, 'description' => 'Body']);
+        IfraCategory::factory()->create(['code' => '5B', 'position' => 2, 'description' => 'Face']);
+
         $this->editorFor('sunscreen')->assertInertia(fn (Assert $page) => $page
-            ->where('formula.ifra_hints.suggestion.category', null)
-            ->where('formula.ifra_hints.suggestion.basis', 'unmapped'));
+            ->where('formula.ifra_hints.suggestion.category', '5B')
+            ->where('formula.ifra_hints.suggestion.basis', 'inferred')
+            ->where('formula.ifra_hints.suggestion.candidates', ['5A']));
     }
 
     public function test_a_formula_without_a_registry_family_gets_no_suggestion_and_removed_categories_are_not_listed(): void
@@ -78,7 +84,7 @@ class IfraCategoryHintTest extends TestCase
             $mapping = $data->ifraMappingFor($family['code']);
             $this->assertNotNull($mapping, $family['code']);
             $this->assertSame($family['ifraCategory'], $mapping['familyFileCategory'], $family['code']);
-            $this->assertSame($mapping['ifraCategory'] === null, $mapping['basis'] === 'unmapped', $family['code']);
+            $this->assertNotNull($mapping['ifraCategory'], "{$family['code']} has no IFRA category (E-13)");
         }
 
         $this->assertNull($data->ifraMappingFor('not_a_family'));

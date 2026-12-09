@@ -14,7 +14,7 @@ final class SoapPropertyMapService
     /**
      * Every map, with what the engine takes (`map`) and what the screen shows.
      *
-     * @return list<array{value: string, label: string, description: string, sourceTitle: string, confidence: string, pendingVerification: bool, notMapped: list<string>, acids: list<string>, map: array<string, mixed>}>
+     * @return list<array{value: string, label: string, description: string, sourceTitle: string, confidence: string, pendingVerification: bool, reviewStatus: string|null, reviewSourceUrl: string|null, notMapped: list<string>, acids: list<string>, map: array<string, mixed>}>
      */
     public function options(): array
     {
@@ -32,6 +32,9 @@ final class SoapPropertyMapService
                 'sourceTitle' => (string) $document['sourceTitle'],
                 'confidence' => (string) $document['confidence'],
                 'pendingVerification' => (bool) ($document['pendingVerification'] ?? false),
+                // `self_reviewed` = compared by an AI agent with the text of an opened public source (owner decision 2026-12-07 item 2), never a chemist's signature.
+                'reviewStatus' => $document['reviewStatus'] ?? null,
+                'reviewSourceUrl' => $document['review']['sourceUrl'] ?? null,
                 'notMapped' => array_values($document['notMapped'] ?? []),
                 'acids' => $acids,
                 // Exactly the shape of the engine's PropertyMap.

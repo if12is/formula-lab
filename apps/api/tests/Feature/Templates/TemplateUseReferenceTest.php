@@ -35,11 +35,14 @@ class TemplateUseReferenceTest extends TestCase
 
         foreach (['water', 'surfactant', 'amphoteric', 'salt', 'acid', 'preservative', 'solvent'] as $name) {
             $this->materials[$name] = TradeMaterial::factory()->create(['trade_name' => "Test {$name}", 'composition_complete' => true]);
+            // A material with no composition makes the check UNKNOWN, which blocks the use (owner decision 18): each one says what it holds.
+            MaterialComposition::factory()->create(['trade_material_id' => $this->materials[$name]->id, 'cas' => "TEST-BASE-{$name}", 'pct_ww' => '100']);
         }
     }
 
     private function holdsTestSubstance(string $material): void
     {
+        MaterialComposition::query()->where('trade_material_id', $this->materials[$material]->id)->update(['pct_ww' => '90']);
         MaterialComposition::factory()->create(['trade_material_id' => $this->materials[$material]->id, 'cas' => 'TEST-0001', 'pct_ww' => '10']);
     }
 
@@ -112,13 +115,29 @@ class TemplateUseReferenceTest extends TestCase
         $this->assertSame(1, Formula::query()->count());
     }
 
-    public function test_an_inferred_family_gets_no_category_so_an_ifra_limit_is_unknown_and_does_not_block_a_draft(): void
+    public function test_an_inferred_family_is_compared_under_the_category_the_e_13_map_gives_it(): void
     {
-        // glass_cleaner is only inferred (10A with 10B as another candidate): the category is not given to the screening, the limit can not be compared.
+        // glass_cleaner is inferred under 10A (the stricter of 10A / 10B candidates, E-13 self-review): that category is given to the screening.
+        // 12 % of a material holding 10 % TEST-0001 = 1.2 % of the product: above 0.5 % blocks, within 5 % lets the draft through.
         $this->holdsTestSubstance('solvent');
         $this->ifraLimit('0.5');
 
+        $this->useGlass()->assertSessionHasErrors(['template' => __('templates.reference_failed', ['row' => 'ifra-IFRA_STD_900-10A-TEST-0001'])]);
+        $this->assertSame(0, Formula::query()->count());
+
+        IfraStandardLimit::query()->update(['limit_percent' => '5']);
         $this->useGlass()->assertRedirect();
         $this->assertSame(1, Formula::query()->count());
+    }
+
+    public function test_a_limit_that_cannot_be_compared_because_the_category_is_not_imported_is_unknown_and_blocks(): void
+    {
+        // Only the 10A category exists in this table; a limit stored for 5C has no counterpart for the glass cleaner's category: nothing to compare, the check passes the row as not applicable.
+        $this->holdsTestSubstance('solvent');
+        $standard = IfraStandard::factory()->create(['standard_key' => 'IFRA_STD_901', 'cas_numbers' => ['TEST-0001']]);
+        IfraStandardLimit::factory()->create(['ifra_standard_id' => $standard->id, 'category_code' => '10A', 'limit_percent' => null, 'kind' => 'not_stated', 'raw_text' => 'Not stated']);
+
+        $this->useGlass()->assertSessionHasErrors('template');
+        $this->assertSame(0, Formula::query()->count());
     }
 }

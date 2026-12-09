@@ -66,7 +66,7 @@ class EngineKeysTest extends TestCase
         foreach (['ar', 'en'] as $locale) {
             $texts = $this->texts($locale);
 
-            foreach (['compliance.methanol.forbidden', 'compliance.ifra.fragrance_limit', 'compliance.rule.custom'] as $key) {
+            foreach (['compliance.methanol.limit', 'compliance.ifra.fragrance_limit', 'compliance.rule.custom'] as $key) {
                 $this->assertArrayHasKey($key, $texts, "lang/{$locale}/engine.php lacks [{$key}]");
                 $this->assertNotSame('', trim($texts[$key]));
             }

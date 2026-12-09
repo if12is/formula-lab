@@ -101,7 +101,9 @@ test.describe('soap property map', () => {
     await expect(block.getByTestId('soap-map-card')).toHaveCount(0);
     await pickOption(page, block.getByRole('combobox', { name: 'مصدر خريطة الخواص' }), 'اصطلاح SoapCalc');
     await expect(block.getByTestId('soap-map-card')).toContainText('اصطلاح SoapCalc');
-    await expect(block.getByTestId('soap-map-pending')).toBeVisible();
+    // F-07: the table was compared with an opened source (self-reviewed), so the "not verified yet" badge is gone.
+    await expect(block.getByTestId('soap-map-pending')).toHaveCount(0);
+    await expect(block.getByTestId('soap-map-self-reviewed')).toBeVisible();
     await expect(block.getByTestId('soap-map-terms')).toContainText('الصلابة = اللوريك + الميريستيك + البالمتيك + الستيريك');
     await expect(block.getByTestId('soap-not-mapped')).toContainText('رقم اليود');
 

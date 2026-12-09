@@ -222,21 +222,21 @@ test('formula editor: the Compliance panel is PASS, then FAIL, as hand-computed,
   await expect(resultRow.getByTestId('rule-gaps')).toContainText('تركيب الخامة غير مسجل');
 });
 
-test('the methanol draft rule is pending a source: UNKNOWN, never PASS, and IFRA reads the oil own certificate', async ({ page }) => {
+test('the methanol rule is the CosIng 5 % limit (owner decision 17): no methanol in the demo ethanol = PASS, a sourced rule and never a blanket ban, and IFRA reads the oil own certificate', async ({ page }) => {
   await page.goto('/formulas?search=CMPL-FRAGRANCE');
   await page.getByText('CMPL-FRAGRANCE').first().click();
   await expect(page).toHaveURL(/\/versions\/1\/edit/);
 
   const panel = page.getByTestId('compliance-card');
-  const methanol = panel.getByTestId('ruleset-methanol-fragrance-0.1.0');
+  const methanol = panel.getByTestId('ruleset-methanol-fragrance-0.2.0');
   await expect(methanol).toBeVisible();
   await expect(methanol.getByTestId('draft-notice')).toBeVisible();
-  const rule = methanol.locator('[data-rule-result="methanol-forbidden-alcoholic-fragrance"]');
-  await expect(rule).toHaveAttribute('data-status', 'UNKNOWN');
-  const row = methanol.getByRole('row').filter({ has: page.locator('[data-rule-result="methanol-forbidden-alcoholic-fragrance"]') });
-  await expect(row).toContainText('المصدر معلّق');
-  await expect(row).toContainText('مصدر هذه القاعدة لم يصل بعد');
-  await expect(methanol.getByTestId('ruleset-overall')).toContainText('غير معروف');
+  const rule = methanol.locator('[data-rule-result="methanol-cosing-annex-iii-52"]');
+  await expect(rule).toHaveAttribute('data-status', 'PASS');
+  const row = methanol.getByRole('row').filter({ has: page.locator('[data-rule-result="methanol-cosing-annex-iii-52"]') });
+  await expect(row).not.toContainText('المصدر معلّق');
+  await expect(row).toContainText('5');
+  await expect(row).toContainText('CosIng');
 
   // IFRA: 0.5% oil against the certificate limit of the saved category.
   const ifra = panel.getByTestId('ifra-block');

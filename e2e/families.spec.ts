@@ -36,7 +36,10 @@ test('families list: every family of the registry, regulator and IFRA filters li
   await expect(rows).toHaveCount(edaCount);
   await page.goto('/families?ifra_category=10B');
   await expect(rows).toHaveCount(ifra10bCount);
-  await expect(rows.first()).toContainText('منظف زجاج');
+  // E-13: the glass cleaner is 10A in the IFRA guidance, so it is no longer under 10B (the sprays are).
+  await expect(page.locator('tbody')).not.toContainText('منظف زجاج');
+  await page.goto('/families?ifra_category=10A&per=100');
+  await expect(page.locator('tbody')).toContainText('منظف زجاج');
 
   await page.goto('/families?search=شامبو');
   await expect(rows).toHaveCount(1);

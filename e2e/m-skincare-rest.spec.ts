@@ -128,15 +128,16 @@ test('skincare presets and templates: eleven types, IFRA only where the research
   await settle(page);
   await expect(page.locator('tbody tr')).toHaveCount(11);
   await page.goto('/families?ifra_category=5B');
-  await expect(page.locator('tbody tr')).toHaveCount(1);
-  await expect(page.locator('tbody tr').first()).toContainText('كريم وش');
+  // E-13 (self-reviewed): cream, moisturising gel and sunscreen now resolve to 5B next to the named face cream.
+  await expect(page.locator('tbody tr')).toHaveCount(4);
+  await expect(page.locator('tbody')).toContainText('كريم وش');
 
   await page.goto('/families/hand_cream');
   await expect(page.getByTestId('family-facts')).toContainText('EDA');
   await expect(page.getByTestId('family-facts')).toContainText('غير محدد لحد دلوقتي');
 
   await page.goto('/families/sunscreen');
-  await expect(page.getByTestId('family-facts')).toContainText('غير محدد لحد دلوقتي');
+  await expect(page.getByTestId('family-facts')).toContainText('5B');
   await expect(page.getByText('البحث لا يذكر حسابات أو قياسات أو فئة IFRA').first()).toBeVisible();
 
   await page.goto('/templates?search=skincare');

@@ -245,7 +245,7 @@ return [
         'composition_ambiguous_identifier' => 'Some components of the material lack the identifier the rule uses (CAS or INCI), so it cannot be decided.',
         'formula_line_invalid' => 'A formula line has an invalid share.',
         'methanol' => [
-            'forbidden' => 'Methanol must not be present in this product (draft rule, its regulatory reference has not arrived yet).',
+            'limit' => 'Methanol must not exceed 5% w/w of the product: the CosIng Annex III entry 52 limit (stated as a share of the ethanol and isopropyl alcohol), taken as the limit by owner decision.',
         ],
         'ifra' => [
             'fragrance_limit' => 'The fragrance oil share must not exceed the limit of its own IFRA certificate for the product category.',
