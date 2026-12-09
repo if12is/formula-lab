@@ -101,8 +101,13 @@ for (const theme of ['light', 'dark'] as const) {
         await expect(page.getByTestId('profile-empty')).toBeVisible();
         await page.getByLabel(/^الحد الأدنى للمادة الفعالة/).first().fill('10');
         await pickRecord(page, page.getByRole('combobox', { name: /^مصدر الأرقام/ }), `Journey tier sheet ${code}`);
+        // Each pick re-mounts the selector, so wait for its chip before the next pick and before saving: a save that goes out with the
+        // forbidden list still empty leaves the seeded Zz Tier materials (100 and 1 EGP/kg) in the pool and gives 20.80 instead of 27.60.
+        const forbiddenChips = page.getByTestId('forbidden-list').locator('li');
         await pickRecord(page, page.getByTestId('add-forbidden').getByRole('combobox'), 'Zz Tier Surfactant', /Zz Tier Surfactant/);
+        await expect(forbiddenChips).toHaveCount(1);
         await pickRecord(page, page.getByTestId('add-forbidden').getByRole('combobox'), 'Zz Tier Water', /Zz Tier Water/);
+        await expect(forbiddenChips).toHaveCount(2);
         await page.getByTestId('profile-save').click();
         await expect(page.getByTestId('profile-empty')).toHaveCount(0);
         await pickRecord(page, page.getByRole('combobox', { name: /^خامة الإكمال/ }), waterName, new RegExp(waterName));
