@@ -12,6 +12,7 @@ use App\Models\DataQaFinding;
 use App\Models\DataQualityRun;
 use App\Models\DataQualityUse;
 use App\Models\DecisionOverride;
+use App\Models\EdaChecklistEntry;
 use App\Models\ExchangeRate;
 use App\Models\ExportLog;
 use App\Models\Formula;
@@ -156,6 +157,7 @@ return [
         'formula_process_checks' => FormulaProcessCheck::class,
         'formula_version_transitions' => FormulaVersionTransition::class,
         'formula_version_provenances' => FormulaVersionProvenance::class,
+        'eda_checklist_entries' => EdaChecklistEntry::class,
         'production_batch_lines' => ProductionBatchLine::class,
         'production_batch_checks' => ProductionBatchCheck::class,
         'production_deviations' => ProductionDeviation::class,
@@ -197,6 +199,7 @@ return [
         'formula_templates' => 'registry loaded from a versioned data file',
         'starting_points' => 'sourced suggestions loaded from a versioned data file',
         'starting_formulas' => 'sourced suggestions loaded from a versioned data file',
+        'lab_protocols' => 'test protocol templates (steps, instrument, unit) seeded from config/lab.php, the same for every tenant; no tenant defines its own',
         'tax_regimes' => 'reference data loaded from a seeder',
         'tenants' => 'the tenants themselves',
         'users' => 'accounts carry tenant_id and are narrowed by hand (UserListService, the `user` route binding, EnsureAnotherOwnerAction): the scope is resolved from them',
@@ -220,8 +223,6 @@ return [
         'assistant_consent_events' => 'append-only consent trail of the assistant session; no tenant_id column',
         'assistant_disclosures' => 'append-only disclosure record of the assistant; no tenant_id column',
         'backup_runs' => 'backup log of the install, not of a tenant',
-        'lab_protocols' => 'test protocol definitions; no tenant_id column (open: tenant-specific protocols)',
-        'eda_checklist_entries' => 'EDA checklist loaded from the install\'s definitions file; no tenant_id column (open)',
         'data_qa_decisions' => 'append-only decisions on data-quality findings, keyed by the fingerprint of a finding; read only for findings the tenant can see (the fingerprint holds the material id, so it cannot be guessed); no tenant_id column, so a decision on a shared-catalogue finding is visible to every tenant that sees the finding (open: add tenant_id)',
     ],
 ];

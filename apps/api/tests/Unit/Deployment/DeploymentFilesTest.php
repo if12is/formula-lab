@@ -237,8 +237,9 @@ class DeploymentFilesTest extends TestCase
 
         $this->assertStringContainsString('{$SITE_ADDRESS}', $caddyfile);
         $this->assertStringContainsString('{$ACME_EMAIL}', $caddyfile);
-        // Only the health routes (/up and the V-04 probes, statuses only) and the Sanad device API stay outside the edge login.
-        $this->assertStringContainsString('not path /up /health/live /health/ready /api/sanad/*', $caddyfile);
+        // Outside the edge login: the health routes (/up and the V-04 probes, statuses only), the public landing page with its hashed assets (W-05, owner decision 11)
+        // and the device APIs that carry their own Authorization token (Sanad, desktop sync).
+        $this->assertStringContainsString('not path /up /health/live /health/ready /welcome /build/* /api/sanad/* /api/sync/*', $caddyfile);
         $this->assertStringNotContainsString('auto_https off', $caddyfile);
     }
 

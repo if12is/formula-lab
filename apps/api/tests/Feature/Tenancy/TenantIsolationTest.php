@@ -4,6 +4,7 @@ namespace Tests\Feature\Tenancy;
 
 use App\Actions\Tenancy\EnsureDefaultTenantAction;
 use App\Exceptions\Domain\TenantIsolationException;
+use App\Models\EdaChecklistEntry;
 use App\Models\Formula;
 use App\Models\FormulaCostApproval;
 use App\Models\FormulaLine;
@@ -121,6 +122,19 @@ class TenantIsolationTest extends TestCase
         $this->assertNull(FormulaLine::query()->find($line->id));
         $this->assertSame(0, FormulaLine::query()->count());
         $this->get(route('formulas.versions.edit', [$theirs, 1]))->assertNotFound();
+    }
+
+    public function test_eda_checklist_entries_follow_their_formula(): void
+    {
+        $mine = EdaChecklistEntry::factory()->create(['formula_id' => $this->formulaFor($this->alpha, 'A-EDA')->id]);
+        $theirs = EdaChecklistEntry::factory()->create(['formula_id' => $this->formulaFor($this->beta, 'B-EDA')->id]);
+
+        $this->actingAs($this->alphaOwner);
+        $this->assertSame([$mine->id], EdaChecklistEntry::query()->pluck('id')->all());
+        $this->assertNull(EdaChecklistEntry::query()->find($theirs->id));
+
+        $this->expectException(TenantIsolationException::class);
+        EdaChecklistEntry::factory()->create(['formula_id' => $theirs->formula_id, 'item_code' => 'doc_b']);
     }
 
     public function test_a_version_cannot_be_added_under_another_tenants_formula(): void

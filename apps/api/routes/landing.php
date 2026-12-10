@@ -5,8 +5,8 @@ use Illuminate\Support\Facades\Route;
 
 /*
 | W-05: the public landing page. It sits in the web group (locale, theme cookie, Inertia) but is open past the terms gate (config terms.open_routes) and
-| past the plan gate (config plans.always_open): a visitor who has accepted nothing and holds no license can read it. It is NOT outside the
-| edge login in docker/prod/Caddyfile: the same edge rules as every other page apply until the owner exempts /welcome there (HUMAN-TODO W-05).
+| past the plan gate (config plans.always_open): a visitor who has accepted nothing and holds no license can read it. docker/prod/Caddyfile
+| exempts it (and /build/*) from the shared edge login (owner decision 11), so visitors reach it before they have an account.
 | Loaded from routes/web.php. `/` stays the dashboard.
 */
 Route::get('welcome', [LandingController::class, 'show'])->name('landing.show');

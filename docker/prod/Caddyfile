@@ -21,10 +21,11 @@
 		max_size 16MB
 	}
 
-	# Interim gate until accounts exist (U-01): everything except the health routes (/up, and the V-04 probes /health/live and
-	# /health/ready, which show statuses only) and the Sanad device API (which has its own bearer tokens) asks for the shared edge
-	# login. Remove once U-01 ships.
-	@gated not path /up /health/live /health/ready /api/sanad/*
+	# Interim gate (the app itself now asks for an account, U-01): everything except the health routes (/up, and the V-04 probes
+	# /health/live and /health/ready, which show statuses only), the public landing page /welcome (W-05, owner decision 11) with
+	# its hashed build assets, and the device APIs (Sanad and desktop sync, which carry their own Authorization tokens and cannot
+	# also send the edge login) asks for the shared edge login.
+	@gated not path /up /health/live /health/ready /welcome /build/* /api/sanad/* /api/sync/*
 	basic_auth @gated {
 		{$BASIC_AUTH_USER} {$BASIC_AUTH_HASH}
 	}

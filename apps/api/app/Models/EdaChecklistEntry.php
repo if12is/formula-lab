@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Concerns\Auditable;
+use App\Concerns\BelongsToTenantThrough;
 use App\Enums\EdaItemStatus;
 use Database\Factories\EdaChecklistEntryFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -14,7 +15,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class EdaChecklistEntry extends Model
 {
     /** @use HasFactory<EdaChecklistEntryFactory> */
-    use Auditable, HasFactory, HasUuids;
+    use Auditable, BelongsToTenantThrough, HasFactory, HasUuids;
 
     protected $fillable = ['formula_id', 'item_code', 'status', 'document_title', 'document_reference', 'file_path', 'file_name', 'note', 'updated_by'];
 
@@ -22,6 +23,12 @@ class EdaChecklistEntry extends Model
     protected function casts(): array
     {
         return ['status' => EdaItemStatus::class];
+    }
+
+    /** @return array{0: string, 1: class-string<Model>} */
+    public static function tenantParent(): array
+    {
+        return ['formula_id', Formula::class];
     }
 
     /** @return BelongsTo<Formula, $this> */
