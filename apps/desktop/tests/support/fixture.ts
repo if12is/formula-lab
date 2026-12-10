@@ -86,6 +86,8 @@ export class ReferenceServer {
   feed: { seq: number; table: string; id: string; op: 'upsert' | 'delete' }[] = [];
   /** Decisions a person took on conflicts, delivered with the next pull. */
   resolutions: PulledResolution[] = [];
+  /** What the real server adds to both answers (its Laravel Clock, UTC); undefined = an older server that sends none. */
+  serverTime: string | undefined;
   private answers = new Map<string, PushResponse['results'][number]>();
   applyCount = 0;
 
@@ -134,7 +136,7 @@ export class ReferenceServer {
       const row = this.rows.get(`${f.table}/${f.id}`);
       return row === undefined ? { seq: f.seq, table: f.table, record_id: f.id, op: 'delete' } : { seq: f.seq, table: f.table, record_id: f.id, op: 'upsert', row, version: recordVersion(row) };
     }).sort((a, b) => a.seq - b.seq);
-    return { since, cursor: page.at(-1)?.seq ?? since, has_more: after.length > pageSize, schema_version: MIRROR_SCHEMA.schemaVersion, changes, resolutions: this.resolutions.splice(0) };
+    return { since, cursor: page.at(-1)?.seq ?? since, has_more: after.length > pageSize, schema_version: MIRROR_SCHEMA.schemaVersion, changes, resolutions: this.resolutions.splice(0), ...(this.serverTime === undefined ? {} : { server_time: this.serverTime }) };
   }
 
   versionOf(table: string, id: string): string | null {
@@ -168,6 +170,6 @@ export class ReferenceServer {
       this.answers.set(item.idempotency_key, answer);
       return answer;
     });
-    return { results };
+    return { results, ...(this.serverTime === undefined ? {} : { server_time: this.serverTime }) };
   }
 }

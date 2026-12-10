@@ -5,7 +5,9 @@
  */
 import { computed, onMounted, ref } from 'vue';
 import { Alert, Badge, Button, Card, DescriptionList, EmptyState, PageHeader, StatCard, Tag, toast } from '@kit';
+import SyncCard from '../components/SyncCard.vue';
 import { useApi } from '../composables/useApi';
+import { useAppEvent } from '../composables/useAppEvent';
 import { useT } from '../composables/useT';
 
 const { t } = useT();
@@ -14,6 +16,7 @@ const status = ref(null);
 
 const refresh = async () => { status.value = await call('status'); };
 onMounted(refresh);
+useAppEvent('syncChanged', refresh);
 
 const license = computed(() => status.value?.license ?? null);
 const licenseTone = computed(() => (license.value?.status === 'valid' ? 'success' : 'warning'));
@@ -59,6 +62,8 @@ async function installLicense() {
                 <StatCard :label="t('overview.stat.pending')" :value="status.pendingChanges" data-testid="stat-pending" />
                 <StatCard :label="t('overview.stat.conflicts')" :value="status.openConflicts" :alert="status.openConflicts > 0" data-testid="stat-conflicts" />
             </div>
+
+            <SyncCard @synced="refresh" />
 
             <Card :title="t('overview.sync.title')">
                 <EmptyState v-if="!status.hasSnapshot" icon="ph:cloud-slash" :title="t('overview.sync.none_title')" :description="t('overview.sync.none_description')" />

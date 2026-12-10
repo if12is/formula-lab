@@ -14,6 +14,8 @@ export interface CycleReport {
   pulled: { pages: number; inserted: number; updated: number; deleted: number; conflicts: number };
   settled: SettleReport;
   cursor: number;
+  /** The server's own time as the last answer of this cycle gave it (U-09: a trusted time for the licence clock check), or null when the server sent none. */
+  serverTime: string | null;
 }
 
 /** The pull cursor: the last change number this device applied (0 = nothing, the server then sends everything). */
@@ -21,13 +23,16 @@ export const cursorOf = (db: Db): number => Number(getMeta(db, 'sync_cursor') ??
 
 export async function syncOnce(db: Db, transport: SyncTransport, now: () => string, pushBatchLimit = 100): Promise<CycleReport> {
   const pushed: ApplyReport = { applied: 0, conflicts: 0, rejected: 0, unknown: 0 };
+  let serverTime: string | null = null;
   // a batch whose every entry is answered leaves nothing pending in it; the loop ends when nothing is left or an answer did not move anything
   for (;;) {
     const batch = buildPushBatch(db, pushBatchLimit);
     if (batch === null) {
       break;
     }
-    const report = applyPushResults(db, (await transport.push(batch)).results, now());
+    const response = await transport.push(batch);
+    serverTime = response.server_time ?? serverTime;
+    const report = applyPushResults(db, response.results, now());
     pushed.applied += report.applied;
     pushed.conflicts += report.conflicts;
     pushed.rejected += report.rejected;
@@ -41,6 +46,7 @@ export async function syncOnce(db: Db, transport: SyncTransport, now: () => stri
   const resolutions = [];
   for (;;) {
     const page = await transport.pull(cursorOf(db));
+    serverTime = page.server_time ?? serverTime;
     const report = applyChanges(db, page, now());
     pulled.pages += 1;
     pulled.inserted += report.inserted;
@@ -54,5 +60,5 @@ export async function syncOnce(db: Db, transport: SyncTransport, now: () => stri
   }
 
   // after the rows: a decision's effect on the data has been pulled by now
-  return { pushed, pulled, settled: settleFromServer(db, resolutions, now()), cursor: cursorOf(db) };
+  return { pushed, pulled, settled: settleFromServer(db, resolutions, now()), cursor: cursorOf(db), serverTime };
 }

@@ -4,6 +4,7 @@ import { onMounted, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { AppShell, Badge, NavItem, SidebarSection } from '@kit';
 import { useApi } from './composables/useApi';
+import { useAppEvent } from './composables/useAppEvent';
 import { useT } from './composables/useT';
 
 const { t } = useT();
@@ -19,6 +20,7 @@ async function refresh() {
 }
 
 onMounted(refresh);
+useAppEvent('syncChanged', refresh);
 watch(() => route.fullPath, refresh);
 </script>
 

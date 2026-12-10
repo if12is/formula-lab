@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { openDatabase, type Db } from '../src/db/database';
 import { toWire } from '../src/db/mirror';
@@ -128,6 +129,7 @@ describe('V-07 sync cycle', () => {
     // 3 price edits + the 3 entries the device itself pushed = 6 feed entries, 2 per page
     expect(report.pulled.pages).toBe(3);
     expect(report.cursor).toBe(server.feed.length);
+    expect(report.serverTime).toBeNull(); // the reference server sent no time (an older server)
     expect(pendingEntries(db)).toHaveLength(0);
     expect(count(db, "SELECT COUNT(*) AS n FROM prices WHERE amount IN ('21', '0.6', '1.6')")).toBe(3);
     // a second cycle with nothing new asks once and changes nothing
@@ -205,7 +207,7 @@ describe('V-07 transport', () => {
 });
 
 describe('V-07 auto sync timer', () => {
-  const report = { pushed: { applied: 0, conflicts: 0, rejected: 0, unknown: 0 }, pulled: { pages: 1, inserted: 0, updated: 0, deleted: 0, conflicts: 0 }, settled: { settled: 0, ignored: 0 }, cursor: 0 };
+  const report = { pushed: { applied: 0, conflicts: 0, rejected: 0, unknown: 0 }, pulled: { pages: 1, inserted: 0, updated: 0, deleted: 0, conflicts: 0 }, settled: { settled: 0, ignored: 0 }, cursor: 0, serverTime: null };
 
   function harness(initial: Partial<AutoSyncConfig> = {}) {
     const state = { config: { enabled: true, intervalSeconds: 60, ...initial } as AutoSyncConfig, allowed: true, cycles: 0, release: null as (() => void) | null, outcomes: [] as TickOutcome[], scheduled: [] as { ms: number; stopped: boolean }[], fail: false };
@@ -231,11 +233,20 @@ describe('V-07 auto sync timer', () => {
 
   it('is off by default: the shipped config has no interval, parses to disabled, and start() creates no timer', () => {
     const shipped = parseSyncConfig({ autoSync: { enabled: false, intervalSeconds: null } });
-    expect(shipped).toEqual({ autoSync: { enabled: false, intervalSeconds: null }, pushBatchLimit: 100 });
+    expect(shipped).toEqual({ serverUrl: null, autoSync: { enabled: false, intervalSeconds: null }, pushBatchLimit: 100 });
+    // the shipped file itself: no server, no auto-sync, no interval
+    expect(parseSyncConfig(JSON.parse(readFileSync(new URL('../db/sync-config.json', import.meta.url), 'utf8')))).toEqual(shipped);
     expect(parseSyncConfig(undefined).autoSync).toEqual({ enabled: false, intervalSeconds: null });
     const { state, auto } = harness({ enabled: false, intervalSeconds: null });
     expect(auto.start()).toBe(false);
     expect(state.scheduled).toHaveLength(0);
+  });
+
+  it('the server address must be https (or http on localhost); anything else parses to no server', () => {
+    expect(parseSyncConfig({ serverUrl: ' https://sync.example.test ' }).serverUrl).toBe('https://sync.example.test');
+    expect(parseSyncConfig({ serverUrl: 'http://127.0.0.1:8000' }).serverUrl).toBe('http://127.0.0.1:8000');
+    expect(parseSyncConfig({ serverUrl: 'http://sync.example.test' }).serverUrl).toBeNull();
+    expect(parseSyncConfig({ serverUrl: 42 }).serverUrl).toBeNull();
   });
 
   it('enabled without an interval is still off (no default interval is invented); a bad interval parses to null', () => {

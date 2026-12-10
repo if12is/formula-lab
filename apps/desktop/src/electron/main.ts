@@ -19,6 +19,10 @@ import { UpdateService, type UpdateFetch } from '../update/service';
 import { secureRedirectFetch, type RawFetch } from '../update/redirect-fetch';
 import { ReleaseInstaller } from '../update/release-installer';
 import { backupDatabase } from '../update/safety';
+import syncConfigFile from '../../db/sync-config.json' with { type: 'json' };
+import { parseSyncConfig, type SyncConfig } from '../sync/sync-config';
+import { SyncService } from '../sync/service';
+import { createTransport, type FetchLike } from '../sync/transport';
 import plans from '../../db/plans.json' with { type: 'json' };
 import licensePublicKeyText from '../../db/license-public-key.txt';
 import { CHANNELS, IPC_PREFIX, type Channel } from './channels';
@@ -35,10 +39,16 @@ const clock = { now: () => new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'), n
 
 let api: LocalApi;
 let updates: UpdateService;
+let sync: SyncService;
 const network = new NetworkPermission();
 
 // The update feed comes from the bundled config; only an unpackaged (development/test) run may override it from the environment.
 const updateConfig: UpdateConfig = parseUpdateConfig(!app.isPackaged && process.env.FL_UPDATE_CONFIG ? JSON.parse(process.env.FL_UPDATE_CONFIG) : updateConfigFile);
+
+// Sync: the server address and the (opt-in) timer come from the bundled config; only an unpackaged (development/test) run may override it from the environment.
+const syncConfig: SyncConfig = parseSyncConfig(!app.isPackaged && process.env.FL_SYNC_CONFIG ? JSON.parse(process.env.FL_SYNC_CONFIG) : syncConfigFile);
+const readLicense = (): string | null => (existsSync(licensePath) ? readFileSync(licensePath, 'utf8') : null);
+const syncFetch: FetchLike = (url, init) => fetch(url, { ...init, redirect: 'error' });
 
 // The main process may talk to the network only through these two clients, and only while `network.allowed()`; the window itself stays offline.
 // GitHub Releases answers with redirects to its CDN: followed by hand, https only, every hop re-checked (secureRedirectFetch).
@@ -80,10 +90,12 @@ const handlers: Record<Channel, (...args: never[]) => unknown> = {
   updateCheck: () => updates.check(),
   updateStage: () => updates.stage(),
   updateInstall: (acknowledgeOutbox: boolean) => updates.installOnRestart({ acknowledgeOutbox }),
-  updateSetNetwork: (allowed: boolean) => {
+  networkSet: (allowed: boolean) => {
     network.set(allowed === true);
-    return updates.status();
+    return { networkAllowed: network.allowed() };
   },
+  syncStatus: () => sync.status(),
+  syncNow: () => sync.syncNow(),
   conflicts: () => api.conflicts(),
   resolve: (id: number, choice: 'keep_server' | 'keep_local') => api.resolve(id, choice),
   pullFromFile: async () => {
@@ -165,9 +177,31 @@ app.whenReady().then(() => {
   api = new LocalApi(db, clock, {
     licensePublicKey,
     knownPlans: plans.plans,
-    readLicense: () => (existsSync(licensePath) ? readFileSync(licensePath, 'utf8') : null),
+    readLicense,
     deviceId: null,
   });
+  sync = new SyncService({
+    db,
+    now: clock.now,
+    config: () => syncConfig,
+    networkAllowed: network.allowed,
+    createTransport: (baseUrl) => createTransport({
+      baseUrl,
+      licence: readLicense,
+      deviceId: () => getMeta(db, 'device_id') as string,
+      networkAllowed: network.allowed,
+      fetch: syncFetch,
+      encodeBase64: (text) => Buffer.from(text, 'utf8').toString('base64'),
+    }),
+    confirmOnlineTime: (trustedNow) => api.confirmOnlineTime(trustedNow),
+    onChange: () => BrowserWindow.getAllWindows().forEach((w) => w.webContents.send(`${IPC_PREFIX}syncChanged`)),
+    schedule: (tick, ms) => {
+      const timer = setInterval(tick, ms);
+      timer.unref();
+      return () => clearInterval(timer);
+    },
+  });
+  sync.start();
 
   for (const channel of CHANNELS) {
     ipcMain.handle(IPC_PREFIX + channel, async (_event, ...args: unknown[]) => (handlers[channel] as (...a: unknown[]) => unknown)(...args));

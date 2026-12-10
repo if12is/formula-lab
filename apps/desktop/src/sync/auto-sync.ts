@@ -16,7 +16,8 @@ export type TickOutcome = 'ran' | 'failed' | 'skipped_disabled' | 'skipped_no_in
 export interface AutoSyncDeps {
   config: () => AutoSyncConfig;
   networkAllowed: () => boolean;
-  cycle: () => Promise<CycleReport>;
+  /** Runs one cycle; null means another cycle (a manual one) is already running, so this tick does nothing. */
+  cycle: () => Promise<CycleReport | null>;
   /** Starts a repeating call every `ms`; returns the function that stops it. */
   schedule: (tick: () => void, ms: number) => () => void;
   onResult?: (outcome: TickOutcome, detail: CycleReport | Error | null) => void;
@@ -76,6 +77,9 @@ export class AutoSync {
     this.running = true;
     try {
       const result = await this.deps.cycle();
+      if (result === null) {
+        return this.report('skipped_running');
+      }
       this.deps.onResult?.('ran', result);
       return 'ran';
     } catch (error) {

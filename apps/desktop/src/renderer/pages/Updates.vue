@@ -5,7 +5,8 @@
  * "Install on restart" stays disabled with its reason when this build has no real installer.
  */
 import { computed, onMounted, ref } from 'vue';
-import { Alert, Badge, Button, Card, Checkbox, DescriptionList, PageHeader, Switch, toast } from '@kit';
+import { Alert, Badge, Button, Card, Checkbox, DescriptionList, PageHeader, toast } from '@kit';
+import NetworkSwitch from '../components/NetworkSwitch.vue';
 import { useApi } from '../composables/useApi';
 import { useT } from '../composables/useT';
 
@@ -32,7 +33,6 @@ async function run(channel, ...args) {
     }
 }
 
-const setNetwork = async (allowed) => { status.value = await call('updateSetNetwork', allowed); };
 const check = () => run('updateCheck');
 const stage = async () => { if (await run('updateStage')) { toast.success(t('updates.staged_done')); } };
 const install = async () => { if (await run('updateInstall', acknowledged.value)) { toast.success(t('updates.install_scheduled')); } };
@@ -69,7 +69,7 @@ const phaseTone = computed(() => ({ available: 'warning', staged: 'info', instal
 
             <Card :title="t('updates.actions_title')">
                 <div class="flex flex-col gap-4">
-                    <Switch :model-value="status.networkAllowed" :label="t('updates.network')" :description="t('updates.network_hint')" @update:model-value="setNetwork" />
+                    <NetworkSwitch :allowed="status.networkAllowed" @changed="refresh" />
                     <Alert v-if="status.pendingOutbox > 0 && status.phase === 'staged'" tone="warning" data-testid="updates-outbox-warning">
                         {{ t('updates.outbox_warning', { count: status.pendingOutbox }) }}
                         <Checkbox v-model="acknowledged" :label="t('updates.outbox_ack')" />

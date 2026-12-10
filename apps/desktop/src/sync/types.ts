@@ -75,6 +75,8 @@ export interface PushItemResult {
 
 export interface PushResponse {
   results: PushItemResult[];
+  /** The server's UTC time (`Y-m-dTH:i:sZ`, from its Laravel Clock). Optional: an older server does not send it. */
+  server_time?: string;
 }
 
 export interface ConflictRecord {
@@ -117,6 +119,8 @@ export interface ChangesPage {
   schema_version: number;
   changes: PulledChange[];
   resolutions: PulledResolution[];
+  /** The server's UTC time (`Y-m-dTH:i:sZ`, from its Laravel Clock). Optional: an older server does not send it. */
+  server_time?: string;
 }
 
 export interface ChangesReport {

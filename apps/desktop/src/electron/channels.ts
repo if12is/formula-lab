@@ -7,10 +7,17 @@ export const CHANNELS = [
   'createFormula', 'addDraftVersion', 'addPrice',
   'conflicts', 'resolve',
   /** user actions that open a file dialog in the main process */
-  'updateStatus', 'updateCheck', 'updateStage', 'updateInstall', 'updateSetNetwork',
+  'updateStatus', 'updateCheck', 'updateStage', 'updateInstall',
+  /** the user's one network permission (shared by updates and sync) and the server sync */
+  'networkSet', 'syncStatus', 'syncNow',
   'pullFromFile', 'exportPushBatch', 'importPushResults', 'installLicense',
 ] as const;
 
 export type Channel = (typeof CHANNELS)[number];
 
 export const IPC_PREFIX = 'fl:';
+
+/** Events the main process pushes to the renderer (the preload only lets these names through). */
+export const EVENTS = ['syncChanged'] as const;
+
+export type AppEvent = (typeof EVENTS)[number];

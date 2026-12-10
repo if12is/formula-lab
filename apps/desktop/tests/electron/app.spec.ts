@@ -61,7 +61,7 @@ test.describe.serial('S-09 Electron offline app', () => {
       await expect(page.getByTestId('stat-formulas')).toContainText('0');
       expect(await page.evaluate(() => typeof (globalThis as { process?: unknown }).process)).toBe('undefined');
       expect(await page.evaluate(() => typeof (globalThis as { require?: unknown }).require)).toBe('undefined');
-      expect(await page.evaluate(() => Object.keys((window as unknown as { fl: object }).fl))).toEqual(['channels', 'call']);
+      expect(await page.evaluate(() => Object.keys((window as unknown as { fl: object }).fl))).toEqual(['channels', 'call', 'subscribe']);
       await shot(page, '01-overview-empty-light-desktop');
       expect(requests.every((u) => u.startsWith('file://'))).toBe(true);
     } finally {
