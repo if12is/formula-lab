@@ -5,7 +5,8 @@
  * save the push batch, load the server's answer, install a license file).
  */
 import { app, BrowserWindow, dialog, ipcMain, session } from 'electron';
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { join } from 'node:path';
 import { LocalApi } from '../api/local-api';
@@ -15,7 +16,8 @@ import { NetworkPermission } from '../network/permission';
 import updateConfigFile from '../../db/update-config.json' with { type: 'json' };
 import { parseUpdateConfig, type UpdateConfig } from '../update/config';
 import { UpdateService, type UpdateFetch } from '../update/service';
-import { StagingOnlyInstaller } from '../update/staging-installer';
+import { secureRedirectFetch, type RawFetch } from '../update/redirect-fetch';
+import { ReleaseInstaller } from '../update/release-installer';
 import { backupDatabase } from '../update/safety';
 import plans from '../../db/plans.json' with { type: 'json' };
 import licensePublicKeyText from '../../db/license-public-key.txt';
@@ -39,7 +41,21 @@ const network = new NetworkPermission();
 const updateConfig: UpdateConfig = parseUpdateConfig(!app.isPackaged && process.env.FL_UPDATE_CONFIG ? JSON.parse(process.env.FL_UPDATE_CONFIG) : updateConfigFile);
 
 // The main process may talk to the network only through these two clients, and only while `network.allowed()`; the window itself stays offline.
-const updateFetch: UpdateFetch = (url, init) => fetch(url, { redirect: init.redirect });
+// GitHub Releases answers with redirects to its CDN: followed by hand, https only, every hop re-checked (secureRedirectFetch).
+const updateFetch: UpdateFetch = secureRedirectFetch((url, init) => fetch(url, { redirect: init.redirect }) as ReturnType<RawFetch>);
+const releaseInstaller = new ReleaseInstaller(
+  join(dataDir, 'updates'),
+  { platform: process.platform, packaged: app.isPackaged, appImagePath: process.env.APPIMAGE ?? null },
+  {
+    spawnDetached: (command, args) => spawn(command, args, { detached: true, stdio: 'ignore' }).unref(),
+    replaceExecutable: (source, target) => {
+      const next = `${target}.new`;
+      copyFileSync(source, next);
+      chmodSync(next, 0o755);
+      renameSync(next, target);
+    },
+  },
+);
 
 function isLocal(url: string): boolean {
   return url.startsWith('file://') || url.startsWith('devtools://') || url.startsWith('data:');
@@ -130,7 +146,8 @@ app.whenReady().then(() => {
     networkAllowed: network.allowed,
     fetch: updateFetch,
     now: clock.now,
-    installer: new StagingOnlyInstaller(join(dataDir, 'updates')),
+    installer: releaseInstaller,
+    target: app.isPackaged ? `${process.platform}-${process.arch}` : null,
     database: {
       pendingOutbox: () => Number((db.prepare("SELECT COUNT(*) AS n FROM outbox WHERE status = 'pending'").get() as { n: number }).n),
       schemaVersion: () => Number(getMeta(db, 'schema_version')),
@@ -170,3 +187,5 @@ app.whenReady().then(() => {
 });
 
 app.on('window-all-closed', () => app.quit());
+// An install the person scheduled (after the outbox warning and the database backup) runs only once the app has really quit.
+app.on('will-quit', () => releaseInstaller.applyPendingOnQuit());

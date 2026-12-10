@@ -98,6 +98,31 @@ jobs:
             composer audit
           fi
 
+  # S-09 / V-06: the desktop packaging config must keep working on every change (vitest and tsc for desktop and mobile already run in `js`:
+  # the root `pnpm test` / `pnpm typecheck` include apps/desktop and apps/mobile). Packs the Linux app directory only: no installer, no publish.
+  desktop-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Let git read the private UI kit (HUMAN-TODO S-01; skipped when the secret is not set)
+        env:
+          TAIF_KIT_READ_TOKEN: ${{ secrets.TAIF_KIT_READ_TOKEN }}
+        run: |
+          if [ -n "$TAIF_KIT_READ_TOKEN" ]; then
+            git config --global url."https://x-access-token:${TAIF_KIT_READ_TOKEN}@github.com/".insteadOf "git@github.com:"
+          fi
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @fl/desktop package --linux dir
+      - name: The packed app carries the app code and the HiGHS wasm
+        run: |
+          test -f apps/desktop/release/linux-unpacked/resources/app.asar
+          test -f apps/desktop/release/linux-unpacked/resources/app.asar.unpacked/node_modules/highs/build/highs.wasm
+
   # V-05: on a pull request, migrate the database to the BASE branch first, then ask `deploy:preflight` about what the PR adds.
   # A destructive migration without the approval marker (// deploy:destructive-approved <reason>) fails the PR, long before a deploy.
   migration-safety:

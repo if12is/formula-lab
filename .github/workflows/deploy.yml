@@ -9,6 +9,9 @@ name: Deploy
 #             backup:run + verify, deploy:preflight (refuses destructive migrations without a marker), migrate --pretend,
 #             up -d (the one-shot migrate service), smoke test, rollback notes. Runbook: orchestration/context/deployment-runbook.md
 #
+# Tags: `vX.Y.Z` deploys the SERVER (this workflow). The desktop and Android apps are released by release.yml on `app-vX.Y.Z`; the two
+# patterns never overlap (docs/releasing.md).
+#
 # Nothing here names a server, a domain or a registry: they come from repository variables and secrets (HUMAN-TODO V-05 lists them).
 # Not run by anyone yet: the first run on a real server is the real test.
 

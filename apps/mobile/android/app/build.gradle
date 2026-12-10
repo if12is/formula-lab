@@ -1,5 +1,16 @@
 apply plugin: 'com.android.application'
 
+// Release versioning (S-10 / V-06): CI passes -PversionName=<git tag version> and -PversionCode=<derived from it> (scripts/android-version.mjs holds the
+// one rule). A local build without them keeps 1 / "1.0".
+def appVersionName = (findProperty('versionName') ?: '1.0') as String
+def appVersionCode = (findProperty('versionCode') ?: '1') as Integer
+
+// Release signing: only from the environment (CI secrets, the keystore file is decoded outside the repo). No key, no password, no path lives in this
+// file. Without all four values the release build type is left unsigned and CI ships the debug-signed APK named *-unsigned-debug instead.
+def keystorePath = System.getenv('ANDROID_KEYSTORE_FILE')
+def hasReleaseSigning = keystorePath && file(keystorePath).exists() &&
+        System.getenv('ANDROID_KEYSTORE_PASSWORD') && System.getenv('ANDROID_KEY_ALIAS') && System.getenv('ANDROID_KEY_PASSWORD')
+
 android {
     namespace "app.formulalab.mobile.dev"
     compileSdk rootProject.ext.compileSdkVersion
@@ -7,8 +18,8 @@ android {
         applicationId "app.formulalab.mobile.dev"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        versionCode appVersionCode
+        versionName appVersionName
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -16,8 +27,21 @@ android {
             ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        if (hasReleaseSigning) {
+            release {
+                storeFile file(keystorePath)
+                storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('ANDROID_KEY_ALIAS')
+                keyPassword System.getenv('ANDROID_KEY_PASSWORD')
+            }
+        }
+    }
     buildTypes {
         release {
+            if (hasReleaseSigning) {
+                signingConfig signingConfigs.release
+            }
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }

@@ -1,0 +1,41 @@
+# Desktop packaging (S-09 / V-06). Run through `pnpm --filter @fl/desktop package` (build -> stage -> electron-builder); CI: .github/workflows/release.yml.
+# Nothing secret lives here: the Windows signing certificate comes from the environment (WIN_CSC_LINK / WIN_CSC_KEY_PASSWORD), see docs/releasing.md.
+appId: app.formulalab.desktop # placeholder until the owner picks the final id (HUMAN-TODO S-09)
+productName: Formula Lab
+directories:
+  app: stage # dist/ + a package.json whose only dependency is highs (scripts/stage-app.mjs)
+  output: release
+  buildResources: build
+artifactName: FormulaLab-${version}-${os}-${arch}.${ext}
+npmRebuild: false
+asarUnpack:
+  - node_modules/highs/**
+# The feed of the in-app updater is the GitHub Release (db/update-config.json); electron-builder only writes latest*.yml next to the installers.
+publish:
+  provider: github
+  owner: if12is
+  repo: formula-lab
+  releaseType: release
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  # Signed only when WIN_CSC_LINK (+ WIN_CSC_KEY_PASSWORD) is present in the environment; otherwise the build is unsigned.
+nsis:
+  oneClick: true
+  perMachine: false # per-user: the silent update on quit needs no administrator prompt
+  deleteAppDataOnUninstall: false # the local database is the customer's data
+linux:
+  target:
+    - target: AppImage
+      arch: [x64]
+  category: Science
+  executableName: formula-lab
+mac:
+  target:
+    - target: dmg
+      arch: [x64, arm64]
+    - target: zip
+      arch: [x64, arm64]
+  category: public.app-category.productivity
+  identity: null # unsigned and not notarised until the owner supplies a Developer ID (HUMAN-TODO V-06)

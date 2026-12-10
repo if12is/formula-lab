@@ -16,3 +16,5 @@ coverage/
 dist/
 .env.production
 e2e/.auth/
+apps/desktop/stage/
+apps/desktop/release/

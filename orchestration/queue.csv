@@ -182,7 +182,7 @@
 181,S-06,S,agent,N-05,done,شاشة المطابقة + البطاقة
 182,S-07,S,agent,,done,حاسبات مستقلة: تصبين، سلفونيك، تخفيف، HLB، لتر/كيلو
 183,S-08,S,agent,P-07,partial,شات Haiku جانبي بيعرض الـ tool calls والأرقام كـ chips من المحرك
-184,S-09,S,agent,,partial,Electron + SQLite أوفلاين + مزامنة
+184,S-09,S,agent,,done,Electron + SQLite أوفلاين + مزامنة
 185,S-10,S,agent,,partial,Capacitor أندرويد (عرض وأوامر إنتاج وورقة وزن)
 186,S-11,S,agent,G-07,done,شاشة landed cost فوق مشتريات Sanad + شاشة COA للاستلام (المشتريات نفسها بتتعمل في Sanad)
 187,S-12,S,agent,H-03,done,محرر BOM التغليف لكل SKU مع صورة العبوة

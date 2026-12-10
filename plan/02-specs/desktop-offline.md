@@ -111,17 +111,17 @@
 
 ## عقد التحديث (V-06)
 
-**الكود:** `apps/desktop/src/update/*` (منطق صرف + حقن كل التأثيرات) + توصيل رفيع في `src/electron/main.ts` + شاشة «التحديثات» (`/updates`). الدليل: `orchestration/evidence/V-06/`. **الحالة: partial**: كل اللي يتبني من غير مصدر ملفات حقيقي وشهادة توقيع اتبنى؛ المُركّب الفعلي لا.
+**الكود:** `apps/desktop/src/update/*` (منطق صرف + حقن كل التأثيرات) + توصيل رفيع في `src/electron/main.ts` + شاشة «التحديثات» (`/updates`). الدليل: `orchestration/evidence/V-06/`. **الحالة: partial**: المُركّب والتحزيم والـ workflow اتكتبوا (2026-12-10، قرار المالك: GitHub Releases + توقيع ويندوز لما الشهادة توصل)؛ لسه ماتجرّبش على Release حقيقي.
 
 ### الإعداد: `db/update-config.json`
-`{ enabled, channel: stable|beta, feedUrl, intervalSeconds }`. الافتراضي **مقفول، من غير feedUrl ومن غير فترة**؛ أي حاجة ناقصة أو غلط = مقفول. manifest القناة = `<feedUrl>/<channel>.json`. الاستبدال من `FL_UPDATE_CONFIG` متاح في التشغيل غير المحزوم (dev/test) بس، زي مفتاح الترخيص.
+`{ enabled, channel: stable|beta, feedUrl, intervalSeconds }`. `feedUrl` الافتراضي = آخر GitHub Release (`https://github.com/if12is/formula-lab/releases/latest/download`)، القناة `stable`، **من غير فترة فحص**؛ أي حاجة ناقصة أو غلط = مقفول. manifest القناة = `<feedUrl>/<channel>-<platform>-<arch>.json` في النسخة المحزومة (`win32-x64`، `linux-x64`، `darwin-x64|arm64`) و`<feedUrl>/<channel>.json` في التشغيل غير المحزوم/الاختبارات. الـ CI بيولّد الملفات دي (`scripts/make-update-manifest.mjs`) وبيرفعها مع المثبّتات في الـ Release. قناة `beta` ما بتتخدمش من `releases/latest` (الـ pre-release مش بيظهر فيه). الاستبدال من `FL_UPDATE_CONFIG` متاح في التشغيل غير المحزوم (dev/test) بس، زي مفتاح الترخيص.
 
 ### الـ manifest
 `{ version, channel, files: [{ url, sha512, size }], releasedAt, minSupportedVersion, mirrorSchemaVersion? }`. `sha512` = hex صغير لبايتات الملف. `mirrorSchemaVersion` **حقل اختياري** (إضافة على الشكل المطلوب): لو الإصدار بيغيّر مخطط الـ SQLite المحلي لازم يذكره؛ لو مش مذكور التطبيق مش عارف فبياخد نسخة احتياطية احتياطًا.
 
 ### القواعد (كل قاعدة ليها اختبار)
 1. **لا شبكة من غير إذن:** نفس `NetworkPermission` (`src/network/permission.ts`) اللي ناقل المزامنة بيشترط نظيره: في الذاكرة بس، **مقفول عند كل تشغيل**، ومفتاحه في شاشة التحديثات. من غير الإذن: `network_not_allowed` ومفيش طلب.
-2. **https بس** (http مسموح على `localhost`/`127.0.0.1`) للـ feed ولكل `files[].url`؛ والـ fetch بـ`redirect: 'error'` (مفيش downgrade لـ http بتحويلة).
+2. **https بس** (http مسموح على `localhost`/`127.0.0.1`) للـ feed ولكل `files[].url`؛ وGitHub بيرد بتحويلات لـ CDN، فالـ fetch بيتتبّع التحويلات **بإيده** (`src/update/redirect-fetch.ts`): كل خطوة (حد أقصى 5) بتتراجع بنفس قاعدة https، فمفيش downgrade لـ http بتحويلة.
 3. **مقارنة الإصدارات semver** حتمية (`version.ts`): عددي، سلسلة الـ prerelease حسب المواصفة، وbuild metadata بيتجاهل. نص غير semver = رفض.
 4. **لا downgrade:** إصدار أقدم = `downgrade_refused`، نفس الإصدار = «على أحدث نسخة»، وmanifest لقناة تانية = `channel_mismatch`.
 5. **التحقق قبل أي تركيب:** كل ملف بيتنزّل ويتحقق (الحجم ثم sha512 بمقارنة ثابتة الزمن) **قبل** ما المُركّب يستلم أي ملف؛ أي فشل = ولا ملف بيتخزّن.
@@ -130,13 +130,13 @@
 8. **ما فيش staged rollout ولا إجبار:** `minSupportedVersion` بيتعرض كتحذير بس؛ سياسة الإجبار قرار صاحب المشروع.
 
 ### المُركّب (اختيار وحدود)
-`electron-updater` **مش مضاف**: مش متثبّت في الـ workspace وإضافته بتغيّر الـ lockfile وبيفترض شكل feed ونظام توقيع (على macOS بيشترط شهادة) ما اتحددوش. بدلاً منه واجهة `UpdateInstaller { available, stage(), scheduleInstall() }`. اللي متشحن `StagingOnlyInstaller`: بيحفظ الملفات المتحقق منها في `<userData>/updates/<version>/` و`available = false`، فزرار «ركّب عند إعادة التشغيل» بيفضل مقفول ومكتوب سببه. **مفيش مُركّب مزيّف.** توصيل `electron-updater` أو مُركّب مخصص = تنفيذ الواجهة دي وبعد قرارات HUMAN-TODO.
+**آلية واحدة:** `UpdateService` بيفحص وينزّل ويتحقق (إذن الشبكة، no downgrade، sha512، تحذير الـ outbox، النسخة الاحتياطية). **`electron-updater` ما اتضافش** (كان هيبقى تنزيل وتحقق تاني من `latest.yml`)، لكن `electron-builder` (26.18.1) بيحزّم وبيكتب `latest*.yml` للي عايز يقراها. المُركّب `ReleaseInstaller` (`src/update/release-installer.ts`) بياخد الملف المتحقق منه ويطبّقه **لما التطبيق يقفل** (`will-quit`): Windows NSIS per-user بـ`--updated /S --force-run` من غير UAC، Linux بتبديل ملف الـ AppImage، وmacOS/التشغيل غير المحزوم `available = false` (الـ dmg غير موقّع فبيتخزّن في `<userData>/updates/<version>/` ويفتحه المستخدم بإيده). مفيش مُركّب مزيّف: كل تأثير (spawn / استبدال الملف) محقون ومختبر.
 
 ### الفحص التلقائي
 `UpdateService.autoCheckTick()` + `setInterval` في الـ main **بس لو** `enabled` و`intervalSeconds` رقم موجب؛ وكل دورة بتحتاج إذن الشبكة. الافتراضي مفيش تايمر.
 
 ### حدود (V-06)
-- مفيش feed ولا توقيع حقيقيين: الاختبارات بتستخدم feed على localhost بملف fixture؛ **ما اتجرّبش على تحديث حقيقي ولا على Windows/macOS**.
+- الاختبارات بتستخدم feed على localhost بملف fixture وتأثيرات محقونة؛ الـ AppImage اتبنى وتشغّل محزوم هنا (xvfb)، لكن **تركيب التحديث نفسه ما اتجرّبش على Release حقيقي ولا على Windows/macOS**، والـ workflow ماشتغلش على GitHub. Windows/macOS غير موقّعين لحد ما المالك يوفّر الشهادات (`WIN_CSC_LINK`، Developer ID). Runbook: `docs/releasing.md`.
 - إذن الشبكة في الذاكرة (مش بيتحفظ)، ومشترك مع ناقل المزامنة (`transport.ts` ما لسه موصّلش في Electron، V-07).
 - مفيش تحقق توقيع للـ manifest نفسه (الثقة = https + مصدر الـ feed)؛ التحقق على الملفات بـsha512 اللي في الـ manifest. لو الـ feed اتخترق، الاتنين بيتغيّروا مع بعض؛ توقيع الكود/الـ manifest قرار في HUMAN-TODO.
 - الواجهة عربي بس (مفيش ملف en).

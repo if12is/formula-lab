@@ -316,7 +316,7 @@
 - [ ] S-09 (معرّف الجهاز): الترخيص المربوط بجهاز (`--device`) محتاج معرّف الجهاز اللي بيظهر في «نظرة عامة»؛ قرر طريقة إيصاله لك.
 - [ ] S-09 (endpoint الاستقبال): السيرفر ما عندوش endpoint يستقبل دفعة الـ outbox ويرد `applied/conflict/rejected` بنفس مفاتيح الـ idempotency. العقد متموّل في الاختبارات بس. محتاج مرحلة لوحده، وبعده نقرر هل المزامنة تفضل بملفات ولا بالشبكة بفعل المستخدم.
 - [ ] S-09 (coalescing): تعديل على سجل بعد تصدير الدفعة وقبل رد السيرفر بيغيّر مفتاح الـ idempotency (حالة حافة من قراءة الكود، ما اتجرّبتش). قرر: قفل الإدخال بعد التصدير.
-- [ ] S-09 (V-06): ناقص installers وتوقيع الكود وauto-update؛ والخطوط ما اتحزمتش؛ ورسايل المحرك بالإنجليزي في التطبيق. صفحة الهبوط لسه «قريبًا» للأوفلاين وده صح لحد ما فيه installer.
+- [ ] S-09 (V-06): الـ installers وauto-update اتبنوا (2026-12-10: `electron-builder.yml`، `release.yml`، `docs/releasing.md`)؛ الباقي توقيع الكود (شوف V-06 تحت) وتشغيل الـ workflow أول مرة؛ والخطوط ما اتحزمتش؛ ورسايل المحرك بالإنجليزي في التطبيق. صفحة الهبوط لسه «قريبًا» للأوفلاين وده صح لحد ما فيه installer.
 
 ## V-07 — المزامنة التلقائية واليدوية (قرارات وطلبات منك)
 - [ ] V-07 (U-01 مانع): السيرفر بيعرف **الجهاز والعميل** من الترخيص، مش الشخص. بعد U-01 قرارات التعارض في الويب بتتسجل باسم الحساب (المالك بس يفتح الشاشة: منطقة `system`)، والشاشة لسه single-tenant (عميل «Default») لحد U-04.
@@ -332,12 +332,16 @@
 
 
 ## V-06 — قناة تحديث Electron (قرارات وطلبات منك)
+- [ ] V-06 / S-09 (أول Release حقيقي): ادفع tag `app-v0.1.0` (أو شغّل Release من Actions كـ draft)، وراجع إن الـ jobs الأربعة شغّالة وإن الـ Release فيه المثبّتات و`stable-*.json` و`SHA256SUMS.txt`، وجرّب تحديث فعلي من إصدار أقدم على Windows وLinux. الـ workflow ما اشتغلش على GitHub لسه، وتركيب Windows/macOS ما اتجرّبش.
+- [ ] V-06 (أسرار Windows): ضيف في Settings > Secrets > Actions: `WIN_CSC_LINK` (ملف `.pfx` مشفّر base64 أو رابط) و`WIN_CSC_KEY_PASSWORD`. من غيرهم المثبّت **غير موقّع** والـ CI بيحذّر. شراء الشهادة وحفظ المفتاح عندك؛ ما بيدخلش الـ repo.
+- [ ] V-06 / S-09 (معرّف التطبيق والأيقونة): `appId` في `electron-builder.yml` = `app.formulalab.desktop` مؤقت، ومفيش أيقونة (أيقونة Electron الافتراضية). ادّينا الاسم النهائي والأيقونة (`apps/desktop/build/icon.png` 512px+) قبل أول نشر؛ تغيير الـ appId بعد التوزيع بيكسر التحديث.
+- [ ] V-06 (macOS): غير موقّع وغير notarized والتحديث التلقائي عليه معطّل (الـ dmg بيتنزّل ويتحقق ويفتحه المستخدم). محتاج Apple Developer ID + notarization لو عايز تحديث تلقائي.
 - [ ] V-06 (شهادة توقيع الكود): Windows (Authenticode) وmacOS (Developer ID + notarization؛ التحديث التلقائي على macOS **بيشترط** توقيع). من غيرها مفيش مُركّب حقيقي. مين يشتريها ويحتفظ بالمفتاح؟
-- [ ] V-06 (مكان استضافة ملفات التحديث): سيرفرنا ولا GitHub Releases؟ ده بيحدد `feedUrl` وشكل الـ feed (دلوقتي `<feedUrl>/<channel>.json` بملفات بروابط https مطلقة). `db/update-config.json` سايبه `feedUrl: null` ومقفول.
+- [x] V-06 (مكان استضافة ملفات التحديث): قرارك 2026-12-07: GitHub Releases. `feedUrl` = `https://github.com/if12is/formula-lab/releases/latest/download` ومعاه `<channel>-<platform>-<arch>.json` بيتولّد في CI. قناة `beta` مش متخدّمة من `releases/latest`؛ قرر لو عايزها (feed تاني للـ pre-release).
 - [ ] V-06 (سياسة الإصدار والقنوات): مين يطلّع إصدار على stable ومين على beta، وإيه اللي ينقل من beta لـ stable، وتسمية الإصدارات (التطبيق بيتوقع semver). مفيش staged rollout متعمل ولا مخترع.
 - [ ] V-06 (فترة الفحص التلقائي): `intervalSeconds` في `update-config.json` = `null` (مفيش أساس لرقم)؛ الفحص اليدوي شغّال لو القناة متفعلة. حدد فترة لو عايز تلقائي.
 - [ ] V-06 (إجبار minSupportedVersion): دلوقتي بيظهر تحذير بس. هل نجبر التحديث (نمنع الاستخدام أو نقفل ميزات) تحت الحد الأدنى؟ ولو أيوه إزاي مع مستخدم أوفلاين وعنده outbox غير مبعوت؟
-- [ ] V-06 (المُركّب الفعلي): اختار `electron-updater` أو مُركّب مخصص، ونوع الحزم (NSIS/MSI/dmg/AppImage). التطبيق جاهز بواجهة `UpdateInstaller`؛ `StagingOnlyInstaller` بيخزّن بس. electron-updater محتاج إضافة تبعية (يغيّر lockfile) وموافقتك.
+- [x] V-06 (المُركّب الفعلي): اتقرر 2026-12-10: **`UpdateService` هو الآلية الوحيدة** + `ReleaseInstaller` (NSIS per-user / AppImage / macOS يدوي) والتحزيم بـ`electron-builder` 26.18.1؛ `electron-updater` مش مضاف عمدًا (تنزيل وتحقق مزدوج).
 - [ ] V-06 (توقيع الـ manifest): الـ manifest دلوقتي بيتحقق منه بـ https بس؛ بصمات الملفات (sha512) جواه. تحب توقيع منفصل للـ manifest (مفتاح عام مبني في التطبيق زي الترخيص)؟
 - [ ] V-06 (إذن الشبكة): بيتفتح من شاشة التحديثات وبيتقفل عند كل تشغيل. هل تحب يتحفظ كتفضيل؟
 - [ ] V-06 (migration لقاعدة أقدم): لما إصدار جديد يغيّر مخطط الـ mirror محتاج migration فعلي؛ دلوقتي `openDatabase` بيرفض قاعدة بمخطط مختلف (أقدم) والنسخة الاحتياطية بتتاخد قبل التركيب بس.
@@ -373,7 +377,7 @@
 
 
 ## S-10 — تطبيق أندرويد (Capacitor)
-- [ ] S-10 (بناء APK): البيئة اللي اتبنى فيها الكود مفيهاش Android SDK، و`dl.google.com` مقفول (403). لازم تبني على جهاز عليه Android SDK + JDK 21: الخطوات في `plan/02-specs/mobile.md`. من غير ده المهمة partial.
+- [ ] S-10 (بناء APK): إعداد Gradle للـ release (versionName/versionCode من الـ tag، توقيع من أسرار) و`release.yml` job أندرويد اتكتبوا 2026-12-10، **بس ما اتجرّبوش** (مفيش Android SDK هنا و`dl.google.com` مقفول). أول تشغيل على GitHub هو الاختبار: ضيف متغيّر المستودع `FL_SERVER_URL`، وأسرار `ANDROID_KEYSTORE_BASE64` / `ANDROID_KEYSTORE_PASSWORD` / `ANDROID_KEY_ALIAS` / `ANDROID_KEY_PASSWORD`؛ من غيرها بيطلع `*-unsigned-debug.apk` من غير AAB. جرّب الـ APK على جهاز.
 - [ ] S-10 (حساب Google Play): افتح Play Console (رسم تسجيل لمرة واحدة).
 - [ ] S-10 (مفتاح التوقيع): ولّد keystore بره الـ repo (ويفضّل Play App Signing) وحدد مين بيحتفظ بيه. مفيش مفتاح في الـ repo.
 - [ ] S-10 (معرّف التطبيق): ادّينا الـ app id النهائي (مثلاً `com.<شركتك>.formulalab`). دلوقتي `app.formulalab.mobile.dev` للتطوير بس، وبيتغيّر قبل أول نشر.

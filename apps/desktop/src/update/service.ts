@@ -24,14 +24,18 @@ export interface UpdateFetchResponse {
   json(): Promise<unknown>;
   arrayBuffer(): Promise<ArrayBuffer>;
 }
-export type UpdateFetch = (url: string, init: { redirect: 'error' }) => Promise<UpdateFetchResponse>;
+/**
+ * `redirect: 'secure-only'`: the transport may follow redirects (GitHub Releases always answers with a redirect to its CDN) but only to
+ * https (or local) URLs, each hop re-checked; see `secureRedirectFetch`.
+ */
+export type UpdateFetch = (url: string, init: { redirect: 'secure-only' }) => Promise<UpdateFetchResponse>;
 
 export interface StagedFile {
   name: string;
   bytes: Uint8Array;
 }
 
-/** The plug-in point for electron-updater or a custom installer. `available` must be false for anything that cannot really install. */
+/** The plug-in point for the installer (the one that ships is `ReleaseInstaller`). `available` must be false for anything that cannot really install. */
 export interface UpdateInstaller {
   readonly available: boolean;
   /** Keeps already-verified files; returns where. */
@@ -64,6 +68,8 @@ export interface UpdateDeps {
   fetch: UpdateFetch;
   now: () => string;
   installer: UpdateInstaller;
+  /** `<platform>-<arch>` of a packaged build (the feed has one manifest per target: `<channel>-<target>.json`); null = the single `<channel>.json` (development and tests). */
+  target?: string | null;
   database: UpdateDatabase;
   store: StateStore;
 }
@@ -137,7 +143,7 @@ export class UpdateService {
         throw new UpdateError('insecure_feed_url');
       }
       this.requireNetwork();
-      const response = await this.get(`${config.feedUrl}/${config.channel}.json`);
+      const response = await this.get(`${config.feedUrl}/${config.channel}${this.deps.target ? `-${this.deps.target}` : ''}.json`);
       const manifest = parseManifest(await response.json());
       if (manifest.channel !== config.channel) {
         throw new UpdateError('channel_mismatch', `${manifest.channel} != ${config.channel}`);
@@ -235,7 +241,7 @@ export class UpdateService {
     if (!isSecureOrLocalUrl(url)) {
       throw new UpdateError('insecure_url', url);
     }
-    const response = await this.deps.fetch(url, { redirect: 'error' });
+    const response = await this.deps.fetch(url, { redirect: 'secure-only' });
     if (!response.ok) {
       throw new UpdateError('http_error', String(response.status));
     }

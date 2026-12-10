@@ -10,7 +10,9 @@
     "typecheck": "tsc -p tsconfig.json",
     "build": "node scripts/build.mjs",
     "start": "pnpm build && electron --no-sandbox dist/main.cjs",
-    "test:electron": "pnpm build && playwright test -c playwright.config.ts --retries=1"
+    "test:electron": "pnpm build && playwright test -c playwright.config.ts --retries=1",
+    "stage": "node scripts/stage-app.mjs",
+    "package": "node scripts/package.mjs"
   },
   "dependencies": {
     "@fl/engine": "workspace:*",
@@ -28,6 +30,7 @@
     "@types/node": "^22.0.0",
     "@vitejs/plugin-vue": "^6.0.11",
     "electron": "45.6.1",
+    "electron-builder": "26.18.1",
     "esbuild": "0.28.2",
     "tailwindcss": "^4",
     "vite": "^8.3.8",

@@ -1,0 +1,310 @@
+name: Release (desktop + Android)
+
+# S-09 / S-10 / V-06: builds the Electron installers and the Android APK/AAB and publishes them as a GitHub Release.
+# This is the update feed of the desktop app (db/update-config.json: https://github.com/if12is/formula-lab/releases/latest/download).
+#
+# TAG SEMANTICS (one namespace per product, so the two pipelines never fire on the same tag):
+#   app-vX.Y.Z   desktop + Android release  (this workflow)       e.g. app-v1.4.2, app-v1.5.0-rc.1 (a hyphen = GitHub "pre-release")
+#   vX.Y.Z       server deploy              (deploy.yml, images + production approval)
+# `v*` does not match `app-v*`, and the other way round. Runbook: docs/releasing.md.
+#
+# Manual run ("Run workflow"): give the version; it builds everything from the selected ref. Nothing is published unless `publish` is ticked,
+# and then the release is created as a DRAFT (tag created on the build commit when someone publishes it).
+#
+# Secrets (all optional; without them the build is UNSIGNED and says so in the run summary):
+#   WIN_CSC_LINK, WIN_CSC_KEY_PASSWORD                                                  Windows Authenticode certificate (.pfx, base64 or file URL)
+#   ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD   Android release keystore
+# Repository variable FL_SERVER_URL (https) is baked into the Android app (it is a WebView over the server).
+# macOS is always unsigned (no Developer ID yet): the .dmg opens after "right click > Open"; it cannot update itself.
+
+on:
+  push:
+    tags: ["app-v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to build, e.g. 1.4.2 or 1.5.0-rc.1 (the git tag will be app-v<version>)"
+        required: true
+        type: string
+      publish:
+        description: "Create a DRAFT GitHub Release with the result (otherwise only workflow artifacts)"
+        required: false
+        type: boolean
+        default: false
+      desktop:
+        description: "Build the desktop installers"
+        required: false
+        type: boolean
+        default: true
+      android:
+        description: "Build the Android APK/AAB"
+        required: false
+        type: boolean
+        default: true
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  meta:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      tag: ${{ steps.v.outputs.tag }}
+      prerelease: ${{ steps.v.outputs.prerelease }}
+      desktop: ${{ steps.v.outputs.desktop }}
+      android: ${{ steps.v.outputs.android }}
+    steps:
+      - id: v
+        env:
+          EVENT: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+          INPUT_VERSION: ${{ inputs.version }}
+          INPUT_DESKTOP: ${{ inputs.desktop }}
+          INPUT_ANDROID: ${{ inputs.android }}
+        run: |
+          if [ "$EVENT" = "push" ]; then
+            raw="${REF_NAME#app-v}"; desktop=true; android=true
+          else
+            raw="${INPUT_VERSION#app-v}"; raw="${raw#v}"; desktop="$INPUT_DESKTOP"; android="$INPUT_ANDROID"
+          fi
+          if ! printf '%s' "$raw" | grep -Eq '^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?$'; then
+            echo "::error::'$raw' is not a semantic version (tag must look like app-v1.2.3)"; exit 1
+          fi
+          case "$raw" in *-*) pre=true ;; *) pre=false ;; esac
+          { echo "version=$raw"; echo "tag=app-v$raw"; echo "prerelease=$pre"; echo "desktop=$desktop"; echo "android=$android"; } >> "$GITHUB_OUTPUT"
+
+  # A release is never built from a red commit: the whole CI pipeline first (same as deploy.yml).
+  verify:
+    needs: meta
+    uses: ./.github/workflows/ci.yml
+    secrets: inherit
+
+  desktop:
+    needs: [meta, verify]
+    if: needs.meta.outputs.desktop == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            flag: --win
+            name: windows
+          - os: ubuntu-latest
+            flag: --linux
+            name: linux
+          - os: macos-latest
+            flag: --mac
+            name: macos
+    runs-on: ${{ matrix.os }}
+    env:
+      VERSION: ${{ needs.meta.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: pnpm/action-setup@v4.1.0
+      - uses: actions/setup-node@v4.4.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Let git read the private UI kit (HUMAN-TODO S-01; skipped when the secret is not set)
+        shell: bash
+        env:
+          TAIF_KIT_READ_TOKEN: ${{ secrets.TAIF_KIT_READ_TOKEN }}
+        run: |
+          if [ -n "$TAIF_KIT_READ_TOKEN" ]; then
+            git config --global url."https://x-access-token:${TAIF_KIT_READ_TOKEN}@github.com/".insteadOf "git@github.com:"
+          fi
+      - run: pnpm install --frozen-lockfile
+      - name: Version from the tag
+        run: node apps/desktop/scripts/apply-version.mjs "$VERSION"
+        shell: bash
+      - name: Windows signing (certificate from secrets, otherwise UNSIGNED)
+        if: matrix.name == 'windows'
+        shell: bash
+        env:
+          WIN_CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
+          WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
+        run: |
+          if [ -n "$WIN_CSC_LINK" ] && [ -n "$WIN_CSC_KEY_PASSWORD" ]; then
+            echo "WIN_CSC_LINK=$WIN_CSC_LINK" >> "$GITHUB_ENV"
+            echo "WIN_CSC_KEY_PASSWORD=$WIN_CSC_KEY_PASSWORD" >> "$GITHUB_ENV"
+            echo "Windows installer will be signed."
+          else
+            echo "::warning title=Windows build is UNSIGNED::WIN_CSC_LINK / WIN_CSC_KEY_PASSWORD are not set; SmartScreen will warn users (HUMAN-TODO V-06)."
+            echo "### Windows installer is UNSIGNED (no certificate secrets)" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: macOS is unsigned
+        if: matrix.name == 'macos'
+        shell: bash
+        run: |
+          echo "CSC_IDENTITY_AUTO_DISCOVERY=false" >> "$GITHUB_ENV"
+          echo "::warning title=macOS build is UNSIGNED::No Developer ID yet; the dmg cannot be notarised and the app cannot self-update (HUMAN-TODO V-06)."
+      - name: Build, stage and package
+        run: pnpm --filter @fl/desktop package ${{ matrix.flag }}
+      - name: Collect installers
+        shell: bash
+        working-directory: apps/desktop/release
+        run: |
+          mkdir -p ../../../out
+          for f in *.exe *.AppImage *.dmg *.zip *.blockmap latest*.yml; do
+            [ -f "$f" ] && cp "$f" ../../../out/
+          done
+          ls -l ../../../out
+      - uses: actions/upload-artifact@v4.6.2
+        with:
+          name: desktop-${{ matrix.name }}
+          path: out/*
+          if-no-files-found: error
+
+  # The in-app updater reads <channel>-<platform>-<arch>.json (sha512 hex + size of each installer) from the release.
+  desktop-feed:
+    needs: [meta, desktop]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-node@v4.4.0
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/download-artifact@v4.3.0
+        with:
+          pattern: desktop-*
+          path: feed
+          merge-multiple: true
+      - name: Update manifests and checksums
+        env:
+          VERSION: ${{ needs.meta.outputs.version }}
+          TAG: ${{ needs.meta.outputs.tag }}
+          REPO: ${{ github.repository }}
+          PRERELEASE: ${{ needs.meta.outputs.prerelease }}
+        run: |
+          channel=stable; [ "$PRERELEASE" = "true" ] && channel=beta
+          node apps/desktop/scripts/make-update-manifest.mjs --dir feed --version "$VERSION" --channel "$channel" \
+            --base-url "https://github.com/$REPO/releases/download/$TAG"
+          ls -l feed
+      - uses: actions/upload-artifact@v4.6.2
+        with:
+          name: desktop-feed
+          path: |
+            feed/*.json
+            feed/SHA256SUMS-desktop.txt
+          if-no-files-found: error
+
+  android:
+    needs: [meta, verify]
+    if: needs.meta.outputs.android == 'true'
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ needs.meta.outputs.tag }}
+      FL_SERVER_URL: ${{ vars.FL_SERVER_URL }}
+      KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: pnpm/action-setup@v4.1.0
+      - uses: actions/setup-node@v4.4.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - uses: actions/setup-java@v4.7.1
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: android-actions/setup-android@v3.2.2
+        with:
+          packages: "platform-tools platforms;android-35 build-tools;35.0.0"
+      - run: pnpm install --frozen-lockfile
+      - name: "Version from the tag (one rule in apps/mobile/scripts/android-version.mjs)"
+        id: ver
+        run: node apps/mobile/scripts/android-version.mjs "$TAG" >> "$GITHUB_OUTPUT"
+      - name: Server URL
+        run: |
+          if [ -z "$FL_SERVER_URL" ]; then
+            echo "::error::Set the repository variable FL_SERVER_URL (the https URL of the production server): the app is a WebView over it (HUMAN-TODO S-10)."; exit 1
+          fi
+      - name: Web assets and Capacitor sync
+        run: pnpm --filter @fl/mobile sync
+      - name: Signing keystore (from secrets, otherwise a debug-signed APK)
+        id: sign
+        run: |
+          if [ -n "$KEYSTORE_B64" ] && [ -n "$ANDROID_KEYSTORE_PASSWORD" ] && [ -n "$ANDROID_KEY_ALIAS" ] && [ -n "$ANDROID_KEY_PASSWORD" ]; then
+            printf '%s' "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+            echo "ANDROID_KEYSTORE_FILE=$RUNNER_TEMP/release.keystore" >> "$GITHUB_ENV"
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+            echo "::warning title=Android build is NOT release-signed::ANDROID_KEYSTORE_* secrets are missing: shipping the debug-signed APK named *-unsigned-debug, and no AAB (HUMAN-TODO S-10)."
+            echo "### Android APK is debug-signed (no keystore secrets), no AAB" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Gradle build
+        working-directory: apps/mobile/android
+        env:
+          SIGNED: ${{ steps.sign.outputs.signed }}
+          VERSION_NAME: ${{ steps.ver.outputs.versionName }}
+          VERSION_CODE: ${{ steps.ver.outputs.versionCode }}
+        run: |
+          chmod +x gradlew
+          if [ "$SIGNED" = "true" ]; then tasks=(assembleRelease bundleRelease); else tasks=(assembleDebug); fi
+          ./gradlew "${tasks[@]}" --no-daemon -PversionName="$VERSION_NAME" -PversionCode="$VERSION_CODE"
+      - name: Name the artefacts
+        env:
+          SIGNED: ${{ steps.sign.outputs.signed }}
+          VERSION_NAME: ${{ steps.ver.outputs.versionName }}
+        run: |
+          out=out; mkdir -p "$out"; b=apps/mobile/android/app/build/outputs
+          if [ "$SIGNED" = "true" ]; then
+            cp "$b/apk/release/app-release.apk" "$out/FormulaLab-$VERSION_NAME-android.apk"
+            cp "$b/bundle/release/app-release.aab" "$out/FormulaLab-$VERSION_NAME-android.aab"
+          else
+            cp "$b/apk/debug/app-debug.apk" "$out/FormulaLab-$VERSION_NAME-android-unsigned-debug.apk"
+          fi
+          ls -l "$out"
+      - name: Remove the keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.keystore"
+      - uses: actions/upload-artifact@v4.6.2
+        with:
+          name: android
+          path: out/*
+          if-no-files-found: error
+
+  release:
+    needs: [meta, desktop, desktop-feed, android]
+    # A tag push always publishes; a manual run only when `publish` is ticked (as a draft). Skipped parts (desktop/android unchecked) are fine; failed ones are not.
+    if: >-
+      ${{ !cancelled()
+      && needs.desktop.result != 'failure' && needs.desktop-feed.result != 'failure' && needs.android.result != 'failure'
+      && needs.meta.result == 'success'
+      && (needs.desktop.result == 'success' || needs.android.result == 'success')
+      && (github.event_name == 'push' || inputs.publish) }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ needs.meta.outputs.tag }}
+      PRERELEASE: ${{ needs.meta.outputs.prerelease }}
+      EVENT: ${{ github.event_name }}
+      SHA: ${{ github.sha }}
+    steps:
+      - uses: actions/download-artifact@v4.3.0
+        with:
+          path: assets
+          merge-multiple: true
+      - name: SHA-256 checksums of everything that ships
+        working-directory: assets
+        run: |
+          rm -f SHA256SUMS-desktop.txt
+          find . -maxdepth 1 -type f ! -name 'SHA256SUMS.txt' -printf '%f\n' | sort | xargs sha256sum > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+      - name: Create the GitHub Release
+        run: |
+          args=(--repo "$GITHUB_REPOSITORY" --title "Formula Lab ${TAG#app-v}" --generate-notes --target "$SHA")
+          [ "$PRERELEASE" = "true" ] && args+=(--prerelease)
+          [ "$EVENT" != "push" ] && args+=(--draft)
+          gh release create "$TAG" assets/* "${args[@]}"
