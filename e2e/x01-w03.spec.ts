@@ -18,6 +18,19 @@ const OUT = 'orchestration/evidence/X-01-W-03';
 /** The first load of each page after a build can take longer than the default 5 s on a busy machine. */
 const expectLoaded = expect.configure({ timeout: 30_000 });
 
+/**
+ * MeasurementDemoSeeder's materials are ACTIVE and cheap (surfactant 100, water 1 EGP/kg, 50 % active matter), so they stay in the tier optimizer's pool for
+ * every later spec: core-journey (runs last) then found them cheaper than its own 130 / 2 and got 20.80 instead of 27.60. Each run retires its own materials
+ * (back to draft: the optimizer offers active ones only) once it is done, the same way core-journey does for its own.
+ */
+let seededCode: string | null = null;
+test.afterEach(() => {
+  if (seededCode !== null) {
+    execSync(`php artisan tinker --execute='App\\Models\\TradeMaterial::query()->where("trade_name", "like", "% ${seededCode}%")->update(["status" => "draft"]);'`, { cwd: 'apps/api', stdio: 'pipe' });
+    seededCode = null;
+  }
+});
+
 for (const theme of ['light', 'dark'] as const) {
   for (const [device, viewport] of [['desktop', { width: 1280, height: 900 }], ['mobile', { width: 390, height: 844 }]] as const) {
     test.describe(`${theme} ${device}`, () => {
@@ -37,6 +50,7 @@ for (const theme of ['light', 'dark'] as const) {
           execSync(`php artisan db:seed --class=${seeder} --force`, { cwd: 'apps/api', stdio: 'pipe', env: { ...process.env, [variable]: value } });
         };
         const measuredCode = `${code}-M`;
+        seededCode = code;
         seed('BatchCostDemoSeeder', 'BATCH_COST_DEMO_CODE', code);
         seed('MeasurementDemoSeeder', 'MEASUREMENT_DEMO_CODE', measuredCode);
         await signInAs(context, run, 'owner', 'Owner');
