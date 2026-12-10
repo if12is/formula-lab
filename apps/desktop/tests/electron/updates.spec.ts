@@ -52,11 +52,11 @@ async function launch(dataDir: string, updateConfig?: object): Promise<{ app: El
 const shot = (page: Page, name: string) => page.screenshot({ path: join(evidence, `${name}.png`) });
 
 test.describe.serial('V-06 updates panel', () => {
-  test('default config: the channel is off, nothing can be checked, the panel is Arabic RTL', async () => {
+  test('default config: the channel is on but nothing can be checked until the user allows the network, the panel is Arabic RTL', async () => {
     const { app, page } = await launch(mkdtempSync(join(tmpdir(), 'fl-upd-a-')));
     try {
       await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-      await expect(page.getByTestId('updates-disabled')).toBeVisible();
+      await expect(page.getByTestId('updates-disabled')).toHaveCount(0);
       await expect(page.getByTestId('updates-check')).toBeDisabled();
       await expect(page.getByTestId('updates-phase')).toContainText('لم يتم الفحص');
       await expect(page.getByTestId('updates-panel')).toContainText('0.1.0');
