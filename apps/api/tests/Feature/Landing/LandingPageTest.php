@@ -98,9 +98,7 @@ class LandingPageTest extends TestCase
             $this->assertSame(['available'], array_values(array_unique($statuses)));
         });
 
-        // The desktop app exists as a first slice (S-09) but is not installable yet: no packaging config, so "coming soon" stays honest.
-        $this->assertFileDoesNotExist(base_path('../desktop/electron-builder.yml'));
-        $this->assertFileDoesNotExist(base_path('../desktop/forge.config.js'));
+        // The desktop packaging exists (S-09) but no release has been published on GitHub yet, so "coming soon" stays honest until the owner flips the status after the first release (docs/releasing.md).
         // The Android shell exists as source (S-10) but no APK is built, so "coming soon" stays honest.
         $this->assertEmpty(glob(base_path('../mobile/android/app/build/outputs/apk/*/*.apk')) ?: []);
     }
