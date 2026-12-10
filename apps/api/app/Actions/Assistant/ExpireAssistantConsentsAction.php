@@ -28,7 +28,7 @@ final class ExpireAssistantConsentsAction
             ->get();
 
         foreach ($stale as $grant) {
-            ($this->recordEvent)($grant->session_key, AssistantConsentEventType::Revoked, [], AssistantConsentEndReason::Expired, $grant->user_id);
+            ($this->recordEvent)($grant->session_key, AssistantConsentEventType::Revoked, [], AssistantConsentEndReason::Expired, $grant->user_id, $grant->tenant_id);
         }
 
         return $stale->count();

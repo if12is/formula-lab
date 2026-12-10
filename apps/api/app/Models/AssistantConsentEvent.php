@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Concerns\BelongsToTenantTrail;
 use App\Enums\Assistant\AssistantConsentEndReason;
 use App\Enums\Assistant\AssistantConsentEventType;
 use App\Exceptions\Domain\ImmutableRecordException;
@@ -10,15 +11,15 @@ use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-/** One step of a session's consent to send data to the model provider (granted or revoked). Append-only; the newest row of a session is its state. */
+/** One step of a session's consent to send data to the model provider (granted or revoked). Append-only; the newest row of a session is its state. Per tenant (U-04). */
 class AssistantConsentEvent extends Model
 {
     /** @use HasFactory<AssistantConsentEventFactory> */
-    use HasFactory, HasUuids;
+    use BelongsToTenantTrail, HasFactory, HasUuids;
 
     public $timestamps = false;
 
-    protected $fillable = ['session_key', 'event', 'categories', 'end_reason', 'user_id', 'occurred_at'];
+    protected $fillable = ['tenant_id', 'session_key', 'event', 'categories', 'end_reason', 'user_id', 'occurred_at'];
 
     protected static function booted(): void
     {

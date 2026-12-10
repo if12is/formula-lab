@@ -4,8 +4,12 @@ namespace Tests\Feature\Tenancy;
 
 use App\Concerns\BelongsToTenant;
 use App\Concerns\BelongsToTenantThrough;
+use App\Concerns\BelongsToTenantTrail;
+use App\Models\SanadOutbox;
+use App\Models\SyncChange;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
 
@@ -82,5 +86,34 @@ class TenancyTablesTest extends TestCase
                 $this->assertFalse(Schema::hasColumn($table, 'tenant_id'), "{$table} is global but has a tenant_id: scope it");
             }
         }
+    }
+
+    public function test_no_table_is_left_open(): void
+    {
+        $this->assertSame([], array_keys(config('tenancy.not_scoped')), 'U-04 is closed: a table that holds tenant data is narrowed or classified with its reason');
+    }
+
+    public function test_the_append_only_trails_are_strict_tenant_tables_that_carry_the_trail_trait(): void
+    {
+        foreach (['audit_log', 'user_access_events', 'terms_acceptances', 'assistant_consent_events', 'assistant_disclosures', 'data_qa_decisions'] as $table) {
+            $model = config('tenancy.scoped')[$table];
+            $this->assertContains(BelongsToTenantTrail::class, class_uses_recursive($model), "{$model} does not use BelongsToTenantTrail");
+            $this->assertNotContains($table, config('tenancy.shared'), "{$table}: a trail row always has a tenant");
+            $this->assertNotEmpty(DB::select("select 1 from pg_trigger where tgrelid = '{$table}'::regclass and not tgisinternal and tgenabled = 'O' and tgname like '%append_only'"), "{$table}: its append-only trigger is not enabled");
+        }
+    }
+
+    public function test_a_platform_level_table_says_why_it_is_not_tenant_data(): void
+    {
+        $this->assertArrayHasKey('backup_runs', config('tenancy.global'));
+        $this->assertFalse(Schema::hasColumn('backup_runs', 'tenant_id'));
+        $this->assertGreaterThan(80, strlen(config('tenancy.global.backup_runs')));
+    }
+
+    public function test_the_sanad_queue_and_the_sync_feed_are_narrowed(): void
+    {
+        $this->assertSame(SanadOutbox::class, config('tenancy.through_parent.sanad_outbox'));
+        $this->assertSame(SyncChange::class, config('tenancy.scoped.sync_changes'));
+        $this->assertContains('sync_changes', config('tenancy.shared'));
     }
 }

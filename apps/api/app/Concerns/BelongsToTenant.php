@@ -31,9 +31,9 @@ trait BelongsToTenant
         static::creating(function (Model $model): void {
             // An explicit tenant_id (even null: a deliberately shared row) is kept as given; only a row that does not say takes the signed-in tenant.
             if (! array_key_exists('tenant_id', $model->getAttributes())) {
-                $current = app(CurrentTenant::class)->id();
-                if ($current !== null) {
-                    $model->setAttribute('tenant_id', $current);
+                $tenant = $model->tenantOfNewRow();
+                if ($tenant !== null) {
+                    $model->setAttribute('tenant_id', $tenant);
                 }
             }
         });
@@ -51,6 +51,12 @@ trait BelongsToTenant
     public function tenantRowsMayBeShared(): bool
     {
         return false;
+    }
+
+    /** The tenant a new row that does not name one takes: the signed-in account's. A trail table (BelongsToTenantTrail) answers with a fallback instead of null. */
+    protected function tenantOfNewRow(): ?string
+    {
+        return app(CurrentTenant::class)->id();
     }
 
     /** @return BelongsTo<Tenant, $this> */

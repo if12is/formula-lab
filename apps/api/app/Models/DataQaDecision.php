@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Concerns\BelongsToTenantTrail;
 use App\Enums\DataQa\DataQaDecisionKind;
 use App\Exceptions\Domain\ImmutableRecordException;
 use Database\Factories\DataQaDecisionFactory;
@@ -9,15 +10,15 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-/** A person's accept or reject of one finding (who, when, why), with the finding as it was and what was applied. Append-only. */
+/** A person's accept or reject of one finding (who, when, why), with the finding as it was and what was applied. Append-only. Each tenant decides its own findings (a finding of the shared catalogue is decided once per tenant) (U-04). */
 class DataQaDecision extends Model
 {
     /** @use HasFactory<DataQaDecisionFactory> */
-    use HasFactory;
+    use BelongsToTenantTrail, HasFactory;
 
     public $timestamps = false;
 
-    protected $fillable = ['fingerprint', 'trade_material_id', 'check', 'decision', 'user_id', 'occurred_at', 'reason', 'snapshot', 'applied'];
+    protected $fillable = ['tenant_id', 'fingerprint', 'trade_material_id', 'check', 'decision', 'user_id', 'occurred_at', 'reason', 'snapshot', 'applied'];
 
     protected static function booted(): void
     {

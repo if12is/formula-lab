@@ -213,7 +213,7 @@ class AssistantConsentTest extends TestCase
         $log = AssistantDisclosure::query()->sole();
         $this->assertSame(AssistantDisclosureOutcome::Sent, $log->outcome);
         $this->assertEqualsCanonicalizing(['formula_composition', 'formula_cost'], $log->categories);
-        $this->assertSame(['id', 'session_key', 'surface', 'categories', 'outcome', 'user_id', 'occurred_at'], array_keys($log->getAttributes()), 'the log holds categories and times, never content');
+        $this->assertSame(['id', 'session_key', 'surface', 'categories', 'outcome', 'user_id', 'occurred_at', 'tenant_id'], array_keys($log->getAttributes()), 'the log holds categories and times, never content');
     }
 
     public function test_a_consent_for_one_category_does_not_open_another(): void

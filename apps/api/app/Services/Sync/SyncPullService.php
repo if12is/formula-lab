@@ -29,7 +29,8 @@ final class SyncPullService
      */
     public function pull(SyncActor $actor, int $since): array
     {
-        if ($since < 0 || $since > (int) SyncChange::query()->max('seq')) {
+        // The head is the install's counter (a restore from an older backup is what `since` ahead of it detects), so it is read across tenants; the rows below stay narrowed.
+        if ($since < 0 || $since > (int) SyncChange::withoutGlobalScopes()->max('seq')) {
             throw SyncException::sinceInvalid();
         }
 

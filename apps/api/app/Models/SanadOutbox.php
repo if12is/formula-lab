@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Casts\EncryptedJson;
+use App\Concerns\BelongsToTenantThrough;
 use App\Concerns\HasEncryptedComposition;
 use App\Enums\Sanad\SanadOutboxKind;
 use App\Enums\Sanad\SanadOutboxStatus;
@@ -17,9 +18,15 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class SanadOutbox extends Model implements EncryptsComposition
 {
     /** @use HasFactory<SanadOutboxFactory> */
-    use HasEncryptedComposition, HasFactory;
+    use BelongsToTenantThrough, HasEncryptedComposition, HasFactory;
 
     protected $table = 'sanad_outbox';
+
+    /** @return array{0: string, 1: class-string<Model>} A queued item belongs to the tenant of the device it is queued for (U-04). */
+    public static function tenantParent(): array
+    {
+        return ['device_id', SanadDevice::class];
+    }
 
     public $incrementing = false;
 

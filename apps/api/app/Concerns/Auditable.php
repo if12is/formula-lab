@@ -4,6 +4,7 @@ namespace App\Concerns;
 
 use App\Enums\AuditAction;
 use App\Models\AuditLog;
+use App\Support\Tenancy\TrailTenant;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 
@@ -52,6 +53,7 @@ trait Auditable
     private function writeAudit(AuditAction $action, ?array $before, ?array $after): void
     {
         AuditLog::query()->create([
+            'tenant_id' => app(TrailTenant::class)->forRow($this),
             'table_name' => $this->getTable(),
             'record_id' => (string) $this->getKey(),
             'action' => $action,

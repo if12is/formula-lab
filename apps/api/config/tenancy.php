@@ -1,6 +1,9 @@
 <?php
 
+use App\Models\AssistantConsentEvent;
+use App\Models\AssistantDisclosure;
 use App\Models\AssistantRequest;
+use App\Models\AuditLog;
 use App\Models\BatchReport;
 use App\Models\CalcRun;
 use App\Models\CoaExtraction;
@@ -8,6 +11,7 @@ use App\Models\CoaExtractionEvent;
 use App\Models\CoaExtractionField;
 use App\Models\CoaLotLink;
 use App\Models\ComplianceRule;
+use App\Models\DataQaDecision;
 use App\Models\DataQaFinding;
 use App\Models\DataQualityRun;
 use App\Models\DataQualityUse;
@@ -46,6 +50,7 @@ use App\Models\PropertyValue;
 use App\Models\RuleSet;
 use App\Models\SanadCustomer;
 use App\Models\SanadDevice;
+use App\Models\SanadOutbox;
 use App\Models\SanadProduct;
 use App\Models\SanadPurchaseLine;
 use App\Models\SanadRef;
@@ -57,12 +62,15 @@ use App\Models\ShipmentLine;
 use App\Models\ShippingDocumentEvent;
 use App\Models\ShippingDocumentExtraction;
 use App\Models\Source;
+use App\Models\SyncChange;
 use App\Models\SyncConflict;
 use App\Models\SyncConflictDecision;
 use App\Models\SyncEntry;
+use App\Models\TermsAcceptance;
 use App\Models\TestedValueMark;
 use App\Models\TierProfile;
 use App\Models\TradeMaterial;
+use App\Models\UserAccessEvent;
 
 /*
 | U-04: multi-tenancy, shared-database pattern. One mechanism (App\Concerns\BelongsToTenant for a table with its own tenant_id, BelongsToTenantThrough for a child
@@ -75,7 +83,7 @@ use App\Models\TradeMaterial;
 |                    (the Default tenant). Seeded materials, sources, rule sets are such rows; a tenant's own rows carry its id.
 |   through_parent : table => model, no tenant_id of its own; narrowed through its parent row.
 |   global         : reference / framework data that is the same for every tenant; never narrowed.
-|   not_scoped     : tables that hold tenant data (or may) and are NOT narrowed yet, each with the reason. This list is the part of U-04 still open.
+|   not_scoped     : tables that hold tenant data (or may) and are NOT narrowed yet, each with the reason. Empty since 2026-12-10: nothing of U-04 is open.
 |
 | What the scope does not reach (it is Eloquent only): artisan commands, queue workers and seeders run with no signed-in account and so see every tenant (they are the
 | install's own maintenance); a task that is for one tenant narrows itself with CurrentTenant::runAs(). The two machine endpoints are narrowed by their own credential:
@@ -126,6 +134,14 @@ return [
         'sanad_sync_cursors' => SanadSyncCursor::class,
         'sync_conflicts' => SyncConflict::class,
         'sync_entries' => SyncEntry::class,
+        'sync_changes' => SyncChange::class,
+        // The append-only trails (U-04, 2026-12-10): tenant_id NOT NULL, BelongsToTenantTrail. The platform's own work (artisan, queue, seeders) is the Default tenant's.
+        'audit_log' => AuditLog::class,
+        'user_access_events' => UserAccessEvent::class,
+        'terms_acceptances' => TermsAcceptance::class,
+        'assistant_consent_events' => AssistantConsentEvent::class,
+        'assistant_disclosures' => AssistantDisclosure::class,
+        'data_qa_decisions' => DataQaDecision::class,
         // tenant_id nullable: the shared catalogue plus each tenant's own rows.
         'trade_materials' => TradeMaterial::class,
         'prices' => Price::class,
@@ -146,6 +162,8 @@ return [
     ],
 
     'shared' => [
+        // sync_changes: NULL = the pointer to a shared catalogue row, which every tenant's device receives (the trigger writes it).
+        'sync_changes',
         'trade_materials', 'prices', 'property_values', 'sources', 'rule_sets', 'exchange_rates', 'packaging_compatibilities', 'ifra_certificates',
         'packaging_boms', 'packaging_bom_lines', 'shipments', 'shipment_lines', 'shipment_charges', 'assistant_requests', 'calc_runs', 'data_qa_findings',
     ],
@@ -157,6 +175,8 @@ return [
         'formula_process_checks' => FormulaProcessCheck::class,
         'formula_version_transitions' => FormulaVersionTransition::class,
         'formula_version_provenances' => FormulaVersionProvenance::class,
+        // U-04 (2026-12-10): a queued Sanad item belongs to the tenant of its device; the worker that drains it runs with no account and so sees all of them.
+        'sanad_outbox' => SanadOutbox::class,
         'eda_checklist_entries' => EdaChecklistEntry::class,
         'production_batch_lines' => ProductionBatchLine::class,
         'production_batch_checks' => ProductionBatchCheck::class,
@@ -175,6 +195,7 @@ return [
     ],
 
     'global' => [
+        'backup_runs' => 'log of the backups, verifications and restore tests of THIS INSTALL (the whole database, every tenant together, one encrypted file): it records the platform operator\'s own operations, holds no tenant row, and is read only by the monitoring and deploy checks and the `backup:*` commands, never by a tenant screen',
         'substances' => 'reference data of substances (CAS, INCI), the same for every tenant',
         'cosing_entries' => 'regulatory reference data (CosIng)',
         'ifra_standards' => 'regulatory reference data (IFRA)',
@@ -214,15 +235,6 @@ return [
         'idempotency_keys' => 'transport bookkeeping',
     ],
 
-    'not_scoped' => [
-        'sync_changes' => 'change feed written by database triggers and read by the desktop sync endpoint (signed licence, no account): a pointer row per change; the tenant_id column is filled by the trigger and used by that endpoint itself',
-        'sanad_outbox' => 'integration queue of the install, drained by a worker with no account; no tenant_id column yet',
-        'audit_log' => 'append-only audit of every tenant\'s changes with no tenant_id column: reading it per tenant needs the column (open)',
-        'user_access_events' => 'append-only account trail, reached through its subject account (no tenant_id column; the Users screen lists only the tenant\'s accounts)',
-        'terms_acceptances' => 'acceptance of the terms of use by an account; no tenant_id column',
-        'assistant_consent_events' => 'append-only consent trail of the assistant session; no tenant_id column',
-        'assistant_disclosures' => 'append-only disclosure record of the assistant; no tenant_id column',
-        'backup_runs' => 'backup log of the install, not of a tenant',
-        'data_qa_decisions' => 'append-only decisions on data-quality findings, keyed by the fingerprint of a finding; read only for findings the tenant can see (the fingerprint holds the material id, so it cannot be guessed); no tenant_id column, so a decision on a shared-catalogue finding is visible to every tenant that sees the finding (open: add tenant_id)',
-    ],
+    // Empty since 2026-12-10: every table is narrowed or classified, so U-04 has no open table. A table that holds tenant data and is not narrowed yet goes here, with its reason.
+    'not_scoped' => [],
 ];

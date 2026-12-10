@@ -5,6 +5,7 @@ namespace App\Actions\Formula;
 use App\Enums\AuditAction;
 use App\Models\AuditLog;
 use App\Models\FormulaVersion;
+use App\Support\Tenancy\TrailTenant;
 use Illuminate\Support\Facades\Auth;
 
 /** Writes the q.s. balancing events that led to a version into the audit trail (the history of "who balanced what"). */
@@ -20,6 +21,7 @@ final class RecordFormulaBalanceAction
         }
 
         AuditLog::query()->create([
+            'tenant_id' => app(TrailTenant::class)->forRow($version),
             'table_name' => $version->getTable(),
             'record_id' => (string) $version->getKey(),
             'action' => AuditAction::Update,

@@ -80,6 +80,9 @@ class MasterKeyRotationTest extends TestCase
         $this->assertThrowsException(CompositionCryptoException::class, fn () => FormulaLine::query()->where('formula_version_id', $versionId)->firstOrFail()->percent_ww);
     }
 
+    /**
+     * The audit trail of a write made with no account belongs to the Default tenant (U-04), which is created on first use: it is one more tenant here, with no key of its own.
+     */
     public function test_dry_run_reports_and_writes_nothing(): void
     {
         [$tenantId] = $this->tenantWithVersion();
@@ -88,7 +91,7 @@ class MasterKeyRotationTest extends TestCase
 
         $this->artisan('crypto:rewrap-tenant-keys', ['--dry-run' => true])
             ->expectsOutputToContain(__('crypto.command.dry_run'))
-            ->expectsOutputToContain(__('crypto.command.rewrap_summary', ['tenants' => 1, 'rewrapped' => 1, 'current' => 0, 'without_key' => 0]))
+            ->expectsOutputToContain(__('crypto.command.rewrap_summary', ['tenants' => 2, 'rewrapped' => 1, 'current' => 0, 'without_key' => 1]))
             ->assertSuccessful();
 
         $this->assertSame($before, Tenant::query()->whereKey($tenantId)->value('wrapped_data_key'));
@@ -102,7 +105,7 @@ class MasterKeyRotationTest extends TestCase
         $this->artisan('crypto:rewrap-tenant-keys')->assertSuccessful();
 
         $this->artisan('crypto:rewrap-tenant-keys')
-            ->expectsOutputToContain(__('crypto.command.rewrap_summary', ['tenants' => 2, 'rewrapped' => 0, 'current' => 1, 'without_key' => 1]))
+            ->expectsOutputToContain(__('crypto.command.rewrap_summary', ['tenants' => 3, 'rewrapped' => 0, 'current' => 1, 'without_key' => 2]))
             ->assertSuccessful();
     }
 

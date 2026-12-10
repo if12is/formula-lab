@@ -200,7 +200,7 @@
 199,U-01,U,human,,done,RBAC: مالك، كيميائي، إنتاج (يشوف أوزان بس من غير نسب)، محاسب (تكلفة بس)
 200,U-02,U,agent,,partial,تشفير التركيبات at-rest (per-tenant key)
 201,U-03,U,agent,,done,Watermark على تقارير PDF + سجل تصدير
-202,U-04,U,agent,,partial,Multi-tenancy (نمط shared DB + dedicated DB لعملاء كبار)
+202,U-04,U,agent,,done,Multi-tenancy (نمط shared DB + dedicated DB لعملاء كبار)
 203,U-05,U,agent,,done,نسخ احتياطي مشفر يومي + اختبار استرجاع شهري
 204,U-06,U,agent,,done,مراجعة أمان قبل الإطلاق (OWASP top 10)
 205,U-07,U,agent,,done,صلاحيات حقول على السيرفر: دور الإنتاج ما يستلمش أسعار ولا تكاليف من الـ API أصلًا
